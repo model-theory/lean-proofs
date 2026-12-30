@@ -1,0 +1,552 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Finitely axiomatizable ω-categorical supersimple theories from alternating forms"
+  description: >-
+    A complete first-order theory is ω-categorical if it has an infinite model and any two of its countably infinite
+    models are isomorphic, and it is finitely axiomatizable if some sentence has the same models. D. Macpherson
+    conjectured in 1991 that all theories with both properties have the strict order property, like the theory of dense
+    linear orders without endpoints. Simple theories do not have it. D. Lippel wrote in 2005 that it is not known
+    whether there is a simple theory with both properties. The answer is yes, and so the conjecture is false.
+
+
+    The main theorem is about the theory T of all infinite vector spaces over a finite field F with n alternating
+    bilinear forms B_1, …, B_n and m linear functionals f_1, …, f_m that satisfy one condition (S): for all vectors a_1,
+    …, a_n and scalars l_1, …, l_m, not all zero, there is a vector x such that the sum of all B_i(x, a_i) and all l_j
+    f_j(x) is not zero. For all n and m the theory T is complete, ω-categorical, supersimple of SU-rank one and
+    one-based, and it has quantifier elimination. It is finitely axiomatizable if n ≥ 2, or if n = 1 and m ≥ 1. In these
+    cases the axioms do not have to say that the space is infinite, but only that it is not zero. In all other cases T
+    is pseudofinite, that is, each of its sentences is true in a finite structure, and it is not finitely axiomatizable.
+
+
+    Two theorems give examples. Join two different finite sets of natural numbers by an edge if they have an odd number
+    of common elements. The theory of this graph is finitely axiomatizable, ω-categorical, supersimple of SU-rank one
+    and one-based. The same is true for the central product of infinitely many copies of the nonabelian group of order
+    p³ and exponent p², for every odd prime p. This group is not pseudofinite, which answers a question of D. Macpherson
+    and K. Tent. The examples also refute a conjecture of T. de Piro, B. Kim and J. Young of 2002, by which no one-based
+    ω-categorical theory is finitely axiomatizable.
+
+
+    The idea is linear duality. Condition (S) implies that the values of the functionals at a new vector x, and the
+    values of the forms between x and the vectors of a finite subspace A, can be prescribed arbitrarily, however large
+    the dimension of A is. It also excludes finite spaces in the finitely axiomatizable cases, by a comparison of
+    dimensions.
+
+
+    The statements are those of the paper named first under sources, its Theorems 1.4, 1.2 and 1.3. The proof differs in
+    part from the one in the paper: a general theorem on theories with finitely many types gives the isomorphism between
+    two countable models, and a counting argument, which is not in the paper, shows that no formula has the tree
+    property and describes forking. The proof was written by AI agents and is checked by Lean. No human expert has
+    checked it or the statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Finitely axiomatizable ω-categorical supersimple theories from alternating forms"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "anonymath:JMVPDMB1VR2Bv1"
+    type: paper
+    location: >-
+      Theorem 1.4 with Propositions 3.2, 3.4 and 4.3 and Corollaries 3.3 and 4.4; Conjecture 1.1; Theorems 1.2 and 1.3;
+      https://anonymath.ai/papers/JMVPDMB1VR2B
+    relationship: formalizes
+    license: "CC0-1.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper: Theorem 1.4, which is the main theorem, for all finite fields and
+      all n and m, Theorem 1.2, Theorem 1.3, and the answers to the question of D. Lippel and to Conjecture 1.1. The
+      proof in Lean differs in part from the one in the paper; the places are listed under fidelity.divergences and in
+      the README. The paper says of itself that AI agents found its results and proofs and wrote most of the text, that
+      no human expert has checked the proofs, and that no priority is claimed. The paper and the formalization come from
+      the same project, Open problems in model theory, and the author of the formalization takes part in it.
+  - title: "Finitely axiomatizable ω-categorical theories and the Mazoyer hypothesis"
+    authors: ["D. Lippel"]
+    id: "doi:10.2178/jsl/1120224723"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    note: >-
+      The source of the question: "Let F be the class of complete, finitely axiomatizable ω-categorical theories. It is
+      not known whether there are simple theories in F." Only the abstract was opened. According to it, the article
+      proves that a theory in F is not simple if it has a definable set with certain properties.
+  - title: "Finite axiomatizability and theories with trivial algebraic closure"
+    authors: ["D. Macpherson"]
+    id: "doi:10.1305/ndjfl/1093635744"
+    type: paper
+    location: "Notre Dame Journal of Formal Logic 32 (1991), pages 188 to 192, Conjecture 1.1"
+    relationship: background
+    note: >-
+      The conjecture was made here, and proved for structures in which every set is its own algebraic closure. Only the
+      first page, with the abstract and the conjecture, was opened. The theorem is cited after the abstract and after
+      Section 6.4 of the survey of 2011.
+  - title: "A survey of homogeneous structures"
+    authors: ["D. Macpherson"]
+    id: "doi:10.1016/j.disc.2011.01.024, https://web.archive.org/web/20170809075157/http://www1.maths.leeds.ac.uk/pure/staff/macpherson/homog_final2.pdf"
+    type: paper
+    location: "Definitions 3.1.1 and 6.4.1 and Conjecture 6.4.4, in the author's version of 14 January 2011"
+    relationship: background
+    note: >-
+      The conjecture, and the definitions of countably categorical theories, of the strict order property and of the
+      independence property. By Section 6.4 the conjecture was open even for structures that are homogeneous in a binary
+      relational language. The theories of this entry do not concern this case: their models are infinite groups, and by
+      Theorem 3.1.7 no infinite group is interpretable in a structure that is homogeneous in a finite relational
+      language.
+  - title: "ℵ₀-categorical, ℵ₀-stable structures"
+    authors: ["G. Cherlin", "L. Harrington", "A. H. Lachlan"]
+    id: "doi:10.1016/0168-0072(85)90023-5"
+    type: paper
+    location: "Annals of Pure and Applied Logic 28 (1985), pages 103 to 135, Corollary 7.4"
+    relationship: background
+    note: >-
+      Every sentence that is true in a countably categorical, ω-stable structure is also true in a finite substructure.
+      So no theory that is ω-stable and countably categorical is finitely axiomatizable, and the conjecture is true for
+      ω-stable theories.
+  - title: "Non-finite axiomatizability of some ω-categorical rank-1 theories"
+    authors: ["B. Kim"]
+    id: "http://math.univ-lyon1.fr/~wagner/simpleton.html"
+    type: other
+    location: "Abstract of a talk at the workshop Simpleton 2002, Luminy, 8 to 12 July 2002"
+    relationship: background
+    note: >-
+      The source of the conjecture on one-based theories. After results on the non-finite axiomatizability of theories
+      of rank 1 it says: "We conjecture the result for any ω-categorical 1-based theory. (Joint work with de Piro and
+      Young.)"
+  - title: "One-based theories and finite axiomatizability"
+    authors: ["D. Lippel"]
+    id: "https://www2.cms.math.ca/Events/winter03/abs/mt.html, https://web.archive.org/web/20070706131407/http://www.cms.math.ca/Events/winter03/abs/mt.html"
+    type: other
+    location: "Abstract of a talk at the Winter 2003 Meeting of the Canadian Mathematical Society"
+    relationship: background
+    note: >-
+      It announces that a simple one-based countably categorical theory is not finitely axiomatizable if some model has
+      a stable and stably embedded definable set. The paper named first cites this in Section 8.3: a finitely
+      axiomatizable countably categorical theory that is stable cannot be one-based.
+  - title: "Non-finite axiomatizability"
+    authors: ["B. Kim"]
+    id: "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1390-9.pdf"
+    type: paper
+    location: "RIMS Kôkyûroku 1390 (2004), pages 49 to 53, Theorem 0.4"
+    relationship: background
+    note: >-
+      Let M be an infinite countably categorical structure with a simple theory whose elements realize a single Lascar
+      strong type of rank 1. If the algebraic closure in M is trivial, which means that the algebraic closure of every
+      nonempty set is the union of the algebraic closures of its elements, then the theory of M is not finitely
+      axiomatizable. In the examples of this entry the algebraic closure is the linear span, which is not trivial; see
+      Section 8.1 of the paper named first.
+  - title: "Omega-categorical pseudofinite groups"
+    authors: ["D. Macpherson", "K. Tent"]
+    id: "doi:10.1017/jsl.2024.80, arXiv:2403.17684v1"
+    type: paper
+    location: "Question 2.15, Examples 2.14, Theorem 1.4, Lemma 2.6, Corollary 2.8 and the remark after Theorem 2.10"
+    relationship: background
+    note: >-
+      Question 2.15 asks whether the central product of infinitely many copies of a finite group of nilpotency class 2
+      over a central subgroup that contains all commutators is always pseudofinite, and it has two more parts. The sixth
+      theorem says that the answer to the first part is no. By Theorem 1.4 and Corollary 2.8 some supersimple
+      ω-categorical theories contain a sentence that has no finite model, among them the theories of the groups D(n) of
+      A. Baudisch for n ≥ 2. This is necessary for a finite axiomatization. By the remark, D(n) is one of the groups of
+      A. B. Apps.
+  - title: "Neostability-properties of Fraïssé limits of 2-nilpotent groups of exponent p > 2"
+    authors: ["A. Baudisch"]
+    id: "doi:10.1007/s00153-015-0456-5, arXiv:1406.2964v1"
+    type: paper
+    location: "Theorems 3.2 and 5.1"
+    relationship: background
+    note: >-
+      The groups D(n), which are ω-categorical and supersimple of SU-rank 1. Over the field with p elements, for odd p,
+      the countable model of the theory with n forms and without functionals is the quotient of D(n) by its centre, with
+      the forms that are given by the commutator (Sections 1.5 and 6.3 of the paper named first); so the structure is
+      not new. The axioms for D(n) in this source contain an extension axiom for every pair of finite groups of this
+      kind. By Corollary 1.5 of the paper named first finitely many axioms are enough for D(n) with n ≥ 2. This
+      corollary is proved in the library, but it is not one of the compared theorems.
+  - title: "On ℵ₀-categorical class two groups"
+    authors: ["A. B. Apps"]
+    id: "doi:10.1016/0021-8693(83)90164-3"
+    type: paper
+    location: "Journal of Algebra 82 (1983), pages 516 to 538, Theorem C and Property 3.1"
+    relationship: background
+    note: >-
+      For odd p, the groups D(n) of the source before are among the groups of this theorem. For p = 2 and n ≥ 2 it gives
+      a countable group G of exponent 4 whose centre Z is elementary abelian with 2^n elements and for which G/Z has
+      exponent 2. By Property 3.1, for every finite subgroup A of G/Z and every homomorphism from A to Z there is an
+      element of G whose commutators with the elements of A are given by the homomorphism. This is condition (b) in
+      Lemma 2.1 of the paper named first for the n forms on G/Z that are given by the commutator. So G/Z with these
+      forms is the countable model of the theory with n forms, and for p = 2 the structure is not new either. The paper
+      named first does not say this about p = 2.
+  - title: "Ultrahomogeneous tensor spaces"
+    authors: ["N. Harman", "A. Snowden"]
+    id: "doi:10.1016/j.aim.2024.109599, arXiv:2207.09626v2"
+    type: paper
+    location: "Remark 1.2 and Theorems 3.8, 5.13 and 5.18 of the arXiv version"
+    relationship: background
+    note: >-
+      Homogeneous spaces of countable dimension with several multilinear forms, in characteristic 0 and, by the remark,
+      over finite fields whose characteristic is larger than the degree of each form. So for all finite fields of odd
+      characteristic the countable model of the theory with n alternating forms and m linear functionals, its
+      homogeneity, its ω-categoricity and its quantifier elimination are contained in these results (Section 8.2 of the
+      paper named first).
+  - title: "Bilinear spaces over a fixed field are simple unstable"
+    authors: ["M. Kamsma"]
+    id: "doi:10.1016/j.apal.2023.103268, arXiv:2203.04844v3"
+    type: paper
+    location: "Theorem 1.3, Proposition 4.14 and Corollary 5.9 of the arXiv version"
+    relationship: background
+    note: >-
+      Generic vector spaces with one bilinear form over a fixed field. The space that belongs to the graph of the fifth
+      theorem is one of them, and so it was known that its theory is simple and ω-categorical. Cited after Section 8.2
+      of the paper named first.
+  - title: "On n-dependent groups and fields III. Multilinear forms and invariant connected components"
+    authors: ["A. Chernikov", "N. Hempel"]
+    id: "arXiv:2412.19921v3"
+    type: paper
+    location: "Lemma 2.5"
+    relationship: background
+    note: >-
+      The same use of linear duality for a single alternating form with several arguments: if it is nondegenerate, then
+      it satisfies all extension axioms.
+  - title: "Stable and simple theories"
+    authors: ["E. Casanovas"]
+    id: "https://www.ub.edu/modeltheory/documentos/stability.pdf"
+    type: other
+    location: >-
+      Lecture notes of 5 September 2007, Definitions 3.6, 4.3, 13.1 and 13.5, Proposition 4.13, Remarks 2.22, 4.4 and
+      13.7
+    relationship: background
+    note: >-
+      The definitions of dividing and forking, of supersimple theories and of the SU-rank. By Proposition 4.13 the
+      definition of simple theories in the paper named first agrees with that by the tree property. By Remark 2.22,
+      simple theories do not have the strict order property. The proof in Lean contains a proof of this fact
+      (Formalized/Common/SimpleNSOP.lean).
+  - title: "A course in model theory"
+    authors: ["K. Tent", "M. Ziegler"]
+    id: "doi:10.1017/CBO9781139015417"
+    type: book
+    location: "Definition 7.2.1"
+    relationship: background
+    note: >-
+      The definition of the tree property and of simple theories. It was read in the facsimile in arXiv:2010.08791v1,
+      page 55; the book was not opened.
+  - title: "Around stable forking"
+    authors: ["B. Kim", "A. Pillay"]
+    id: "doi:10.4064/fm170-1-6"
+    type: paper
+    location: "Fundamenta Mathematicae 170 (2001), pages 107 to 118, Proposition 2.8"
+    relationship: background
+    note: >-
+      The usual definition of one-based theories: any two sets A and B of elements of M^eq are independent over the
+      intersection of their algebraic closures in M^eq.
+  - title: "(Yet) a(nother) course in model theory"
+    authors: ["R. Mennuni"]
+    id: "https://poisson.phc.dm.unipi.it/~mennuni/MT_course_notes.pdf"
+    type: other
+    location: "Definition 4.7.5, in the version of August 2026"
+    relationship: background
+    note: "The definition of the algebraic closure."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0), for quantifier elimination, saturated structures and the language of groups. Some
+      of its later files are copied to Formalized/Vendor/TauCeti. The statement file does not import it, but it repeats
+      two short definitions, the symbols and the language of groups.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib, a dependency. Parts of some of its files are copied to Formalized/Vendor/PaperLib, among them the
+      theorem of Engeler, Ryll-Nardzewski and Svenonius, which the proof uses, and the algebraic closure. The statement
+      file does not use it.
+
+classification:
+  arxiv: ["math.LO", "math.GR"]
+  msc2020: ["03C45", "03C35", "03C60", "15A63"]
+
+status:
+  scope: >-
+    Theorem 1.4 of the paper, completely, for all finite fields and all n and m, with quantifier elimination
+    (Proposition 3.2), the algebraic closure (the first part of Corollary 3.3) and the description of independence
+    (Proposition 4.3). The answer to the question of D. Lippel and the refutation of Conjecture 1.1, completely.
+    Theorems 1.2 and 1.3 of the paper, completely; the second one answers the first part of Question 2.15 of D.
+    Macpherson and K. Tent.
+
+
+    Not part of this entry: Corollary 1.5 and Proposition 6.5 for the groups D(n) of A. Baudisch; the other two parts of
+    the question of Macpherson and Tent (Proposition 6.4) and the description of independence in the group of Theorem
+    1.3 (Proposition 6.5); the independence property (the second part of Corollary 3.3); the three axioms in Proposition
+    5.3; Theorem 7.1, on forms in more variables; and the remarks and questions of the paper.
+
+
+    The library also contains the following results, which are not compared. The groups D(n) exist, for n ≥ 2 their
+    theory is axiomatized by one sentence, and for n ≥ 1 it is supersimple of SU-rank one and one-based
+    (P0128.exists_isBaudischGroup, P0128.main_baudisch, P0128.IsBaudischGroup.properties). The group of Theorem 1.3 does
+    not satisfy the limit theory of the finite central products (P0128.not_isPseudofinite_centralPower), which is the
+    second part of the question. An explicit axiom for all F, n and m (P0128.mixedAxiom); for n = 2, m = 0 and the field
+    with two elements the theory has twelve short axioms (P0128.model_twelveAxioms_iff). For n ≥ 2, m = 0 and the fields
+    with a prime number of elements: Lemma 2.1 of the paper (P0128.Forms.separates_tfae), the SU-rank of all finite
+    tuples, which is the dimension (P0128.suRankGE_iff), and that the theories are not stable
+    (P0128.not_isStable_theory).
+
+
+    The theorems do not settle the cases of the conjecture that the paper names as open in Question 8.1: theories that
+    are stable, theories with quantifier elimination in a finite relational language, and theories in whose models no
+    infinite group is interpretable. The paper became public on 30 December 2026 (UTC). No earlier answer to the
+    question was found in a search by AI agents up to 31 December 2026. Whether there is one is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0128.theory_of_spaces"
+      file: "P0128/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0128/comparator.json"
+    - declaration: "P0128.exists_finitely_axiomatizable_simple"
+      file: "P0128/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0128/comparator.json"
+    - declaration: "P0128.not_forall_strictOrderProperty"
+      file: "P0128/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0128/comparator.json"
+    - declaration: "P0128.independent_iff"
+      file: "P0128/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0128/comparator.json"
+    - declaration: "P0128.theory_of_graph"
+      file: "P0128/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0128/comparator.json"
+    - declaration: "P0128.theory_of_group"
+      file: "P0128/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0128/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper in several versions and the rules for the statements were given to the agents. The main
+    theorem of the first version was the case m = 0, n ≥ 2 of Theorem 1.4 for the fields with a prime number of
+    elements, and this case was formalized first. The rules ask that the main theorem of the formalization agrees with
+    that of the paper and is stated with the usual definitions, and that facts which the paper cites are proved as well.
+    People chose the problem, set the goals and decide what is published. They did not write Lean code for this project,
+    and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) A theory is a set T of sentences, and it is finitely axiomatizable if some sentence has the same
+    nonempty models. The models lie in the lowest universe of Lean, Type. By the theorem of Löwenheim and Skolem this is
+    no restriction for the languages here, which are finite. A finite field is a type in the same universe. (2) Theorem
+    1.4 says that T is finitely axiomatizable or pseudofinite, but not both, according to a table. In Lean these are two
+    equivalences: T is finitely axiomatizable if and only if n ≥ 2, or n = 1 and m ≥ 1, and it is pseudofinite if and
+    only if n = 0, or n = 1 and m = 0. That the axioms say in the finitely axiomatizable cases that V ≠ 0 is an (n,
+    m)-space with (S) is stated in this form: the models of T are exactly these spaces. The axioms are not written down
+    in the statement; the library has an explicit one for all F, n and m. (3) The language is that of Section 2.1 of the
+    paper. (4) The sources and the paper define simple theories, dividing and independence in a monster model of a
+    complete theory. In Lean the tuples and the parameters lie in an arbitrary nonempty model, new tuples may be taken
+    from an elementary extension, and the number k in the definition of dividing is arbitrary. By compactness this is
+    the same for complete theories, and numbers k < 2, which Casanovas excludes, add nothing new. The paper defines
+    simple theories by the local character of independence and the statement file by the tree property, which is the
+    same by Proposition 4.13 of Casanovas. The definition of supersimple theories in Lean says that they are simple; in
+    the source this is a consequence. (5) Two tuples have the same type over a set C if they lie in the same sets that
+    are definable with parameters from C. This is the usual notion, because these sets are given by the formulas with
+    parameters from C. (6) SU-rank one is stated as in Section 4.1 of the paper: if C ⊆ B and a single element a is not
+    independent from B over C, then a is algebraic over B. So the rank itself does not occur. Solution.lean proves that
+    this is equivalent to the condition that no type of a single element has SU-rank at least 2, with the usual
+    definition of the rank (P0128.suRankOne_iff). That the largest rank is really 1 and not 0 follows because the models
+    are infinite. (7) One-based: the usual definition for simple theories (Section 4.1 of the paper; Proposition 2.8 of
+    Kim and Pillay) says that any two sets A and B of elements of M^eq are independent over the intersection of their
+    algebraic closures in M^eq. The definition in Lean has sets of elements of M and the algebraic closures in M itself.
+    It implies the usual one by the criterion in Section 4.1 of the paper, by which it is enough that any two sets X and
+    Y of elements of M are independent over some subset of acl(X) ∩ acl(Y). It is really stronger: the theory of an
+    equivalence relation with infinitely many infinite classes is one-based in the usual sense, but if a and b are two
+    different elements of one class, then acl(a) ∩ acl(b) is empty, and a and b are not independent over the empty set.
+    (8) In the theorem on independence the subspace that a set generates is written as the substructure that it
+    generates. In these spaces both are the same set, because the language has symbols for the scalars. (9) The
+    conjecture of Macpherson and the question of Lippel are about complete theories. The second theorem says a little
+    more than the answer, namely that there is an example in a finite language. (10) The group in the sixth theorem is
+    described by its characteristic properties, which are those in Section 1.2 of the paper: it is generated by copies
+    of M, one for every natural number, that commute with each other and have only the centre of M in common. The
+    theorem says that there is such a group and that every such group has the listed properties. Solution.lean proves
+    that the quotient of the restricted direct product that defines the central product in Section 6.2 has these
+    properties, and that there is only one such group up to isomorphism (P0128.isCentralProduct_centralPower,
+    P0128.IsCentralProduct.nonempty_mulEquiv). M is an arbitrary nonabelian group of order p³ and exponent p². For odd p
+    there is one and, up to isomorphism, only one; the library proves the first of these two well-known facts
+    (P0128.exists_card_eq_cube). (11) The language of groups has symbols for the element 1, for the inverse and for the
+    product; in the paper there is only the multiplication. The others can be defined by it, so the theorem is the same
+    for both languages.
+
+
+    Solution.lean proves that the definitions of the statement file for theories mean the same as those of the library
+    (P0128.simple_iff, P0128.supersimple_iff, P0128.suRankOne_iff, P0128.oneBased_iff), and that the theory of the
+    spaces has the same models as the theory of the library, which is given by axioms (P0128.model_spaceTheory_iff).
+
+
+    The proof. The first step is the one of the paper: by linear duality (S) implies that the values of the forms and
+    functionals at a new vector can be prescribed, and that the space is infinite in the finitely axiomatizable cases.
+    The finite spaces for the other cases are those of the paper as well. The rest differs as follows. The paper writes
+    down one space that satisfies (S), with an explicit basis; in Lean the same construction starts with an arbitrary
+    space with forms, which becomes a subspace, and functionals are obtained from one more form. The paper proves by a
+    back-and-forth argument that two countable models are isomorphic. In Lean this argument shows that two tuples with
+    the same linear relations and the same values of the forms and functionals have the same type; so there are only
+    finitely many types of tuples of a given length, and the isomorphism is given by the theorem of Engeler,
+    Ryll-Nardzewski and Svenonius. The paper shows that linear independence has the properties that characterize
+    independence in simple theories, by a theorem of Kim and Pillay (Fact 4.1 of the paper); this gives that the theory
+    is simple, and Proposition 4.3. In Lean this theorem is not used. A counting argument, which is not in the paper,
+    shows directly that no formula has the tree property: for every k one finds a common solution of k formulas φ(x,
+    c_j) by means of a random linear map. A second use of it describes forking. That forking and dividing are the same
+    is not taken from the general theory of simple theories. The step from the algebraic closures in M to those in M^eq,
+    which the paper makes with its criterion for one-based theories, is not formalized. For the graph the paper
+    transfers the properties from the space, because each of the two structures can be defined in the other one. In Lean
+    the theorems on spaces are proved for theories in any language in which the type of a tuple is given by its linear
+    relations and by the values of the forms and functionals, and the graph is such a case. For the group the paper
+    lifts isomorphisms between the spaces with normal forms, and it uses the theorem of Kim and Pillay again. In Lean
+    the lifting lemma is proved without normal forms, and the counting argument is carried out for all structures whose
+    elements are given by a vector and by a label from a finite set. The paper cites that simple theories do not have
+    the strict order property; in Lean this is proved. We claim nothing about the novelty of the arguments that are not
+    in the paper.
+
+review:
+  status: agent-reviewed
+  reviewers: ["AI agents that had not written the proof, the definitions or the theorems of the library"]
+  notes: >-
+    The library was read in parts by several AI agents, each of which had written neither the part that it read nor its
+    proofs. They compared the definitions with the sources and the theorems with the paper: the case m = 0, n ≥ 2, the
+    graph, Theorem 1.4 for all finite fields and all n and m, the group of Theorem 1.3, and the statements on simple and
+    supersimple theories, on SU-rank one and on one-based theories for all of them. They tested them with small proofs
+    in Lean, among them the following. The theory of dense linear orders without endpoints is finitely axiomatizable,
+    complete and ω-categorical and has the strict order property, but it is not simple. The theory of an equivalence
+    relation with infinitely many infinite classes is not one-based in the strong form that is used here, and it does
+    not have SU-rank one. The language has exactly the symbols of Section 2.1 of the paper, and the axioms say that the
+    forms and functionals are linear over F. In the central product the copies commute, generate the group and have only
+    the centre in common. SU-rank one means exactly one, because in an uncountable model some element is not algebraic
+    over the empty set. No definition and no theorem had to be changed, and these agents did not check the proof.
+
+
+    The statement file was written after these readings, by an agent that had not written the library. Its definitions
+    are shorter than those of the library; Solution.lean proves that they mean the same. This agent tested the following
+    in Lean, with the statement file and Mathlib only: the theory T is finitely axiomatizable or pseudofinite, but not
+    both; in the finitely axiomatizable cases there is a sentence whose models are exactly the spaces V ≠ 0 with (S); T
+    is the set of all sentences that are true in a single infinite space with (S), which is the definition of complete
+    theories in the paper; a theory is finitely axiomatizable if and only if a finite set of sentences has the same
+    models; and in the central product two different copies of M have exactly the centre in common.
+
+
+    No person has checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by
+    the program "lake comparator", which compares the statement file with the solution, and by the independent kernels
+    con-ron and nanoda.
+
+alignment:
+  namespace: "P0128"
+  statements:
+    - source: "Theorem 1.4 of the paper, with Proposition 3.2"
+      lean: "P0128.theory_of_spaces"
+      module: "P0128.Challenge"
+      status: proved
+      note: >-
+        The first five clauses are the properties in the first sentence of the theorem (complete, ω-categorical,
+        supersimple, SU-rank one, one-based), the next two are the table, and the eighth clause is the last sentence of
+        the theorem. The last clause is quantifier elimination, from Proposition 3.2. See points (1) to (7) under
+        fidelity.divergences.
+    - source: "The question of D. Lippel (2005) in Section 1.1 of the paper"
+      lean: "P0128.exists_finitely_axiomatizable_simple"
+      module: "P0128.Challenge"
+      status: proved
+      note: >-
+        The theorem says that the answer is yes. The example in the proof is the graph of Theorem 1.2, as in the paper.
+    - source: "Conjecture 1.1 of the paper, which is Conjecture 1.1 of D. Macpherson (1991) and Conjecture 6.4.4 of his survey (2011)"
+      lean: "P0128.not_forall_strictOrderProperty"
+      module: "P0128.Challenge"
+      status: proved
+      note: "The theorem says that the conjecture is false."
+    - source: "The first part of Corollary 3.3 and Proposition 4.3 of the paper"
+      lean: "P0128.independent_iff"
+      module: "P0128.Challenge"
+      status: proved
+      note: "The proposition also says that the theory is simple; this is a part of the first theorem."
+    - source: "Theorem 1.2 of the paper"
+      lean: "P0128.theory_of_graph"
+      module: "P0128.Challenge"
+      status: proved
+      note: "That the theory is complete is clear, because it is the set of all sentences that are true in the graph."
+    - source: "Theorem 1.3 of the paper; the first part of Question 2.15 of D. Macpherson and K. Tent (2025), which is Question 6.2 of the paper"
+      lean: "P0128.theory_of_group"
+      module: "P0128.Challenge"
+      status: proved
+      note: >-
+        The answer to the question is no. For the description of the group see point (10) under fidelity.divergences.
+    - source: "Finitely axiomatizable, ω-categorical and pseudofinite theories (Sections 1.1, 1.2 and 1.4 of the paper; D. Macpherson, 2011, Definition 3.1.1(ii))"
+      lean: "P0128.FinitelyAxiomatizable, P0128.OmegaCategorical, P0128.Pseudofinite"
+      module: "P0128.Challenge"
+      status: definition
+      note: "See point (1) under fidelity.divergences."
+    - source: "The strict order property (Section 1.1 of the paper; D. Macpherson, 2011, Definition 6.4.1(ii))"
+      lean: "P0128.StrictOrderProperty"
+      module: "P0128.Challenge"
+      status: definition
+    - source: "Simple theories (K. Tent and M. Ziegler, Definition 7.2.1; Section 4.1 of the paper)"
+      lean: "P0128.Simple"
+      module: "P0128.Challenge"
+      status: definition
+      note: "For the definition in the paper see point (4) under fidelity.divergences."
+    - source: "Dividing, forking, independence and supersimple theories (Section 4.1 of the paper; E. Casanovas, Definitions 3.6, 4.3 and 13.1)"
+      lean: "P0128.Divides, P0128.Forks, P0128.Independent, P0128.Supersimple, with P0128.SameTypeOver"
+      module: "P0128.Challenge"
+      status: definition
+      note: "See points (4) and (5) under fidelity.divergences."
+    - source: "The algebraic closure (Section 3 of the paper; R. Mennuni, Definition 4.7.5)"
+      lean: "P0128.acl"
+      module: "P0128.Challenge"
+      status: definition
+    - source: "Theories of SU-rank one (Section 4.1 of the paper; E. Casanovas, Definition 13.5)"
+      lean: "P0128.SURankOne"
+      module: "P0128.Challenge"
+      status: definition
+      note: "See point (6) under fidelity.divergences."
+    - source: "One-based theories (Section 4.1 of the paper; B. Kim and A. Pillay, Proposition 2.8)"
+      lean: "P0128.OneBased"
+      module: "P0128.Challenge"
+      status: definition
+      note: "The condition is stronger than the usual one; see point (7) under fidelity.divergences."
+    - source: "(n, m)-spaces, the condition (S) and the theory of the infinite spaces that satisfy it (Section 1.4 of the paper)"
+      lean: "P0128.IsSpace, P0128.spaceTheory"
+      module: "P0128.Challenge"
+      status: definition
+    - source: "The language of the spaces (Section 2.1 of the paper)"
+      lean: "P0128.mixedLang, with P0128.MixedFunc and P0128.MixedRel"
+      module: "P0128.Challenge"
+      status: definition
+    - source: "The graph on the finite sets of natural numbers (Section 1.1 of the paper)"
+      lean: "P0128.graphStructure"
+      module: "P0128.Challenge"
+      status: definition
+      note: "It is a structure for FirstOrder.Language.graph, the language of graphs in Mathlib."
+    - source: "The central product of infinitely many copies of a group over its centre (Section 1.2 of the paper)"
+      lean: "P0128.IsCentralProduct"
+      module: "P0128.Challenge"
+      status: definition
+      note: "See point (10) under fidelity.divergences."
+    - source: "The language of groups (Section 2.1 of the paper)"
+      lean: "FirstOrder.Language.group and P0128.groupStructure"
+      module: "P0128.Challenge"
+      status: definition
+      note: "See point (11) under fidelity.divergences. The symbols of the language are TauCeti.groupFunc."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."

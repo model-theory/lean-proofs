@@ -1,0 +1,13 @@
+{
+  "challenge_module": "P0128.Challenge",
+  "solution_module": "P0128.Solution",
+  "theorem_names": [
+    "P0128.theory_of_spaces",
+    "P0128.exists_finitely_axiomatizable_simple",
+    "P0128.not_forall_strictOrderProperty",
+    "P0128.independent_iff",
+    "P0128.theory_of_graph",
+    "P0128.theory_of_group"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
