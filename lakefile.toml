@@ -1,5 +1,5 @@
 name = "leanProofs"
-defaultTargets = []
+defaultTargets = ["P0102"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -11,10 +11,23 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.37.0"
 
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "v4.37.0"
+
+# PaperLib has no releases. Its modules are built from source when they are needed.
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "a83cc06f548cf3e81555fba2de928e8d66fbe8e5"
+
 # The proofs. Formalized/Common/ has the general parts.
 [[lean_lib]]
 name = "Formalized"
 globs = ["Formalized.+"]
 
 # One folder for each problem: the statements (Challenge.lean), and the same statements with their proofs (Solution.lean).
-
+[[lean_lib]]
+name = "P0102"
+globs = ["P0102.+"]

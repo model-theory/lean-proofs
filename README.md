@@ -8,12 +8,41 @@ Every entry has a folder, whose name is the number of the problem in this projec
 
 | Problem | Result | Statements |
 |---|---|---|
+| [P0102](P0102) | The model companion of globally valued fields | [Challenge.lean](P0102/Challenge.lean) |
 
 <!-- end of the table -->
 
 ## The files
 
 The root of the repository is a Lean project, for Lean 4.37.0. `Formalized/` contains the proofs, with one folder for each problem; `Formalized/Common/` has the general parts.
+
+## How to check the proofs
+
+[Install Lean](https://lean-lang.org/install/). Then get the compiled files of Mathlib:
+
+```bash
+git clone https://github.com/model-theory/lean-proofs
+cd lean-proofs
+lake exe mathlib/cache get
+```
+
+(Without `mathlib/` the last command would start another program, which belongs to one of the libraries and fetches much more.) The following command builds one proof, here that of P0102. The parts of the other libraries that it needs are compiled from their sources.
+
+```bash
+lake build P0102.Solution
+```
+
+To check that the proof proves the statements in `Challenge.lean`, without other axioms than the three standard ones of Lean:
+
+```bash
+lake comparator --config=P0102/comparator.json
+```
+
+This program belongs to Lean. It builds both files in a sandbox, compares the statements and all definitions below them, and lets Lean's kernel check the proof from nothing, with all parts of Mathlib that it uses. It needs Linux and the program [bubblewrap](https://github.com/containers/bubblewrap). With the option `--paranoid` it also uses other, independent kernels.
+
+On some systems, for example Ubuntu 24.04, the command stops with `bwrap: setting up uid map: Permission denied`, because programs of ordinary users may not set up such a sandbox there. The option `--inadvisably-no-sandbox` leaves the sandbox out; the result then assumes that the files of this repository and its libraries do not try to deceive the program. `lake comparator --help` lists what the check assumes. For the strictest form use a fresh copy and leave out `lake build`.
+
+The libraries and the compiled files of Mathlib need at least 13 GB of disk space. After that, with 4 processors, the proof of P0102 was built in about 5 minutes. The comparison, with the other kernels, took about 4 minutes, and about 5 GB of memory.
 
 ## How the proofs were made
 

@@ -1,0 +1,10 @@
+{
+  "challenge_module": "P0102.Challenge",
+  "solution_module": "P0102.Solution",
+  "theorem_names": [
+    "P0102.gvf_has_model_companion",
+    "P0102.gvf_models_companion_iff",
+    "P0102.gvf_existentially_closed_tfae"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
