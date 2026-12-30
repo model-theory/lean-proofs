@@ -1,0 +1,13 @@
+{
+  "challenge_module": "P0095.Challenge",
+  "solution_module": "P0095.Solution",
+  "theorem_names": [
+    "P0095.isMinimal_iff_isAlgClosed",
+    "P0095.isAlgClosed_of_isMinimal_expansion",
+    "P0095.partial_order_definable_from_equality",
+    "P0095.isMinimal_ring_dichotomy",
+    "P0095.not_isLocallyFinite_iff_cutting_out",
+    "P0095.arithmetic_of_cofinal_family"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
