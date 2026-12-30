@@ -1,0 +1,422 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Noncommutative groups with a homogeneous pregeometry"
+  description: >-
+    A pregeometry on a set is a closure operator with the main properties of the linear span in a vector space: it has
+    finite character and satisfies the exchange axiom, and so there are bases and a dimension. An infinite group G is
+    non-classical if it is not abelian and has a pregeometry whose dimension is the cardinality of G, such that for
+    every finite set A and all x and y outside of the closure of A some automorphism of the group G preserves the
+    closure operator, fixes A pointwise and maps x to y. T. Hyttinen, O. Lessmann and S. Shelah asked in 2005 whether
+    non-classical groups exist.
+
+
+    The answer is yes. The main theorem says that for every infinite cardinal κ there are a group G of cardinality κ
+    that is not abelian and a pregeometry of dimension κ on G with this symmetry. Moreover, all automorphisms of G
+    preserve the pregeometry, the closure of the empty set is {1}, any two elements of G other than 1 are conjugate, and
+    G is simple, torsion-free and divisible. The question goes on: can non-classical groups arise in stable homogeneous
+    models or in excellent classes? This part is open, and nothing is claimed about it.
+
+
+    The other theorems are about first-order model theory. Every countable non-classical group has an elementary
+    extension of cardinality ℵ₁ that is a quasi-minimal group, and its sufficiently saturated elementary extensions are
+    regular groups with exactly one generic type, which is definable over the empty set and generically stable. So
+    quasi-minimal groups need not be abelian, which refutes a conjecture of T. Gogacz and K. Krupiński, and regular
+    groups need not be abelian, which answers a question of A. Pillay and P. Tanović.
+
+
+    The statements are those of the paper named first under sources, its Theorems 1.2 and 1.3. The proof that there is
+    such a group is not the one in the paper. One countable group is constructed together with a division ring that
+    defines the closure operator, as a union of amalgamated products, and the groups of the other cardinalities are
+    elementary extensions of it. The proof was written by AI agents and is checked by Lean. No human expert has checked
+    it or the statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Noncommutative groups with a homogeneous pregeometry"
+    contributors:
+      - name: "Yawara Ishida"
+        role: "contributor of the paper"
+      - name: "Kota Takeuchi"
+        role: "contributor of the paper"
+    id: "hexagon:2612.12377v1"
+    type: paper
+    location: >-
+      Definition 1.1, Theorems 1.2 and 1.3, and Section 2.3 with Definition 2.4 and Proposition 2.5;
+      https://hexagonmath.org/2612.12377
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper: Theorem 1.2, which is the main theorem, the answer to the question
+      of Hyttinen, Lessmann and Shelah, Theorem 1.3, and its consequences for quasi-minimal and for regular groups. The
+      proof of Theorem 1.2 in Lean is not the one of the paper, and the proof of Theorem 1.3 differs in some places; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, that no human expert has checked the proofs, and that no priority
+      is claimed. The paper and the formalization come from the same project, Open problems in model theory, and the
+      author of the formalization takes part in it.
+  - title: "Interpreting groups and fields in some nonelementary classes"
+    authors: ["T. Hyttinen", "O. Lessmann", "S. Shelah"]
+    id: "doi:10.1142/S0219061305000390, arXiv:math/0406481v1"
+    type: paper
+    location: "Definitions 1.1 and 1.11, Theorem 1.10 and Question 1.12"
+    relationship: background
+    note: >-
+      The source of the question: "Are there non-classical groups? And if there are, can they arise in the
+      model-theoretic contexts we consider in this paper?" The first sentence is answered here, the second one is open.
+      The definition of non-classical groups is that of the published article. The first version on arXiv asks in
+      addition that the closure operator is invariant; the groups of the main theorem have this property, too. Theorem
+      1.10 describes the quotient of a non-classical group by its centre and says that the theory of the group is
+      unstable.
+  - title: "On regular groups and fields"
+    authors: ["T. Gogacz", "K. Krupiński"]
+    id: "doi:10.1017/jsl.2013.36, arXiv:1211.3852v1"
+    type: paper
+    location: >-
+      Conjecture 1, Question 2, Definitions 1.1 to 1.3, 1.7 and 1.10, and Theorem 1.8, in the first version on arXiv
+    relationship: background
+    note: >-
+      "Each quasi-minimal group is abelian" (Conjecture 1), and "Is every regular group abelian?" (Question 2). The
+      definitions of regular groups and of generically stable types in the paper named first follow this article. That a
+      regular group has only one generic type is quoted there from Pillay and Tanović.
+  - title: "Generic stability, regularity, and quasiminimality"
+    authors: ["A. Pillay", "P. Tanović"]
+    id: "arXiv:0912.1115v2"
+    type: paper
+    location: >-
+      In: Models, logics, and higher-dimensional categories, CRM Proceedings and Lecture Notes 53 (2011), pages 189 to
+      211; Section 3, Theorems 2 and 3(ii) and Proposition 4.1, in the second of the two texts of the arXiv version
+    relationship: background
+    note: >-
+      The source of the question on regular groups: "Is every regular group commutative?" Theorem 2 says that a regular
+      group has only one generic type. The way from a homogeneous pregeometry to a generically stable regular type is
+      close to Proposition 4.1 and Theorem 3(ii); see Remark 2.6 of the paper named first.
+  - title: "On quasi-minimal ω-stable groups"
+    authors: ["H. Maesono"]
+    id: "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1555-11.pdf"
+    type: paper
+    location: "RIMS Kôkyûroku 1555 (2007), pages 70 to 72"
+    relationship: background
+    note: >-
+      "So I wondered whether quasi-minimal groups are abelian" (page 70). By Proposition 4 the theory of a quasi-minimal
+      group G has the strict order property if the quotient of G by its centre is not abelian.
+  - title: "Groups with locally modular homogeneous pregeometries are commutative"
+    authors: ["L. Haykazyan"]
+    id: "arXiv:1702.06043v2"
+    type: paper
+    location: >-
+      Proceedings of the American Mathematical Society 146 (2018), pages 1325 to 1330; page 2 and Theorem 1 of the arXiv
+      version
+    relationship: background
+    note: >-
+      A group with a locally modular homogeneous pregeometry is abelian. So the pregeometry of a non-classical group is
+      never locally modular. The theory of a non-classical group has the strict order property.
+  - title: "Constructing quasiminimal structures"
+    authors: ["L. Haykazyan"]
+    id: "arXiv:1507.07731v2"
+    type: paper
+    location: "Mathematical Logic Quarterly 63 (2017), pages 415 to 427; Corollary 3.4 of the arXiv version"
+    relationship: background
+    note: >-
+      There is a quasi-minimal group that is not abelian if and only if there is a regular group that is not abelian.
+      This was known before; see also the next source.
+  - title: "On commutativity of quasi-minimal groups"
+    authors: ["S. Moconja"]
+    id: "doi:10.2298/PIM150510030M"
+    type: paper
+    location: >-
+      Publications de l'Institut Mathématique (Beograd) 98 (112) (2015), pages 31 to 44, Theorem 1.1 and Corollary 1.1
+    relationship: background
+    note: >-
+      The same equivalence (Corollary 1.1). A quasi-minimal group in the language of groups is abelian if some partial
+      order that is definable without parameters has an uncountable chain (Theorem 1.1).
+  - title: "Finding a field in a Zariski-like structure"
+    authors: ["K. Kangas"]
+    id: "arXiv:1502.03225v3"
+    type: paper
+    location: >-
+      Annals of Pure and Applied Logic 168 (2017), pages 1837 to 1865; page 2 and Theorem 5.28 of the arXiv version
+    relationship: background
+    note: >-
+      A Zariski-like structure whose pregeometry is not locally modular interprets an algebraically closed field or a
+      non-classical group. The introduction notes that the existence of non-classical groups is an open question.
+      Whether the second case occurs is not known.
+  - title: "Free ideal rings and localization in general rings"
+    authors: ["P. M. Cohn"]
+    type: book
+    location: "New Mathematical Monographs 3, Cambridge University Press, 2006"
+    relationship: background
+    note: >-
+      The theory of universal fields of fractions, among them those of coproducts of division rings and of tensor rings.
+      The division rings in the Lean proof play their role, but they are defined and constructed in another way, and
+      that they are the same is neither proved nor used. Not opened for this entry; cited after the paper named first.
+
+related_formalizations:
+  - id: "https://github.com/clareLab/math"
+    relationship: builds-on
+    note: >-
+      The proof uses one theorem of this project (commit 5b9b74b10407, batch B0177, MIT licence): every Sylvester matrix
+      rank function on an algebra over a field is induced by a homomorphism to a von Neumann regular ring with a
+      faithful rank function, and if the values are multiples of 1/d, then this remains true
+      (B0177.exists_algebra_denominators). The 34 files that the theorem needs are copied to
+      Formalized/Vendor/ClareLabMath; every file names the original and the changes. The statement file does not use
+      them.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0), for the language of groups and for saturated structures. One later file is copied
+      to Formalized/Vendor/TauCeti. The statement file does not import it, but it repeats two short definitions, the
+      symbols and the language of groups.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib, a dependency, for closure operators with finite character and exchange. A part of one of its files is
+      copied to Formalized/Vendor/PaperLib. The statement file does not use it.
+
+classification:
+  arxiv: ["math.LO", "math.GR", "math.RA"]
+  msc2020: ["03C60", "03C45", "16K40", "20E06"]
+
+status:
+  scope: >-
+    Theorem 1.2 of the paper, completely: for every infinite cardinal, in every universe of Lean, and without a
+    hypothesis. So the first question of Hyttinen, Lessmann and Shelah is answered completely. Theorem 1.3 of the paper,
+    completely, with the statement of Proposition 2.5 that there is only one generic type, and the two consequences that
+    the paper names after it: quasi-minimal groups need not be abelian, and regular groups need not be abelian.
+
+
+    Not part of this entry: the second question of Hyttinen, Lessmann and Shelah, whether non-classical groups can arise
+    in stable homogeneous models or in excellent classes, which is open; Theorem 1.4 and Proposition 4.8, on the groups
+    G(S) that the paper constructs for all infinite sets S; Theorem 1.5, by which locally indicable groups are
+    L²-subgroup rigid; Remarks 2.6 and 4.9; and the other open questions of the paper.
+
+
+    The library also contains the following results, which are not compared: Lemma 2.1 of the paper and the description
+    of the generic type in Proposition 2.5 (P0038.IsHomogeneousPregeometry.compl_subset_iff_mul_eq_univ,
+    P0038.regular_extension); from every non-classical group one obtains elementarily equivalent ones in all infinite
+    cardinalities, and some regular groups are non-classical (P0038.IsNonclassical.exists_isNonclassical,
+    P0038.exists_isNonclassical_isRegularGroup), which are the main points of Remark 2.7; a group that has an elementary
+    extension which is both quasi-minimal and ℵ₁-saturated is abelian (P0038.not_isSaturated_of_isQuasiMinimal); and the
+    theory of a non-classical group has the strict order property, which was known (P0038.IsNonclassical.not_isNSOP).
+
+
+    The paper became public on 30 December 2026 (UTC). No earlier answer to these questions was found in a search by AI
+    agents up to 31 December 2026. Whether there is one is not known. The search was made on arXiv, HexagonMath,
+    Anonymath, aiXiv, zbMATH, OpenAlex, Crossref, DataCite and Palomar, and it was not exhaustive.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0038.exists_group_with_homogeneous_pregeometry"
+      file: "P0038/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0038/comparator.json"
+    - declaration: "P0038.exists_nonclassical"
+      file: "P0038/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0038/comparator.json"
+    - declaration: "P0038.extensions_of_nonclassical"
+      file: "P0038/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0038/comparator.json"
+    - declaration: "P0038.exists_quasiMinimal_not_comm"
+      file: "P0038/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0038/comparator.json"
+    - declaration: "P0038.exists_regular_not_comm"
+      file: "P0038/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0038/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents found the final form of the proof, designed the formalization and wrote all Lean files outside of
+        Formalized/Vendor, the statement file, this file and the README. They worked with the Lean compiler, with Lake,
+        and with a full-text search in Mathlib, TauCeti and PaperLib. The theorem on rank functions was found in a
+        search for public formalizations.
+    - method: agent
+      models: ["gpt-6.3-astra"]
+      tool_setup: >-
+        Agents with this model took part in the work on paper before the Lean files were written. They wrote an earlier
+        and longer proof that the group exists, from which one part is left in the final proof, and they checked the
+        final proof on paper, part by part. They did not write the Lean files.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) A pregeometry is a map on the subsets with the three properties of Section 1.2 of the paper. The
+    dimension is κ if there is a basis and all bases have the cardinality κ. That all bases of a pregeometry have the
+    same cardinality is a well-known fact, which the library proves (P0038.mk_eq_mk_of_isBasisOver). (2) Theorem 1.2:
+    torsion-free means that a^n = 1 with n > 0 only for a = 1, and divisible that every element is an n-th power for
+    every n > 0. Simple groups are those of Mathlib, where the trivial group is not simple. (3) An elementary extension
+    of G is given by a group M and an elementary embedding of G into M. The groups G, M and C lie in the same universe
+    of Lean, which is arbitrary. (4) The language of groups has symbols for the element 1, for the inverse and for the
+    product. (5) Sufficiently saturated means μ-saturated and strongly μ-homogeneous for an uncountable cardinal μ, and
+    the theorems hold for every such μ; the paper says that μ should be large enough. In the statement file μ-saturated
+    is stated for sets of formulas in one variable with parameters from a set with fewer than μ elements, which is the
+    usual definition. The paper has fewer than μ variables, which is equivalent. (6) A formula φ(x) with parameters from
+    C is given by the set of all elements of C that satisfy it. So a global type is a set of definable subsets of C that
+    contains every definable set or its complement and in which any finitely many sets have a common element, and that
+    one formula follows from another one means that one set is contained in the other. For complete types over C this is
+    the same, because such a type contains with a formula every formula with the same solutions. (7) p|_B ⊢ p|_{B ∪ {a}}
+    is stated in this form: every formula in p with parameters from B ∪ {a} follows from one formula in p with
+    parameters from B. In the paper it follows from all formulas in p with parameters from B; by compactness this is the
+    same, because p is closed under conjunctions. (8) A generic type is invariant under all automorphisms, as in
+    Definition 2.4 of the paper. In the literature it is allowed that the type is invariant only over a small set of
+    parameters. The library proves that there is only one generic type also in this wider sense
+    (P0038.eq_of_isStronglyRegularOver). (9) Generically stable: "at most n elements aᵢ" is stated as "at most n indices
+    i". This is the same, because the elements of a Morley sequence are different from each other. (10) That the groups
+    M and C of Theorem 1.3 are not abelian is not a part of the third theorem, because it follows at once from the
+    elementary embedding. The last two theorems say it.
+
+
+    Solution.lean proves that the definitions of the statement file mean the same as those of the library: a group is
+    non-classical, quasi-minimal or regular in one sense if and only if it is in the other one (P0038.nonclassical_iff,
+    P0038.quasiMinimal_iff, P0038.regular_iff), and the generic types correspond to each other
+    (P0038.isGenericType_typeSets_iff).
+
+
+    The proof of Theorem 1.2. In both proofs the closure operator is defined by derivations from the group to a division
+    ring, and the group is a union of amalgamated products. (a) The paper works with locally indicable groups and takes
+    their Hughes-free division rings from the literature (Fact 3.1). In Lean the division ring is constructed together
+    with the group. When two copies of the group are amalgamated, the new division ring is made from two copies of the
+    old one over a common division subring. It plays the role of the universal field of fractions of their coproduct,
+    but it is characterized by a property of additive maps. Its existence follows from a theorem on Sylvester matrix
+    rank functions, whose formal proof is copied from another project. It is not used or claimed that the groups are
+    locally indicable. (b) In the paper many copies of a group are glued along a tree in every step, so that all partial
+    isomorphisms are extended at the same time. In Lean two copies are amalgamated for one partial isomorphism after the
+    other, and the automorphisms arise in the union. (c) The paper controls the new groups with the homology of groups
+    and with Betti numbers (Sections 5 to 9). In Lean this is replaced by extension properties of modules and bimodules
+    over the division rings, which are carried along through all steps. (d) The paper constructs a group G(S) for every
+    infinite set S. In Lean only one countable group is constructed, and it is not claimed that it is the group G(ω) of
+    the paper. The groups of the other cardinalities are elementary extensions of it, as in Remark 2.7 of the paper, and
+    their closure operator is the one that belongs to the generic type. All automorphisms preserve it, because it is
+    described by formulas of the language of groups. (e) That the group is torsion-free follows from the fact that any
+    two elements other than 1 are conjugate, and in the paper from local indicability.
+
+
+    The proof of Theorem 1.3. (f) In the paper the quasi-minimal group is the union of a chain of abstract copies of G.
+    In Lean the whole chain lies in one large elementary extension of G. (g) That there is only one generic type is
+    proved for every saturated group: two generic types have a common realization over every small set. The paper shows
+    that a formula in a generic type is satisfied by two elements whose product is any given element. The rest of the
+    proof is that of the paper.
+
+
+    We claim nothing about the novelty of the arguments that are not in the paper.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Three AI agents that had not written the proof, the definitions or the theorems of the library"]
+  notes: >-
+    The final proof that the group exists was written on paper first, and other agents read all its parts, independently
+    of the agents who wrote it, before the Lean files were finished. They found it correct after small repairs.
+
+
+    Two agents that had written neither the Lean files nor the paper read the definitions and theorems of the library on
+    Theorem 1.3 and compared them with the paper and with the articles of Hyttinen, Lessmann and Shelah, of Gogacz and
+    Krupiński and of Pillay and Tanović. A third agent then wrote down the statements that it expected from the paper
+    before it opened a Lean file, and compared the main theorems of the library and the definitions below them with the
+    paper. They tested the definitions with small proofs in Lean, among them the following: the closure operators with
+    finite character and exchange in the sense of Mathlib are the pregeometries in the sense of the paper; the
+    definition of non-classical groups is equivalent to Definition 1.1 of the paper, written out with sets, cardinals
+    and automorphisms only; Theorem 1.2 follows in the same plain words; the additive group of a countable vector space
+    of infinite dimension over the field of rational numbers satisfies all conditions of this definition except the one
+    that excludes abelian groups; the closure of a finite set is never the whole group; and the generic types have
+    Morley sequences, so that generic stability is not an empty condition. No definition and no theorem had to be
+    changed. These agents did not check the proof.
+
+
+    The statement file was written after these readings, by an agent that had not written the library. Its first two
+    theorems follow the plain words of the third reader. Its definitions of quasi-minimal and regular groups and of
+    generic types are its own, and Solution.lean proves that they agree with those of the library.
+
+
+    No person has checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by
+    the program "lake comparator", which compares the statement file with the solution, and by the independent kernels
+    con-ron and nanoda.
+
+alignment:
+  namespace: "P0038"
+  statements:
+    - source: "Theorem 1.2 of the paper"
+      lean: "P0038.exists_group_with_homogeneous_pregeometry"
+      module: "P0038.Challenge"
+      status: proved
+      note: "The conditions (i), (ii) and (iii) are those of the theorem, in the same order."
+    - source: "The first sentence of Question 1.12 of T. Hyttinen, O. Lessmann and S. Shelah (2005); Sections 1.1 and 1.2 of the paper"
+      lean: "P0038.exists_nonclassical"
+      module: "P0038.Challenge"
+      status: proved
+      note: "There is a non-classical group in every infinite cardinality."
+    - source: "Theorem 1.3 of the paper, with the last statement of Proposition 2.5"
+      lean: "P0038.extensions_of_nonclassical"
+      module: "P0038.Challenge"
+      status: proved
+      note: >-
+        In part (b) the theorem also says that the group has only one generic type, so that "its generic type" in
+        Theorem 1.3 makes sense.
+    - source: "Conjecture 1 of T. Gogacz and K. Krupiński (2014); Section 1.3 of the paper"
+      lean: "P0038.exists_quasiMinimal_not_comm"
+      module: "P0038.Challenge"
+      status: proved
+      note: "The theorem says that the conjecture is false: some quasi-minimal group is not abelian."
+    - source: "The question of A. Pillay and P. Tanović (2011, Section 3), which is Question 2 of T. Gogacz and K. Krupiński (2014); Section 1.3 of the paper"
+      lean: "P0038.exists_regular_not_comm"
+      module: "P0038.Challenge"
+      status: proved
+      note: >-
+        The theorem says that the answer is no: for every uncountable cardinal μ some regular group is not abelian.
+    - source: "Pregeometries, bases and the dimension (Section 1.2 of the paper)"
+      lean: "P0038.IsPregeometry, P0038.IsBasis, P0038.HasDimension"
+      module: "P0038.Challenge"
+      status: definition
+      note: "See point (1) under fidelity.divergences."
+    - source: "Non-classical groups (Definition 1.1 of the paper; T. Hyttinen, O. Lessmann and S. Shelah, Definitions 1.1 and 1.11)"
+      lean: "P0038.Nonclassical"
+      module: "P0038.Challenge"
+      status: definition
+    - source: "Quasi-minimal groups (Section 1.1 of the paper)"
+      lean: "P0038.QuasiMinimal, with FirstOrder.Language.group and P0038.groupStructure"
+      module: "P0038.Challenge"
+      status: definition
+      note: "See point (4) under fidelity.divergences. The symbols of the language are TauCeti.groupFunc."
+    - source: "Sufficiently saturated groups (Section 2.3 of the paper)"
+      lean: "P0038.Saturated"
+      module: "P0038.Challenge"
+      status: definition
+      note: "See point (5) under fidelity.divergences."
+    - source: "Global types and their realizations (Section 2.3 of the paper)"
+      lean: "P0038.IsGlobalType, P0038.Realizes"
+      module: "P0038.Challenge"
+      status: definition
+      note: "See point (6) under fidelity.divergences."
+    - source: "Strongly regular pairs, generic types and regular groups (Definition 2.4 of the paper; T. Gogacz and K. Krupiński, Definitions 1.1 and 1.7)"
+      lean: "P0038.IsGenericType, P0038.Regular"
+      module: "P0038.Challenge"
+      status: definition
+      note: "See points (6) to (8) under fidelity.divergences."
+    - source: "Types that are definable over the empty set or generically stable (Definition 2.4 of the paper)"
+      lean: "P0038.DefinableOverEmpty, P0038.GenericallyStable"
+      module: "P0038.Challenge"
+      status: definition
+
+acknowledgements: >-
+  The formalization is based on Mathlib, TauCeti and PaperLib, and on a theorem from the project math of clareLab.

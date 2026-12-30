@@ -8,6 +8,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 
 | Problem | Result | Statements |
 |---|---|---|
+| [P0038](P0038) | Noncommutative groups with a homogeneous pregeometry | [Challenge.lean](P0038/Challenge.lean) |
 | [P0095](P0095) | Minimal fields are algebraically closed | [Challenge.lean](P0095/Challenge.lean) |
 | [P0102](P0102) | The model companion of globally valued fields | [Challenge.lean](P0102/Challenge.lean) |
 | [P0128](P0128) | Finitely axiomatizable ω-categorical supersimple theories from alternating forms | [Challenge.lean](P0128/Challenge.lean) |
@@ -44,7 +45,7 @@ This program belongs to Lean. It builds both files in a sandbox, compares the st
 
 On some systems, for example Ubuntu 24.04, the command stops with `bwrap: setting up uid map: Permission denied`, because programs of ordinary users may not set up such a sandbox there. The option `--inadvisably-no-sandbox` leaves the sandbox out; the result then assumes that the files of this repository and its libraries do not try to deceive the program. `lake comparator --help` lists what the check assumes. For the strictest form use a fresh copy and leave out `lake build`.
 
-The libraries and the compiled files of Mathlib need at least 13 GB of disk space. After that, with 4 processors, the proof of P0102 was built in about 5 minutes, that of P0095 in about 4 minutes and that of P0128 in less than 1 minute. The comparison, with the other kernels, took about 4 minutes for P0102, 3 minutes for P0095 and less than 1 minute for P0128, and up to 5 GB of memory.
+The libraries and the compiled files of Mathlib need at least 13 GB of disk space. After that, with 4 processors, the proof of P0102 was built in about 5 minutes, that of P0095 in about 4 minutes, that of P0038 in about 1 minute and that of P0128 in less than 1 minute. The comparison, with the other kernels, took about 4 minutes for P0102, 3 minutes for P0095 and about 1 minute for each of the other two, and up to 5 GB of memory.
 
 ## How the proofs were made
 
@@ -54,4 +55,4 @@ What Lean proves follows from ZFC and the existence of $n$ inaccessible cardinal
 
 ## Licence
 
-The files are under the [Apache License 2.0](LICENSE). The files in `Formalized/Vendor/` come from the projects TauCeti and PaperLib, which are under the same licence; each folder there has a copy of it. The definition of a minimal structure in the statement file of P0095 and in `Formalized/P0095/DefTools.lean` is that of PaperLib, and the definition of the language of groups in the statement file of P0128 is that of TauCeti. The libraries that Lake downloads are not part of this repository, and its licence does not extend to them.
+The files are under the [Apache License 2.0](LICENSE), except for those in `Formalized/Vendor/ClareLabMath/`: they come from the project [math](https://github.com/clareLab/math) of clareLab and are under the [MIT licence](Formalized/Vendor/ClareLabMath/LICENSE). The other files in `Formalized/Vendor/` come from the projects TauCeti and PaperLib, which are under the Apache License 2.0; each folder there has a copy of the licence. The definition of a minimal structure in the statement file of P0095 and in `Formalized/P0095/DefTools.lean` is that of PaperLib, and the definition of the language of groups in the statement files of P0038 and P0128 is that of TauCeti. The libraries that Lake downloads are not part of this repository, and its licence does not extend to them.

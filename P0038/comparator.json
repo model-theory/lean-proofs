@@ -1,0 +1,12 @@
+{
+  "challenge_module": "P0038.Challenge",
+  "solution_module": "P0038.Solution",
+  "theorem_names": [
+    "P0038.exists_group_with_homogeneous_pregeometry",
+    "P0038.exists_nonclassical",
+    "P0038.extensions_of_nonclassical",
+    "P0038.exists_quasiMinimal_not_comm",
+    "P0038.exists_regular_not_comm"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
