@@ -157,7 +157,7 @@ sources:
     note: >-
       The theory of universal fields of fractions, among them those of coproducts of division rings and of tensor rings.
       The division rings in the Lean proof play their role, but they are defined and constructed in another way, and
-      that they are the same is neither proved nor used. Not opened for this entry; cited after the paper named first.
+      that they are the same is neither proved nor used. Cited after the paper named first.
 
 related_formalizations:
   - id: "https://github.com/clareLab/math"

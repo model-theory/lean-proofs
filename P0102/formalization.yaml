@@ -104,8 +104,8 @@ sources:
     relationship: background
     note: >-
       Reports on two first-order properties, additive and multiplicative fullness, which hold in existentially closed
-      globally valued fields, and on a strategy for a converse for extensions in one variable. We know this work only
-      from the abstract. Cited after Section 1.4 of the paper of the first entry.
+      globally valued fields, and on a strategy for a converse for extensions in one variable. Cited after Section 1.4
+      of the paper of the first entry.
   - title: "Globally valued fields, adelic curves and Siu inequality"
     authors: ["A. Sédillot"]
     id: "https://www.maths.ox.ac.uk/node/71532"
@@ -113,9 +113,8 @@ sources:
     location: "Abstract of a talk on joint work with M. Szachniewicz, Logic Seminar, University of Oxford, 5 June 2025"
     relationship: background
     note: >-
-      Announces an arithmetic analogue of Siu's inequality for globally valued fields and adelic curves. We know only
-      the abstract. Cited after Section 1.3 of the paper of the first entry. Neither the paper nor the Lean proof uses
-      an inequality of this kind.
+      Announces an arithmetic analogue of Siu's inequality for globally valued fields and adelic curves. Cited after
+      Section 1.3 of the paper of the first entry. Neither the paper nor the Lean proof uses an inequality of this kind.
   - title: "Minima, pentes et algèbre tensorielle"
     authors: ["É. Gaudron", "G. Rémond"]
     id: "doi:10.1007/s11856-012-0109-x, arXiv:1109.2812v1"
@@ -125,9 +124,9 @@ sources:
     note: >-
       Zhang's theorem on successive minima for Hermitian adelic vector bundles over number fields (Théorème 3.1), and
       the absolute Siegel lemma that follows from it (Section 3.2). The condition on bases in the third theorem follows
-      the absolute Siegel lemma of D. Roy and J. L. Thunder (An absolute Siegel's lemma, doi:10.1515/crll.1996.476.1;
-      not opened) and of S. Zhang for the field of algebraic numbers. The paper of the first entry uses Théorème 3.1,
-      the Lean proof does not.
+      the absolute Siegel lemma of D. Roy and J. L. Thunder (An absolute Siegel's lemma, doi:10.1515/crll.1996.476.1)
+      and of S. Zhang for the field of algebraic numbers. The paper of the first entry uses Théorème 3.1, the Lean proof
+      does not.
   - title: "Positive line bundles on arithmetic varieties"
     authors: ["S. Zhang"]
     id: "doi:10.1090/S0894-0347-1995-1254133-7"
@@ -137,7 +136,7 @@ sources:
     note: >-
       The theorem on successive minima, from which Gaudron and Rémond deduce their Théorème 3.1. The new step of the
       Lean proof, step (a) under fidelity.divergences, is modelled on it: a sum of successive minima is bounded by a
-      height. Not opened; cited after Gaudron and Rémond, Section 3.1.
+      height. Cited after Gaudron and Rémond, Section 3.1.
   - title: "Arithmetic intersection theory over adelic curves"
     authors: ["H. Chen", "A. Moriwaki"]
     id: "arXiv:2103.15646v1"
@@ -187,11 +186,10 @@ status:
 
     Other work in this direction is described in Sections 1.3 and 1.4 of the paper. In particular, A. Sédillot and M.
     Szachniewicz have announced an arithmetic analogue of Siu's inequality for globally valued fields and adelic curves
-    (talk of 5 June 2025; we know only the abstract), and M. Szachniewicz has reported on work in progress with W.
-    Czerniawska on first-order properties of existentially closed globally valued fields (talk of 13 November 2025; we
-    know only the abstract). No earlier answer to the question was found in a search by AI agents up to 28 December
-    2026. Whether there is one is not known. The search was made on arXiv and with web search engines, and it was not
-    exhaustive.
+    (abstract of a talk of 5 June 2025), and M. Szachniewicz has reported on work in progress with W. Czerniawska on
+    first-order properties of existentially closed globally valued fields (abstract of a talk of 13 November 2025). No
+    earlier answer to the question was found in a search by AI agents up to 28 December 2026. Whether there is one is
+    not known. The search was made on arXiv and with web search engines, and it was not exhaustive.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

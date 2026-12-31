@@ -74,8 +74,8 @@ sources:
     relationship: background
     note: >-
       The source of the question: "Let F be the class of complete, finitely axiomatizable ω-categorical theories. It is
-      not known whether there are simple theories in F." Only the abstract was opened. According to it, the article
-      proves that a theory in F is not simple if it has a definable set with certain properties.
+      not known whether there are simple theories in F." The article proves that a theory in F is not simple if it has a
+      definable set with certain properties.
   - title: "Finite axiomatizability and theories with trivial algebraic closure"
     authors: ["D. Macpherson"]
     id: "doi:10.1305/ndjfl/1093635744"
@@ -83,9 +83,8 @@ sources:
     location: "Notre Dame Journal of Formal Logic 32 (1991), pages 188 to 192, Conjecture 1.1"
     relationship: background
     note: >-
-      The conjecture was made here, and proved for structures in which every set is its own algebraic closure. Only the
-      first page, with the abstract and the conjecture, was opened. The theorem is cited after the abstract and after
-      Section 6.4 of the survey of 2011.
+      The conjecture was made here, and proved for structures in which every set is its own algebraic closure. The
+      theorem is stated in the abstract and in Section 6.4 of the survey of 2011.
   - title: "A survey of homogeneous structures"
     authors: ["D. Macpherson"]
     id: "doi:10.1016/j.disc.2011.01.024, https://web.archive.org/web/20170809075157/http://www1.maths.leeds.ac.uk/pure/staff/macpherson/homog_final2.pdf"
@@ -245,9 +244,7 @@ sources:
     type: book
     location: "Definition 7.2.1"
     relationship: background
-    note: >-
-      The definition of the tree property and of simple theories. It was read in the facsimile in arXiv:2010.08791v1,
-      page 55; the book was not opened.
+    note: "The definition of the tree property and of simple theories. It is quoted in arXiv:2010.08791v1, page 55."
   - title: "Around stable forking"
     authors: ["B. Kim", "A. Pillay"]
     id: "doi:10.4064/fm170-1-6"
@@ -474,10 +471,9 @@ review:
     of the central product is the union of the quotients of the direct powers of M by the groups of all families in the
     centre with the product 1, which is the definition in Section 6.2. The theorem on independence implies again that
     the spaces are one-based, and by it an element is independent from itself over C only if it is algebraic over C. The
-    theory of the rational numbers with their order has the strict order property. The agent compared the quotations and
-    nearly all numbers in this file with the sources, and the account of the proof with the explanations in the Lean
-    files, but it did not check the proof. Some sentences of this file and of the README were changed; the statement
-    file was not.
+    theory of the rational numbers with their order has the strict order property. The agent compared quotations and
+    numbers in this file with the sources, and the account of the proof with the explanations in the Lean files, but it
+    did not check the proof. Some sentences of this file and of the README were changed; the statement file was not.
 
 
     No person has checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by

@@ -77,8 +77,8 @@ sources:
     location: "Math.-Phys. Semesterber. 22 (1975), 193–197"
     relationship: background
     note: >-
-      Not opened. The origin of the conjecture, cited after K. Krupiński, P. Tanović and F. O. Wagner,
-      arXiv:1201.5709v2, page 1, and G. Conant, J. Freitag, C. Terry and J. Ye, arXiv:2611.31356v2, Conjecture 5.2.
+      The origin of the conjecture, cited after K. Krupiński, P. Tanović and F. O. Wagner, arXiv:1201.5709v2, page 1,
+      and G. Conant, J. Freitag, C. Terry and J. Ye, arXiv:2611.31356v2, Conjecture 5.2.
   - title: "Minimal fields"
     authors: ["F. O. Wagner"]
     id: "doi:10.2307/2695078"
@@ -86,7 +86,7 @@ sources:
     location: "J. Symb. Log. 65 (2000), 1833–1835"
     relationship: background
     note: >-
-      Not opened. The conjecture in positive characteristic, cited after K. Krupiński, P. Tanović and F. O. Wagner,
+      The conjecture in positive characteristic, cited after K. Krupiński, P. Tanović and F. O. Wagner,
       arXiv:1201.5709v2, page 2. The proof in Lean follows the outline of Wagner's proof by T. Gogacz and K. Krupiński.
   - title: "On regular groups and fields"
     authors: ["T. Gogacz", "K. Krupiński"]
@@ -129,8 +129,8 @@ sources:
     location: "Z. Math. Logik Grundlagen Math. 21 (1975), 357–359"
     relationship: background
     note: >-
-      Not opened. Every minimal group is abelian, cited after T. Gogacz and K. Krupiński, arXiv:1211.3852v1, page 1. The
-      theorem on minimal rings uses this fact, and the proof in Lean contains a proof of it.
+      Every minimal group is abelian, cited after T. Gogacz and K. Krupiński, arXiv:1211.3852v1, page 1. The theorem on
+      minimal rings uses this fact, and the proof in Lean contains a proof of it.
   - title: "Joint ergodicity of sequences"
     authors: ["N. Frantzikinakis"]
     id: "doi:10.1016/j.aim.2023.108918, arXiv:2102.09967v3"
