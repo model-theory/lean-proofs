@@ -12,7 +12,8 @@ project:
 
 
     The conjecture is true. In every characteristic, a field is minimal if and only if it is algebraically closed, and a
-    minimal field with additional structure is algebraically closed as well. Moreover, every definable strict partial
+    minimal field with additional structure is algebraically closed as well. For characteristic zero A. Henriksson has
+    also proved the conjecture (hexagon:2612.12063), with a proof in Lean. Moreover, every definable strict partial
     order on a minimal field is definable from equality alone; in characteristic zero this is another conjecture of
     Krupiński, Tanović and Wagner. In a minimal associative ring all products are zero, or the ring is an algebraically
     closed field.
@@ -45,7 +46,7 @@ sources:
         role: "the project from which the paper comes"
     id: "anonymath:99YEVVTZ56GGv1"
     type: paper
-    location: "Theorems 1.1, 1.2 and 1.3 (i) to (iii), Corollaries 1.4 and 1.5; https://anonymath.ai/papers/99YEVVTZ56GG"
+    location: "Theorems 1.1, 1.2 and 1.3 (i) to (iii), Corollaries 1.4 and 1.5; https://anonymath.ai/papers/99YEVVTZ56GG, version 1 of 29 December 2026 (UTC)"
     relationship: formalizes
     license: "CC0-1.0"
     author_endorsement: other
@@ -53,9 +54,20 @@ sources:
       The statements in Lean are those of the paper; Theorem 1.3 is stated for the case that the field is the whole
       structure, and without its last part. The proof in Lean differs in part from the one in the paper; the main places
       are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its results
-      and proofs and wrote most of the text, that no human expert has checked the proofs, and that no priority is
-      claimed. The paper and the formalization come from the same project, Open problems in model theory, and the author
-      of the formalization takes part in it.
+      and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "A proof of Podewski's conjecture in characteristic zero"
+    authors: ["A. Henriksson"]
+    id: "hexagon:2612.12063v1"
+    type: paper
+    location: "Theorems 1 and 2; https://hexagonmath.org/2612.12063, version 1 of 30 December 2026"
+    relationship: background
+    license: "CC-BY-4.0"
+    note: >-
+      This paper has also proved the conjecture for fields of characteristic zero, by another proof, which has a proof
+      in Lean as well (see related_formalizations). Its second theorem is that no minimal expansion of a field of
+      characteristic zero has a uniformly definable cofinal family of finite sets. The proof here does not use it.
   - title: "Around Podewski's conjecture"
     authors: ["K. Krupiński", "P. Tanović", "F. O. Wagner"]
     id: "doi:10.4064/fm222-2-4, arXiv:1201.5709v2"
@@ -163,11 +175,11 @@ related_formalizations:
   - id: "https://github.com/lefttosolve2/open-math-agents/blob/3a40f84f798e55a6fe9dee156cf8b1b895d91c71/proofs/wp-algebraically-closed.R1.H1.lean"
     relationship: independent
     note: >-
-      A Lean proof, public since 12 December 2026 and part of that project since 13 December, of the following part of
-      the conjecture: an infinite minimal field of characteristic zero is algebraically closed if the quantifier "for
-      all but finitely many" commutes with itself for all relations that are definable in the field. It follows Theorem
-      1 in Section 2 of Krupiński, Tanović and Wagner, too. The corresponding step here is in
-      Formalized/P0095/Symmetric.lean, and the proof here does not use that project.
+      A proof in Lean (12 December 2026) of the following part of the conjecture: an infinite minimal field of
+      characteristic zero is algebraically closed if the quantifier "for all but finitely many" commutes with itself for
+      all relations that are definable in the field. It follows Theorem 1 in Section 2 of Krupiński, Tanović and Wagner,
+      too. The corresponding step here is in Formalized/P0095/Symmetric.lean, and the proof here does not use that
+      project.
   - id: "https://github.com/ad-he-nx/podewski-lean/tree/851a0958db82607e79e9f9dbd99df45ce2def4d2"
     relationship: independent
     note: >-
@@ -191,9 +203,9 @@ status:
     The library also proves Theorem 8.3 of the paper, by which part (i) of Theorem 1.3 holds for all infinite fields,
     again for a field that is the whole structure (P0095.isUniformlyDefinable_finite_of_infinite). Not part of this
     entry: Corollary 3.1 (ii) and (iii), Proposition 8.5, and the remarks, examples and questions of the paper. In
-    positive characteristic, Podewski's conjecture is a theorem of F. O. Wagner (2000). In characteristic zero the paper
-    became public on 29 December 2026 (UTC). The proof of A. Henriksson, which also has a proof in Lean, became public
-    on 30 December; see related_formalizations.
+    positive characteristic, Podewski's conjecture is a theorem of F. O. Wagner (2000). In characteristic zero A.
+    Henriksson has also proved it, with a proof in Lean; see sources and related_formalizations. Whether the other
+    results of this entry are new is not known.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

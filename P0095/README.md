@@ -14,7 +14,7 @@ An infinite structure is *minimal* if each of its subsets that is definable with
 
 F. O. Wagner proved the conjecture in positive characteristic ([*Minimal fields*](https://doi.org/10.2307/2695078), J. Symb. Log. 65 (2000)). In characteristic zero it was known in special cases, among them uncountable fields, large fields (J. Koenigsmann), bounded fields (G. Conant, J. Freitag, C. Terry and J. Ye, [arXiv:2611.31356v2](https://arxiv.org/abs/2611.31356v2)), and fields on which every definable partial order is definable from equality (Krupiński, Tanović and Wagner).
 
-The paper became public on 29 December 2026 (UTC). On 30 December another proof for characteristic zero became public, which also has a proof in Lean: A. Henriksson, *A proof of Podewski's conjecture in characteristic zero*, hexagon:2612.12063v1, <https://hexagonmath.org/2612.12063>.
+A. Henriksson has also proved the conjecture in characteristic zero, by another proof, which has a proof in Lean as well: *A proof of Podewski's conjecture in characteristic zero*, hexagon:2612.12063v1 (30 December 2026), <https://hexagonmath.org/2612.12063>. Whether the other results of this entry are new is not known.
 
 * **Podewski's conjecture** (`P0095.isMinimal_iff_isAlgClosed`, `P0095.isAlgClosed_of_isMinimal_expansion`). A field is minimal if and only if it is algebraically closed. If a minimal structure is a field with additional structure, then this field is algebraically closed.
 * **Partial orders** (`P0095.partial_order_definable_from_equality`). Every strict partial order on a minimal field that is definable with parameters is definable with parameters from equality alone. In characteristic zero this is Conjecture 2 of Krupiński, Tanović and Wagner.
@@ -75,8 +75,8 @@ The proof uses [Mathlib](https://github.com/leanprover-community/mathlib4), [Tau
 
 The proof here uses neither of these two.
 
-* A proof of step 5 has been public since 12 December 2026, and part of the project [open-math-agents](https://github.com/lefttosolve2/open-math-agents/pull/270626) since 13 December. It proves the conjecture for those minimal fields of characteristic zero in which the quantifier "for all but finitely many" commutes with itself.
-* The proof of A. Henriksson that is named above has been public since 30 December 2026 ([podewski-lean](https://github.com/ad-he-nx/podewski-lean/tree/851a0958db82607e79e9f9dbd99df45ce2def4d2)). It proves the conjecture in characteristic zero, and that no minimal field of characteristic zero, with or without additional structure, has a uniformly definable cofinal family of finite sets.
+* The project [open-math-agents](https://github.com/lefttosolve2/open-math-agents/pull/270626) has a proof of step 5 (12 December 2026). It proves the conjecture for those minimal fields of characteristic zero in which the quantifier "for all but finitely many" commutes with itself.
+* The proof in Lean of A. Henriksson, whose paper is named above, is [podewski-lean](https://github.com/ad-he-nx/podewski-lean/tree/851a0958db82607e79e9f9dbd99df45ce2def4d2) (30 December 2026). It proves the conjecture in characteristic zero, and that no minimal field of characteristic zero, with or without additional structure, has a uniformly definable cofinal family of finite sets.
 
 ## How it was made
 

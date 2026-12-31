@@ -21,8 +21,9 @@ Semesterber. 22 (1975), 193–197. This is Conjecture 1 in K. Krupiński, P. Tan
 J. Freitag, C. Terry and J. Ye, *Progress on the stable fields conjecture*, arXiv:2611.31356.
 
 The answer is yes. In positive characteristic, this is a theorem of F. O. Wagner, *Minimal fields*,
-J. Symb. Log. 65 (2000), 1833–1835. The new part is characteristic zero, where the conjecture was
-known in the following cases.
+J. Symb. Log. 65 (2000), 1833–1835. For characteristic zero A. Henriksson has also proved it, with a
+proof in Lean (*A proof of Podewski's conjecture in characteristic zero*, hexagon:2612.12063v1). In
+characteristic zero the conjecture was known in the following cases.
 
 * Uncountable fields. Every uncountable minimal structure is strongly minimal (see T. Gogacz and
   K. Krupiński, *On regular groups and fields*, J. Symb. Log. 79 (2014), 826–844, Section 2), and

@@ -55,11 +55,11 @@ These extensions contain a copy of $G$, so they are not abelian. By Theorem 1 th
 
 In the statement file a formula $\varphi(x)$ with parameters in $C$ is given by the set of all elements that satisfy it. So a type over $C$ is a set of definable subsets of $C$, and that a formula follows from another one means that one set is contained in the other. "Sufficiently saturated" means $\mu$-saturated and strongly $\mu$-homogeneous for an uncountable cardinal $\mu$, and the theorems hold for every such $\mu$; small sets are those with fewer than $\mu$ elements.
 
-### What was known before
+### What others have proved
 
 (See Section 1.4 of the paper for the details and the sources.) Non-classical groups are the exceptional case in theorems of Hyttinen, Lessmann and Shelah and of K. Kangas on groups and fields that are interpreted by structures outside of first-order logic. If $G$ is non-classical, then any two elements of $G/Z(G)$ other than $1$ are conjugate, $G/Z(G)$ is torsion-free and divisible, and the theory of $G$ has the strict order property. L. Haykazyan proved that a group with a locally modular homogeneous pregeometry is abelian. The two questions on first-order model theory were known to be equivalent (S. Moconja; Haykazyan): there is a quasi-minimal group that is not abelian if and only if there is such a regular group. The way from a homogeneous pregeometry to a generically stable regular type is close to a theorem of Pillay and Tanović.
 
-No earlier answer to these questions was found in a search by AI agents up to 31 December 2026. Whether there is one is not known.
+Whether the results of this entry are new is not known.
 
 ### What is not part of this entry
 

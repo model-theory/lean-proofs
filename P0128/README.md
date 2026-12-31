@@ -62,9 +62,9 @@ The first two axioms describe a vector space over the field with two elements wi
 
 In the definition of one-based theories, the algebraic closures are taken in the model itself and not in its extension by imaginary elements. This is a stronger condition than the usual one, which follows from it by the criterion in Section 4.1 of the paper. For example, the theory of an equivalence relation with infinitely many infinite classes satisfies only the usual one.
 
-### What was known before
+### What others have proved
 
-Most of these structures are not new, and some of their properties were known (Sections 1.5 and 8.2 of the paper). A counterexample to the conjecture of Macpherson was already among them: for the theories of the groups $D(n)$ in the first point, with $n \ge 2$, only the finite axiomatization was missing.
+Most of these structures are known from the work of others, and so are some of their properties (Sections 1.5 and 8.2 of the paper). A counterexample to the conjecture of Macpherson is among them: for the theories of the groups $D(n)$ in the first point, with $n \ge 2$, only the finite axiomatization was missing.
 
 * A. Baudisch constructed a countable group $D(n)$ for every odd prime $p$ and every $n \ge 1$ and proved that its theory is ω-categorical and supersimple of SU-rank one. The quotient of $D(n)$ by its centre, with the forms that are given by the commutator, is the countable model of $`T_{n,0}`$ over the field with $p$ elements. Macpherson and Tent proved that $D(n)$ is not pseudofinite for $n \ge 2$, and they remarked that $D(n)$ is one of the groups that A. B. Apps constructed in 1983. The group $M(\omega)$ belongs to the family of Apps, too, and its theory was known to be ω-categorical.
 * Results of N. Harman and A. Snowden on spaces with several forms contain the countable model of $`T_{n,m}`$, its homogeneity, its ω-categoricity and its quantifier elimination, for all finite fields of odd characteristic.
@@ -72,7 +72,7 @@ Most of these structures are not new, and some of their properties were known (S
 * The space that belongs to the graph $\Gamma$ is one of the spaces with a bilinear form that M. Kamsma studies, and so it was known that its theory is simple and ω-categorical.
 * For the field with two elements and $n \ge 1$ the countable model of $`T_{n,0}`$ comes from another group of Apps, which has the exponent $4$ ([*On ℵ₀-categorical class two groups*](https://doi.org/10.1016/0021-8693%2883%2990164-3), J. Algebra 82 (1983), Theorem C): it is the quotient of this group by its centre, again with the forms that are given by the commutator. They satisfy (S) because of Property 3.1 there and Lemma 2.1 of the paper. The paper does not say this.
 
-No earlier answer to the question of Lippel was found in a search by AI agents up to 31 December 2026. Whether there is one is not known.
+Whether the results of this entry are new is not known.
 
 ### What is not part of this entry
 

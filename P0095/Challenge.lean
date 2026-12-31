@@ -25,7 +25,10 @@ minimality is a condition on a single structure. It need not hold in elementary 
 usual methods for strongly minimal structures do not apply.
 
 The answer is yes: the conjecture is true in all characteristics, also for fields with additional
-structure.
+structure. The theorems of this file are those of the paper *Minimal fields are algebraically
+closed*, anonymath:99YEVVTZ56GGv1 (Theorems 1.1, 1.2 and 1.3 (i) to (iii) and Corollaries 1.4 and
+1.5). For characteristic zero A. Henriksson has also proved the conjecture, with a proof in Lean (*A
+proof of Podewski's conjecture in characteristic zero*, hexagon:2612.12063v1).
 
 * `P0095.isMinimal_iff_isAlgClosed`: a field is minimal if and only if it is algebraically closed.
 * `P0095.isAlgClosed_of_isMinimal_expansion`: a minimal field with additional structure is

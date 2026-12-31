@@ -72,7 +72,7 @@ The paper has the same steps 2, 3 and 4, and for steps 3 and 4 the same proofs; 
 
 Step 1 is modelled on the theorem of S. Zhang on successive minima over number fields (*Positive line bundles on arithmetic varieties*, J. Amer. Math. Soc. 8 (1995), Theorem 5.2), in which a sum of successive minima is bounded by a height.
 
-No earlier answer to the question was found in a search by AI agents up to 28 December 2026. Whether there is one is not known. We have not searched the literature for the arguments that are not in the paper, and we claim nothing about their novelty.
+Results of others on existentially closed globally valued fields, also announced ones, are named in [`formalization.yaml`](formalization.yaml) with their sources. Whether the results of this entry are new is not known. We have not searched the literature for the arguments that are not in the paper, and we claim nothing about their novelty.
 
 ## Libraries
 

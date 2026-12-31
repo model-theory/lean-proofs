@@ -49,7 +49,7 @@ sources:
     type: paper
     location: >-
       Definition 1.1, Theorems 1.2 and 1.3, and Section 2.3 with Definition 2.4 and Proposition 2.5;
-      https://hexagonmath.org/2612.12377
+      https://hexagonmath.org/2612.12377, version 1 of 30 December 2026
     relationship: formalizes
     license: "CC-BY-4.0"
     author_endorsement: other
@@ -58,9 +58,9 @@ sources:
       of Hyttinen, Lessmann and Shelah, Theorem 1.3, and its consequences for quasi-minimal and for regular groups. The
       proof of Theorem 1.2 in Lean is not the one of the paper, and the proof of Theorem 1.3 differs in some places; the
       differences are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found
-      its results and proofs and wrote most of the text, that no human expert has checked the proofs, and that no
-      priority is claimed. The paper and the formalization come from the same project, Open problems in model theory,
-      and the author of the formalization takes part in it.
+      its results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and
+      the formalization come from the same project, Open problems in model theory, and the author of the formalization
+      takes part in it.
   - title: "Interpreting groups and fields in some nonelementary classes"
     authors: ["T. Hyttinen", "O. Lessmann", "S. Shelah"]
     id: "doi:10.1142/S0219061305000390, arXiv:math/0406481v1"
@@ -208,9 +208,8 @@ status:
     theory of a non-classical group has the strict order property, which was known (P0038.IsNonclassical.not_isNSOP).
 
 
-    The paper became public on 30 December 2026 (UTC). No earlier answer to these questions was found in a search by AI
-    agents up to 31 December 2026. Whether there is one is not known. The search was made on arXiv, HexagonMath,
-    Anonymath, aiXiv, zbMATH, OpenAlex, Crossref, DataCite and Palomar, and it was not exhaustive.
+    What others have proved about these questions stands in the notes on the sources. Whether the results of this entry
+    are new is not known.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
