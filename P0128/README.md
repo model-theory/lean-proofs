@@ -64,19 +64,20 @@ In the definition of one-based theories, the algebraic closures are taken in the
 
 ### What was known before
 
-Most of these structures are not new, and some of their properties were known (Sections 1.5 and 8.2 of the paper). For the groups $D(n)$ in the first point, only the finite axiomatization was missing.
+Most of these structures are not new, and some of their properties were known (Sections 1.5 and 8.2 of the paper). A counterexample to the conjecture of Macpherson was already among them: for the theories of the groups $D(n)$ in the first point, with $n \ge 2$, only the finite axiomatization was missing.
 
-* A. Baudisch constructed a countable group $D(n)$ for every odd prime $p$ and proved that its theory is ω-categorical and supersimple of SU-rank one. The quotient of $D(n)$ by its centre, with the forms that are given by the commutator, is the countable model of $`T_{n,0}`$ over the field with $p$ elements. Macpherson and Tent remarked that $D(n)$ is one of the groups that A. B. Apps constructed in 1983. The group $M(\omega)$ belongs to the family of Apps, too, and its theory was known to be ω-categorical.
+* A. Baudisch constructed a countable group $D(n)$ for every odd prime $p$ and every $n \ge 1$ and proved that its theory is ω-categorical and supersimple of SU-rank one. The quotient of $D(n)$ by its centre, with the forms that are given by the commutator, is the countable model of $`T_{n,0}`$ over the field with $p$ elements. Macpherson and Tent proved that $D(n)$ is not pseudofinite for $n \ge 2$, and they remarked that $D(n)$ is one of the groups that A. B. Apps constructed in 1983. The group $M(\omega)$ belongs to the family of Apps, too, and its theory was known to be ω-categorical.
 * Results of N. Harman and A. Snowden on spaces with several forms contain the countable model of $`T_{n,m}`$, its homogeneity, its ω-categoricity and its quantifier elimination, for all finite fields of odd characteristic.
+* C. Milliet proved that $`T_{1,0}`$ is complete, ω-categorical and supersimple of SU-rank one and has quantifier elimination ([*Definable envelopes in groups having a simple theory*](https://hal.science/hal-00657716v2), J. Algebra 492 (2017), appendix).
 * The space that belongs to the graph $\Gamma$ is one of the spaces with a bilinear form that M. Kamsma studies, and so it was known that its theory is simple and ω-categorical.
-* For the field with two elements the countable model of $`T_{n,0}`$ comes from another group of Apps, which has the exponent $4$ ([*On ℵ₀-categorical class two groups*](https://doi.org/10.1016/0021-8693%2883%2990164-3), J. Algebra 82 (1983), Theorem C): it is the quotient of this group by its centre, again with the forms that are given by the commutator. They satisfy (S) because of Property 3.1 there and Lemma 2.1 of the paper. The paper does not say this.
+* For the field with two elements and $n \ge 1$ the countable model of $`T_{n,0}`$ comes from another group of Apps, which has the exponent $4$ ([*On ℵ₀-categorical class two groups*](https://doi.org/10.1016/0021-8693%2883%2990164-3), J. Algebra 82 (1983), Theorem C): it is the quotient of this group by its centre, again with the forms that are given by the commutator. They satisfy (S) because of Property 3.1 there and Lemma 2.1 of the paper. The paper does not say this.
 
 No earlier answer to the question of Lippel was found in a search by AI agents up to 31 December 2026. Whether there is one is not known.
 
 ### What is not part of this entry
 
 * Corollary 1.5, by which the theories of the groups $D(n)$ of Baudisch are finitely axiomatizable for $n \ge 2$, and Proposition 6.5 for these groups; see [More in the library](#more-in-the-library).
-* The other two parts of the question of Macpherson and Tent (Proposition 6.4), and the description of independence in the group $M(\omega)$ (Proposition 6.5).
+* The other two parts of the question of Macpherson and Tent (Proposition 6.4), more groups for which the answer to it is no (Remark 6.6), and the description of independence in the group $M(\omega)$ (Proposition 6.5).
 * The second part of Corollary 3.3, on the independence property, and Proposition 5.3, on the three axioms above.
 * Theorem 7.1, on forms in more than two variables and on infinitely many forms.
 

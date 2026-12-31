@@ -95,9 +95,9 @@ sources:
     note: >-
       The conjecture, and the definitions of countably categorical theories, of the strict order property and of the
       independence property. By Section 6.4 the conjecture was open even for structures that are homogeneous in a binary
-      relational language. The theories of this entry do not concern this case: their models are infinite groups, and by
-      Theorem 3.1.7 no infinite group is interpretable in a structure that is homogeneous in a finite relational
-      language.
+      relational language. The theories of this entry do not concern this case: an infinite group is definable in each
+      of their models, and by Theorem 3.1.7 no infinite group is interpretable in a structure that is homogeneous in a
+      finite relational language.
   - title: "ℵ₀-categorical, ℵ₀-stable structures"
     authors: ["G. Cherlin", "L. Harrington", "A. H. Lachlan"]
     id: "doi:10.1016/0168-0072(85)90023-5"
@@ -170,16 +170,18 @@ sources:
     authors: ["A. B. Apps"]
     id: "doi:10.1016/0021-8693(83)90164-3"
     type: paper
-    location: "Journal of Algebra 82 (1983), pages 516 to 538, Theorem C and Property 3.1"
+    location: "Journal of Algebra 82 (1983), pages 516 to 538, Theorems A and C and Property 3.1"
     relationship: background
     note: >-
-      For odd p, the groups D(n) of the source before are among the groups of this theorem. For p = 2 and n ≥ 2 it gives
-      a countable group G of exponent 4 whose centre Z is elementary abelian with 2^n elements and for which G/Z has
-      exponent 2. By Property 3.1, for every finite subgroup A of G/Z and every homomorphism from A to Z there is an
-      element of G whose commutators with the elements of A are given by the homomorphism. This is condition (b) in
-      Lemma 2.1 of the paper named first for the n forms on G/Z that are given by the commutator. So G/Z with these
-      forms is the countable model of the theory with n forms, and for p = 2 the structure is not new either. The paper
-      named first does not say this about p = 2.
+      For odd p, the groups D(n) of the source before and the group of the sixth theorem are among the groups of Theorem
+      C (Section 8.2 of the paper named first). By Theorem A, on central products, it was known that the theory of the
+      latter group is ω-categorical. For p = 2 and n ≥ 1 Theorem C gives a countable group G of exponent 4 whose centre
+      Z is elementary abelian with 2^n elements and for which G/Z has exponent 2. By Property 3.1, for every finite
+      subgroup A of G/Z and every homomorphism from A to Z there is an element of G whose commutators with the elements
+      of A are given by the homomorphism. This is condition (b) in Lemma 2.1 of the paper named first for the n forms on
+      G/Z that are given by the commutator. So G/Z with these forms is the countable model of the theory with n forms
+      and without functionals, and for p = 2 the structure is not new either. The paper named first does not say this
+      about p = 2.
   - title: "Ultrahomogeneous tensor spaces"
     authors: ["N. Harman", "A. Snowden"]
     id: "doi:10.1016/j.aim.2024.109599, arXiv:2207.09626v2"
@@ -191,6 +193,19 @@ sources:
       over finite fields whose characteristic is larger than the degree of each form. So for all finite fields of odd
       characteristic the countable model of the theory with n alternating forms and m linear functionals, its
       homogeneity, its ω-categoricity and its quantifier elimination are contained in these results (Section 8.2 of the
+      paper named first).
+  - title: "Definable envelopes in groups having a simple theory"
+    authors: ["C. Milliet"]
+    id: "doi:10.1016/j.jalgebra.2017.09.007, https://hal.science/hal-00657716v2"
+    type: paper
+    location: >-
+      Journal of Algebra 492 (2017), pages 298 to 323; Lemmas 5.17 and 5.19 and Corollary 5.18, in the appendix of the
+      HAL version
+    relationship: background
+    note: >-
+      The theory of an infinite vector space over a finite field with one nondegenerate alternating form
+      (skew-symmetric, in the words of the source) is complete, ω-categorical and supersimple of SU-rank 1, and it has
+      quantifier elimination. So for n = 1 and m = 0 these parts of the first theorem were known (Section 8.2 of the
       paper named first).
   - title: "Bilinear spaces over a fixed field are simple unstable"
     authors: ["M. Kamsma"]
@@ -255,8 +270,8 @@ related_formalizations:
     relationship: builds-on
     note: >-
       A dependency (version v4.37.0), for quantifier elimination, saturated structures and the language of groups. Some
-      of its later files are copied to Formalized/Vendor/TauCeti. The statement file does not import it, but it repeats
-      two short definitions, the symbols and the language of groups.
+      lemmas of a later version are copied to Formalized/Vendor/TauCeti. The statement file does not import it, but it
+      repeats two short definitions, the symbols and the language of groups.
   - id: "https://github.com/google-deepmind/formal-papers"
     relationship: builds-on
     note: >-
@@ -288,10 +303,10 @@ status:
     (P0128.exists_isBaudischGroup, P0128.main_baudisch, P0128.IsBaudischGroup.properties). The group of Theorem 1.3 does
     not satisfy the limit theory of the finite central products (P0128.not_isPseudofinite_centralPower), which is the
     second part of the question. An explicit axiom for all F, n and m (P0128.mixedAxiom); for n = 2, m = 0 and the field
-    with two elements the theory has twelve short axioms (P0128.model_twelveAxioms_iff). For n ≥ 2, m = 0 and the fields
-    with a prime number of elements: Lemma 2.1 of the paper (P0128.Forms.separates_tfae), the SU-rank of all finite
-    tuples, which is the dimension (P0128.suRankGE_iff), and that the theories are not stable
-    (P0128.not_isStable_theory).
+    with two elements the theory has twelve short axioms (P0128.model_twelveAxioms_iff). Lemma 2.1 of the paper for all
+    spaces without functionals (P0128.Forms.separates_tfae). For n ≥ 2, m = 0 and the fields with a prime number of
+    elements: the SU-rank of all finite tuples, which is the dimension (P0128.suRankGE_iff), and that the theories are
+    not stable (P0128.not_isStable_theory).
 
 
     The theorems do not settle the cases of the conjecture that the paper names as open in Question 8.1: theories that
@@ -342,25 +357,25 @@ automation:
         this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
         TauCeti and PaperLib.
   notes: >-
-    The question, the paper in several versions and the rules for the statements were given to the agents. The main
-    theorem of the first version was the case m = 0, n ≥ 2 of Theorem 1.4 for the fields with a prime number of
-    elements, and this case was formalized first. The rules ask that the main theorem of the formalization agrees with
-    that of the paper and is stated with the usual definitions, and that facts which the paper cites are proved as well.
-    People chose the problem, set the goals and decide what is published. They did not write Lean code for this project,
-    and they have not checked the proof.
+    The question, drafts of the paper and the rules for the statements were given to the agents. In the first draft the
+    main theorem was the case m = 0, n ≥ 2 of Theorem 1.4 for the fields with a prime number of elements, and this case
+    was formalized first. The rules ask that the main theorem of the formalization agrees with that of the paper and is
+    stated with the usual definitions, and that facts which the paper cites are proved as well. People chose the
+    problem, set the goals and decide what is published. They did not write Lean code for this project, and they have
+    not checked the proof.
 
 fidelity:
   divergences: >-
     Statements. (1) A theory is a set T of sentences, and it is finitely axiomatizable if some sentence has the same
     nonempty models. The models lie in the lowest universe of Lean, Type. By the theorem of Löwenheim and Skolem this is
-    no restriction for the languages here, which are finite. A finite field is a type in the same universe. (2) Theorem
-    1.4 says that T is finitely axiomatizable or pseudofinite, but not both, according to a table. In Lean these are two
-    equivalences: T is finitely axiomatizable if and only if n ≥ 2, or n = 1 and m ≥ 1, and it is pseudofinite if and
-    only if n = 0, or n = 1 and m = 0. That the axioms say in the finitely axiomatizable cases that V ≠ 0 is an (n,
-    m)-space with (S) is stated in this form: the models of T are exactly these spaces. The axioms are not written down
-    in the statement; the library has an explicit one for all F, n and m. (3) The language is that of Section 2.1 of the
-    paper. (4) The sources and the paper define simple theories, dividing and independence in a monster model of a
-    complete theory. In Lean the tuples and the parameters lie in an arbitrary nonempty model, new tuples may be taken
+    no restriction for the languages here, which are countable. A finite field is a type in the same universe. (2)
+    Theorem 1.4 says that T is finitely axiomatizable or pseudofinite, but not both, according to a table. In Lean these
+    are two equivalences: T is finitely axiomatizable if and only if n ≥ 2, or n = 1 and m ≥ 1, and it is pseudofinite
+    if and only if n = 0, or n = 1 and m = 0. That the axioms say in the finitely axiomatizable cases that V ≠ 0 is an
+    (n, m)-space with (S) is stated in this form: the models of T are exactly these spaces. The axioms are not written
+    down in the statement; the library has an explicit one for all F, n and m. (3) The language is that of Section 2.1
+    of the paper. (4) The sources and the paper define simple theories, dividing and independence in a monster model of
+    a complete theory. In Lean the tuples and the parameters lie in an arbitrary nonempty model, new tuples may be taken
     from an elementary extension, and the number k in the definition of dividing is arbitrary. By compactness this is
     the same for complete theories, and numbers k < 2, which Casanovas excludes, add nothing new. The paper defines
     simple theories by the local character of independence and the statement file by the tree property, which is the
@@ -384,9 +399,10 @@ fidelity:
     more than the answer, namely that there is an example in a finite language. (10) The group in the sixth theorem is
     described by its characteristic properties, which are those in Section 1.2 of the paper: it is generated by copies
     of M, one for every natural number, that commute with each other and have only the centre of M in common. The
-    theorem says that there is such a group and that every such group has the listed properties. Solution.lean proves
-    that the quotient of the restricted direct product that defines the central product in Section 6.2 has these
-    properties, and that there is only one such group up to isomorphism (P0128.isCentralProduct_centralPower,
+    theorem says that there is such a group and that every such group has the listed properties. Section 6.2 of the
+    paper defines the group as the union of the central products of finitely many copies, which are quotients of direct
+    powers of M. Solution.lean proves that the corresponding quotient of the restricted direct product has the
+    properties above, and that there is only one such group up to isomorphism (P0128.isCentralProduct_centralPower,
     P0128.IsCentralProduct.nonempty_mulEquiv). M is an arbitrary nonabelian group of order p³ and exponent p². For odd p
     there is one and, up to isomorphism, only one; the library proves the first of these two well-known facts
     (P0128.exists_card_eq_cube). (11) The language of groups has symbols for the element 1, for the inverse and for the
@@ -425,7 +441,7 @@ fidelity:
 
 review:
   status: agent-reviewed
-  reviewers: ["AI agents that had not written the proof, the definitions or the theorems of the library"]
+  reviewers: ["AI agents that had not written the proof, the definitions or the theorems of the library", "An AI agent that had written nothing of this entry"]
   notes: >-
     The library was read in parts by several AI agents, each of which had written neither the part that it read nor its
     proofs. They compared the definitions with the sources and the theorems with the paper: the case m = 0, n ≥ 2, the
@@ -447,6 +463,21 @@ review:
     is the set of all sentences that are true in a single infinite space with (S), which is the definition of complete
     theories in the paper; a theory is finitely axiomatizable if and only if a finite set of sentences has the same
     models; and in the central product two different copies of M have exactly the centre in common.
+
+
+    An agent that had written nothing of this entry then read the statement file, this file and the README. Before it
+    opened the statement file it wrote down the statements that it expected from the paper, and it compared them clause
+    by clause with the six theorems and their definitions. With the statement file and Mathlib only it proved the
+    following, among other things. A theory is ω-categorical in the sense of the statement file if and only if it has an
+    infinite model and is ℵ₀-categorical in the sense of Mathlib. Condition (S) says that a linear map to the dual space
+    of V is injective, as in Section 1.4 of the paper. For every group M, a group with the properties in the definition
+    of the central product is the union of the quotients of the direct powers of M by the groups of all families in the
+    centre with the product 1, which is the definition in Section 6.2. The theorem on independence implies again that
+    the spaces are one-based, and by it an element is independent from itself over C only if it is algebraic over C. The
+    theory of the rational numbers with their order has the strict order property. The agent compared the quotations and
+    nearly all numbers in this file with the sources, and the account of the proof with the explanations in the Lean
+    files, but it did not check the proof. Some sentences of this file and of the README were changed; the statement
+    file was not.
 
 
     No person has checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by
