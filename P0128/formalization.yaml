@@ -272,9 +272,9 @@ related_formalizations:
   - id: "https://github.com/google-deepmind/formal-papers"
     relationship: builds-on
     note: >-
-      PaperLib, a dependency. Parts of some of its files are copied to Formalized/Vendor/PaperLib, among them the
-      theorem of Engeler, Ryll-Nardzewski and Svenonius, which the proof uses, and the algebraic closure. The statement
-      file does not use it.
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. Parts of some
+      others are copied to Formalized/Vendor/PaperLib, among them the theorem of Engeler, Ryll-Nardzewski and Svenonius,
+      which the proof uses, and the algebraic closure. The statement file does not use it.
 
 classification:
   arxiv: ["math.LO", "math.GR"]

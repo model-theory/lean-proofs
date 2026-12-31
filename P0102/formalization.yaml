@@ -157,8 +157,9 @@ related_formalizations:
   - id: "https://github.com/google-deepmind/formal-papers"
     relationship: builds-on
     note: >-
-      PaperLib, a dependency. The theorem of Choquet, with which the proof shows that heights are integrals over
-      absolute values, is taken from it. The statement file does not use it.
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The theorem of
+      Choquet, with which the proof shows that heights are integrals over absolute values, is taken from it. The
+      statement file does not use it.
 
 classification:
   arxiv: ["math.LO", "math.NT"]

@@ -125,7 +125,7 @@ The following results are not compared.
 
 ## Libraries
 
-The proof uses [Mathlib](https://github.com/leanprover-community/mathlib4), [TauCeti](https://github.com/TauCetiProject/TauCeti) and [PaperLib](https://github.com/google-deepmind/formal-papers). Parts of the last two are copied to `Formalized/Vendor`, and two short definitions of TauCeti, the symbols and the language of groups, are repeated in the statement file. All of them are under the Apache License 2.0.
+The proof uses [Mathlib](https://github.com/leanprover-community/mathlib4), [TauCeti](https://github.com/TauCetiProject/TauCeti) and [PaperLib](https://github.com/google-deepmind/formal-papers). The files of PaperLib that it needs are in the folder [`PaperLib`](../PaperLib), without changes. Parts of other files of the last two are copied to `Formalized/Vendor`, and two short definitions of TauCeti, the symbols and the language of groups, are repeated in the statement file. All of them are under the Apache License 2.0.
 
 ## How it was made
 

@@ -19,7 +19,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 
 ## The files
 
-The root of the repository is a Lean project, for Lean 4.37.0. `Formalized/` contains the proofs, with one folder for each problem; `Formalized/Common/` has the general parts, and `Formalized/Vendor/` has files that were copied from other projects, with their licences. The workflow in `.github/`, which is started by hand, runs the mechanical check of the registry [Palomar](https://palomar-registry.org/) for one entry.
+The root of the repository is a Lean project, for Lean 4.37.0. `Formalized/` contains the proofs, with one folder for each problem; `Formalized/Common/` has the general parts, and `Formalized/Vendor/` has files that were copied from other projects, with their licences. `PaperLib/` has 54 files of the library [PaperLib](https://github.com/google-deepmind/formal-papers) (commit `a83cc06f`) without changes: those that the proofs need, because the whole library has more than 40,000 files. The workflow in `.github/`, which is started by hand, runs the mechanical check of the registry [Palomar](https://palomar-registry.org/) for one entry.
 
 ## How to check the proofs
 
@@ -31,7 +31,7 @@ cd lean-proofs
 lake exe mathlib/cache get
 ```
 
-(Without `mathlib/` the last command would start another program, which belongs to one of the libraries and fetches much more.) The following command builds one proof, here that of P0102. The parts of the other libraries that it needs are compiled from their sources.
+The following command builds one proof, here that of P0102. The parts of the other libraries that it needs are compiled from their sources.
 
 ```bash
 lake build P0102.Solution
@@ -51,10 +51,10 @@ The libraries and the compiled files of Mathlib need at least 13 GB of disk spac
 
 ## How the proofs were made
 
-AI agents have written the proofs, the statement files and the explanations, except for the files in `Formalized/Vendor/`. Lean has checked the proofs. Other AI agents have compared the theorems and the definitions with the papers and with the literature, and no human expert has checked this. The papers say of themselves that AI agents found their results and proofs, and that no human expert has checked them. Each `formalization.yaml` has the details.
+AI agents have written the proofs, the statement files and the explanations, except for the files in `Formalized/Vendor/` and `PaperLib/`. Lean has checked the proofs. Other AI agents have compared the theorems and the definitions with the papers and with the literature, and no human expert has checked this. The papers say of themselves that AI agents found their results and proofs, and that no human expert has checked them. Each `formalization.yaml` has the details.
 
 What Lean proves follows from ZFC and the existence of $n$ inaccessible cardinals, where $n$ depends on the proof; see L. Bresolin and M. Mamino, *Reflections on Trusting Lean*, [arXiv:2610.30433v1](https://arxiv.org/abs/2610.30433v1). Lean does not check whether ZFC alone is enough.
 
 ## Licence
 
-The files are under the [Apache License 2.0](LICENSE), except for those in `Formalized/Vendor/ClareLabMath/`: they come from the project [math](https://github.com/clareLab/math) of clareLab and are under the [MIT licence](Formalized/Vendor/ClareLabMath/LICENSE). The other files in `Formalized/Vendor/` come from the projects TauCeti and PaperLib, which are under the Apache License 2.0; each folder there has a copy of the licence. The definition of a minimal structure in the statement file of P0095 and in `Formalized/P0095/DefTools.lean` is that of PaperLib, and the definition of the language of groups in the statement files of P0038 and P0128 is that of TauCeti. The libraries that Lake downloads are not part of this repository, and its licence does not extend to them.
+The files are under the [Apache License 2.0](LICENSE), except for those in `Formalized/Vendor/ClareLabMath/`: they come from the project [math](https://github.com/clareLab/math) of clareLab and are under the [MIT licence](Formalized/Vendor/ClareLabMath/LICENSE). The other files in `Formalized/Vendor/` come from the projects TauCeti and PaperLib, which are under the Apache License 2.0; each folder there has a copy of the licence. The files in `PaperLib/` come from PaperLib as well, and [its licence](PaperLib/LICENSE) stands beside them. The definition of a minimal structure in the statement file of P0095 and in `Formalized/P0095/DefTools.lean` is that of PaperLib, and the definition of the language of groups in the statement files of P0038 and P0128 is that of TauCeti. The libraries that Lake downloads are not part of this repository, and its licence does not extend to them.

@@ -76,7 +76,7 @@ Results of others on existentially closed globally valued fields, also announced
 
 ## Libraries
 
-The proof uses [Mathlib](https://github.com/leanprover-community/mathlib4), [TauCeti](https://github.com/TauCetiProject/TauCeti) and [PaperLib](https://github.com/google-deepmind/formal-papers), from which the theorem of Choquet is taken. All of them are under the Apache License 2.0.
+The proof uses [Mathlib](https://github.com/leanprover-community/mathlib4), [TauCeti](https://github.com/TauCetiProject/TauCeti) and [PaperLib](https://github.com/google-deepmind/formal-papers), from which the theorem of Choquet is taken. The files of PaperLib that the proof needs are in the folder [`PaperLib`](../PaperLib), without changes. All of them are under the Apache License 2.0.
 
 ## How it was made
 

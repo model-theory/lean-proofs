@@ -69,7 +69,7 @@ Not compared: part (iv) of Theorem 1.3, by which the theory of $K$ is undecidabl
 
 ## Libraries
 
-The proof uses [Mathlib](https://github.com/leanprover-community/mathlib4), [TauCeti](https://github.com/TauCetiProject/TauCeti) and [PaperLib](https://github.com/google-deepmind/formal-papers). The definition of minimal structures is that of PaperLib. All of them are under the Apache License 2.0.
+The proof uses [Mathlib](https://github.com/leanprover-community/mathlib4), [TauCeti](https://github.com/TauCetiProject/TauCeti) and [PaperLib](https://github.com/google-deepmind/formal-papers). The definition of minimal structures is that of PaperLib. The files of PaperLib that the proof needs are in the folder [`PaperLib`](../PaperLib), without changes. All of them are under the Apache License 2.0.
 
 ## Other proofs in Lean
 

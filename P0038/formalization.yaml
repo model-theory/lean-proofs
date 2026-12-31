@@ -178,8 +178,9 @@ related_formalizations:
   - id: "https://github.com/google-deepmind/formal-papers"
     relationship: builds-on
     note: >-
-      PaperLib, a dependency, for closure operators with finite character and exchange. A part of one of its files is
-      copied to Formalized/Vendor/PaperLib. The statement file does not use it.
+      PaperLib, for closure operators with finite character and exchange. The file of it that the proof uses is copied
+      without changes to the folder PaperLib, and a part of another one to Formalized/Vendor/PaperLib. The statement file
+      does not use it.
 
 classification:
   arxiv: ["math.LO", "math.GR", "math.RA"]

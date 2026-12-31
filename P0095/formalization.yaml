@@ -164,8 +164,8 @@ related_formalizations:
   - id: "https://github.com/google-deepmind/formal-papers"
     relationship: builds-on
     note: >-
-      PaperLib, a dependency (Apache License 2.0). The definition of a minimal structure in
-      Formalized/P0095/DefTools.lean is taken from it, and the statement file repeats it word for word. That
+      PaperLib (Apache License 2.0). The files of it that the proof uses are copied without changes to the folder
+      PaperLib. The definition of a minimal structure in Formalized/P0095/DefTools.lean is taken from it, and the statement file repeats it word for word. That
       algebraically closed fields are minimal is derived from its theorem on quantifier elimination.
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: builds-on
