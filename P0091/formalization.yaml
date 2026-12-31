@@ -1,0 +1,399 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Simplicity and order properties in NTP₂ theories"
+  description: >-
+    Simple first-order theories have neither the strict order property (SOP) nor the tree property of the second kind
+    (TP₂). Is every theory that is NSOP and NTP₂ simple? If not, which condition on orders characterizes simplicity for
+    NTP₂ theories? S. Shelah defined the strong order properties SOPₙ, for n ≥ 3, and a theory is NSOPₙ if it does not
+    have SOPₙ. There are the inclusions simple ⊆ NSOP₃ ⊆ NSOP₄ ⊆ … ⊆ NSOP. S. Mutchnik asks whether they are strict for
+    NTP₂ theories (arXiv:2210.07527v6, Problem 1.2). For the properties SOPₙ this is Problem 3.16 of A. Chernikov
+    (arXiv:1204.0832v3).
+
+
+    The answer to the first question is no: by the first theorem there is a complete theory in a countable language that
+    is NSOP and NTP₂, but not simple. It has quantifier elimination, and it has SOPₙ for every n ≥ 3. Every model of it
+    carries a random linear order, and the language sees only finite approximations to the distribution of this order on
+    finite tuples. The answer to the second question is NSOPₙ, for any n ≥ 3: by the second theorem a complete NTP₂
+    theory is simple if and only if it does not have SOPₙ. So for NTP₂ theories all properties SOPₙ with n ≥ 3 are
+    equivalent to each other (third theorem), and strictly weaker than SOP. For n = 3 the second theorem follows from
+    known results of S. Shelah and A. Chernikov.
+
+
+    There is also an example for the first theorem in the language with a single binary relation symbol. M. Bailetti
+    asked whether every theory that is NSOP and NPM⁽²⁾ is NSOP₃, that is, does not have SOP₃. By the last theorem the
+    answer is no: there is a complete theory in a countable language that is NSOP and NPM⁽²⁾ and has SOP₃.
+
+
+    The statements are those of the paper named first under sources. The proof of the first theorem differs in part from
+    the one in the paper: the example is a variant of the one there. The main direction of the second theorem has
+    another, shorter proof. The proof was written by AI agents, except for parts of one file and for the proof that NTP₂
+    theories are resilient, which are taken from two projects of A. Chernikov, and it is checked by Lean. No human
+    expert has checked it or the statements. A. Chernikov has also proved the first two theorems, with proofs in Lean in
+    another project; see related_formalizations. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Simplicity and the strict order property in NTP₂ theories"
+    contributors:
+      - name: "Yawara Ishida"
+        role: "contributor of the paper"
+      - name: "Kota Takeuchi"
+        role: "contributor of the paper"
+    id: "hexagon:2612.12983v1"
+    type: paper
+    location: >-
+      Theorems 1.2 and 1.3, Proposition 4.1 and Corollaries 4.5 and 7.2; https://hexagonmath.org/2612.12983, version 1
+      of 31 December 2026
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The example for Theorem 1.2 is a variant of the one in the paper,
+      and the proof in Lean differs in part from the one in the paper. For the main direction of Theorem 1.3 the proof
+      in Lean is a different and shorter one. The places are listed under fidelity.divergences and in the README. The
+      paper says of itself that AI agents found its results and proofs and wrote most of the text, and that no human
+      expert has checked the proofs. The paper and the formalization come from the same project, Open problems in model
+      theory, and the author of the formalization takes part in it.
+  - title: "Theories without the tree property of the second kind"
+    authors: ["A. Chernikov"]
+    id: "doi:10.1016/j.apal.2013.10.002, arXiv:1204.0832v3"
+    type: paper
+    location: "Problem 3.16 and the text after it; Definition 3.1"
+    relationship: background
+    note: >-
+      The problem asks whether the hierarchy of the properties SOPₙ is strict for NTP₂ theories. By the second and the
+      third theorem it is not, for n ≥ 3. The question that the first theorem answers is implicit in the text after the
+      problem. The definition of NTP₂ and basic facts on NTP₂ theories are in this paper, too.
+  - title: "Classification theory and the number of nonisomorphic models"
+    authors: ["S. Shelah"]
+    type: book
+    location: "2nd edition, 1990, Exercise III.7.12 and Theorem III.7.11"
+    relationship: background
+    note: >-
+      The exercise suggests an example for the first theorem; cited after A. Chernikov, arXiv:1204.0832v3, page 11. By
+      Theorem III.7.11, an NTP₂ theory that is not simple has a property of trees that is called SOP₂ or TP₁; cited
+      after B. Kim, H.-J. Kim and L. Scow, Tree indiscernibilities, revisited, arXiv:1111.0915v4, page 2 and Theorem
+      5.9.
+  - title: "SOP₂ = SOP₃"
+    authors: ["A. Chernikov"]
+    id: "arXiv:2608.13291v1"
+    type: paper
+    location: "Theorem 3.2"
+    relationship: background
+    note: >-
+      Every theory with SOP₂ has SOP₃. With Theorem III.7.11 of Shelah's book this gives the case n = 3 of the second
+      theorem. The proof in Lean treats all n in the same way and does not use these results.
+  - title: "Conant-independence and generalized free amalgamation"
+    authors: ["S. Mutchnik"]
+    id: "doi:10.1142/S0219061324500284, arXiv:2210.07527v6"
+    type: paper
+    location: "Problem 1.2"
+    relationship: background
+    note: >-
+      The problem asks whether the inclusions between the classes of the simple, the NSOPₙ (n ≥ 3) and the NSOP theories
+      are strict for NTP₂ theories. By the second theorem the classes of the simple theories and of the NSOPₙ theories
+      are the same, and by the first theorem the class of the NSOP theories is larger.
+  - title: "Neostability in countable homogeneous metric spaces"
+    authors: ["G. Conant"]
+    id: "doi:10.1016/j.apal.2017.01.008, arXiv:1504.02427v4"
+    type: paper
+    location: "Before Theorem 6.10"
+    relationship: background
+    note: "It says that no example of this kind is known."
+  - title: "Toward a new dichotomy in NSOP theories"
+    authors: ["M. Bailetti"]
+    id: "arXiv:2611.36324v1"
+    type: paper
+    location: "Question 1.1; Definition 2.4 and Proposition 2.5 for the property PM⁽²⁾"
+    relationship: background
+    note: >-
+      The source of the question that the last theorem answers. The definitions of TP₂ and of SOP are also those of
+      Definition 2.1 there.
+  - title: "Toward classifying unstable theories"
+    authors: ["S. Shelah"]
+    id: "doi:10.1016/0168-0072(95)00066-6, arXiv:math/9508205v1"
+    type: paper
+    location: "Definition 2.5, Claims 2.6 and 2.7"
+    relationship: background
+    note: >-
+      The source of the strong order properties SOPₙ, and of the theorem that simple theories do not have SOPₙ for
+      n ≥ 3. This is the easy direction of the second theorem. It is proved here as well.
+  - title: "A course in model theory"
+    authors: ["K. Tent", "M. Ziegler"]
+    id: "doi:10.1017/CBO9781139015417"
+    type: book
+    location: "Definition 7.2.1"
+    relationship: background
+    note: "The definition of the tree property and of simple theories. It is quoted in arXiv:2010.08791v1, page 55."
+  - title: "Persistence and regularity in unstable model theory"
+    authors: ["M. E. Malliaris"]
+    id: "https://math.uchicago.edu/~mem/Malliaris-Thesis.pdf"
+    type: other
+    location: "Thesis, University of California, Berkeley, 2009, Theorem 3.32"
+    relationship: background
+    note: >-
+      Section 7.2 of the paper named first explains how the example is related to this theorem.
+  - title: "Some NIP-like phenomena in NTP₂"
+    authors: ["I. Kaplan", "P. Simon"]
+    id: "doi:10.4171/MLM/5/7, arXiv:1707.05087v2"
+    type: paper
+    location: "Theorem 4.4 and Corollary 4.7"
+    relationship: background
+    note: >-
+      The theorem on dividing that the proof of the second theorem uses, in the paper and here. The proof in Lean
+      contains a proof of a finite form of it (Formalized/Common/SetsPattern.lean). The numbers are those of the second
+      version on arXiv.
+  - title: "An independence theorem for NTP₂ theories"
+    authors: ["I. Ben Yaacov", "A. Chernikov"]
+    id: "doi:10.1017/jsl.2013.22, arXiv:1207.0289v2"
+    type: paper
+    location: "Definition 4.8 and Question 4.14"
+    relationship: background
+    note: >-
+      The definition of resilient theories, and the question whether all NTP₂ theories are resilient. The theorem of
+      Kaplan and Simon needs that they are. This is a theorem of A. Chernikov; see related_formalizations.
+
+related_formalizations:
+  - id: "https://github.com/archernikov/compact-lascar"
+    relationship: adapts
+    note: >-
+      The definition of the axioms of a model completion and the construction of their models as unions of chains, in
+      Formalized/Common/ModelCompanion.lean, are taken from this project by A. Chernikov (Apache License 2.0). The
+      characterization of universal classes by ultraproducts in Formalized/Common/UniversalClass.lean is proved there
+      too, and the proof here has the same structure.
+  - id: "https://github.com/archernikov/ntp2-resilience"
+    relationship: builds-on
+    note: >-
+      NTP₂ and resilience, by A. Chernikov, a proof in Lean that a theory is NTP₂ if and only if it is resilient (Apache
+      License 2.0; PALOMAR-2026-12-24-000151). The theorem of Kaplan and Simon that is used for the second theorem
+      depends on it, here and in the paper. The files for the implication from NTP₂ to resilience are copied to
+      Formalized/Vendor/NTP2Resilience, from the commit 7b32e4c2c37f3692162cf235b9260c688c733550, with the licence, the
+      notice and small changes that the head of each file lists. The theorem there has a bound of Lean for the size of
+      the languages and of the models (Type 0); Formalized/Common/ResilienceTransfer.lean removes it. The statement file
+      does not use this project.
+  - id: "https://github.com/archernikov/ntp2-sop-hierarchy/tree/695ac1daad69e58f8d1bf3cc3b64909806a2831d"
+    relationship: independent
+    note: >-
+      Simplicity and the SOP hierarchy in NTP₂ theories, by A. Chernikov (Apache License 2.0). It contains proofs in
+      Lean of both main theorems. The second one is proved there for all n ≥ 1, where SOP₁ and SOP₂ are defined by
+      binary trees, and also for theories that are not complete (simple_iff_nsopn). The example for the first one is the
+      theory of an oriented graph (graph_counterexample, nsop_ntp2_not_simple), so it is an example in the language with
+      a single binary relation symbol, too, and the library there also answers the question of Bailetti (example_npm₂).
+      There are further results: for example, every strong theory that is NSOP is simple (strong_collapse). As its first
+      source the project names the same manuscript as the project ntp2-resilience, Simplicity and cuts in indiscernible
+      sequences, of 18 December 2026. The proof here does not use this project.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0), for quantifier elimination, saturated structures and sublanguages. Some lemmas of
+      a later version are copied to Formalized/Vendor/TauCeti. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. A part of one
+      other file is copied to Formalized/Vendor/PaperLib. The statement file does not use it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C10", "60C05"]
+
+status:
+  scope: >-
+    Theorems 1.2 and 1.3 of the paper, which are its main results, completely, with the statement of Proposition 4.1
+    that the example has SOPₙ for all n ≥ 3, and Corollaries 4.5 and 7.2. Not part of this entry is the rest of Section
+    7 of the paper, in particular Proposition 7.1, on closed walks in the theory of the example.
+
+
+    The library contains the second theorem also for theories that need not be complete (Theory.IsNTP2.isSimple_iff in
+    Formalized/P0091/Hierarchy.lean). It also contains two known facts that connect the definitions, and that the proof
+    does not use: stable theories are NSOP, and a theory with the strict order property has SOPₙ for all n ≥ 3
+    (Formalized/P0091/StrictOrder.lean).
+
+
+    A. Chernikov has also proved both main theorems, with proofs in Lean (see related_formalizations). We do not claim
+    that the results of this entry are new.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0091.exists_nsop_ntp2_not_simple"
+      file: "P0091/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0091/comparator.json"
+    - declaration: "P0091.ntp2_simple_iff_nsopn"
+      file: "P0091/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0091/comparator.json"
+    - declaration: "P0091.ntp2_sopm_iff_sopn"
+      file: "P0091/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0091/comparator.json"
+    - declaration: "P0091.exists_nsop_ntp2_not_simple_binary"
+      file: "P0091/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0091/comparator.json"
+    - declaration: "P0091.exists_nsop_npm2_not_nsop3"
+      file: "P0091/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0091/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, except for the parts
+        of Formalized/Common/ModelCompanion.lean that are taken from compact-lascar (see related_formalizations). They
+        also wrote the statement file, this file and the README. They worked with the Lean compiler, with Lake, and with
+        a full-text search in Mathlib, TauCeti and PaperLib.
+    - method: agent
+      models: ["OpenAI GPT-6 (Codex)"]
+      tool_setup: >-
+        The files in Formalized/Vendor/NTP2Resilience, with the proof that NTP₂ theories are resilient, are copies from
+        the project of A. Chernikov. According to the metadata of that project, an agent with this model wrote them.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. An agent found the shorter proof of the second theorem when it formalized
+    this theorem. People chose the problem, set the goals and decide what is published. They did not write Lean code for
+    this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. The paper defines the properties of theories in a monster model of a complete theory. In Lean the tuples
+    lie in some model of the theory, and the condition that infinitely many formulas are consistent is replaced by the
+    condition that any finitely many of them have a common solution. By compactness this is the same for complete
+    theories. The tree property: the paper also has a tuple for the empty sequence, which plays no role. TP₂: in
+    Definition 3.1 of Chernikov k = 2; by the proof of Lemma 3.2 there this gives the same NTP₂ theories. PM⁽²⁾ is
+    defined by graphs, as in the paper and in Proposition 2.5 of Bailetti; Definition 2.3 of Bailetti is by patterns.
+    The library proves that both agree (Theory.IsComplete.hasPM2_iff_forall_pattern in Formalized/P0091/Bailetti.lean).
+    Corollary 7.2 says in Lean also that the theory is complete and that its language is countable. The paper considers
+    only theories with infinite models. In Lean the second and the third theorem are also about complete theories with a
+    finite model; these are simple, and they do not have SOPₙ.
+
+
+    The example. In the paper, the language approximates the distribution of the random order on all m! orders of an
+    m-tuple. In Lean it approximates a single number, the probability that the tuple is increasing. The approximations
+    for all permutations of the tuple contain the information about the other orders. So the theory is not literally
+    that of the paper.
+
+
+    The proof of the first theorem. It has the same main steps as in the paper, with the following differences. A random
+    order is one finitely additive probability measure on the linear orders of the model, and not a compatible family of
+    distributions for its finite subsets. In the paper, for every finite set of conditions on tuples that consist of a
+    point and of values of the functions at it, all errors can be made smaller at the same time. In Lean this is
+    required for every point and every number N, for the first N + 1 functions and precisions. In an extension by a new
+    point, the functions of the structure are chosen together with the point; the paper changes the functions of the
+    finite structure first. In the proof of NSOP, the paper takes three members of a chain for a definable strict
+    partial order, and it uses that the interval [0, 1] is connected. In Lean there are four members of a strictly
+    increasing sequence of definable sets and a tuple that belongs to the last two of them only, and finitely many
+    points of the interval are enough. In the proof of NTP₂, the paper finds a suitable row among uncountably many rows
+    of an array; in Lean all rows have the same type over the solution. There is no monster model in this proof.
+
+
+    The proof of the second theorem. That a theory with SOPₙ is not simple is proved with nested intervals, as in the
+    paper. The proof that an NTP₂ theory which is not simple has SOPₙ is different from the one in the paper, and
+    shorter. The two proofs have in common that parameters and solutions in a tree are chosen together, a graph on
+    infinite parts (blocks) of an indiscernible sequence whose edges are given by a type over some outer blocks, a
+    closed walk in this graph, outer blocks that alternate as often as possible, and the theorem of Kaplan and Simon.
+    The paper compares the types of the single blocks over a tuple b. For this it needs a language with Skolem
+    functions, the notion that two types can be mixed, and two more theorems on forking over models, Fact 6.1(iii) and
+    (iv). In Lean some of the outer blocks are called negative, and only the union of all negative blocks is considered,
+    over which a formula φ(x; b) divides. The closed walk returns to a part of the block with which it began, and so its
+    last edge gives the information on this union. Of Section 6 only the theorem of Kaplan and Simon, Fact 6.1(ii), is
+    needed, and Fact 6.1(i) for its proof. The library proves the second theorem for all theories, and the statement
+    file has it for complete theories, as in the paper.
+
+
+    We claim nothing about the novelty of the arguments that are not in the paper.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI agent that had not written the proof"
+    - "Two AI agents that had written neither the proof nor the statement file"
+  notes: >-
+    An AI agent that had not written the proof read the theorems exists_nsop_ntp2_not_simple and
+    exists_nsop_ntp2_not_simple_binary and compared them and their definitions with the question, with the paper and
+    with the literature. Another agent that had written neither the proof nor the statement file read the statement file
+    by itself, when it had these two theorems and exists_nsop_npm2_not_nsop3. It compared all definitions with the
+    sources, and tested them in Lean: a finite structure has neither the tree property nor TP₂, SOP or SOPₙ, and the
+    theory of the order of the rational numbers has SOP and SOPₙ and is not simple.
+
+
+    The theorems ntp2_simple_iff_nsopn and ntp2_sopm_iff_sopn were added later; the definitions and the other three
+    theorems were not changed. After that a third agent, which had written nothing of the entry before, read all of it
+    and compared it with the public version of the paper. It tested in Lean that every simple theory is NTP₂, so that
+    the hypotheses of the new theorems are satisfied by simple theories, and by the first theorem also by a theory that
+    is not simple; that there is a complete theory which is not NTP₂; and that the definitions of simple, NTP₂ and NSOP
+    theories and of SOPₙ are equivalent to those in the statement file of A. Chernikov's project ntp2-sop-hierarchy. It
+    compared the account of the proof of the second theorem with the Lean files, but it did not check the proof. It
+    revised the explanations at the head of the statement file, this file and the README; the theorems and the
+    definitions were not changed.
+
+
+    No person has checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by
+    the program "lake comparator", which compares the statement file with the solution, and by the independent kernels
+    con-ron and nanoda.
+alignment:
+  namespace: "P0091"
+  statements:
+    - source: "Theorem 1.2 and Proposition 4.1 of the paper"
+      lean: "P0091.exists_nsop_ntp2_not_simple"
+      module: "P0091.Challenge"
+      status: proved
+      note: >-
+        The definitions of the properties are those of Definition 1.4 of the paper. The clause on SOPₙ is that of
+        Proposition 4.1. For the existence of such a theory alone, quantifier elimination is no additional information,
+        because every theory gets it when a relation symbol is added for each formula.
+    - source: "Theorem 1.3 of the paper"
+      lean: "P0091.ntp2_simple_iff_nsopn"
+      module: "P0091.Challenge"
+      status: proved
+      note: "NSOPₙ means that the theory does not have SOPₙ. The language may have any size."
+    - source: "The conclusion from Theorem 1.3 in the abstract and in Section 1.2 of the paper"
+      lean: "P0091.ntp2_sopm_iff_sopn"
+      module: "P0091.Challenge"
+      status: proved
+      note: "For NTP₂ theories the properties SOPₙ with n ≥ 3 are equivalent to each other."
+    - source: "Corollary 4.5 of the paper"
+      lean: "P0091.exists_nsop_ntp2_not_simple_binary"
+      module: "P0091.Challenge"
+      status: proved
+      note: "Language.graph is the name in Mathlib of the language with a single binary relation symbol."
+    - source: "Corollary 7.2 of the paper; Question 1.1 of M. Bailetti, arXiv:2611.36324v1"
+      lean: "P0091.exists_nsop_npm2_not_nsop3"
+      module: "P0091.Challenge"
+      status: proved
+      note: "The theory in the proof is that of the first theorem. The statement does not mention this."
+    - source: "Definition 1.4 of the paper (the tree property, TP₂, SOP, SOPₙ)"
+      lean: "Formula.HasTreePropertyIn, Formula.HasTreePropertyTwoIn, Formula.HasStrictOrderPropertyIn, Formula.HasStrongOrderPropertyIn"
+      module: "P0091.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Simple, NTP₂ and NSOP theories, and theories with SOPₙ (Definition 1.4 of the paper)"
+      lean: "Theory.IsSimple, Theory.IsNTP2, Theory.IsNSOP, Theory.HasStrongOrderProperty"
+      module: "P0091.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "PM⁽²⁾ and NPM⁽²⁾ (Section 7.2 of the paper; Definition 2.4 and Proposition 2.5 of M. Bailetti, arXiv:2611.36324v1)"
+      lean: "Formula.RealizesGraphIn, Theory.HasPM2, Theory.IsNPM2"
+      module: "P0091.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+
+acknowledgements: >-
+  The formalization is based on Mathlib, TauCeti and PaperLib. It uses constructions from the project compact-lascar and
+  a part of the project ntp2-resilience, both by A. Chernikov.

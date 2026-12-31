@@ -1,0 +1,12 @@
+{
+  "challenge_module": "P0091.Challenge",
+  "solution_module": "P0091.Solution",
+  "theorem_names": [
+    "P0091.exists_nsop_ntp2_not_simple",
+    "P0091.ntp2_simple_iff_nsopn",
+    "P0091.ntp2_sopm_iff_sopn",
+    "P0091.exists_nsop_ntp2_not_simple_binary",
+    "P0091.exists_nsop_npm2_not_nsop3"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
