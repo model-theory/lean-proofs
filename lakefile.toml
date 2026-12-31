@@ -16,11 +16,11 @@ name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
 rev = "v4.37.0"
 
-# PaperLib has no releases. Its modules are built from source when they are needed.
-[[require]]
+# PaperLib has more than 40,000 files. PaperLib/ has copies, without changes, of those that the proofs need.
+[[lean_lib]]
 name = "PaperLib"
-git = "https://github.com/google-deepmind/formal-papers"
-rev = "a83cc06f548cf3e81555fba2de928e8d66fbe8e5"
+globs = ["PaperLib.+"]
+leanOptions = { maxSynthPendingDepth = 3 }
 
 # The proofs. Formalized/Common/ has the general parts.
 [[lean_lib]]
