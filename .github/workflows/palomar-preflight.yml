@@ -1,0 +1,37 @@
+name: Palomar preflight
+run-name: Preflight ${{ inputs.entry }}
+
+# The mechanical check of the registry Palomar (https://palomar-registry.org/) for one entry of this repository: the metadata, the build from the
+# sources, the comparison of Challenge.lean with Solution.lean, and the kernels. It is started by hand on the page "Actions", and it submits nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      entry:
+        description: Folder of the entry, for example P0102
+        required: true
+        type: string
+      commit:
+        description: Commit to check, with all 40 characters. Empty for the newest commit of the branch
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    # The check fetches the repository without an account, so the repository has to be public.
+    if: ${{ github.event.repository.private == false }}
+    # The number of the commit has to be the same here and in `pipeline_commit`.
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.commit || github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"comparator_config_path": "${{ inputs.entry }}/comparator.json",
+        "formalization_metadata_path": "${{ inputs.entry }}/formalization.yaml",
+        "authorization_relationship": "I am a responsible author or maintainer"}
