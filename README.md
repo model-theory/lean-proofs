@@ -4,7 +4,7 @@ Proofs in [Lean 4](https://lean-lang.org/) of results from public papers of the 
 
 Every entry has a folder, whose name is the number of the problem in this project. In each of them `Challenge.lean` states the results, with all definitions that they need beyond [Mathlib](https://github.com/leanprover-community/mathlib4), and `Solution.lean` proves them. So to know what is proved it is enough to read the short first file, with the definitions of Mathlib that it uses. The program `lake comparator`, which belongs to Lean, checks that the second file proves exactly these statements. `README.md` names the paper, describes the results and the proof, and says how both are related to the paper and to the results of others. `formalization.yaml` names the sources and gives an account of the work with AI and of what has been checked.
 
-**The results are those of the papers, but the proofs in Lean differ from the proofs in the papers.** Every entry says at its beginning how far they differ, and lists the places in the section *Where the proof leaves the paper*. If a statement in Lean is not exactly that of the paper, the entry says this as well.
+**The results are those of the papers, but the proofs in Lean differ from the proofs in the papers.** Every entry says at its beginning how far they differ, and lists the places in the section *Where the proof leaves the paper*. If a statement in Lean is not exactly that of the paper, the entry says this as well. An entry contains the main results of its paper, but not always all theorems; it says which ones are missing.
 
 <!-- the table is made from the files formalization.yaml -->
 
