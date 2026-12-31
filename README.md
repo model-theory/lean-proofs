@@ -47,7 +47,7 @@ This program belongs to Lean. It builds both files in a sandbox, compares the st
 
 On some systems, for example Ubuntu 24.04, the command stops with `bwrap: setting up uid map: Permission denied`, because programs of ordinary users may not set up such a sandbox there. The option `--inadvisably-no-sandbox` leaves the sandbox out; the result then assumes that the files of this repository and its libraries do not try to deceive the program. `lake comparator --help` lists what the check assumes. For the strictest form use a fresh copy and leave out `lake build`.
 
-The libraries and the compiled files of Mathlib need at least 13 GB of disk space. After that, with 4 processors, the proof of P0102 was built in about 5 minutes, that of P0095 in about 4 minutes, that of P0038 in about 1 minute and that of P0128 in less than 1 minute. The comparison, with the other kernels, took about 4 minutes for P0102, 3 minutes for P0095 and about 1 minute for each of the other two, and up to 5 GB of memory.
+The libraries and the compiled files of Mathlib need at least 10 GB of disk space. After that, with 4 processors, the proof of P0102 was built in about 5 minutes, that of P0095 in about 4 minutes, that of P0038 in about 1 minute and that of P0128 in less than 1 minute. The comparison, with the other kernels, took about 4 minutes for P0102, 3 minutes for P0095 and about 1 minute for each of the other two, and up to 5 GB of memory.
 
 ## How the proofs were made
 

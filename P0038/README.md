@@ -105,7 +105,7 @@ The following results are proved without a hypothesis as well, but they are not 
 
 ## Libraries
 
-The proof uses [Mathlib](https://github.com/leanprover-community/mathlib4), [TauCeti](https://github.com/TauCetiProject/TauCeti) and [PaperLib](https://github.com/google-deepmind/formal-papers), which are under the Apache License 2.0. The file of PaperLib that it needs is in the folder [`PaperLib`](../PaperLib), without changes. Parts of other files of the last two are copied to `Formalized/Vendor`, and two short definitions of TauCeti, the symbols and the language of groups, are repeated in the statement file.
+The proof uses [Mathlib](https://github.com/leanprover-community/mathlib4), [TauCeti](https://github.com/TauCetiProject/TauCeti) and [PaperLib](https://github.com/google-deepmind/formal-papers), which are under the Apache License 2.0. The file of PaperLib that it needs is in the folder [`PaperLib`](../PaperLib), without changes. Parts of other files of TauCeti and PaperLib are copied to `Formalized/Vendor`, and two short definitions of TauCeti, the symbols and the language of groups, are repeated in the statement file.
 
 The theorem on Sylvester matrix rank functions is copied from the project [math](https://github.com/clareLab/math) of clareLab (commit `5b9b74b10407`, batch B0177): 34 files in [`Formalized/Vendor/ClareLabMath`](../Formalized/Vendor/ClareLabMath), under the MIT licence, of which the folder has a copy. Every file says where it comes from and what was changed.
 
