@@ -1,0 +1,13 @@
+{
+  "challenge_module": "P0080.Challenge",
+  "solution_module": "P0080.Solution",
+  "theorem_names": [
+    "P0080.dimTop_isDimensionFunction",
+    "P0080.isDimensionFunction_iff_eq_dimTop"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

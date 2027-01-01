@@ -26,6 +26,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0076](P0076) | Dense cyclic orders are not weakly VC-minimal | [Challenge.lean](P0076/Challenge.lean) |
 | [P0077](P0077) | A convexly orderable theory that is not a reduct of a VC-minimal theory | [Challenge.lean](P0077/Challenge.lean) |
 | [P0079](P0079) | An unstable theory whose generic automorphisms are axiomatizable | [Challenge.lean](P0079/Challenge.lean) |
+| [P0080](P0080) | Topological dimension is a dimension function in d-minimal expansions of ordered groups | [Challenge.lean](P0080/Challenge.lean) |
 | [P0081](P0081) | The Kₖ-free EPPA numbers of graphs are superexponential but not doubly exponential | [Challenge.lean](P0081/Challenge.lean) |
 | [P0083](P0083) | Short limit models can be isomorphic without tameness | [Challenge.lean](P0083/Challenge.lean) |
 | [P0087](P0087) | Elimination down to additive formulas in Hahn fields over finite fields | [Challenge.lean](P0087/Challenge.lean) |

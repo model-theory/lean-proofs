@@ -1,0 +1,314 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Topological dimension is a dimension function in d-minimal expansions of ordered groups"
+  description: >-
+    Let M be a structure with a dense linear order and with the order topology. The topological dimension of a nonempty
+    definable set X of n-tuples is the largest d such that the projection of X to some d of the n coordinates has
+    nonempty interior. A dimension function on M assigns to every definable set of tuples a natural number or -∞ such
+    that the axioms of L. van den Dries hold; the main axiom says that dimensions add up in definable families. M.
+    Fujita proved that a d-minimal expansion of an ordered group has at most one dimension function, and posed as an
+    open problem whether it always has exactly one. By the proof of this theorem, the question is whether the
+    topological dimension satisfies the axioms. This was known for d-minimal expansions of ordered fields (A.
+    Fornasiero) and of the ordered group of real numbers (E. Walsberg). The answer is yes. The first theorem says that
+    the topological dimension is a dimension function in every d-minimal expansion of a densely ordered group. The
+    second one says that a function is a dimension function on such a structure if and only if it agrees with the
+    topological dimension on all definable sets. The main step of the proof is about subsets of M: if a definable family
+    of sets with empty interior is linearly ordered by inclusion, then the union of the family has empty interior. This
+    takes the place of the Baire category theorem.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper:
+    unions of families over small index sets are treated without the group, and the uniqueness of the dimension
+    function, which the paper cites, is proved, too. The proof was written by AI agents and is checked by Lean. No human
+    expert has checked it or the statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Topological dimension is a dimension function in d-minimal expansions of ordered groups"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0080/"
+    type: paper
+    location: "Version 3 of 1 January 2027, Theorem 1.3 and Corollary 1.4"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "Number of dimension functions"
+    authors: ["M. Fujita"]
+    id: "https://researchmap.jp/masatofujita/presentations/54765905"
+    type: other
+    location: "Slides of a talk at a summer school on model theory, University of Tsukuba, 28 August 2026, slide 13"
+    relationship: background
+    note: >-
+      The source of the question: "Open problem: n_dim(M) = 1 if M is a d-minimal expansion of an ordered group?" Here
+      n_dim(M) is the number of the dimension functions on M (slide 6).
+  - title: "Cardinality of the sets of dimension functions in ordered structures"
+    authors: ["M. Fujita"]
+    id: "arXiv:2512.10154v2"
+    type: paper
+    location: "Definition 1.1, Example 1.2, Section 2, Proposition 2.1, Theorem 3.10"
+    relationship: background
+    note: >-
+      Theorem 3.10: a d-minimal expansion of an ordered group has at most one dimension function. The proof shows that
+      it can only be the topological dimension. The definitions in the statement file are those of this paper: dimension
+      functions (Definition 1.1), the topological dimension (Example 1.2), definably complete and d-minimal structures
+      (Section 2). Example 1.2 also lists cases in which the topological dimension was known to be a dimension function,
+      with references.
+  - title: "Constructible structures and constructible open cores"
+    authors: ["M. Fujita"]
+    id: "doi:10.1007/s00153-025-00989-y"
+    type: paper
+    relationship: background
+    note: >-
+      The topological dimension is a dimension function on every definably complete expansion of an ordered group that is
+      definably Baire and in which every definable set is constructible, that is, a finite Boolean combination of open
+      sets. Cited after the paper named first.
+  - title: "Locally o-minimal open core"
+    authors: ["M. Fujita"]
+    id: "arXiv:2111.08197v1"
+    type: paper
+    location: "Lemmas 3.2 and 3.7, Corollary 3.5"
+    relationship: background
+    note: >-
+      An earlier version of the article named before. Lemma 3.7 is a statement like the main step of the proof here, under
+      another hypothesis: in a definably complete expansion of a densely ordered abelian group in which every closed
+      definable set of elements is discrete or contains an interval, the union of an increasing or decreasing definable
+      family of closed discrete sets is closed and discrete. The step from sets of elements to sets of n-tuples, by a
+      simultaneous induction, is similar to Lemma 3.2 and Corollary 3.5.
+  - title: "Strong theories of ordered Abelian groups"
+    authors: ["A. Dolich", "J. Goodrick"]
+    id: "doi:10.4064/fm256-5-2016, arXiv:1511.08274v3"
+    type: paper
+    location: "Proposition 2.16 of the arXiv version"
+    relationship: background
+    note: >-
+      A statement like the main step, for densely ordered abelian groups with a strong theory: the union of an increasing
+      definable family of discrete sets that is indexed by an interval is nowhere dense.
+  - title: "NTP₂ topological structures"
+    authors: ["P. Andújar Guerrero"]
+    id: "arXiv:2604.24522v1"
+    type: paper
+    location: "Lemma 9.2"
+    relationship: background
+    note: "The main step for chains of closed discrete sets follows from this lemma if the structure is NTP₂."
+  - title: "Definably complete structures are not pseudo-enumerable"
+    authors: ["A. Fornasiero"]
+    id: "doi:10.1007/s00153-011-0235-x"
+    type: paper
+    location: "Arch. Math. Logic 50 (2011), 603–615"
+    relationship: background
+    note: >-
+      A statement like the main step, for definably complete expansions of ordered fields: the union of an increasing
+      definable family of discrete sets that is indexed by the field has empty interior. Cited after the paper named
+      first, Remark 3.3, which refers to A. Fornasiero and P. Hieronymi, arXiv:1305.4767v2, Facts 6 and 10.
+  - title: "Structures having o-minimal open core"
+    authors: ["A. Dolich", "C. Miller", "C. Steinhorn"]
+    id: "doi:10.1090/S0002-9947-09-04908-3"
+    type: paper
+    location: "Section 2.8, item (2)"
+    relationship: background
+    note: >-
+      A step in the proof here, for closed bounded definable sets: if all fibres over the points of a box contain an
+      interval of a fixed length, then the set contains a box.
+  - title: "Dimension of definable sets, algebraic boundedness and Henselian fields"
+    authors: ["L. van den Dries"]
+    id: "doi:10.1016/0168-0072(89)90061-4"
+    type: paper
+    location: "Ann. Pure Appl. Logic 45 (1989), 189–209"
+    relationship: background
+    note: >-
+      The source of the axioms, which are cited after M. Fujita, arXiv:2512.10154v2, Definition 1.1. They are the same
+      in A. Gehret, E. Kaplan and N. Pynn-Coates, arXiv:2507.01760v2, Definition 3.1.
+  - title: "D-minimal structures"
+    authors: ["A. Fornasiero"]
+    id: "arXiv:2107.04293v1"
+    type: paper
+    location: "Lemma 4.5, with Examples 3.9 and Section 4"
+    relationship: background
+    note: "The topological dimension is a dimension function in d-minimal expansions of ordered fields."
+  - title: "Externally definable quotients and NIP expansions of the real ordered additive group"
+    authors: ["E. Walsberg"]
+    id: "doi:10.1090/tran/8499, arXiv:1910.10572v3"
+    type: paper
+    location: "Theorems 2.17, 10.10 and 10.16 of the arXiv version, which is longer"
+    relationship: background
+    note: >-
+      Dimension theory for generically locally o-minimal expansions of the ordered group of real numbers. By Theorem
+      2.17 they include the d-minimal ones, so the answer for these follows from Theorems 10.10 and 10.16.
+  - title: "Dimensions, matroids, and dense pairs of first-order structures"
+    authors: ["A. Fornasiero"]
+    id: "doi:10.1016/j.apal.2011.01.003, arXiv:0907.4237v2"
+    type: paper
+    location: "Definitions 4.1 and 9.1, Theorems 4.3 and 9.8 of the arXiv version"
+    relationship: background
+    note: >-
+      A dimension function exists for every structure that is d-minimal in a stronger sense, which is defined there for
+      topological structures: Definition 9.1 has two conditions on definable sets of tuples. No group is assumed.
+      Section 1.2 of the paper compares the two notions.
+  - title: "Tameness in expansions of the real field"
+    authors: ["C. Miller"]
+    id: "doi:10.1017/9781316755860.012, https://people.math.osu.edu/miller.1987/uptame.pdf"
+    type: paper
+    location: "Section 3.4 and Theorem 3.4.2 of the upgraded version of 2017"
+    relationship: background
+    note: >-
+      The source of the notion of d-minimality, for expansions of the ordered set of real numbers. Theorem 3.4.2 gives
+      examples: one is the ordered field of real numbers with a predicate for the powers of 2 with integer exponents.
+  - title: "Expansions of dense linear orders with the intermediate value property"
+    authors: ["C. Miller"]
+    id: "doi:10.2307/2694974"
+    type: paper
+    location: "Proposition 2.2"
+    relationship: background
+    note: >-
+      The group in the theorems is always abelian and divisible. The theorems do not need this and do not mention it.
+      Cited after M. Fujita, arXiv:2512.10154v2, proof of Lemma 3.6.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0) of the proof, for basic facts on definable sets and for a form of the compactness
+      theorem. The statement file does not use it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C64", "54F45"]
+
+status:
+  scope: >-
+    Theorem 1.3, the main theorem of the paper, and Corollary 1.4. Not formalized is Section 7 of the paper, on
+    structures without a group, with the other two theorems of the introduction (1.5 and 1.6). It has a d-minimal
+    expansion of a dense linear order that has no dimension function (Theorem 7.1), and it shows that no group is needed
+    for d-minimal expansions of the ordered set of real numbers (Theorem 7.7). The remarks of the paper are not
+    formalized either, nor the consequence that definable maps do not raise the topological dimension. The uniqueness
+    in Corollary 1.4 is a theorem of M. Fujita. Theorem 1.3 was known for d-minimal expansions of ordered fields (A.
+    Fornasiero) and of the ordered group of real numbers (E. Walsberg), and for expansions of ordered groups that are
+    definably complete and definably Baire and have only constructible definable sets (M. Fujita); see sources. Whether
+    it is new in general is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0080.dimTop_isDimensionFunction"
+      file: "P0080/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0080/comparator.json"
+    - declaration: "P0080.isDimensionFunction_iff_eq_dimTop"
+      file: "P0080/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0080/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) Fujita and the paper state the axioms of a dimension function for the definable subsets of M^n with
+    n ≥ 1, and the axiom on fibres for n ≥ 2. In Lean n = 0 is allowed, too. This adds only that the empty subset of M^0
+    has dimension -∞ and that M^0, which has one point, has dimension 0. (2) In Lean a dimension function has a value
+    for every set of tuples. The axioms and the theorems speak only of definable sets, and the other values play no
+    role. (3) The axiom on fibres is one axiom in the sources and two in Lean, one on definability and one on the
+    dimension. (4) In the paper the group operation belongs to the structure. In Lean it is enough that its graph is
+    definable with parameters. (5) In the definition of d-minimal structures, Lean has a bound for the size of the
+    elementarily equivalent structures. By the theorem of Löwenheim and Skolem it is no restriction. (6) The paper says
+    that there is exactly one dimension function; the second theorem in Lean says that a function is a dimension
+    function if and only if it agrees with the topological dimension on all definable sets. (7) Fujita and the paper
+    define definably complete and d-minimal structures only for dense orders without end points. In Lean the definitions
+    speak of any linear order, and the theorems assume a densely ordered group with more than one element. (8) The
+    topological dimension is defined in the sources with the projections from M^n to M^d, and in Lean with the
+    projections to the sets I of coordinates, which are the same maps up to the names of the coordinates.
+
+
+    The proof. It has the same main steps as in the paper, with the following differences. (1) In the paper, definable
+    families and definable chains are indexed by any definable set. In Lean the index set is M, a definable subset of M
+    or the set of all n-tuples. (2) In the main step, on chains of closed discrete sets, one needs two disjoint
+    definable sets that are both dense in the same interval. The paper defines them with the two closest predecessors of
+    a point; in Lean they are defined with least elements of open intervals. (3) A union of small sets over a small
+    index set is small. The paper proves this with the group, by comparing the lengths of intervals. In Lean the proof
+    goes from local to global and does not use the group. (4) In the proof that a definable set with large fibres over a
+    box contains a box, no number ε with 2ε < r is needed for a given length r. (5) Projections to a set of coordinates
+    are replaced by the cylinders over them, which are again sets of n-tuples. (6) The paper cites the uniqueness of the
+    dimension function from Fujita. In Lean it is proved. The proof that definable discrete sets have dimension at most
+    0 is not the one of Fujita.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean: for functions on the definable subsets of M^n with n ≥ 1 that satisfy Definition 1.1 of Fujita word
+    for word, the theorems give that there is exactly one on every d-minimal expansion of a densely ordered group; for
+    every ordered field K, the ordered group (K, ≤, +) is d-minimal, so the hypotheses can be satisfied; the graph of
+    the addition of rational numbers, a set of triples, has the topological dimension 2; on the ordered set of integers
+    the topological dimension is not a dimension function, because points are open there, so the group has to be densely
+    ordered; if the set of rational numbers is definable in an expansion of the ordered group of real numbers, then the
+    topological dimension is not a dimension function, so this expansion is not d-minimal; and the group with one
+    element has no dimension function. The agent compared the account of the proof with the explanations in the Lean
+    files, but it did not check the proof. It made small corrections in this file, in the README and in the explanations
+    in the statement file; the definitions and the theorems were not changed. A second agent, which had not written them
+    either, then read the statement file, this file and the README with the notes of the first one. It did not repeat
+    the tests. No person has checked that the statements say what the paper says. The proof has been checked by Lean's
+    kernel, by the program "lake comparator", which compares the statement file with the solution, and by the
+    independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0080"
+  statements:
+    - source: "Theorem 1.3 of the paper; the open problem on slide 13 of the talk of M. Fujita"
+      lean: "P0080.dimTop_isDimensionFunction"
+      module: "P0080.Challenge"
+      status: proved
+      note: "The topological dimension is a dimension function."
+    - source: "Corollary 1.4 of the paper; with Theorem 3.10 of M. Fujita, arXiv:2512.10154v2"
+      lean: "P0080.isDimensionFunction_iff_eq_dimTop"
+      module: "P0080.Challenge"
+      status: proved
+      note: >-
+        There is exactly one dimension function: a function is a dimension function if and only if it agrees with the
+        topological dimension on all definable sets.
+    - source: "Definably complete and d-minimal structures (Section 1.1 of the paper; Section 2 of M. Fujita)"
+      lean: "P0080.DefinablyComplete, P0080.IsDMinimal"
+      module: "P0080.Challenge"
+      status: definition
+      note: "The order belongs to the structure, and definable means definable with parameters."
+    - source: "Definition 1.2 of the paper; Example 1.2 of M. Fujita (the topological dimension)"
+      lean: "P0080.dimTop"
+      module: "P0080.Challenge"
+      status: definition
+      note: "The value ⊥ stands for -∞."
+    - source: "Definition 1.1 of the paper and of M. Fujita (dimension functions)"
+      lean: "P0080.IsDimensionFunction, P0080.fiber, P0080.fiberDimEq"
+      module: "P0080.Challenge"
+      status: definition
+      note: "The set P0080.fiberDimEq dim X i is the set X(i) in the last axiom."
+
+acknowledgements: "The formalization is based on Mathlib and TauCeti."
