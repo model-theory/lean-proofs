@@ -1,0 +1,13 @@
+{
+  "challenge_module": "P0147.Challenge",
+  "solution_module": "P0147.Solution",
+  "theorem_names": [
+    "P0147.no_polynomial_bound",
+    "P0147.no_linear_bound",
+    "P0147.two_pow_le_totalSize",
+    "P0147.exists_class",
+    "P0147.theorem_one_i",
+    "P0147.theorem_one_ii"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

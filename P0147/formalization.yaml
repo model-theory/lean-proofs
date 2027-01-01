@@ -1,0 +1,247 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proper sample compression schemes need exponential size"
+  description: >-
+    Let C be a nonempty class of functions from a set X to {0, 1}. A labelled sample compression scheme for C replaces
+    every finite sample that some member of C realizes by a labelled subsample with at most k points and an element of a
+    finite set I, from which a function on X that agrees with the sample can be reconstructed. Its total size is k +
+    log₂ |I|. The scheme is proper if the reconstructed function always belongs to C. A. Chernikov proves that, for some
+    constant K, every nonempty class of VC-dimension at most d has a proper scheme of total size at most 2^(Kd), and
+    asks whether the total size can be bounded by a polynomial in d, or even by O(d).
+
+
+    The answer to both questions is no. This is a theorem of S. Hanneke and A. Shaeiri: for some constant c > 0 and
+    every large d there is a countable class of VC-dimension d for which every proper scheme has k ≥ 2^(cd), for every
+    finite set I. The first two theorems here are the answers to the two questions. The third one says that a total size
+    which is enough for all nonempty classes of VC-dimension at most d is at least 2^(cd), for large d. The other three
+    are the theorem of Hanneke and Shaeiri, for the schemes of the question and in the stronger form that they state,
+    for countable classes and for classes on finite sets.
+
+
+    The statements are those of the papers named under sources. The proof follows the one of Hanneke and Shaeiri, with
+    some simplifications. The theorem is due to them. Only the formal proof was made in the project Open problems in
+    model theory, https://model-theory.github.io/. It was written by AI agents and is checked by Lean. No human expert
+    has checked it or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Proper Sample Compression Requires Exponential Size"
+    authors: ["S. Hanneke", "A. Shaeiri"]
+    id: "arXiv:2612.44200v1"
+    type: paper
+    location: "Theorem 1 and Corollary 2; the definitions in Section 1.1, and Section 2 with Lemmas 3 to 6 and Claim 7"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The theorem and the proof that is followed here. The last two theorems in Lean are the two parts of Theorem 1,
+      with the addition that the scheme needs to be correct only for the samples with all labels 0 that agree with
+      exactly one member of the class. The third theorem is the lower bound in Corollary 2. The proof in Lean differs in
+      part from the one in the paper; the places are listed under fidelity.divergences and in the README.
+  - title: "Proper sample compression schemes for VC classes"
+    authors: ["A. Chernikov"]
+    id: "arXiv:2611.40502v2"
+    type: paper
+    location: "Definition 1.1, Theorem 1.2 and Problem 3.16"
+    relationship: background
+    note: >-
+      The source of the question, Problem 3.16, and of the definitions. Theorem 1.2 is the upper bound 2^(Kd) for the
+      total size of proper schemes. It is not formalized.
+  - title: "Near-quadratic sample compression for all VC classes"
+    authors: ["Y. Cai", "V. Gupta", "Y. Jiang", "C. Liaw", "A. Mehta", "S. Moran", "G. Velegkas", "D. Wang", "M. K. Warmuth"]
+    id: "arXiv:2611.25011"
+    type: paper
+    location: "Theorem 1.1"
+    relationship: background
+    note: >-
+      Schemes of total size O(d² log² d), which need not be proper. So the answer to the first question is different for
+      schemes that need not be proper. The result is not formalized.
+  - title: "Sample compression, learnability, and the Vapnik-Chervonenkis dimension"
+    authors: ["S. Floyd", "M. K. Warmuth"]
+    id: "doi:10.1007/BF00993593"
+    type: paper
+    location: "Machine Learning 21 (1995), 269–304"
+    relationship: background
+    note: >-
+      The source of the conjecture that schemes of size O(d) exist if they need not be proper. The theorems here say
+      nothing about this conjecture.
+
+related_formalizations: []
+
+classification:
+  arxiv: ["cs.LG", "math.CO", "math.LO"]
+  msc2020: ["68Q32", "05D40"]
+
+status:
+  scope: >-
+    Theorem 1 of Hanneke and Shaeiri, both parts, with the addition on the samples for which the scheme needs to be
+    correct; the lower bound in their Corollary 2; and the answers to the two questions in Problem 3.16 of Chernikov.
+    Not formalized are Theorem 1.2 of Chernikov, which is the upper bound in Corollary 2, and the remarks of Hanneke and
+    Shaeiri on monotone compression schemes in Section 1.1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0147.no_polynomial_bound"
+      file: "P0147/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0147/comparator.json"
+    - declaration: "P0147.no_linear_bound"
+      file: "P0147/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0147/comparator.json"
+    - declaration: "P0147.two_pow_le_totalSize"
+      file: "P0147/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0147/comparator.json"
+    - declaration: "P0147.exists_class"
+      file: "P0147/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0147/comparator.json"
+    - declaration: "P0147.theorem_one_i"
+      file: "P0147/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0147/comparator.json"
+    - declaration: "P0147.theorem_one_ii"
+      file: "P0147/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0147/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent designed the formalization and wrote the Lean files in Formalized/P0147, the statement file, this
+        file and the README. It worked with the Lean compiler, with Lake, and with a full-text search in Mathlib.
+  notes: >-
+    The question, the papers and the rules for the statements were given to the agent. The rules ask that the main
+    theorem of the formalization answers the question and is stated with the usual definitions, and that facts which the
+    papers cite are proved as well. People chose the problem, set the goals and decide what is published. They did not
+    write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) Chernikov and Hanneke and Shaeiri define a sample as a finite set B with a function from B to {0,
+    1}. In Lean it is a finite set of pairs of a point and a label. For samples that are realized by a member of a class
+    this is the same. The compression map is defined for all finite sets of pairs, but nothing is required of its values
+    at those that no member of the class realizes. (2) Chernikov calls a scheme proper if all values of the
+    reconstruction map belong to the class. In Lean this is required only for the functions that are reconstructed from
+    samples. Neither (1) nor (2) makes a difference for the existence of proper schemes: the library also contains
+    Definition 1.1 of Chernikov as it stands in the paper, and proves that a nonempty class has a proper scheme of that
+    kind if and only if it has one as defined here, with the same k and the same I (exists_isProper_iff in
+    Formalized/P0147/Literal.lean). (3) The VC-dimension is a natural number or infinity, the supremum of the sizes of
+    the shattered sets. For finite families of finite sets it is the VC-dimension in Mathlib (vcDim_eq_vcDim in
+    Formalized/P0147/Defs.lean). (4) In the definition of SizeSuffices, and so in the first three theorems, the finite
+    set I belongs to the lowest universe of Lean. Every finite set can be replaced by such a set. The set X belongs to
+    an arbitrary universe. (5) Theorem 1 of Hanneke and Shaeiri has one constant c for both parts. In Lean each part is
+    a theorem with its own constant; the proof gives 1/100 for both.
+
+
+    The proof. It follows Section 2 of Hanneke and Shaeiri. They identify the tests that can occur in one slot with
+    elements of a finite cyclic group; here the set of all tests gets a group structure and a linear order. They choose
+    a random path for every test, under a condition that depends on the test; here the same random path is shifted by
+    the test, so that all random choices are uniform choices from finite sets and all probabilities can be written as
+    numbers of elements. The letters of the words are indexed by triples of an outcome, a choice of paths and a set of
+    slots, and not by sets of names. In Lemma 5 the bound is 2^j/q and not 2^(j-1)/q. In Claim 7 they divide the paths
+    into segments; here the position of a name with respect to several paths is described by the sizes of four sets that
+    grow or shrink with the index of the name. Hoeffding's inequality is replaced by the identity that the sum of
+    2^(|J|-|A|) over all subsets A of a finite set J is 3^|J|. The numbers are different: 2^ν rounds, and patterns on
+    60ν tests.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    The agent that wrote the proof and the statement file tested the definitions with proofs in Lean. Definition 1.1 of
+    Chernikov, word for word, gives the same classes with proper schemes (see the points (1) and (2) under
+    fidelity.divergences). The class of all functions on a finite set has the number of points as its VC-dimension. The
+    total size 0 is enough for the nonempty classes of VC-dimension 0. The functions on the natural numbers that have
+    the value 1 at exactly one point are an infinite class of VC-dimension 1 with a proper scheme with k = 1 and one
+    element in I.
+
+
+    Another agent, which had written nothing of this entry, read the statement file, this file, the README, and the
+    definitions and statements in the Lean files in Formalized/P0147. It compared the definitions and the six theorems
+    with Definition 1.1, Theorem 1.2 and Problem 3.16 of Chernikov and with Section 1.1, Theorem 1 and Corollary 2 of
+    Hanneke and Shaeiri. It proved in Lean that every polynomial bound fails for all large d, also for classes of
+    VC-dimension exactly d on countable sets; that Theorem 1 (i) holds for the schemes in Section 1.1 of Hanneke and
+    Shaeiri, written down word for word; that the lower bound in their Corollary 2 holds for classes on finite sets,
+    too; and that every nonempty class on a finite set X has a proper scheme with k = |X| and one element in I, so that
+    Theorem 1 (ii) says something about existing schemes. The agent compared the account of the proof in the README, and
+    the places where it leaves the paper, with the Lean files and with Section 2 of the paper, but it did not check the
+    proof. No person has checked that the statements say what the sources say. The proof has been checked by Lean's
+    kernel, by the program "lake comparator", which compares the statement file with the solution, and by the
+    independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0147"
+  statements:
+    - source: "The first question of Problem 3.16 of A. Chernikov, arXiv:2611.40502v2"
+      lean: "P0147.no_polynomial_bound"
+      module: "P0147.Challenge"
+      status: proved
+      note: "The answer is no. The polynomials have real coefficients."
+    - source: "The second question of Problem 3.16 of A. Chernikov"
+      lean: "P0147.no_linear_bound"
+      module: "P0147.Challenge"
+      status: proved
+      note: "The answer is no."
+    - source: "Corollary 2 of S. Hanneke and A. Shaeiri, arXiv:2612.44200v1, the lower bound"
+      lean: "P0147.two_pow_le_totalSize"
+      module: "P0147.Challenge"
+      status: proved
+      note: "The upper bound in this corollary is Theorem 1.2 of Chernikov, which is not formalized."
+    - source: "Theorem 1 (i) of S. Hanneke and A. Shaeiri, for schemes as in Definition 1.1 of A. Chernikov"
+      lean: "P0147.exists_class"
+      module: "P0147.Challenge"
+      status: proved
+      note: "Here the points that are kept form a subset of the sample."
+    - source: "Theorem 1 (i) of S. Hanneke and A. Shaeiri, with the last sentence of the theorem"
+      lean: "P0147.theorem_one_i"
+      module: "P0147.Challenge"
+      status: proved
+      note: "Here the points that are kept form a sequence."
+    - source: "Theorem 1 (ii) of S. Hanneke and A. Shaeiri, with the last sentence of the theorem"
+      lean: "P0147.theorem_one_ii"
+      module: "P0147.Challenge"
+      status: proved
+      note: "Here the points that are kept form a sequence."
+    - source: "Shattered sets and the VC-dimension (A. Chernikov, Definition 1.1 (i))"
+      lean: "P0147.Shatters, P0147.vcDim"
+      module: "P0147.Challenge"
+      status: definition
+      note: "The VC-dimension is a natural number or infinity."
+    - source: "Realizable samples (A. Chernikov, Definition 1.1 (ii))"
+      lean: "P0147.Agrees, P0147.Realizable"
+      module: "P0147.Challenge"
+      status: definition
+      note: "A sample is a finite set of pairs of a point and a label."
+    - source: "Labelled sample compression schemes, proper schemes and the total size (A. Chernikov, Definition 1.1 (iii), (iv) and (v))"
+      lean: "P0147.Scheme, P0147.Scheme.IsProper, P0147.Scheme.totalSize"
+      module: "P0147.Challenge"
+      status: definition
+      note: "See the points (1) and (2) under fidelity.divergences."
+    - source: "A total size that is enough for all nonempty classes of VC-dimension at most d (Problem 3.16 of A. Chernikov; Corollary 2 of S. Hanneke and A. Shaeiri)"
+      lean: "P0147.SizeSuffices"
+      module: "P0147.Challenge"
+      status: definition
+      note: "The set X may have any size."
+    - source: "Schemes that keep a sequence of points (S. Hanneke and A. Shaeiri, Section 1.1)"
+      lean: "P0147.CompressesProperly"
+      module: "P0147.Challenge"
+      status: definition
+      note: "The condition for one sample."
+
+acknowledgements: "The formalization is based on Mathlib."
