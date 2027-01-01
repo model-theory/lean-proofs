@@ -1,0 +1,106 @@
+module
+
+public import Formalized.Common.PeanoMathlib.Defs
+public import Formalized.Common.PeanoMathlib.SetLang
+public import Mathlib.Algebra.Notation.Indicator
+public import Mathlib.Computability.TuringDegree
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Homeomorph.Defs
+
+/-!
+# P0030: Scott sets and standard systems
+
+The definitions for Scott's problem.
+
+* `PA.Model M`, `PA.IsNonstandard M`: the models of Peano arithmetic, and the nonstandard ones. They
+  are defined in `Formalized.Common.PeanoMathlib.Defs`.
+* `PA.standardSystem M`: the *standard system* of `M`. It consists of the sets `D ∩ ℕ`, where `D` is
+  a subset of `M` that is definable with parameters.
+* `P0030.IsScottSet X`: the nonempty family `X` of sets of natural numbers is a *Scott set*. This
+  means that it is closed under Turing reducibility and under joins, and that it contains an
+  infinite path through every infinite binary tree in `X`.
+
+* `P0030.sequences X`: the family `X` as a subset of the Cantor space, and with this
+  `P0030.IsFσ X` and `P0030.IsCantorSet X`.
+* `P0030.generatedFamily φ D`: the least arithmetically closed family that contains `D` and is
+  closed under the functions `φ k`.
+
+V. Gitman, *Scott's problem for proper Scott sets*, J. Symb. Log. 73 (2008), 845–860,
+arXiv:0801.4364, Section 1, has the same definitions, with one difference: there a Scott set is a
+Boolean algebra of sets, in the place of a family that is closed under joins. For families that are
+closed under Turing reducibility this is the same (`P0030.isScottSet_iff` in
+`Formalized.P0030.Comparison`).
+-/
+
+@[expose] public section
+
+namespace PA
+
+open FirstOrder FirstOrder.Language
+
+/-- The **standard system** of a model `M` of Peano arithmetic: the family of all sets `D ∩ ℕ`,
+where `D` is a set of elements of `M` that is definable with parameters. Here the natural number `n`
+is identified with the element `1 + … + 1` of `M` with `n` summands. -/
+def standardSystem (M : Type*) [Model M] : Set (Set ℕ) :=
+  {A | ∃ D : Set M, (Set.univ : Set M).Definable₁ lang D ∧ A = {n : ℕ | (n : M) ∈ D}}
+
+end PA
+
+namespace P0030
+
+/-- The **characteristic function** of a set of natural numbers, as a partial function that is
+defined everywhere. Its value is `1` on `A` and `0` outside of `A`. -/
+noncomputable def charFun (A : Set ℕ) : ℕ →. ℕ := fun n => Part.some (A.indicator 1 n)
+
+/-- The **join** of two sets of natural numbers: the numbers `2 n` with `n ∈ A` and the numbers
+`2 n + 1` with `n ∈ B`. -/
+def join (A B : Set ℕ) : Set ℕ := (fun n => 2 * n) '' A ∪ (fun n => 2 * n + 1) '' B
+
+/-- A family `X` of sets of natural numbers is a **Scott set** if it is not empty and has the
+following properties.
+
+* It is closed under joins.
+* If `A` belongs to `X` and `B` is Turing reducible to `A`, then `B` belongs to `X`.
+* Let `T` be an infinite binary tree, that is, an infinite set of finite sequences of zeros and ones
+  that is closed under initial segments. If `T` belongs to `X`, then there is an infinite path
+  through `T` in `X`.
+
+A set of finite sequences belongs to `X` if the set of their codes does. Here `Encodable.encode` is
+a computable coding by natural numbers, and every other computable coding would give the same
+notion, because of the second property. An infinite path is given by a sequence `f` of zeros and
+ones (`false` and `true`) such that all initial segments `f 0, …, f (n - 1)` belong to `T`, and it
+belongs to `X` if the set of all `n` with `f n = 1` does. -/
+structure IsScottSet (X : Set (Set ℕ)) : Prop where
+  nonempty : X.Nonempty
+  join_mem : ∀ A ∈ X, ∀ B ∈ X, join A B ∈ X
+  mem_of_turingReducible : ∀ A ∈ X, ∀ B : Set ℕ, TuringReducible (charFun B) (charFun A) → B ∈ X
+  exists_path : ∀ T : Set (List Bool), Encodable.encode '' T ∈ X → T.Infinite →
+    (∀ σ τ : List Bool, σ <+: τ → τ ∈ T → σ ∈ T) →
+    ∃ f : ℕ → Bool, {n | f n = true} ∈ X ∧ ∀ n, (List.range n).map f ∈ T
+
+/-! ### Families of sets as subsets of the Cantor space -/
+
+/-- The family `X` of sets of natural numbers as a subset of the **Cantor space** `ℕ → Bool`, that
+is, of the space of all sequences of zeros and ones (`false` and `true`) with the product topology.
+It consists of the characteristic functions of the members of `X`: the sequence `f` belongs to it if
+the set of all `n` with `f n = 1` belongs to `X`. -/
+def sequences (X : Set (Set ℕ)) : Set (ℕ → Bool) := {f | {n | f n = true} ∈ X}
+
+/-- The family `X` is an **`F_σ` set**: as a subset of the Cantor space it is a countable union of
+closed sets. -/
+def IsFσ (X : Set (Set ℕ)) : Prop :=
+  ∃ T : ℕ → Set (ℕ → Bool), (∀ l, IsClosed (T l)) ∧ sequences X = ⋃ l, T l
+
+/-- The family `C` is a **Cantor set**: as a subset of the Cantor space it is homeomorphic to the
+whole Cantor space. -/
+def IsCantorSet (C : Set (Set ℕ)) : Prop := Nonempty ((ℕ → Bool) ≃ₜ sequences C)
+
+/-- Let `φ k`, for `k` in `K`, be functions of finitely many sets of natural numbers, where `φ k` is
+a function of `n k` sets. The **family generated by `D`** is the least family of sets of natural
+numbers that contains `D`, is arithmetically closed, and is closed under all functions `φ k`. -/
+def generatedFamily {K : Type} {n : K → ℕ} (φ : ∀ k, (Fin (n k) → Set ℕ) → Set ℕ)
+    (D : Set (Set ℕ)) : Set (Set ℕ) :=
+  {A | ∀ X : Set (Set ℕ), D ⊆ X → PA.ArithmeticallyClosed X →
+    (∀ k (x : Fin (n k) → Set ℕ), (∀ i, x i ∈ X) → φ k x ∈ X) → A ∈ X}
+
+end P0030

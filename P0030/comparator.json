@@ -1,0 +1,16 @@
+{
+  "challenge_module": "P0030.Challenge",
+  "solution_module": "P0030.Solution",
+  "theorem_names": [
+    "P0030.continuum_eq_aleph_one_iff",
+    "P0030.le_aleph_one_iff",
+    "P0030.exists_isScottSet_ne_standardSystem",
+    "P0030.exists_cantorSet",
+    "P0030.exists_isFσ_isScottSet",
+    "P0030.eq_univ_of_isScottSet_of_isGδ",
+    "P0030.exists_model_of_mk_le_aleph_one",
+    "P0030.isScottSet_of_isNonstandard",
+    "P0030.exists_model_without_extension"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
