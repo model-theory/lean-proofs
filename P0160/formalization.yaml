@@ -1,0 +1,243 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formulas without quantifiers are stable in globally valued fields"
+  description: >-
+    I. Ben Yaacov and E. Hrushovski announced this theorem in 2013, with an outline of a proof in 2017, and again in
+    2022 and 2024 together with K. Adiprasito. This is a formal proof of it.
+
+
+    A globally valued field is a field with a height on its finite tuples that satisfies a product formula. Examples are the
+    field of algebraic numbers with the Weil height, and the algebraic closure of a field of rational functions. The
+    globally valued fields with Archimedean error at most e are the models of a theory GVF_e in unbounded continuous logic.
+    The formulas of this logic have real values; they are built from heights of tuples of polynomials and from equations by
+    continuous functions and by suprema and infima over elements of bounded height. A formula φ(x, y) is stable in GVF_e if
+    it cannot order long sequences of elements of bounded height with a fixed gap: for all R and δ > 0 there is a number n
+    such that no model contains tuples x_1, …, x_n and y_1, …, y_n of elements of height at most R and a real number γ with
+    φ(x_i, y_j) ≤ γ for i < j and φ(x_i, y_j) ≥ γ + δ for i > j.
+
+
+    The theorem says that every formula without quantifiers is stable in GVF_e. It is Corollary 1.2 of the paper named under
+    sources, which does not claim that it is new. The main theorem of the paper, on formulas with quantifiers over
+    existentially closed globally valued fields, is not formalized. The proof is not the one of the paper: the paper uses
+    alterations, the Picard scheme and canonical heights on abelian varieties, and here determinants take their place. No
+    theorem is assumed. The proof was written by AI agents and is checked by Lean. No human expert has checked it or the
+    statement. The formalization is part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Stability of existentially closed globally valued fields"
+    contributors:
+      - name: "Yawara Ishida"
+        role: "contributor of the paper"
+      - name: "Kota Takeuchi"
+        role: "contributor of the paper"
+    id: "hexagon:2701.00452v1"
+    type: paper
+    location: "Corollary 1.2, with Definition 2.2; https://hexagonmath.org/2701.00452, version 1 of 1 January 2027"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statement in Lean is Corollary 1.2 of the paper. Theorem 1.1, the main theorem, is not formalized. The proof in
+      Lean is not the one of the paper; the places where it differs are listed under fidelity.divergences and in the README.
+      The paper says of itself that AI agents found its results and proofs and wrote most of the text, and that no human
+      expert has checked the proofs. The paper and the formalization come from the same project, Open problems in model
+      theory, and the author of the formalization takes part in it.
+  - title: "Globally valued fields"
+    authors: ["I. Ben Yaacov"]
+    id: "https://ivv5hpp.uni-muenster.de/u/tent/benyaacov.pdf"
+    type: other
+    location: "Frame 10"
+    relationship: background
+    note: >-
+      Slides of a talk of 2013 on joint work with E. Hrushovski. They say of the model companion: "We know that it is
+      quantifier-free stable." There the values of the valuation belong to a second sort, an L¹ lattice.
+  - title: "More on the product formula"
+    authors: ["E. Hrushovski"]
+    id: "https://web.archive.org/web/20230610185045/https://www.math.uni.wroc.pl/~rzepecki/bedlewo/slides/Hrushovski.pdf"
+    type: other
+    location: "Pages 22–28"
+    relationship: background
+    note: >-
+      Slides of a talk of 2017 on a joint project with I. Ben Yaacov. They state the theorem and give an outline of a
+      proof. The proof in the paper has the same plan.
+  - title: "A stable analogue of Szemerédi regularity"
+    authors: ["E. Hrushovski"]
+    id: "https://www.math.uni.wroc.pl/~pkowa/Slides22/Hrushovski.pdf"
+    type: other
+    location: "Page 28"
+    relationship: background
+    note: "Slides of a talk of 2022. They announce the theorem as joint work of K. Adiprasito, I. Ben Yaacov and E. Hrushovski."
+  - title: "Towards a model theory of heights"
+    authors: ["E. Hrushovski"]
+    id: "https://web.archive.org/web/20240924060005/https://mordell.org/slides/Hrushovski.pdf"
+    type: other
+    location: "Page 27"
+    relationship: background
+    note: "Slides of a talk of 2024, with the same announcement."
+  - title: "Existential closedness of ℚ̄ as a globally valued field via Arakelov geometry"
+    authors: ["M. Szachniewicz"]
+    id: "arXiv:2306.06275v1"
+    type: paper
+    location: "Section 1.3"
+    relationship: background
+    note: "Cites the theorem from unpublished notes of I. Ben Yaacov and E. Hrushovski."
+  - title: "Globally valued fields (joint work with E. Hrushovski)"
+    authors: ["I. Ben Yaacov"]
+    id: "doi:10.4171/OWR/2013/01"
+    type: paper
+    location: "Oberwolfach Rep. 10 (2013), page 38"
+    relationship: background
+    note: "The source of the question whether the model companion of the theory of globally valued fields is stable."
+  - title: "A logic for global fields"
+    authors: ["E. Hrushovski"]
+    id: "https://people.maths.ox.ac.uk/hrushovski/Talks/SAGA16.pdf"
+    type: other
+    location: "Conjecture 5.2"
+    relationship: background
+    note: "Slides of a talk of 2016. The conjecture that the model companion is stable, at least for formulas without quantifiers."
+  - title: "Globally valued fields: foundations"
+    authors: ["I. Ben Yaacov", "P. Destic", "E. Hrushovski", "M. Szachniewicz"]
+    id: "arXiv:2409.04570v2"
+    type: paper
+    location: "Definitions 1.1, 11.3 to 11.6 and 11.8, Example 11.4"
+    relationship: background
+    note: "The definitions of globally valued fields, of the theories GVF_e, and of formulas in unbounded continuous logic."
+  - title: "Model theoretic properties of metric valued fields"
+    authors: ["I. Ben Yaacov"]
+    id: "doi:10.1017/jsl.2014.16, arXiv:0907.4560v2"
+    type: paper
+    location: "Theorem 2.4 and Corollary 2.10 of the arXiv version"
+    relationship: background
+    note: "For algebraically closed fields with one non-Archimedean absolute value, all formulas are stable."
+
+related_formalizations:
+  - id: "https://github.com/model-theory/lean-proofs/tree/main/P0102"
+    relationship: builds-on
+    note: >-
+      The model companion of globally valued fields, an entry of the same repository. The proof uses its files on unbounded
+      continuous logic, on ultraproducts of globally valued fields, and on the representation of heights on countable fields
+      as integrals over absolute values.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: "A dependency (version v4.37.0) of the proof. The statement file does not use it."
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of P0102 on absolute values use its theorem of Choquet. The files of PaperLib that the proof
+      uses are copied without changes to the folder PaperLib. The statement file does not use it.
+
+classification:
+  arxiv: ["math.LO", "math.NT", "math.AG"]
+  msc2020: ["03C45", "03C60", "03C66", "11G50", "14G40"]
+
+status:
+  scope: >-
+    Corollary 1.2 of the paper: every formula without quantifiers, with two tuples of variables of any length, is stable
+    in the theory of globally valued fields with Archimedean error at most e, for every real number e. Not formalized
+    are Theorem 1.1 of the paper (formulas with quantifiers, over existentially closed globally valued fields), Theorem
+    9.4 (definably closed subfields) and Proposition 10.1 (superstability). I. Ben Yaacov and E. Hrushovski announced
+    the theorem in 2013, with an outline of a proof in 2017, and again in 2022 and 2024 with K. Adiprasito.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0160.gvf_quantifierFree_stable"
+      file: "P0160/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0160/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6", "claude-fable-5-2"]
+      tool_setup: >-
+        AI agents designed the formalization, found the parts of the proof that are not in the paper, and wrote all Lean
+        files, the statement file, this file and the README. They worked with the Lean compiler, with Lake, and with a
+        full-text search in Mathlib, TauCeti and PaperLib. The first model wrote the files of this entry; the files of P0102
+        that it uses were written with both models.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the theorem of the
+    formalization agrees with that of the paper and is stated with the usual definitions, and that facts which the paper
+    cites are proved as well. People chose the problem, set the goals and decide what is published. They did not write Lean
+    code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statement. All structures are globally valued fields; in the original definitions a structure for the language of
+    globally valued fields is more general, and GVF_e is a set of sentences whose models are these fields. The library
+    has the theorem in this form, too. The tuple 0 has the height -1 and not -∞, as in Example 11.4 of Globally valued
+    fields: foundations. The terms are the polynomials with coefficients in the natural numbers; a polynomial with
+    integer coefficients is obtained with one more variable, which has the value -1, an element of height 0. The number
+    e is arbitrary; for e < 0 there are no models. In Lean the indices of an ordered table are 0, …, n - 1.
+
+
+    Proof. The paper takes an indiscernible sequence in an existentially closed field. In Lean there are iterated ultrapowers
+    of a globally valued field, indexed by the rational numbers, and only the order preserving maps of the index set are
+    used. For the places that are not trivial on one of the two factors, the paper uses inner products in a Hilbert space and
+    a description of the absolute values on the compositum. In Lean the largest absolute value of finitely many sums of
+    products is an infimum of countably many bounds in which the factors are separated, and an argument on measures of
+    intersections of sets replaces the Hilbert space. That almost every place that is trivial on both factors has
+    codimension one is proved with the same idea as in the paper, but with a determinant of monomials in place of Siegel's
+    lemma. For these places the paper uses a theorem of A. J. de Jong on alterations, the Picard scheme, the Poincaré bundle
+    and canonical heights on abelian varieties. In Lean there is an induction on the transcendence degree of the field that
+    one of the tuples generates. In the step one has points of a plane curve over an algebraically closed field that move
+    with the index, and compares determinants of large matrices whose entries are values of a kernel with a pole along the
+    diagonal of the curve. No theorem of algebraic geometry is quoted.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file, this file and the
+    README. It compared the theorem with Corollary 1.2 of the paper, and the definitions with Definitions 2.1 and 2.2
+    there and with Definitions 1.1, 11.3, 11.5 and 11.8 and Example 11.4 of Globally valued fields: foundations. The
+    definitions of globally valued fields, of formulas and of their values are, word for word, those of the entry P0102
+    of this repository. With the statement file and Mathlib only the agent proved the following. Every field with the
+    height that is 0 on all tuples except 0 is a globally valued field, so the axioms do not contradict each other. All
+    tuples except 0 have a height of at least 0, and there are no globally valued fields with a negative Archimedean
+    error. The element -1 has the height 0. It follows from the theorem that continuous functions of the heights of
+    tuples of polynomials with integer coefficients are stable as well. If a number n is as in the definition of stable
+    formulas, then so is every larger number.
+
+
+    In Solution.lean it is proved that the definitions of the statement file agree with those of the library. The reader
+    compared the account of the proof with the explanations in the Lean files, and what the README says of the proof of
+    the paper with Sections 4 to 6 there, but it did not check the proof in Lean. On its advice some explanations in the
+    statement file, in this file and in the README were changed; the definitions and the theorem were not. No person has
+    checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by the program
+    "lake comparator", which compares the statement file with the solution, and by the independent kernels con-ron and
+    nanoda.
+
+alignment:
+  namespace: "P0160"
+  statements:
+    - source: "Corollary 1.2 of the paper"
+      lean: "P0160.gvf_quantifierFree_stable"
+      module: "P0160.Challenge"
+      status: proved
+      note: "For every real number e, and for tuples of variables of any length."
+    - source: "Definition 2.2 of the paper"
+      lean: "GVF.HasOrderedTable, GVF.IsStable"
+      module: "P0160.Challenge"
+      status: definition
+      note: "Stable formulas in the theory GVF_e."
+    - source: "Globally valued fields: foundations, Definitions 1.1, 11.3 and 11.8 and Example 11.4"
+      lean: "GVF.TupleFun, GVF.IsGlobalHeight, GVF.ht"
+      module: "P0160.Challenge"
+      status: definition
+      note: "The same definitions as in the entry P0102."
+    - source: "Globally valued fields: foundations, Definition 11.5"
+      lean: "GVF.Formula, GVF.Formula.value, GVF.Formula.IsQuantifierFree"
+      module: "P0160.Challenge"
+      status: definition
+      note: "The same definitions as in the entry P0102."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."

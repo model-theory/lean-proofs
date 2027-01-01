@@ -1,0 +1,8 @@
+{
+  "challenge_module": "P0160.Challenge",
+  "solution_module": "P0160.Solution",
+  "theorem_names": [
+    "P0160.gvf_quantifierFree_stable"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
