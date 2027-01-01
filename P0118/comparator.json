@@ -1,0 +1,10 @@
+{
+  "challenge_module": "P0118.Challenge",
+  "solution_module": "P0118.Solution",
+  "theorem_names": [
+    "P0118.collapse_graphs",
+    "P0118.collapse_structures",
+    "P0118.order_lifting"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

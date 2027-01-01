@@ -1,0 +1,236 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Order-invariant first-order logic collapses on graphs of bounded degree"
+  description: >-
+    A first-order sentence that may also use a linear order of the elements is order-invariant on a class of finite
+    structures if its truth in these structures does not depend on the choice of the order. On the class of all finite
+    structures such sentences can say more than first-order sentences without the order. F. Ghasemi and J. Grange ask
+    whether this is also the case for graphs of bounded degree, and S. Weinstein asks the same for finite relational
+    structures whose Gaifman graphs have bounded degree. J. Grange conjectured that it is not the case. This is a
+    theorem of H. Y.-S. Hwang: on classes of bounded degree every order-invariant first-order sentence is equivalent to
+    a first-order sentence without the order.
+
+
+    The first theorem is the answer for the class of all finite simple graphs in which every vertex has at most d
+    neighbours. The second theorem is about any class of finite structures with finitely many relations whose Gaifman
+    graphs have degree at most d; the sentence has to be order-invariant on this class only. The third theorem is the
+    theorem of Hwang on order lifting, from which the others follow: two structures of degree at most d that satisfy the
+    same sentences up to a sufficiently high quantifier rank have linear orders with which they satisfy the same
+    sentences up to a given quantifier rank.
+
+
+    The statements are those of the manuscript of Hwang that is named under sources. The proof follows its plan: a
+    colouring, a division of the elements by their distances to the colours, arrangements of small pieces that hide
+    what is put between two copies of them, and stages in which the elements are placed from the two ends of the order
+    inwards. Two of the steps are different: the theorems of Gaifman and of Hanf are not used. The theorems are due to
+    H. Y.-S. Hwang. Only the formal proof was made in the project Open problems in model theory,
+    https://model-theory.github.io/. It was written by AI agents and is checked by Lean. No human expert has checked it
+    or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Order-invariant first-order logic collapses on graphs of bounded degree"
+    authors: ["H. Y.-S. Hwang"]
+    id: "doi:10.13140/RG.2.2.32275.72486"
+    type: paper
+    location: "Theorems 1 and 2 and Corollary 20; Sections 3 to 7, with Lemmas 4, 6, 10, 11, 13, 16 and 18; Appendix A"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The theorems and the plan of the proof. The first theorem in Lean is Theorem 1 for the class of all graphs of
+      degree at most d without labels, the second one is Theorem 1 and Corollary 20, and the third one is Theorem 2 for
+      relational structures. The proof in Lean differs in part from the one in the manuscript; the places are listed
+      under fidelity.divergences and in the README.
+  - title: "Order-invariant cluster first-order logic on graph classes of bounded degree"
+    authors: ["F. Ghasemi", "J. Grange"]
+    id: "doi:10.4230/LIPIcs.MFCS.2026.71, arXiv:2604.27693v3"
+    type: paper
+    location: "Section 1; Theorem 3.1; Appendix B.3"
+    relationship: background
+    note: >-
+      The source of the question, in the introduction. Theorem 3.1 is the collapse for a fragment of first-order logic.
+      The proof in Lean divides the types of elements into rare and frequent ones and prescribes the colours near
+      elements of frequent types, as Appendix B.3 does, with lemmas of B. Bednarczyk and J. Grange.
+  - title: "Some questions about invariant definability"
+    authors: ["S. Weinstein"]
+    id: "doi:10.4230/DagRep.7.9.1"
+    type: paper
+    location: "Section 4.6 of the report on the Dagstuhl Seminar 17361, Question 1; Dagstuhl Reports 7 (2018)"
+    relationship: background
+    note: >-
+      The question for the class of all finite structures with given relations whose Gaifman graphs have degree less
+      than d. The second theorem in Lean answers it.
+  - title: "Order-invariance in the two-variable fragment of first-order logic"
+    authors: ["J. Grange"]
+    id: "doi:10.4230/LIPIcs.CSL.2023.23"
+    type: paper
+    location: "Section 7"
+    relationship: background
+    note: "The source of the conjecture that the answer is yes."
+  - title: "About the expressive power and complexity of order-invariance with two variables"
+    authors: ["B. Bednarczyk", "J. Grange"]
+    id: "doi:10.46298/LMCS-21(1:30)2025"
+    type: paper
+    location: "Lemmas 5.4 and 5.6, as they are restated by Ghasemi and Grange, Lemmas B.9 and B.10"
+    relationship: background
+    note: >-
+      The collapse for sentences with two variables on classes of bounded degree, and the lemmas on many elements of
+      frequent types that are far from each other.
+  - title: "Successor-invariant first-order logic on classes of bounded degree"
+    authors: ["J. Grange"]
+    id: "doi:10.46298/lmcs-17(3:20)2021"
+    type: paper
+    location: "the main theorem"
+    relationship: background
+    note: "The collapse for sentences that use only the successor relation of the order, on classes of bounded degree."
+  - title: "Towards a characterization of order-invariant queries over tame graphs"
+    authors: ["M. Benedikt", "L. Segoufin"]
+    id: "doi:10.2178/jsl/1231082307"
+    type: paper
+    location: "Section 6"
+    relationship: background
+    note: >-
+      The collapse for strings and trees. Section 6 names the collapse on well-behaved classes of graphs as the aim.
+
+related_formalizations:
+  - id: "https://laxarchive.org/lax-977378/"
+    relationship: independent
+    note: >-
+      A formal proof in Lean by F. Ghasemi, in the Lax Lean Archive, that order-invariant cluster first-order logic, a
+      fragment of order-invariant first-order logic, collapses on finite graphs of bounded degree. Nothing was taken from
+      it.
+
+classification:
+  arxiv: ["math.LO", "cs.LO"]
+  msc2020: ["03C13", "68Q19"]
+
+status:
+  scope: >-
+    Theorem 1, Theorem 2 and Corollary 20 of the manuscript of Hwang. This answers the question of Ghasemi and Grange
+    and Question 1 of Weinstein. Proposition 19 of the manuscript (the collapse on all classes of bounded degree implies
+    order lifting), Proposition 21 (there is no computable bound for the size of the buffers), and the remark that the
+    order on one of the two structures in Theorem 2 does not depend on the other one are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0118.collapse_graphs"
+      file: "P0118/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0118/comparator.json"
+    - declaration: "P0118.collapse_structures"
+      file: "P0118/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0118/comparator.json"
+    - declaration: "P0118.order_lifting"
+      file: "P0118/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0118/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent designed the formalization and wrote the Lean files in Formalized/P0118, the statement file, this
+        file and the README. It worked with the Lean compiler, with Lake, and with a full-text search in Mathlib.
+  notes: >-
+    The question, the manuscript of Hwang, notes of the project on the problem and the rules for the statements were
+    given to the agent. The rules ask that the main theorem of the formalization answers the question and is stated with
+    the usual definitions, and they allow another proof than that of the source. People chose the problem, set the goals
+    and decide what is published. They did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The manuscript considers finite simple graphs whose vertices may have labels, and derives the result
+    for relational structures from it. In Lean the second and the third theorem are stated for structures with finitely
+    many relation symbols. Graphs with labels are structures of this kind, with one relation with two arguments and one
+    relation with one argument for every label, and the Gaifman graph of such a structure is the graph. (2) The symbol
+    for the order is ≤ and not <. Each of them can be defined from the other one without quantifiers, so this changes
+    neither the sentences up to equivalence nor their quantifier rank. (3) A class of structures is a property of pairs
+    of a type and a structure on it. It need not be closed under isomorphisms. (4) Structures without elements are
+    allowed. (5) The manuscript states Theorem 2 for q ≥ 1; in Lean q is any natural number.
+
+
+    The proof. (1) The manuscript reduces the game on the whole structures to the neighbourhoods of all sets of at most
+    q colours, where q is the quantifier rank. It proves for this a form of Gaifman's theorem for games, with the radius
+    (7^q - 1)/2. In Lean there is a direct proof by induction on the number of rounds, with the radius 2^q, that the
+    neighbourhoods of the single colours are enough. It uses winning positions on balls in the space of the labels,
+    which are called sorts in the manuscript. So the pieces are balls around single elements, and no bound for the size
+    of connected components is needed. (2) The manuscript colours both structures such that the coloured structures
+    satisfy the same sentences up to a high quantifier rank, by Hanf's theorem and with a colouring of maximal weight.
+    In Lean the types of the elements are divided before the colouring into rare and frequent ones. Elements of frequent
+    types that are far from each other are chosen for the pieces of all buffers, and the colours near them are
+    prescribed. Only the colours near the finitely many placed elements are copied to the other structure. (3) The
+    buffer for a colour serves all pieces whose centres have frequent types. In the manuscript it serves the types of
+    coloured pieces that occur often enough at the stage for this colour. (4) The absorbing element of the finite
+    semigroup of arrangements is found in a minimal right ideal; the manuscript takes an idempotent e for which e K e is
+    minimal. (5) Relational structures are treated directly, without coding them by graphs. (6) The theorem that long
+    finite linear orders cannot be distinguished in a given number of rounds, which the manuscript cites, is proved.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    The agent that wrote the proof and the statement file tested the definitions and the theorems with small proofs in
+    Lean. The Gaifman graph of a graph with labels is the graph, and Theorem 1 for graphs with labels follows from the
+    second theorem. The statement for all structures whose Gaifman graphs have degree less than d follows from it as
+    well. The sentence "there is a least element" is true in a structure with an order if and only if the order has a
+    least element, and its quantifier rank is 2. The sentence "the least vertex has a neighbour" is not order-invariant
+    on the graphs of degree at most 1, so the assumption of the theorems is a real one.
+
+
+    Another agent, which had written nothing of this entry, read the statement file, this file, the README, the
+    manuscript of Hwang, and the definitions and statements in the Lean files in Formalized/P0118. It compared the
+    theorems with Theorems 1 and 2 and Corollary 20 of the manuscript, with the question in the introduction of Ghasemi
+    and Grange, and with Question 1 of Weinstein. It wrote down the three theorems once more in Lean, without the
+    notions of Mathlib on languages, structures and graphs: with its own definitions of formulas with the symbol <, of
+    their truth, of the quantifier rank, of linear orders, and of the number of neighbours of an element. It proved that
+    these statements follow from the theorems of this entry. The agent compared the account of the proof in the README,
+    and the places where it leaves the manuscript, with the Lean files and with Sections 3 to 7 and Appendix A of the
+    manuscript, but it did not check the proof. On its advice one sentence in the explanations of the statement file was
+    changed; the definitions and the theorems were not changed. No person has checked that the statements say what the
+    sources say. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares the
+    statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0118"
+  statements:
+    - source: "Theorem 1 of H. Y.-S. Hwang, for the class of all graphs of degree at most d without labels; the question in the introduction of F. Ghasemi and J. Grange"
+      lean: "P0118.collapse_graphs"
+      module: "P0118.Challenge"
+      status: proved
+      note: "Theorem 1 also allows labels and smaller classes of graphs. This is a part of the next theorem."
+    - source: "Theorem 1 and Corollary 20 of H. Y.-S. Hwang; Question 1 of S. Weinstein"
+      lean: "P0118.collapse_structures"
+      module: "P0118.Challenge"
+      status: proved
+      note: "The labels of Theorem 1 are relations with one argument. They do not change the Gaifman graph."
+    - source: "Theorem 2 of H. Y.-S. Hwang"
+      lean: "P0118.order_lifting"
+      module: "P0118.Challenge"
+      status: proved
+      note: "Theorem 2 is stated for graphs with labels. In Lean it is stated for relational structures."
+    - source: "The truth of a sentence in a structure with a linear order (Section 1 of the manuscript)"
+      lean: "P0118.RealizeWithOrder"
+      module: "P0118.Challenge"
+      status: definition
+    - source: "The Gaifman graph (Section 3.3 of the manuscript)"
+      lean: "P0118.gaifmanGraph"
+      module: "P0118.Challenge"
+      status: definition
+    - source: "The quantifier rank of a formula (Section 1 of the manuscript)"
+      lean: "P0118.quantifierRank"
+      module: "P0118.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib."

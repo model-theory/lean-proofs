@@ -71,6 +71,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0056](P0056) | Ramsey numbers and the Erdős–Hajnal property in NIP structures | S. Hanneke and A. Shaeiri; T. Nguyen, A. Scott and P. Seymour | [Challenge.lean](P0056/Challenge.lean) |
 | [P0062](P0062) | An NSOP₁ theory without the existence axiom | S. Mutchnik | [Challenge.lean](P0062/Challenge.lean) |
 | [P0063](P0063) | Existence for Kim-forking in NSOP₁ theories | B. Kim, J. Kim and H. Lee | [Challenge.lean](P0063/Challenge.lean) |
+| [P0118](P0118) | Order-invariant first-order logic collapses on graphs of bounded degree | H. Y.-S. Hwang | [Challenge.lean](P0118/Challenge.lean) |
 | [P0120](P0120) | Simple homogeneous structures are supersimple of finite rank | J. Baldwin, J. Freitag and S. Mutchnik | [Challenge.lean](P0120/Challenge.lean) |
 | [P0147](P0147) | Proper sample compression schemes need exponential size | S. Hanneke and A. Shaeiri | [Challenge.lean](P0147/Challenge.lean) |
 
