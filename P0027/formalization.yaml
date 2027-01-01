@@ -1,0 +1,402 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An uncountable model of Peano arithmetic without minimal cofinal extensions"
+  description: >-
+    An elementary extension N of a model M of Peano arithmetic is cofinal if every element of N lies below an element of
+    M. It is minimal if it is proper and no model lies strictly between M and N. Every countable nonstandard model has a
+    minimal cofinal extension, by a theorem of A. Blass (1974). R. Kossak and J. H. Schmerl ask in their book The
+    Structure of Models of Peano Arithmetic (2006), Chapter 12, Question 2, whether every uncountable model has one. The
+    answer is no. The main theorem says: every countable nonstandard model of Peano arithmetic has a cofinal elementary
+    extension M of cardinality ℵ₁ such that no minimal extension of M is cofinal. So every completion of Peano
+    arithmetic has an uncountable model without minimal cofinal extensions, which is the second theorem, and the third
+    one is the answer to the question. The continuum hypothesis and other additional hypotheses are not used.
+
+
+    The proof begins with a theorem of S. Shelah on families of sets of natural numbers. Such a family is arithmetically
+    closed if it contains every set that is definable in the standard model from finitely many members of the family. An
+    ultrafilter on it that contains no finite set is minimal if every function from ℕ to ℕ that belongs to the family is
+    constant or one-to-one on some set in the ultrafilter. The fourth theorem says: every countable family of sets is
+    contained in an arithmetically closed family of cardinality ℵ₁ on which there is no minimal ultrafilter, and no
+    Q-point and no rapid ultrafilter either. The fifth theorem is the answer of Shelah to a question of A. Enayat
+    (2008): there is an arithmetically closed family without minimal ultrafilters. The proof of these two theorems is
+    not that of Shelah. It uses no forcing.
+
+
+    The statements are those of the paper and of the note that are the first two sources, and so is the proof, but some
+    of its steps have another form. The proof was written by AI agents and is checked by Lean. No human expert has
+    checked it or the statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "An uncountable model of Peano arithmetic without minimal cofinal extensions"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0027/"
+    type: paper
+    location: "Version 2 of 31 December 2026, Question 1.1 and Theorem 1.2"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The first three statements in Lean are those of the paper. The proof in Lean is the one of the paper, but some
+      steps have another form; they are listed under fidelity.divergences and in the README. The paper says of itself
+      that AI agents found its results and proofs and wrote most of the text, and that no human expert has checked the
+      proofs. The paper and the formalization come from the same project, Open problems in model theory, and the author
+      of the formalization takes part in it.
+  - title: "An elementary proof of a theorem of Shelah on standard systems"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the note comes"
+    id: "https://model-theory.github.io/notes/N001/"
+    type: paper
+    location: "Version 4 of 1 January 2027, Definition 1.1 and Theorem 1.2"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      A note of the same project, a supplement to the paper. The fourth statement in Lean is its Theorem 1.2, which is a
+      theorem of S. Shelah, as the note says, and the proof in Lean is the one of the note up to details of coding. What
+      the paper says of itself holds for the note, too: AI agents found its proofs and wrote most of the text, and no
+      human expert has checked them.
+  - title: "The structure of models of Peano arithmetic"
+    authors: ["R. Kossak", "J. H. Schmerl"]
+    id: "doi:10.1093/acprof:oso/9780198568278.001.0001"
+    type: book
+    location: "Chapter 12, Question 2"
+    relationship: background
+    note: "The source of the question. The question is quoted after J. H. Schmerl's article on the pentagon lattice, which is named next."
+  - title: "The pentagon as a substructure lattice of models of Peano arithmetic"
+    authors: ["J. H. Schmerl"]
+    id: "arXiv:1910.05284v5"
+    type: paper
+    location: "Page 2"
+    relationship: background
+    note: "Schmerl quotes Question 2 of Chapter 12 as the question if every uncountable model has a minimal cofinal extension, and he treats it as open."
+  - title: "The lattice problem for models of PA"
+    authors: ["A. Abdul-Quader", "R. Kossak"]
+    id: "arXiv:2406.06338v3"
+    type: paper
+    location: "Sections 2.1 and 2.3, Definition 4, Theorem 19(2)"
+    relationship: background
+    note: >-
+      A survey. Section 2.1 has the definition of cofinal extensions, and Definition 4 that of minimal extensions.
+      Section 2.3 says that every countable nonstandard model has a minimal cofinal extension, by a theorem of A. Blass,
+      and that the question for all models is a long-standing open question. Theorem 19(2) seems to say the opposite of
+      the theorems here. It says: if a nonstandard model M has an extension N such that the models between M and N form
+      a finite lattice L, then M also has a cofinal extension with the same property. Every model has a minimal end
+      extension, so for the lattice with two elements this would give every nonstandard model a minimal cofinal
+      extension. Section 8.1 of the paper named first explains that the theorem behind it is about countable models M.
+  - title: "Scott's problem for proper Scott sets"
+    authors: ["V. Gitman"]
+    id: "doi:10.2178/jsl/1230396751, arXiv:0801.4364v1"
+    type: paper
+    location: "Definition 5.3, Theorem 5.4, Lemma 5.6 and page 12 (arXiv version)"
+    relationship: background
+    note: >-
+      The definition of minimal extensions, and what was known for uncountable models: a nonstandard model has a minimal
+      cofinal extension if there is a Ramsey ultrafilter on its standard system. This is true, for example, if the
+      standard system is countable. Under the proper forcing axiom it is also true for certain standard systems of
+      cardinality ℵ₁ (Theorem 5.7). The paper named first says that the result on ultrafilters is credited to Blass.
+  - title: "Cofinal extensions and coded sets"
+    authors: ["J. H. Schmerl"]
+    id: "arXiv:1708.00899v1"
+    type: paper
+    location: "Corollary 3.4"
+    relationship: background
+    note: >-
+      Another positive case: by Remark 8.2 of the paper named first it follows from this corollary that a nonstandard
+      model has a minimal cofinal extension if it is generated by a countable set together with the set of all elements
+      below a fixed element.
+  - title: "Every finite lattice is a substructure lattice of a model of PA"
+    authors: ["A. Abdul-Quader"]
+    id: "arXiv:2612.27406v2"
+    type: paper
+    location: "Section 5"
+    relationship: background
+    note: >-
+      A preprint of 2026. It says that Question 2 of Chapter 12 is open. Its own Question 2, on all finite lattices and
+      all uncountable models, has a negative answer by a theorem in the library (see status.scope).
+  - title: "Some notes on uncountable models of arithmetic"
+    authors: ["W. Wang"]
+    id: "doi:10.4064/fm250514-22-11"
+    type: paper
+    location: "Fund. Math. 273 (2026), 93–100, the theorem on finite lattices"
+    relationship: background
+    note: >-
+      A positive result on the same question on lattices, for the models M in which some element has exactly ℵ₀
+      predecessors: if L is a finite lattice and every countable model has an elementary extension such that the models
+      in between form the lattice L, then M has such an extension, too.
+  - title: "Models of expansions of ℕ with no end extensions"
+    authors: ["S. Shelah"]
+    id: "doi:10.1002/malq.200910129, arXiv:0808.2960v2"
+    type: paper
+    location: "Page 2 (arXiv version)"
+    relationship: background
+    note: >-
+      Reports a suggestion of A. Enayat: a model whose standard system has no minimal ultrafilter, together with the
+      methods of M. Kaufmann and J. H. Schmerl, could give a model without minimal cofinal extensions. The proof of the
+      paper named first begins with such a standard system, too. It does not use the results of Kaufmann and Schmerl.
+  - title: "On certain types and models for arithmetic"
+    authors: ["A. Blass"]
+    id: "doi:10.2307/2272355"
+    type: paper
+    location: "The theorem on countable models"
+    relationship: background
+    note: "Cited after the survey of Abdul-Quader and Kossak and after the paper named first."
+  - title: "Models of PA: standard systems without minimal ultrafilters"
+    authors: ["S. Shelah"]
+    id: "arXiv:0901.1499v3"
+    type: paper
+    location: "Theorem 1.1, Definitions 0.3 and 0.4 (Theorem 2.1, Definitions 1.3 and 1.4 of the published version, Sarajevo J. Math. 14 (2018), 3–11)"
+    relationship: background
+    note: >-
+      The theorem from which the fourth and the fifth theorem come, and the answer to the question of Enayat named next:
+      every countable model of Peano arithmetic has an elementary extension of cardinality ℵ₁ whose standard system is
+      arithmetically closed and has no minimal ultrafilter and no Q-point. In Lean it is stated for families of sets
+      instead of models, and proved in another way: the proof of Shelah uses forcing and a completeness theorem for an
+      infinitary logic. Shelah does not mention rapid ultrafilters, but the proof covers them (page 8).
+  - title: "A standard model of Peano arithmetic with no conservative elementary extension"
+    authors: ["A. Enayat"]
+    id: "doi:10.1016/j.apal.2008.07.005"
+    type: paper
+    location: "Question III"
+    relationship: background
+    note: >-
+      The source of the question on families of sets, which the fifth theorem answers: "Can it be proved in ZFC that
+      there exists an arithmetically closed A ⊆ P(ω) such that A carries no A-minimal ultrafilter?" It is about
+      ultrafilters that are not principal, and it is quoted after the author's preprint of 2006. Enayat proves the same
+      for a stronger notion, that of 2-Ramsey ultrafilters.
+  - title: "Order types of models of fragments of Peano arithmetic"
+    authors: ["L. Galeotti", "B. Löwe"]
+    id: "doi:10.1017/bsl.2021.48"
+    type: paper
+    location: "Section 2.1"
+    relationship: background
+    note: "A list of the axioms of Peano arithmetic, with which the definition of its models was compared."
+
+related_formalizations:
+  - id: "https://github.com/FormalizedFormalLogic/Foundation"
+    relationship: builds-on
+    note: >-
+      A dependency. In the library the models of Peano arithmetic are the models of the axioms of Foundation, and the
+      proof uses its theorems on these models, for example on the coding of finite sequences. The statement file uses
+      Mathlib only. The files in Formalized/Common/PeanoMathlib prove that the notions agree.
+  - id: "https://github.com/FormalizedFormalLogic/AlphaCentauri"
+    relationship: builds-on
+    note: "Some files on models of arithmetic and elementary maps are copied to Formalized/Vendor/AlphaCentauri."
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The part on
+      families of sets of natural numbers uses its language of arithmetic and its coding of finite sequences. The
+      comparison of the two definitions of arithmetically closed families uses its definable closure.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). One lemma on decreasing sequences of sets is used for countably saturated models,
+      and rules for definable sets are used to compare the two definitions of arithmetically closed families.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C62", "03C55", "03H15", "05D40"]
+
+status:
+  scope: >-
+    Theorem 1.2 of the paper, and so the complete answer to its Question 1.1. Theorem 1.2 of the note, which is a
+    theorem of S. Shelah in a form for families of sets, and so the answer to Question III of A. Enayat; the form for
+    models of arithmetic is not formalized. The library also contains Theorem 1.3 of the paper, on models with a given
+    standard system (P0027.exists_extension), and Corollary 1.4, on the models between M and an elementary extension of
+    M. By a part of this corollary there is an uncountable model M such that for no elementary extension N of M the
+    models between M and N form the lattice with three atoms between a least and a greatest element. This answers
+    Question 2 of A. Abdul-Quader, Every finite lattice is a substructure lattice of a model of PA, arXiv:2612.27406v2,
+    in the negative (P0027.exists_forall_not_mThree). Not formalized: the remarks in Section 8 of the paper on models
+    that are generated by countably many elements over an initial segment, on models of cofinality ℵ₁, on larger
+    languages and on larger cardinals; and the two theorems of Blass that the paper quotes. The last two theorems are
+    due to Shelah. Whether the first three are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0027.exists_cofinal_extension"
+      file: "P0027/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0027/comparator.json"
+    - declaration: "P0027.exists_uncountable_of_completion"
+      file: "P0027/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0027/comparator.json"
+    - declaration: "P0027.exists_uncountable_model"
+      file: "P0027/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0027/comparator.json"
+    - declaration: "P0027.exists_arithmeticallyClosed"
+      file: "P0027/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0027/comparator.json"
+    - declaration: "P0027.exists_arithmeticallyClosed_forall_not_isMinimalOn"
+      file: "P0027/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0027/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        Foundation, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) A model of Peano arithmetic is an ordered commutative semiring in which x ≤ y holds if and only if y
+    = x + z for some z, with induction for all sets that are definable with parameters. These are the models of the
+    usual axioms. The library uses the axioms of Foundation, and Formalized/Common/PeanoMathlib/Model.lean proves that
+    the models are the same, with the same operations. (2) An elementary extension of M is given by an elementary
+    embedding from M to a model N, as in Mathlib, and M is identified with its image. The models between M and N are the
+    elementary submodels of N that contain the image. A test in Lean, made when this entry was read, shows that an
+    extension is minimal in this sense if and only if there are exactly two such models, as in the survey (see review).
+    The question is only about elementary extensions, too, and for cofinal extensions this is no restriction: they are
+    necessarily elementary, as Schmerl notes in the article on the pentagon lattice, page 1. In the library the
+    elementary embeddings are maps that preserve the formulas of Foundation, and the models between M and N are the
+    images of such maps; Formalized/Common/PeanoMathlib/Extension.lean and P0027/Solution.lean prove what is needed to
+    pass from one form to the other. (3) In Lean the models K and M belong to Type. Every countable model is isomorphic
+    to one that belongs to Type. There is no restriction for the size of the extensions N. (A minimal extension has as
+    many elements as M.) (4) In the last two theorems, a set is definable from members of a family S if it is defined in
+    the set of the natural numbers by a formula of arithmetic with further predicates for the members of S. Natural
+    numbers may occur as parameters. This makes no difference, because each of them is definable. The library has the
+    language with ≤ in the place of <; P0027/Solution.lean proves that the definable sets are the same. (5) A function h
+    belongs to S if the set of the codes of all pairs (n, h(n)) does. The code is the pairing function of Mathlib, and
+    the note has 2^n 3^h(n). For an arithmetically closed family this makes no difference
+    (P0027.ArithClosed.graph_mem_iff in Formalized/P0027/Examples.lean). (6) The notions of ultrafilters on S are
+    defined for every family S of sets. They are used only for arithmetically closed families, and these are Boolean
+    algebras. Q-points are defined as in the note; the definition of Shelah (0.4 (3)) has another form, with intervals.
+    (7) Enayat asks whether the existence of such a family can be proved in ZFC. The fifth theorem says that there is
+    one. Lean is based on a type theory, and so the proof in Lean alone does not show that ZFC is enough. The proofs of
+    Shelah and of the note are proofs in ZFC.
+
+
+    The proof. (a) The paper cites the theorem of Shelah for models (Fact 2.3). In Lean its form for families of sets is
+    proved, as in the note, and this is enough: there is an arithmetically closed family of cardinality at most ℵ₁ that
+    contains the standard system of the given countable model, is different from the family of all sets, and has no
+    minimal ultrafilter. (b) The paper adds new elements in extensions of the models that it has constructed. In Lean
+    all models of the construction are elementary submodels of one countably saturated model, and elements of other
+    extensions are described by ultrafilters. (c) Where the paper counts the elements of a coded set in the sense of a
+    model, Lean has the first entries of a sequence. (d) The splitting of a row of a table (Section 5) is done for one
+    colour after the other, so that the fourth moment is enough in place of a moment of higher order. The statement on
+    finite probability spaces is proved in the large model and not in the natural numbers. (e) One property of the model
+    M takes the place of the properties of the chain in Proposition 3.6, and a function from ω₁ to the natural numbers
+    takes the place of a theorem of Solovay on disjoint stationary sets. (f) Lemma 3.5 is proved for cofinal extensions
+    only.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI agent that had written neither the proof nor the statement file"
+    - "Another AI agent, which had written nothing of this entry"
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file when it had the first
+    three theorems, by itself. It compared its definitions with the sources and its theorems with the question and with
+    the paper, and tested them with small proofs in Lean, for which it used Mathlib and the statement file only: an
+    extension N of M is minimal in the sense of the file if and only if exactly two elementary submodels of N contain M,
+    as in Definition 4 of the survey of Abdul-Quader and Kossak; a minimal extension of M has as many elements as M, for
+    every value of the parameter u; uncountable models are nonstandard; the answer to the question, written out: there
+    is an uncountable model M such that for every proper elementary extension N of M in which every element lies below
+    an element of M some elementary submodel lies strictly between M and N; and the extension in the main theorem is
+    cofinal and proper, but not minimal, so that not every proper cofinal extension is minimal. With Gaifman's splitting
+    theorem from the library it proved in Lean that every nonstandard model has a proper cofinal extension, so the
+    theorems are not true for the reason that the model M has none. It also ran the tests of the writer again: the
+    definition of cofinal extensions does not change if < is replaced by ≤; the standard model has no proper cofinal
+    extension; and every model is a cofinal extension of itself, but not a minimal one. The definition of the models of
+    Peano arithmetic is literally the one in the entry P0092. When that entry was read, a test in Lean showed that these
+    are exactly the models of the axioms in Section 2.1 of Galeotti and Löwe. The agent compared the account of the
+    proof with the explanations in the Lean files, but it did not check the proof. This file, the README and four
+    explanations in the statement file were revised during the reading; the definitions and the theorems were not
+    changed.
+
+
+    The fourth and the fifth theorem were added on 1 January 2027, with the definitions of arithmetically closed
+    families and of ultrafilters on them. Small proofs in Lean test these definitions: the members of a family S are
+    definable from members of S; an arithmetically closed family contains the complements and the intersections of its
+    members and all finite sets; on every arithmetically closed family there is an ultrafilter that contains no finite
+    set; on every countable arithmetically closed family there is a minimal ultrafilter; every minimal ultrafilter is a
+    Q-point; and on the family of all sets the ultrafilters in the sense of the file are the ultrafilters of Mathlib
+    that are not principal. Another AI agent, which had written nothing of this entry, compared the new theorems and
+    definitions with the note and with the articles of Shelah and Enayat.
+
+
+    No person has checked that the statements say what the paper and the note say. The proof has been checked by Lean's
+    kernel, by the program "lake comparator", which compares the statement file with the solution, and by the
+    independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0027"
+  statements:
+    - source: "Theorem 1.2 of the paper"
+      lean: "P0027.exists_cofinal_extension"
+      module: "P0027.Challenge"
+      status: proved
+    - source: "The sentence after Theorem 1.2 of the paper on completions of Peano arithmetic"
+      lean: "P0027.exists_uncountable_of_completion"
+      module: "P0027.Challenge"
+      status: proved
+    - source: "Question 1.1 of the paper; R. Kossak and J. H. Schmerl, The Structure of Models of Peano Arithmetic, Chapter 12, Question 2"
+      lean: "P0027.exists_uncountable_model"
+      module: "P0027.Challenge"
+      status: proved
+      note: "The question is whether every uncountable model has a minimal cofinal extension. The theorem says that some uncountable model has none."
+    - source: "Theorem 1.2 of the note; S. Shelah, arXiv:0901.1499v3, Theorem 1.1, for families of sets"
+      lean: "P0027.exists_arithmeticallyClosed"
+      module: "P0027.Challenge"
+      status: proved
+      note: >-
+        Shelah's theorem is about the standard systems of models. That one can leave out a given set r, which is not
+        definable from members of C, and that there is no rapid ultrafilter on S, is stated as in the note.
+    - source: "A. Enayat, A standard model of Peano arithmetic with no conservative elementary extension, Question III"
+      lean: "P0027.exists_arithmeticallyClosed_forall_not_isMinimalOn"
+      module: "P0027.Challenge"
+      status: proved
+      note: "The answer is a theorem of S. Shelah."
+    - source: "The language of arithmetic and the models of Peano arithmetic (L. Galeotti and B. Löwe, Section 2.1)"
+      lean: "PA.lang, PA.instStructure, PA.Model"
+      module: "P0027.Challenge"
+      status: definition
+    - source: "Nonstandard models"
+      lean: "PA.IsNonstandard"
+      module: "P0027.Challenge"
+      status: definition
+    - source: "Minimal and cofinal extensions (Section 1 of the paper; V. Gitman, Definition 5.3; A. Abdul-Quader and R. Kossak, Definition 4 and Section 2.1)"
+      lean: "PA.IsMinimalExtension, PA.IsCofinalExtension"
+      module: "P0027.Challenge"
+      status: definition
+    - source: "Arithmetically closed families of sets (Section 1 of the note and of the paper; S. Shelah, Definition 0.3)"
+      lean: "PA.SetRel, PA.setLang, PA.instStructureSetLang, PA.DefinableFrom, PA.ArithmeticallyClosed"
+      module: "P0027.Challenge"
+      status: definition
+      note: "See (4) under fidelity.divergences."
+    - source: "Minimal ultrafilters, Q-points and rapid ultrafilters on a family of sets (Definition 1.1 of the note; for minimal ultrafilters also Definition 2.2 of the paper and S. Shelah, Definition 0.4 (1))"
+      lean: "P0027.IsUltrafilterOn, P0027.IsMinimalOn, P0027.IsQPointOn, P0027.IsRapidOn"
+      module: "P0027.Challenge"
+      status: definition
+      note: "See (5) and (6) under fidelity.divergences."
+
+acknowledgements: >-
+  The formalization is based on Mathlib, Foundation, AlphaCentauri, TauCeti and PaperLib.

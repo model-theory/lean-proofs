@@ -1,0 +1,16 @@
+{
+  "challenge_module": "P0027.Challenge",
+  "solution_module": "P0027.Solution",
+  "theorem_names": [
+    "P0027.exists_cofinal_extension",
+    "P0027.exists_uncountable_of_completion",
+    "P0027.exists_uncountable_model",
+    "P0027.exists_arithmeticallyClosed",
+    "P0027.exists_arithmeticallyClosed_forall_not_isMinimalOn"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
