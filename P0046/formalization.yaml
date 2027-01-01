@@ -41,7 +41,7 @@ sources:
         role: "the project from which the paper comes"
     id: "https://model-theory.github.io/papers/P0046/"
     type: paper
-    location: "Version 4 of 31 December 2026, Questions 1.1 and 1.2, Theorem 1.3 for models, Theorems 1.4 and 1.5, and
+    location: "Version 5 of 1 January 2027, Questions 1.1 and 1.2, Theorem 1.3 for models, Theorems 1.4 and 1.5, and
     Corollary 1.6"
     relationship: formalizes
     license: "CC-BY-4.0"

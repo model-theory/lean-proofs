@@ -2,7 +2,7 @@
 
 This folder contains a proof in [Lean 4](https://lean-lang.org/) of Theorem 1.3 for models, of Theorems 1.4 and 1.5, and of Corollary 1.6 of the paper
 
-> *A characterization of NTP₂ theories by singular local character*, version 4 of 31 December 2026, <https://model-theory.github.io/papers/P0046/>.
+> *A characterization of NTP₂ theories by singular local character*, version 5 of 1 January 2027, <https://model-theory.github.io/papers/P0046/>.
 
 **The statements in Lean are those of the paper, where Theorem 1.3 is stated for models only. The proof differs in part from the one in the paper**; the places are listed [below](#where-the-proof-leaves-the-paper).
 
