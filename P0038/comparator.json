@@ -6,7 +6,10 @@
     "P0038.exists_nonclassical",
     "P0038.extensions_of_nonclassical",
     "P0038.exists_quasiMinimal_not_comm",
-    "P0038.exists_regular_not_comm"
+    "P0038.exists_regular_not_comm",
+    "P0038.gGroup_elementaryEmbedding",
+    "P0038.gGroup_not_quasiMinimal",
+    "P0038.subgroup_rigid"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

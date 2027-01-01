@@ -134,16 +134,21 @@ operator is defined by formulas of the language of groups, and so all automorphi
   the division ring is constructed together with the group, as described above. Local indicability,
   homology and Betti numbers are not used. It is not claimed that the countable group is the group
   `G(ω)` of the paper, or that it is locally indicable.
-* The paper constructs a group `G(S)` for every infinite set `S`, with the closure operator that
-  comes from derivations. Here only one countable group is constructed. The groups in
+* The paper proves the theorem with groups `G(S)`, for infinite sets `S`, and with the closure
+  operator that comes from derivations. Here it is proved with one countable group. The groups in
   `P0038.exists_homogeneous_group` are elementary extensions of this group, as in Remark 2.7 of the
   paper, and `cl` is the closure operator of the generic type.
-* Not in Lean are the results of the paper on its own groups `G(S)` and on group algebras: Theorem
-  1.4 (`G(S)` is an elementary submodel of `G(T)` for all infinite sets `S ⊆ T`), Proposition 4.8
-  (for an uncountable set `T`, the closures of the elements other than `1` of `G(T)` have the
-  cardinality of `T`, and `G(T)` is not quasi-minimal), Remark 4.9 (the tree property of the second
-  kind) and Theorem 1.5 (locally indicable groups are `L²`-subgroup rigid), with the results of
-  Sections 3 to 9 on which they depend.
+* The results of the paper on its own groups `G(S)` and on group algebras are in other files:
+  Theorem 1.4 (`G(S)` is an elementary submodel of `G(T)` for all infinite sets `S ⊆ T`) in
+  `Formalized.P0038.GroupsOnSets`, Proposition 4.8 (for an uncountable set `T`, the closures of the
+  elements other than `1` of `G(T)` have the cardinality of `T`, and `G(T)` is not quasi-minimal) in
+  `Formalized.P0038.Plus.Large`, and Theorem 1.5 (locally indicable groups are `L²`-subgroup rigid)
+  in `Formalized.P0038.Rigidity`. Of Theorem 4.5 the files prove that `G(S)` has the cardinality of
+  `S` (`P0038.mk_gGroup`), that it is not abelian (`P0038.exists_mul_ne_gGroup`), that it is
+  homogeneous (`P0038.GGroup.exists_mulEquiv`) and that all automorphisms preserve the closure
+  (`P0038.image_hughesClosure`). Not in Lean are the other properties of the groups `G(S)` in
+  Theorem 4.5, above all that they are locally indicable, the theory of good groups on which they
+  depend (Theorem 4.1 and Sections 6 to 9), and Remark 4.9 (the tree property of the second kind).
 * The `ν`-saturated non-classical groups in Remark 2.7 of the paper are obtained only for successor
   cardinals `ν`, not for every regular uncountable `ν`. The example in Remark 2.6 is not in Lean.
 -/

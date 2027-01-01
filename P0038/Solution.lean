@@ -1,6 +1,8 @@
 module
 
 public import Formalized.P0038
+public import Formalized.P0038.GroupsOnSets
+public import Formalized.P0038.Rigidity
 import Formalized.P0038.Existence
 import Formalized.Vendor.TauCeti.ModelTheory.Saturation.Supplement
 
@@ -8,7 +10,8 @@ import Formalized.Vendor.TauCeti.ModelTheory.Saturation.Supplement
 # Noncommutative groups with a homogeneous pregeometry
 
 The theorems of `P0038.Challenge` with their proofs. The definitions of `P0038.Challenge` are
-repeated here, except for the language of groups, which comes from the library TauCeti. The proofs
+repeated here, except for the language of groups, which comes from the library TauCeti, and for the
+definitions that only the last three theorems need, which come from `Formalized.P0038`. The proofs
 come from `Formalized.P0038`. There a pregeometry is a closure operator in the sense of Mathlib, and
 a global type is a set of formulas and not a set of definable sets. So this file has to show that
 the definitions mean the same. The comparison of the two files checks that the definitions are the
@@ -500,5 +503,48 @@ theorem exists_regular_not_comm (μ : Cardinal.{u}) (hμ : ℵ₀ < μ) :
     ∃ (C : Type u) (_ : Group C), Regular μ C ∧ ∃ a b : C, a * b ≠ b * a := by
   obtain ⟨C, _, hC, hcomm⟩ := exists_isRegularGroup hμ
   exact ⟨C, inferInstance, regular_iff.2 hC, hcomm⟩
+
+/-! ### Theorem 1.4, Proposition 4.8 and Theorem 1.5
+
+The definitions that these theorems need are not repeated here. They stand in the library, in
+`Formalized.P0038.Hughes.Defs`, `Formalized.P0038.Plus.Defs` and `Formalized.P0038.Rigid.Torsion`.
+-/
+
+/-- Elementary embeddings with a given property are the same in the statement file and in the
+library. -/
+theorem exists_elementaryEmbedding_congr {G M : Type u} [Group G] [Group M]
+    {P : (G → M) → Prop} :
+    (∃ j : @Language.ElementaryEmbedding Language.group G M (groupStructure G) (groupStructure M),
+      P (@Language.ElementaryEmbedding.toFun _ _ _ (groupStructure G) (groupStructure M) j)) ↔
+      ∃ j : @Language.ElementaryEmbedding Language.group G M (TauCeti.Group.structureOfGroup G)
+        (TauCeti.Group.structureOfGroup M), P (@Language.ElementaryEmbedding.toFun _ _ _
+          (TauCeti.Group.structureOfGroup G) (TauCeti.Group.structureOfGroup M) j) := by
+  rw [groupStructure_eq, groupStructure_eq]
+
+theorem gGroup_elementaryEmbedding {S T : Type u} [Infinite S] (f : S ↪ T) :
+    ∃ (F : ∀ n, QGroup S n →* QGroup T n) (φ : ∀ n, Triple (QGroup S n) → Triple (QGroup T n)),
+      (∀ s, F 0 (FreeGroup.of s : FreeGroup S) = (FreeGroup.of (f s) : FreeGroup T)) ∧
+      (∀ n, Function.Injective (F n)) ∧
+      (∀ n l, (φ n l).A = F n '' l.A ∧ (φ n l).x = F n l.x ∧ (φ n l).y = F n l.y) ∧
+      (∀ n u q, F (n + 1) (Plus.copy u q : Plus (QGroup S n)) =
+        (Plus.copy (FreeGroup.map (φ n) u) (F n q) : Plus (QGroup T n))) ∧
+      ∃ j : GGroup S ↪ₑ[Language.group] GGroup T,
+        ∀ n q, j (GGroup.of n q) = GGroup.of n (F n q) := by
+  obtain ⟨F, φ, h₀, h₁, h₂, h₃, j, hj⟩ := exists_elementaryEmbedding f
+  exact ⟨F, φ, h₀, h₁, h₂, h₃, exists_elementaryEmbedding_congr
+    (P := fun j => ∀ n q, j (GGroup.of n q) = GGroup.of n (F n q)) |>.2 ⟨j, hj⟩⟩
+
+theorem gGroup_not_quasiMinimal (T : Type u) [Uncountable T] :
+    (∀ g : GGroup T, g ≠ 1 → #(hughesClosure {g}) = #T) ∧ ¬ QuasiMinimal (GGroup T) :=
+  ⟨fun _ hg => mk_hughesClosure_singleton hg,
+    fun h => not_isQuasiMinimal_gGroup T (quasiMinimal_iff.1 h)⟩
+
+theorem subgroup_rigid {G : Type u} [Group G] (hG : LocallyIndicable G) {D : Type u}
+    [DivisionRing D] {γ : MonoidAlgebra ℚ G →+* D} (hγ : IsHughesFree γ) (H : Subgroup G) :
+    ∃ H' : Subgroup G, (H' : Set G) = hughesClosure (H : Set G) ∧
+      ∀ m : augIdeal (⊤ : Subgroup G),
+        IsTorsion γ (((augIdeal H).submoduleOf (augIdeal ⊤)).mkQ m) ↔
+          (m : MonoidAlgebra ℚ G) ∈ augIdeal H' :=
+  isTorsion_iff_mem_augIdeal hG hγ H
 
 end P0038
