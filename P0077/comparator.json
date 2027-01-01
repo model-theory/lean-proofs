@@ -1,0 +1,13 @@
+{
+  "challenge_module": "P0077.Challenge",
+  "solution_module": "P0077.Solution",
+  "theorem_names": [
+    "P0077.exists_convexlyOrderable_not_reduct",
+    "P0077.exists_convexlyOrderable_structure_not_reduct"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

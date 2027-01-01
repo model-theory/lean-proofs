@@ -1,0 +1,269 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A convexly orderable theory that is not a reduct of a VC-minimal theory"
+  description: >-
+    VC-minimal theories, introduced by H. Adler, generalize the strongly minimal and the weakly o-minimal theories. A
+    structure is convexly orderable if it has a linear order, which need not be definable, such that for every formula
+    φ(x; y) with a single variable x all sets φ(M; b) are unions of a bounded number of convex sets. V. Guingona and M.
+    C. Laskowski proved that VC-minimal theories are convexly orderable. Since convex orderability is preserved under
+    reducts, all reducts of VC-minimal theories are convexly orderable. V. Guingona, in a thesis of 2011, and Guingona
+    and Laskowski asked whether the converse holds, for structures and for theories. The answer is no. The first theorem
+    says that there is a complete theory in a countable language that is convexly orderable, but not the reduct of any
+    VC-minimal theory. This theory is even stable and weakly VC-minimal. By the second theorem there is a convexly
+    orderable structure such that no expansion of it by new relations, functions and constants has a VC-minimal theory.
+    The example has two equivalence relations and countably many unary predicates. The proof uses a bound for directed
+    families of sets: one member of such a family cuts only boundedly many pairwise disjoint sets that are described by
+    few members of the family.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper: the
+    definable sets are described by a back-and-forth argument, stability is proved without counting types, and there is
+    no monster model. The proof was written by AI agents and is checked by Lean. No human expert has checked it or the
+    statements. The formalization is part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A convexly orderable theory that is not a reduct of a VC-minimal theory"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0077/"
+    type: paper
+    location: "Version 3 of 1 January 2027, Theorem 1.4 and the sentence before it"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "On VC-minimal theories and variants"
+    authors: ["V. Guingona", "M. C. Laskowski"]
+    id: "doi:10.1007/s00153-013-0341-z, arXiv:1110.4274v1"
+    type: paper
+    location: "The questions in Section 2 (page 6) and Section 4 (page 14); Definitions 1.1, 2.1 and 3.1; Theorem 2.4; Example 1.3"
+    relationship: background
+    note: >-
+      The source of the question, for structures in Section 2 and for theories in Section 4. The definitions of
+      VC-minimal, weakly VC-minimal and convexly orderable theories in the statement file are those of this paper. By
+      Theorem 2.4 every VC-minimal theory is convexly orderable. The second question in Section 4, whether every
+      convexly orderable theory is weakly VC-minimal, is not answered by the compared theorems.
+  - title: "On definability of types in dependent theories"
+    authors: ["V. Guingona"]
+    id: "https://hdl.handle.net/1903/11660"
+    type: other
+    location: "Thesis, University of Maryland, College Park, 2011, Section 4.2, page 123"
+    relationship: background
+    note: "The question for structures."
+  - title: "Convexly orderable groups and valued fields"
+    authors: ["J. Flenner", "V. Guingona"]
+    id: "doi:10.1017/jsl.2013.16, arXiv:1210.0404v2"
+    type: paper
+    location: "Proposition 2.2; Theorems 3.1 and 5.11"
+    relationship: background
+    note: >-
+      Convex orderability is preserved under reducts (Proposition 2.2). For infinite ordered groups and for abelian
+      groups, both without additional structure, a convexly orderable theory is VC-minimal (Theorems 3.1 and 5.11).
+  - title: "On VC-minimal fields and dp-smallness"
+    authors: ["V. Guingona"]
+    id: "doi:10.1007/s00153-014-0376-9, arXiv:1307.8004v1"
+    type: paper
+    location: "Theorem 1.7"
+    relationship: background
+    note: "The theory of an ordered field, without additional structure, is VC-minimal if it is convexly orderable."
+  - title: "A local characterization of VC-minimality"
+    authors: ["U. Andrews", "V. Guingona"]
+    id: "doi:10.1090/proc/12805"
+    type: paper
+    location: "Theorem 6.1 and Remark 6.6 of the authors' copy"
+    relationship: background
+    note: >-
+      Theories that are ℵ₀-stable and convexly orderable, but not VC-minimal. Whether they are reducts of VC-minimal
+      theories is not discussed there.
+  - title: "VC-minimality: examples and observations"
+    authors: ["U. Andrews", "S. Cotter Blanset", "J. Freitag", "A. Medvedev"]
+    id: "https://web.archive.org/web/20141107194822/http://math.berkeley.edu/~freitag/papers/VC_SP2014.pdf"
+    type: paper
+    location: "Manuscript, 2014, Theorem 7.1 and Corollary 7.2"
+    relationship: background
+    note: >-
+      VC-minimality with parameters is not preserved under reducts. The example is the theory of an equivalence relation
+      with infinitely many infinite classes, each of which carries a dense cyclic order. It is convexly orderable, and
+      it is the reduct of a VC-minimal theory.
+  - title: "Complexity classifications in model theory and computable structures"
+    authors: ["T. P. Makuluni"]
+    id: "https://web.math.wisc.edu/logic/theses/makuluni.pdf"
+    type: other
+    location: "Thesis, University of Wisconsin-Madison, 2018, Example 4.2.7 and Question 4.2.9"
+    relationship: background
+    note: >-
+      The related question for weakly o-minimal theories in the place of VC-minimal ones: an example of a convexly
+      orderable structure that is not the reduct of a weakly o-minimal structure.
+  - title: "Theories controlled by formulas of Vapnik-Chervonenkis codimension 1"
+    authors: ["H. Adler"]
+    id: "https://web.archive.org/web/20091211055520/http://www.logic.univie.ac.at/~adler/docs/vcm.pdf"
+    type: paper
+    location: "Preprint of 9 July 2008, Remark 1 and Definition 3; the end of Section 1"
+    relationship: background
+    note: >-
+      Introduces VC-minimal theories, and names the theory of dense cyclic orders as an example that this class is not
+      closed under reducts.
+  - title: "A guide to NIP theories"
+    authors: ["P. Simon"]
+    id: "doi:10.1017/CBO9781107415133"
+    type: book
+    location: "Definitions 2.53 and 2.56, and page 65, of the author's version of 16 October 2015"
+    relationship: background
+    note: >-
+      The definitions of the order property and of stable theories. Page 65 is about reducts of VC-minimal theories.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. A part of one of its files, with the definition of stable theories, is copied to
+      Formalized/Vendor/PaperLib. The statement file repeats this definition.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0) of the proof, which uses its form of the compactness theorem. The statement file
+      does not use it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C64"]
+
+status:
+  scope: >-
+    Theorem 1.4 of the paper, and the same result for structures, which the paper states in the introduction. The
+    library also contains the answer of the paper to the second question of Guingona and Laskowski (Proposition 1.5):
+    the theory of dense cyclic orders is convexly orderable and the reduct of a VC-minimal theory, but not weakly
+    VC-minimal (P0077.exists_reduct in Formalized/P0077.lean). It is not compared here. Four of the files in Formalized/
+    that the solution imports belong to this answer only, and the compared theorems do not use them: P0076.lean,
+    P0076/CyclicOrder.lean, P0077/Cyclic.lean and Common/VCMinimalBasic.lean. Whether the results of this entry are new
+    is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0077.exists_convexlyOrderable_not_reduct"
+      file: "P0077/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0077/comparator.json"
+    - declaration: "P0077.exists_convexlyOrderable_structure_not_reduct"
+      file: "P0077/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0077/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The sources define VC-minimal, weakly VC-minimal and stable theories in a monster model of a
+    complete theory. Here the conditions are about all models of the theory. For complete theories this is the same by
+    the compactness theorem and the theorem of Löwenheim and Skolem; for the first two notions the library proves it
+    (FirstOrder.Language.Theory.IsComplete.isVCMinimal_iff and
+    FirstOrder.Language.Theory.IsComplete.isWeaklyVCMinimal_iff in Formalized/Common/VCMinimalMonster.lean). (2) Some
+    sources define VC-minimal theories by a directed family, in which any two sets are disjoint or nested. Here, as in
+    the definition of Adler and in that of Guingona and Laskowski, their union may also be the whole model. Fewer
+    theories are VC-minimal in the stronger sense, so the theorems hold for both definitions. (3) The order property is
+    stated with i < j, and by Simon with i ≤ j. Both forms give the same property. (4) The paper speaks of languages L ⊆
+    L'. In Lean there is a map from the symbols of L to the symbols of L', which need not be injective. So the result is
+    a little more general. The theory T' need not be complete, and the language L' may have any size. (5) The result for
+    structures is a sentence in the introduction of the paper. In Lean it is a theorem of its own. (6) Lean has a
+    parameter for the size of the language L'. The theorems allow that the example depends on it; in the proof it does
+    not.
+
+
+    The example. It is the one of the paper, but all numbers begin with 0 and not with 1. So the predicate with the
+    index i in Lean is the predicate with the index i + 1 in the paper.
+
+
+    The proof. It has the same steps as in the paper, with the following differences. There is no monster model; the
+    compactness theorem is used in one place only, to describe all classes of the two equivalence relations uniformly by
+    members of the family. The bound for directed families (Lemmas 3.1 and 3.2 of the paper) is proved by induction on
+    the number of sets that describe a piece, and not on the number of points. The definable sets in the example are
+    described by a back-and-forth argument between finite tuples, and not by automorphisms, and every model is ordered
+    directly, so that Proposition 2.3 of Guingona and Laskowski is not needed. Stability is proved with the order
+    property and an ultrafilter, and not by counting types.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean: the answers follow in the words of the questions of Guingona and Laskowski; the second theorem
+    follows from the first one; naming all elements of the structure does not help; a theory that is VC-minimal by a
+    directed family is VC-minimal in the sense of the file; a complete theory with a finite model is VC-minimal, so the
+    models of the theory in the first theorem are infinite; reducts of convexly orderable structures are convexly
+    orderable; the natural numbers with divisibility are not convexly orderable; the theory of dense linear orders
+    without end points is not stable; and the two forms of the order property, with i < j and with i ≤ j, agree. The
+    agent compared the account of the proof with the explanations in the Lean files, but it did not check the proof.
+    According to a program, the theorems use 13 of the 17 files in Formalized/ that the solution imports. This file, the
+    README and some explanations in the statement file were revised during the reading; the definitions and the theorems
+    were not changed. No person has checked that the statements say what the paper says. The proof has been checked by
+    Lean's kernel, by the program "lake comparator", which compares the statement file with the solution, and by the
+    independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0077"
+  statements:
+    - source: "Theorem 1.4 of the paper; the first question in Section 4 of V. Guingona and M. C. Laskowski, arXiv:1110.4274v1"
+      lean: "P0077.exists_convexlyOrderable_not_reduct"
+      module: "P0077.Challenge"
+      status: proved
+      note: >-
+        ι is a map from the symbols of the smaller language to those of the larger one. The condition on all sentences σ
+        says that T is the reduct of T'.
+    - source: "Introduction of the paper, before Theorem 1.4; the question in Section 2 of V. Guingona and M. C. Laskowski, arXiv:1110.4274v1"
+      lean: "P0077.exists_convexlyOrderable_structure_not_reduct"
+      module: "P0077.Challenge"
+      status: proved
+      note: >-
+        ι.IsExpansionOn M says that M, as a structure for the larger language, is an expansion of M as a structure for
+        the smaller one.
+    - source: "Independent sets (H. Adler, Remark 1)"
+      lean: "Set.Crosses"
+      module: "P0077.Challenge"
+      status: definition
+      note: "Two sets that are not disjoint and not nested, and whose union is not the whole set."
+    - source: "VC-minimal and weakly VC-minimal theories (Definition 1.1 of the paper; V. Guingona and M. C. Laskowski, Definitions 1.1 and 3.1)"
+      lean: "Formula.unarySet, Theory.IsVCMinimal, Theory.IndependenceDimensionLEOne, Theory.IsWeaklyVCMinimal"
+      module: "P0077.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Convexly orderable structures and theories (Definition 1.2 of the paper; V. Guingona and M. C. Laskowski, Definition 2.1)"
+      lean: "Language.IsConvexlyOrderable, Theory.IsConvexlyOrderable"
+      module: "P0077.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder and with FirstOrder.Language."
+    - source: "Stable theories (P. Simon, A guide to NIP theories, Definitions 2.53 and 2.56)"
+      lean: "Formula.HasOrderPropertyIn, Theory.HasOrderProperty, Theory.IsStableFormula, Theory.IsStable"
+      module: "P0077.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."
