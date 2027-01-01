@@ -1,12 +1,17 @@
 # Lean proofs of results in model theory
 
-Proofs in [Lean 4](https://lean-lang.org/) of results from public papers and notes of the project [Open problems in model theory](https://model-theory.github.io/). When a paper becomes public, its entry is added here. The project is by three people: [Yawara Ishida](https://yawara.github.io/), [Kota Takeuchi](https://sites.google.com/site/kota3takeuchi/) and Ryosuke Mizuno.
+Proofs in [Lean 4](https://lean-lang.org/) that were made in the project [Open problems in model theory](https://model-theory.github.io/). The project is by three people: [Yawara Ishida](https://yawara.github.io/), [Kota Takeuchi](https://sites.google.com/site/kota3takeuchi/) and Ryosuke Mizuno. There are two kinds of entries, each with a table below:
+
+* **Results of the project**, from its public papers and notes. When a paper becomes public, its entry is added here.
+* **Theorems of others** that answer questions on the project's list of open problems. These theorems are due to the authors who are named in the table. Only the formal proofs were made in the project.
 
 Every entry has a folder, whose name is the number of the problem in this project; a letter after the number marks a second entry on the same paper. In each of them `Challenge.lean` states the results, with all definitions that they need beyond [Mathlib](https://github.com/leanprover-community/mathlib4), and `Solution.lean` proves them. So to know what is proved it is enough to read the short first file, with the definitions of Mathlib that it uses. The program `lake comparator`, which belongs to Lean, checks that the second file proves exactly these statements. `README.md` names the paper, describes the results and the proof, and says how both are related to the paper and to the results of others. `formalization.yaml` names the sources and gives an account of the work with AI and of what has been checked.
 
 **The results are those of the papers, but most of the proofs in Lean differ from the proofs in the papers.** Every entry says at its beginning whether they differ and how far, and lists the places in the section *Where the proof leaves the paper*. If a statement in Lean is not exactly that of the paper, the entry says this as well. An entry contains the main results of its paper, but not always all theorems; it says which ones are missing.
 
 <!-- the table is made from the files formalization.yaml -->
+
+### Results of the project
 
 | Problem | Result | Statements |
 |---|---|---|
@@ -55,6 +60,12 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0144](P0144) | Real-valued functions with a tree of height O(2^k) have a ladder of length k | [Challenge.lean](P0144/Challenge.lean) |
 | [P0153](P0153) | Monadically dependent classes have few types over finite sets | [Challenge.lean](P0153/Challenge.lean) |
 
+### Theorems of others
+
+| Problem | Result | Authors of the theorem | Statements |
+|---|---|---|---|
+| [P0056](P0056) | Ramsey numbers and the Erdős–Hajnal property in NIP structures | S. Hanneke and A. Shaeiri; T. Nguyen, A. Scott and P. Seymour | [Challenge.lean](P0056/Challenge.lean) |
+
 <!-- end of the table -->
 
 ## The files
@@ -91,7 +102,7 @@ The libraries and the compiled files of Mathlib need at least 10 GB of disk spac
 
 ## How the proofs were made
 
-AI agents have written the proofs, the statement files and the explanations, except for the files in `Formalized/Vendor/` and `PaperLib/` and for parts of two other files, which come from other projects (see [Licence](#licence)). Lean has checked the proofs. Other AI agents have compared the theorems and the definitions with the papers and with the literature, and no human expert has checked this. The papers say of themselves that AI agents found their results and proofs, and that no human expert has checked them. Each `formalization.yaml` has the details.
+AI agents have written the proofs, the statement files and the explanations, except for the files in `Formalized/Vendor/` and `PaperLib/` and for parts of two other files, which come from other projects (see [Licence](#licence)). Lean has checked the proofs. Other AI agents have compared the theorems and the definitions with the papers and with the literature, and no human expert has checked this. The papers of the project say of themselves that AI agents found their results and proofs, and that no human expert has checked them. Each `formalization.yaml` has the details.
 
 Lean is based on a type theory, not on ZFC. A statement of second-order arithmetic can be proved in this theory if and only if it follows from ZFC and the existence of some finite number of inaccessible cardinals ([Bresolin and Mamino](https://arxiv.org/abs/2610.30433)). The same is expected of other ordinary statements of mathematics, but it has not been proved in general. So a proof of a theorem in Lean does not show that the theorem can be proved in ZFC alone. This is not just a theoretical possibility: the consistency of ZFC can be proved in Lean, but not in ZFC itself (if ZFC is consistent).
 

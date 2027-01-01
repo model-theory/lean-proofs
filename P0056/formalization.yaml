@@ -1,0 +1,229 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ramsey numbers and the Erdős–Hajnal property in NIP structures"
+  description: >-
+    Let φ(x₁, x₂; z) be a formula in a structure M, where x₁ and x₂ are tuples of the same length d. A. Chernikov,
+    S. Starchenko and M. E. M. Thomas conjecture the following: if M is NIP, then there is a number c such that, for all
+    sufficiently large n and all parameters b, every sequence of at least n^c elements of M^d has a subsequence of
+    length n on which the truth value of φ(aᵢ, aⱼ; b) is the same for all i < j. For symmetric formulas this says that
+    the graphs that are definable in M have the Erdős–Hajnal property: they have cliques or independent sets whose size
+    is at least a fixed power of the number of vertices.
+
+
+    The conjecture is true, because of a theorem on finite graphs of bounded VC-dimension. T. Nguyen, A. Scott and P.
+    Seymour proved that for every k the graphs of VC-dimension at most k have the Erdős–Hajnal property. S. Sun, Y. Wang
+    and J. Zeng proved it with a larger exponent, and S. Hanneke and A. Shaeiri proved that the exponent can be taken of
+    order 1/k. The first two theorems here are the conjecture, for all formulas, and its form for definable graphs. The
+    third one is the theorem of Hanneke and Shaeiri. The fourth one says that the order 1/k is best possible; this
+    follows from a theorem of J. Fox, J. Pach and A. Suk.
+
+
+    The statements are those of the papers named under sources. The proof follows the one of Hanneke and Shaeiri, with
+    some simplifications, which are possible because only cliques and independent sets are considered here. The theorems
+    are due to the authors of these papers. Only the formal proof was made in the project Open problems in model theory,
+    https://model-theory.github.io/. It was written by AI agents and is checked by Lean. No human expert has checked it
+    or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Shattering, Stars, and Thresholds"
+    authors: ["S. Hanneke", "A. Shaeiri"]
+    id: "arXiv:2612.37345v2"
+    type: paper
+    location: "Theorem 7; Section 2.1 with Lemmas 9 and 10, Section 5.1 with Theorem 22 and Lemmas 23 and 24"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The theorem on graphs of bounded VC-dimension with an exponent of order 1/k, and the proof that is followed here.
+      The third theorem in Lean is Theorem 7. The proof in Lean differs in part from the one in the paper; the places
+      are listed under fidelity.divergences and in the README.
+  - title: "Induced subgraph density. VI. Bounded VC-dimension"
+    authors: ["T. Nguyen", "A. Scott", "P. Seymour"]
+    id: "doi:10.1016/j.aim.2025.110601, arXiv:2312.15572v3"
+    type: paper
+    location: "Theorem 1.2; the definition of the VC-dimension of a graph in Section 1"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: >-
+      The theorem that the graphs of VC-dimension at most k have the Erdős–Hajnal property, for every k. It is the third
+      theorem in Lean for a single k. The paper notes that it gives the Erdős–Hajnal property for graphs that are
+      definable in NIP structures. The proof in Lean is not the one of this paper, which uses the ultra-strong
+      regularity lemma and iterative sparsification.
+  - title: "A single-exponential Erdős–Hajnal bound for graphs of bounded VC-dimension"
+    authors: ["S. Sun", "Y. Wang", "J. Zeng"]
+    id: "arXiv:2607.09049v1"
+    type: paper
+    location: "Theorem 1.2; Remark 5.2"
+    relationship: background
+    note: >-
+      Theorem 1.2 is the theorem on graphs of VC-dimension at most k, for k ≥ 1, with the exponent (hk)^(-k), where h
+      does not depend on k. By Remark 5.2, for k ≥ 5 an exponent that is correct for all these graphs is at most
+      k(k-1)/((k-2)(k-3)(k+2)), which is 1/k + O(1/k²). The proof in Lean takes nothing from this paper.
+  - title: "Ramsey growth in some NIP structures"
+    authors: ["A. Chernikov", "S. Starchenko", "M. E. M. Thomas"]
+    id: "doi:10.1017/s1474748019000100, arXiv:1609.05951v3"
+    type: paper
+    location: "Conjecture 6.11; Definitions 1.8, 2.2 and 6.5, Facts 1.10 and 1.11, Theorem 1.17, Proposition 6.9"
+    relationship: background
+    note: >-
+      The source of the conjecture and of the definitions. The first two theorems in Lean are Conjecture 6.11 and its
+      form for symmetric formulas. Theorem 1.17, on formulas with more than two tuples of variables, is not formalized.
+  - title: "Erdős–Hajnal conjecture for graphs with bounded VC-dimension"
+    authors: ["J. Fox", "J. Pach", "A. Suk"]
+    id: "doi:10.1007/s00454-018-0046-5, arXiv:1710.03745v1"
+    type: paper
+    location: "Theorem 1.6, which is proved in Section 4"
+    relationship: background
+    note: >-
+      Nguyen, Scott and Seymour attribute to this paper the conjecture that the graphs of bounded VC-dimension have the
+      Erdős–Hajnal property. By Theorem 1.6, for k ≥ 5 and all large n there is a graph with n vertices and VC-dimension
+      at most k that has no two disjoint sets of at least 4 n^(4/k) log n vertices with all or with no edges between
+      them. So an exponent that is correct for all graphs of VC-dimension at most k is at most 4/k. The fourth theorem
+      in Lean has the bound 12/k, for all k ≥ 1, and is proved with a random graph as well.
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.LO", "math.CO"]
+  msc2020: ["03C45", "05C55", "05D10"]
+
+status:
+  scope: >-
+    Conjecture 6.11 of Chernikov, Starchenko and Thomas, for all formulas and for symmetric formulas in the form for
+    graphs; Theorem 7 of Hanneke and Shaeiri, which contains Theorem 1.2 of Nguyen, Scott and Seymour; and a bound for
+    the exponent from above, which also follows from Theorem 1.6 of Fox, Pach and Suk and from Remark 5.2 of Sun, Wang
+    and Zeng. Not formalized are the other results of these papers: the theorems on nearly homogeneous sets (Theorem 1.5
+    of Nguyen, Scott and Seymour, Theorem 22 and Corollary 8 of Hanneke and Shaeiri), the results on set systems of
+    Hanneke and Shaeiri, and the consequences for formulas with more than two tuples of variables (Theorem 1.17 of
+    Chernikov, Starchenko and Thomas).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0056.exists_homogeneous_subsequence"
+      file: "P0056/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0056/comparator.json"
+    - declaration: "P0056.erdosHajnal_of_isNIP"
+      file: "P0056/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0056/comparator.json"
+    - declaration: "P0056.erdosHajnal_of_vcDim_le"
+      file: "P0056/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0056/comparator.json"
+    - declaration: "P0056.exponent_le_div"
+      file: "P0056/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0056/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent designed the formalization and wrote the Lean files in Formalized/P0056, the statement file, this
+        file and the README. Other AI agents had written the two files of Formalized/Common that are used, on the
+        independence property. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib.
+  notes: >-
+    The question, the papers and the rules for the statements were given to the agent. The rules ask that the main
+    theorem of the formalization answers the question and is stated with the usual definitions, and that facts which the
+    papers cite are proved as well. People chose the problem, set the goals and decide what is published. They did not
+    write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The conjecture is stated with the least number N such that every sequence of length N has a
+    homogeneous subsequence of length n, for sufficiently large n. In Lean the property is stated for all sequences of
+    length N ≥ n^c and for all n, which gives the conjecture. (2) A structure is NIP if its complete theory is, as in
+    Definition 2.2 of Chernikov, Starchenko and Thomas. There, a formula φ(x; y) is NIP if the sets defined by φ(x; b)
+    have a finite VC-dimension; in Lean the sets defined by φ(a; y) are used. This makes no difference, because all
+    formulas are considered. In Lean the independence property of a theory is defined with models of a bounded size; by
+    the theorem of Löwenheim and Skolem this is no restriction. That the definition is the usual one for a structure M
+    is proved in the library (P0056.isNIP_completeTheory_iff in Formalized/P0056/Definable.lean). Empty structures are
+    excluded. (3) Theorem 7 of Hanneke and Shaeiri is stated for graphs with at least two vertices. In Lean there is no
+    such condition; for graphs with at most one vertex the inequality is trivial. (4) The bound 12/k for the exponent is
+    weaker than the bound 4/k that follows from Theorem 1.6 of Fox, Pach and Suk for k ≥ 5, but it holds for all k ≥ 1.
+
+
+    The proof. It follows Sections 2.1 and 5.1 of Hanneke and Shaeiri, for cliques and independent sets only. They
+    compare the size of a family of sets with the third power of a weighted count of its shattered sets; here it is the
+    second power. They take distances from a majority vote, here they are taken from a suitable member of the family. In
+    the induction step they construct many candidates in both halves of the vertices, with weights that are doubled at
+    some vertices in every step, and choose a pair that fits together. Here one set is constructed in each half, the
+    second one after the first one, and only the first one is made smaller, which uses that the graph is symmetric. The
+    sets grow more slowly, by the factor 4/3 and not 7/4 in every step. This is enough, because the constructed sets
+    satisfy the inequality |Y| ≤ ω(Y) α(Y), where ω and α are the largest sizes of cliques and independent sets. The
+    step from graphs to formulas that are not symmetric uses a graph on the indices of the sequence. The bound for the
+    exponent is proved by counting graphs whose edges are chosen at random.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file, this file and the
+    README. It compared the definition of NIP structures, the numbers R*_φ(n) and the Erdős–Hajnal property with
+    Definitions 2.2, 1.8 and 6.5 of Chernikov, Starchenko and Thomas, the VC-dimension of a graph with the definition of
+    Nguyen, Scott and Seymour, and the theorems with Conjecture 6.11, with Theorem 1.2 of Nguyen, Scott and Seymour,
+    with Theorem 7 of Hanneke and Shaeiri and with Theorem 1.6 of Fox, Pach and Suk. It tested the statements with small
+    proofs in Lean. A structure is NIP as defined here if and only if for every formula φ(x; y) the family of the sets
+    that are defined by φ(x; b) has a finite VC-dimension, as in Definition 2.2. The first theorem gives R*_φ(n) ≤ n^c
+    for all n, with R*_φ(n) as in Definition 1.8. The second one gives the Erdős–Hajnal property of the graphs in
+    Definition 6.5, with the graphs of Mathlib. The VC-dimension of a graph is at most k if and only if every set of
+    vertices that is shattered by the neighbourhoods has at most k elements; it is 0 for graphs without edges, and 1 for
+    complete graphs with at least two vertices. The third theorem gives Theorem 1.2 of Nguyen, Scott and Seymour and
+    Theorem 7 of Hanneke and Shaeiri. For every k the hypothesis of the fourth theorem is true for some δ > 0, and by
+    this theorem no δ > 0 is correct for all finite graphs.
+
+
+    The agent compared the account of the proof with the Lean files and with Sections 2.1 and 5.1 of Hanneke and
+    Shaeiri, but it did not check the proof. On its advice the paper of Sun, Wang and Zeng was added to the sources, and
+    some explanations were changed; the definitions and the theorems were not. No person has checked that the statements
+    say what the sources say. The proof has been checked by Lean's kernel, by the program "lake comparator", which
+    compares the statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0056"
+  statements:
+    - source: "Conjecture 6.11 of A. Chernikov, S. Starchenko and M. E. M. Thomas, arXiv:1609.05951v3"
+      lean: "P0056.exists_homogeneous_subsequence"
+      module: "P0056.Challenge"
+      status: proved
+      note: "The bound holds for all n, and not only for sufficiently large n. The exponent is a natural number."
+    - source: "The remark after Conjecture 6.11 there, with Definition 6.5: the form for symmetric formulas. T. Nguyen, A. Scott and P. Seymour, arXiv:2312.15572v3, abstract and page 2"
+      lean: "P0056.erdosHajnal_of_isNIP"
+      module: "P0056.Challenge"
+      status: proved
+      note: "The formula has to be symmetric only on the finite set of vertices."
+    - source: "Theorem 7 of S. Hanneke and A. Shaeiri, arXiv:2612.37345v2. For a single k: Theorem 1.2 of T. Nguyen, A. Scott and P. Seymour"
+      lean: "P0056.erdosHajnal_of_vcDim_le"
+      module: "P0056.Challenge"
+      status: proved
+      note: "The graph may also have less than two vertices."
+    - source: "From Theorem 1.6 of J. Fox, J. Pach and A. Suk, arXiv:1710.03745v1, for k ≥ 5 with the better bound 4/k"
+      lean: "P0056.exponent_le_div"
+      module: "P0056.Challenge"
+      status: proved
+      note: "So the order 1/k of the exponent is best possible."
+    - source: "NIP formulas, theories and structures (A. Chernikov, S. Starchenko and M. E. M. Thomas, Definition 2.2)"
+      lean: "Formula.HasIndependencePropertyAt, Theory.HasIndependenceProperty, Theory.IsNIP"
+      module: "P0056.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language. A structure is NIP if its complete theory is NIP."
+    - source: "The VC-dimension of a graph (T. Nguyen, A. Scott and P. Seymour, Section 1)"
+      lean: "P0056.vcDim"
+      module: "P0056.Challenge"
+      status: definition
+      note: "It is the VC-dimension in Mathlib (Finset.vcDim) of the family of all neighbourhoods."
+
+acknowledgements: "The formalization is based on Mathlib."

@@ -1,0 +1,11 @@
+{
+  "challenge_module": "P0056.Challenge",
+  "solution_module": "P0056.Solution",
+  "theorem_names": [
+    "P0056.exists_homogeneous_subsequence",
+    "P0056.erdosHajnal_of_isNIP",
+    "P0056.erdosHajnal_of_vcDim_le",
+    "P0056.exponent_le_div"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
