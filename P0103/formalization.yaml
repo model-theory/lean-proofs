@@ -1,0 +1,333 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Uniform local character over finite sets in NTP₂ theories"
+  description: >-
+    A complete first-order theory is simple if and only if dividing has local character. For types over finite sets this
+    says nothing, unless one asks for uniform bounds. A. Chernikov and C. Jiang introduced a property of this kind, the
+    uniform local character over finite sets (ULCFS), and a stronger form of it. They conjectured that NTP₂ formulas, or
+    at least all formulas of NTP₂ theories, have ULCFS, and that resilient formulas, or at least all formulas of
+    resilient theories, have strong ULCFS (Conjecture 9.17 in arXiv:2605.18123v1). They proved this for NIP formulas and
+    for formulas without the tree property, and they proved the converse implications.
+
+
+    For theories the answer is yes. The first theorem says that a complete theory is NTP₂ if and only if it is
+    resilient, if and only if it has strong ULCFS, if and only if it has ULCFS, and that it is enough to know ULCFS for
+    k = 2 and for the formulas φ(x; y) in which x is a single variable. A part of this is a theorem of Chernikov: NTP₂
+    theories are resilient. Its proof in Lean is copied here. The second theorem is about families of consistent sets of
+    at most k formulas φ(x; a), with parameters a from a set with ℓ elements, such that for any two of the sets there
+    are a formula in the first one and a formula in the second one without a common solution. A complete theory is NTP₂
+    if and only if, for every formula φ(x; y), the size of these families is bounded by polynomials in ℓ whose degree
+    does not depend on k. Chernikov and Jiang conjectured the bounds for NTP₂ theories, and they proved that a theory
+    with such bounds is NTP₂.
+
+
+    For single formulas the answer is no. The third theorem gives a complete theory and a formula φ(x; y) that does not
+    have ULCFS, although φ(x; y) and all formulas φ(x; y_1) ∧ … ∧ φ(x; y_t) are resilient. By the fourth and the fifth
+    theorem both statements of the conjecture are false for single formulas.
+
+
+    The idea for theories is the following. A tuple c of parameters protects a parameter b if φ(x; b) does not divide
+    over c by a fixed finite test. This is a first-order property ψ(c; b), and ψ(z; b) divides whenever φ(x; b) does. If
+    strong ULCFS fails, then there are patterns for ψ that are impossible by a theorem of I. Kaplan and P. Simon. In the
+    example, x stands for the elements of a free group. The basis of this group is a directed graph without short
+    cycles, and for every n there is a finite part of it in which any n vertices have a common in-neighbour.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper: some
+    steps have more elementary proofs, one lemma on the example has another proof, and theorems that the paper cites are
+    proved. The proof was written by AI agents and is checked by Lean. Some of its files are copied from other projects;
+    those with the proof of Chernikov's theorem were written by another AI agent, according to the metadata of that
+    project (see automation and related_formalizations). No human expert has checked the proof or the statements. The
+    formalization is part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Uniform local character over finite sets in NTP₂ theories"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0103/"
+    type: paper
+    location: "Version 2 of 31 December 2026, Definition 1.1, Theorem 1.2, Corollary 1.3, Theorem 1.4 and Proposition
+    5.8"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "Fractional Helly property and combinatorics of forking in NTP₂ theories"
+    authors: ["A. Chernikov", "C. Jiang"]
+    id: "arXiv:2605.18123v1"
+    type: paper
+    location: "Section 9: Definitions 9.1, 9.2, 9.4, 9.10 and 9.18, Problem 9.5, Conjectures 9.17 and 9.25; Definition 2.17(3)"
+    relationship: background
+    note: >-
+      The source of the question, and of the definitions of ULCFS and strong ULCFS and of the function f_φ(k, ℓ) that
+      counts partial types. It proves strong ULCFS for NIP formulas (Proposition 9.7) and for formulas without the tree
+      property (Proposition 9.9), and that formulas with ULCFS are NTP₂ and formulas with strong ULCFS are resilient
+      (Proposition 9.15). It derives polynomial bounds for f_φ(k, ℓ) from ULCFS for the formula φ(x; y_1) ∧ φ(x; y_2)
+      (Proposition 9.23), and shows that a theory is NTP₂ if there are such bounds for all its formulas (Proposition
+      9.21(1)). Problem 9.5 asks whether it is enough to know ULCFS for k = 2, or for formulas φ(x; y) with a single
+      variable x. The last statement of Conjecture 9.25 says that f_φ(k, ℓ) is polynomially bounded for every formula
+      φ(x; y) in an NTP₂ theory.
+  - title: "An independence theorem for NTP₂ theories"
+    authors: ["I. Ben Yaacov", "A. Chernikov"]
+    id: "doi:10.1017/jsl.2013.22, arXiv:1207.0289v2"
+    type: paper
+    location: "Definition 4.8, Remark 4.9(i), Proposition 4.11 and Question 4.14(i)"
+    relationship: background
+    note: >-
+      The source of the notion of a resilient theory. Simple theories and NIP theories are resilient, and resilient
+      theories are NTP₂. Question 4.14(i) asks whether NTP₂ theories are resilient. The theorem of A. Chernikov that is
+      named under related_formalizations says that they are.
+  - title: "Some NIP-like phenomena in NTP₂"
+    authors: ["I. Kaplan", "P. Simon"]
+    id: "doi:10.4171/MLM/5/7, arXiv:1707.05087v2"
+    type: paper
+    location: "Theorem 4.4 and Corollary 4.7"
+    relationship: background
+    note: >-
+      The theorem on patterns with a parameter for every set of indices, which the paper named first cites. The proof in
+      Lean contains a proof of a finite form of it (Formalized/Common/SetsPattern.lean).
+  - title: "Theories without the tree property of the second kind"
+    authors: ["A. Chernikov"]
+    id: "doi:10.1016/j.apal.2013.10.002, arXiv:1204.0832v3"
+    type: paper
+    location: "Corollary 2.9, Lemma 3.2 with the remark after it, Fact 4.1, and Definition 4.8 with Theorem 4.9"
+    relationship: background
+    note: >-
+      If a theory has the tree property of the second kind, then some formula φ(x; y) with a single variable x has it.
+      The fifth condition of the first theorem uses this, and it is proved in Lean
+      (Formalized/Common/NTP2OneVariable.lean). Fact 4.1 says that a theory is simple if and only if dividing has local
+      character. Theorem 4.9 characterizes the NTP₂ theories by a generic form of local character, in which φ(x; b) is
+      only considered if b satisfies a condition of independence.
+  - title: "On uniform definability of types over finite sets for NIP formulas"
+    authors: ["S. Eshel", "I. Kaplan"]
+    id: "doi:10.1142/S021906132150015X, arXiv:1904.10336v2"
+    type: paper
+    location: "Theorem 14"
+    relationship: background
+    note: >-
+      If φ(x; y) is NIP, then the φ-types over finite sets are definable over subsets of bounded size by finitely many
+      formulas that depend only on φ. For NIP formulas this implies ULCFS (Chernikov and Jiang, Section 9.2). For all
+      formulas of NIP theories it is a theorem of A. Chernikov and P. Simon (arXiv:1202.2650v1, Theorem 15).
+
+related_formalizations:
+  - id: "https://github.com/archernikov/ntp2-resilience"
+    relationship: builds-on
+    note: >-
+      "NTP₂ and resilience" by A. Chernikov, a proof in Lean that a theory is NTP₂ if and only if it is resilient
+      (Apache License 2.0; PALOMAR-2026-12-24-000151). Its README names Section 7 of the manuscript "Simplicity and cuts
+      in indiscernible sequences" (2026) as the source of the proof. The files for the implication from NTP₂ to
+      resilience are copied to Formalized/Vendor/NTP2Resilience, from the commit
+      7b32e4c2c37f3692162cf235b9260c688c733550, with the licence, the notice and small changes that the head of each
+      file lists. According to its metadata they were written by an AI agent. The theorem there has a bound of Lean for
+      the size of the languages and of the models (Type 0); Formalized/Common/ResilienceTransfer.lean removes it. The
+      statement file does not use this project.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0), for saturated structures, the theorem of Ramsey and reduced words in free groups.
+      Four lemmas of a later version are copied to Formalized/Vendor/TauCeti. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The definition of
+      indiscernible sequences, IsIndiscernibleSeq, comes from it; the statement file repeats it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "05C05", "05D10"]
+
+status:
+  scope: >-
+    The results that the paper states in its introduction: Theorem 1.2, Corollary 1.3 and Theorem 1.4, with the
+    polynomial bound of Proposition 5.8 for the example. The first theorem contains the answer to Problem 9.5 of
+    Chernikov and Jiang. The library also contains a proof that it is enough to consider one model of the theory, for
+    example a monster model, and that sets of elements in place of sets of tuples give the same notions of ULCFS and
+    strong ULCFS (Formalized/P0103/OneModel.lean); the proof of the compared theorems does not use this. Not formalized
+    are the explicit exponent in the proof of Corollary 1.3, and the remarks of the paper on theories with several sorts
+    and on Problems 9.12 and 9.30(2) of Chernikov and Jiang. The version of Conjecture 9.25 for single formulas is open,
+    as far as the paper knows; the formula in the third theorem satisfies it. Whether the results of this entry are new
+    is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0103.tfae_ntp2_resilient_ulcfs"
+      file: "P0103/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0103/comparator.json"
+    - declaration: "P0103.ntp2_iff_polynomial_bounds"
+      file: "P0103/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0103/comparator.json"
+    - declaration: "P0103.exists_resilient_formula_not_ulcfs"
+      file: "P0103/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0103/comparator.json"
+    - declaration: "P0103.not_forall_ntp2_formula_ulcfs"
+      file: "P0103/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0103/comparator.json"
+    - declaration: "P0103.not_forall_resilient_formula_strong_ulcfs"
+      file: "P0103/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0103/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib. The files in Formalized/Vendor come from other projects (see related_formalizations).
+    - method: agent
+      models: ["OpenAI GPT-6 (Codex)"]
+      tool_setup: >-
+        The files in Formalized/Vendor/NTP2Resilience, with the proof that NTP₂ theories are resilient, are copies from
+        the project of A. Chernikov. According to the metadata of that project, an agent with this model wrote them.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) Chernikov and Jiang and the paper work in a monster model of a complete theory T, with infinite
+    models. In Lean the tuples lie in arbitrary models of T, with the same Δ and n for all of them, and infinitely many
+    formulas are consistent if any finitely many of them have a common solution. By compactness this gives the same
+    properties. For ULCFS and strong ULCFS the library proves it. Theories with a finite model are allowed. They are
+    NTP₂. (2) The sets B and C in the definition of ULCFS consist of tuples, as in the paper. The library proves that
+    sets of elements give the same notions. (3) Chernikov and Jiang use Δ(C) without a definition. In the paper, as
+    usual, a formula in Δ(C) comes from a formula in Δ by the replacement of some variables by elements of C. In Lean
+    every formula in Δ is given together with the information which of its variables are replaced, and to which of the
+    tuples of the sequence each of the other variables belongs. A formula has only finitely many variables, so this is
+    no restriction for finite sets Δ. (4) A complete φ-type over B is given by a tuple a that realizes it. The
+    definition uses only the formulas φ(x; b) that are true for a. (5) As in the source, one number n bounds the size of
+    C and is the length of the sequences. In Lean n ≥ 1, so that there is a first member of the sequence. (6) In the
+    definition of resilience the second sequence is indexed by the natural numbers, as in Definition 9.10 of Chernikov
+    and Jiang. Ben Yaacov and Chernikov take the integers; by their Remark 4.9(i) this is the same. (7) Chernikov and
+    Jiang define f_φ(k, ℓ) as the largest size of a family, for 1 ≤ k ≤ ℓ. In Lean the size of every family is bounded,
+    for all k and for all sets with ℓ ≥ 1 elements. For polynomial bounds this is the same, because a set with fewer
+    than k elements has fewer than 2^k subsets. The case ℓ = 0 is left out, because there the family whose only member
+    is the empty set has one element, and no bound c ℓ^d with d ≥ 1 is possible. (8) The third theorem says more than
+    Theorem 1.4 of the paper: x and y are single variables, all numbers t of conjuncts are allowed, also t = 0, and
+    there are the polynomial bounds of Proposition 5.8. (9) In the last three theorems the language belongs to
+    Language.{0, 0}; this is a bound of Lean for its size. These theorems say that there is a counterexample, so the
+    bound makes them only stronger.
+
+
+    The proof for theories has the same main steps as in the paper, with the following differences. A tuple c of
+    parameters protects a parameter b if φ(x; b) does not divide over c by a fixed finite test. The paper takes, for a
+    finite set of parameters, a random tuple that protects every element with probability at least 1/2; it exists by the
+    minimax theorem of von Neumann. In Lean the tuples are chosen one after the other, and the elements that were not
+    protected so far get more weight. The paper derives an infinite pattern from the failure of strong ULCFS and cites
+    Kaplan and Simon. In Lean there are patterns of all finite sizes, and their size is bounded in NTP₂ theories. The
+    proof of this bound uses the theorem of Chernikov that these theories are resilient. So in Lean the equivalence of
+    resilience and strong ULCFS depends on this theorem, too; in the paper it does not. The paper cites that a theory
+    with the tree property of the second kind has a formula in one variable x with this property for k = 2, and it cites
+    both directions of Corollary 1.3. In Lean all this is proved.
+
+
+    The example is the one of the paper, but the directed graph is one infinite graph and not a disjoint union of finite
+    graphs. The paper shows with the median of three subtrees that, among many sets with a common point, there is one
+    that contains a nonempty set which is defined from the others (Lemma 5.4). In Lean this has another proof, with the
+    prefix order on the free group and with one of three sets that are defined by paths. The paper proves that the
+    conjunctions are resilient in a monster model (Proposition 5.7). In Lean a statement on finitely many pairs of
+    parameters is proved in the example itself, and it is transferred to all models of the theory.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself and wrote
+    tests of it in Lean. A second agent, which had not written them either, went on with the notes of the first one: it
+    read the statement file, compared its definitions with the sources and its theorems with the question and with the
+    paper, ran the tests and added one. The tests show the following. Both statements of the conjecture for theories
+    follow from the first theorem, and so does the answer yes to Problem 9.5, for ULCFS and for strong ULCFS. The fifth
+    theorem follows from the third one, and the theory in the third theorem is neither NTP₂ nor resilient, as it has to
+    be by the first theorem. The families of partial types as Chernikov and Jiang define them have the same polynomial
+    bounds as those in the statement file. If the bound for the size of C and the length of the sequences may be two
+    different numbers, this gives the same notion of ULCFS. For k ≤ 1 every formula has strong ULCFS, and complete
+    theories with a finite model are NTP₂. In every theory of linear orders the formula y_1 < x < y_2 is resilient and
+    has strong ULCFS for all k, by direct proofs from the definitions. In the structure that consists of the functions f
+    from the integers to the integers and of the pairs (i, j), the formula f(i) = j has the tree property of the second
+    kind, and by direct proofs it has neither ULCFS nor strong ULCFS for k = 2, it is not resilient, and it has no
+    polynomial bounds. The second agent compared the account of the proof with the explanations in the Lean files, but
+    neither of the two checked the proof. It revised this file, the README and three explanations in the statement file;
+    the definitions and the theorems were not changed. No person has checked that the statements say what the paper
+    says. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares the statement
+    file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0103"
+  statements:
+    - source: "Theorem 1.2 of the paper; Conjecture 9.17 of Chernikov and Jiang for theories, and Problem 9.5"
+      lean: "P0103.tfae_ntp2_resilient_ulcfs"
+      module: "P0103.Challenge"
+      status: proved
+      note: >-
+        The theorem says that both statements of the conjecture are true for theories. The five conditions are those of
+        the paper, in the same order.
+    - source: "Corollary 1.3 of the paper; for NTP₂ theories the last statement of Conjecture 9.25 of Chernikov and Jiang"
+      lean: "P0103.ntp2_iff_polynomial_bounds"
+      module: "P0103.Challenge"
+      status: proved
+      note: "See point (7) under fidelity.divergences."
+    - source: "Theorem 1.4 and Proposition 5.8 of the paper"
+      lean: "P0103.exists_resilient_formula_not_ulcfs"
+      module: "P0103.Challenge"
+      status: proved
+      note: "See point (8) under fidelity.divergences."
+    - source: "Conjecture 9.17 of Chernikov and Jiang, the first statement for single formulas; Theorem 1.4 of the paper"
+      lean: "P0103.not_forall_ntp2_formula_ulcfs"
+      module: "P0103.Challenge"
+      status: proved
+      note: "The theorem says that this statement is false."
+    - source: "Conjecture 9.17 of Chernikov and Jiang, the second statement for single formulas; Theorem 1.4 of the paper"
+      lean: "P0103.not_forall_resilient_formula_strong_ulcfs"
+      module: "P0103.Challenge"
+      status: proved
+      note: "The theorem says that this statement is false."
+    - source: "ULCFS and strong ULCFS (Chernikov and Jiang, Definitions 9.1, 9.2 and 9.4; Definition 1.1 of the paper)"
+      lean: "Theory.HasULCFSFor, Theory.HasStrongULCFSFor, Theory.HasULCFS, Theory.HasStrongULCFS, with Formula.DividesInside, IsIndiscernibleFor, SequenceFormula and tupleEntries"
+      module: "P0103.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "NTP₂ (Chernikov and Jiang, Definition 2.17(3); Section 1.1 of the paper)"
+      lean: "Theory.IsNTP2, with Formula.HasTreePropertyTwoIn and Theory.HasTreePropertyTwo"
+      module: "P0103.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Resilience (Ben Yaacov and Chernikov, Definition 4.8; Chernikov and Jiang, Definition 9.10; Section 1.1 of the paper)"
+      lean: "Theory.IsResilientFor, Theory.IsResilient, with IsIndiscernibleSeq and entries"
+      module: "P0103.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "The conjunctions φ(x; y_1) ∧ … ∧ φ(x; y_t), and polynomial bounds for the numbers of partial types (Chernikov and Jiang, Definition 9.18; Section 1.2 of the paper)"
+      lean: "Formula.conjCopies, Formula.IsInconsistentFamily, Theory.HasPolynomialBound"
+      module: "P0103.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+
+acknowledgements: >-
+  The formalization is based on Mathlib, TauCeti and PaperLib, and it contains a part of the project ntp2-resilience by
+  A. Chernikov.

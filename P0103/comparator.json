@@ -1,0 +1,12 @@
+{
+  "challenge_module": "P0103.Challenge",
+  "solution_module": "P0103.Solution",
+  "theorem_names": [
+    "P0103.tfae_ntp2_resilient_ulcfs",
+    "P0103.ntp2_iff_polynomial_bounds",
+    "P0103.exists_resilient_formula_not_ulcfs",
+    "P0103.not_forall_ntp2_formula_ulcfs",
+    "P0103.not_forall_resilient_formula_strong_ulcfs"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
