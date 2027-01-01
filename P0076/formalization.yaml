@@ -1,0 +1,272 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Dense cyclic orders are not weakly VC-minimal"
+  description: >-
+    A formula φ(x; y), where x is a single variable, has independence dimension at most one in a theory if, for any two of
+    its instances A and B in a model M, one of the four sets A ∩ B, A \ B, B \ A and M \ (A ∪ B) is empty. A complete
+    theory is weakly VC-minimal if every definable set in one variable is a Boolean combination of instances of such
+    formulas. This weakens the notion of a VC-minimal theory of H. Adler. V. Guingona and M. C. Laskowski introduced it.
+    They proved that a weakly VC-minimal theory is stable or interprets an infinite linear order. They asked whether
+    every complete theory that is dp-minimal, or that has low VC-density, or that is convexly orderable, is weakly
+    VC-minimal. It was known that dependent theories need not be weakly VC-minimal, and that the theory of dense cyclic
+    orders is not VC-minimal.
+
+
+    The answer to all three questions is no. (Their question whether every convexly orderable theory is the reduct of a
+    VC-minimal theory is another one, and it is not treated here.) The first theorem says that there is a theory whose
+    models are the dense cyclic orders, and that this theory is complete, has low VC-density, is dp-minimal and is
+    convexly orderable, but is not weakly VC-minimal. The other three theorems are the negative answers to the three
+    questions.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper: a
+    back-and-forth argument replaces quantifier elimination and the automorphisms of a monster model. The proof was
+    written by AI agents and is checked by Lean. No human expert has checked it or the statements. The formalization is
+    part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Dense cyclic orders are not weakly VC-minimal"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0076/"
+    type: paper
+    location: "Version 1 of 27 December 2026, Definition 1.1, Question 1.2, Theorem 1.3 and Remark 4.3"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "On VC-minimal theories and variants"
+    authors: ["V. Guingona", "M. C. Laskowski"]
+    id: "doi:10.1007/s00153-013-0341-z, arXiv:1110.4274v1"
+    type: paper
+    location: "Section 4; Example 1.3, Section 2 (page 4), Definitions 2.1, 2.7 and 3.1, Section 3, Corollary 2.9, Theorem 3.5, Corollary 3.6, Example 3.8"
+    relationship: background
+    note: >-
+      The source of the questions and of the definitions. Section 4 asks whether every theory that is dp-minimal or of
+      low VC-density is weakly VC-minimal. It also has two questions on convexly orderable theories: whether each of
+      them is the reduct of a VC-minimal theory, and whether each of them is weakly VC-minimal. Only the second one is
+      answered here. The theory of dense cyclic orders is the reduct of a VC-minimal theory, that of dense linear orders
+      (Example 1.3), so it says nothing about the first one. By Section 2, convex orderability passes to reducts, and so
+      the theory of dense cyclic orders is convexly orderable. Corollary 2.9 says that convexly orderable theories are
+      dp-minimal. By Theorem 3.5 and Corollary 3.6, weakly VC-minimal theories satisfy Kueker's conjecture. Example 3.8
+      is a dependent theory that is not weakly VC-minimal. The numbers are those of the arXiv version.
+  - title: "On definability of types in dependent theories"
+    authors: ["V. Guingona"]
+    id: "hdl:1903/11660"
+    type: other
+    location: "Thesis, University of Maryland, College Park, 2011, Section 4.3.2, pages 132 and 133"
+    relationship: background
+    note: >-
+      Asks whether every dp-minimal theory is weakly VC-minimal, and shows that the dependent theory in Example 3.8 of the
+      previous source is not dp-minimal.
+  - title: "Theories controlled by formulas of Vapnik–Chervonenkis codimension 1"
+    authors: ["H. Adler"]
+    id: "https://web.archive.org/web/20091211055520/http://www.logic.univie.ac.at/~adler/docs/vcm.pdf"
+    type: paper
+    location: "Preprint of 9 July 2008, Section 1, Definition 3 and Remark 4"
+    relationship: background
+    note: >-
+      The source of the notion of a VC-minimal theory. After Remark 4 it says that the theory of dense cyclic orders is not
+      VC-minimal, although it becomes o-minimal when a parameter is named.
+  - title: "Dp-minimality: basic facts and examples"
+    authors: ["A. Dolich", "J. Goodrick", "D. Lippel"]
+    id: "doi:10.1215/00294527-1435456, arXiv:0910.3189v2"
+    type: paper
+    location: "Definitions 2.1 and 2.2, Proposition 3.2"
+    relationship: background
+    note: >-
+      The definition of dp-minimal theories. The proof of Proposition 3.2 shows that every theory with low VC-density is
+      dp-minimal.
+  - title: "Vapnik–Chervonenkis density in some theories without the independence property, I"
+    authors: ["M. Aschenbrenner", "A. Dolich", "D. Haskell", "D. Macpherson", "S. Starchenko"]
+    id: "doi:10.1090/tran/6659, arXiv:1109.5438v1"
+    type: paper
+    location: "Theorems 1.1 and 6.1"
+    relationship: background
+    note: >-
+      Weakly o-minimal theories have low VC-density. Applied to dense cyclic orders with a named point, this also gives the
+      low VC-density of the theory here. The paper and the proof in Lean count the types directly.
+  - title: "Semi-equational theories"
+    authors: ["A. Chernikov", "A. Mennen"]
+    id: "doi:10.1017/jsl.2023.28, arXiv:2204.13790v2"
+    type: paper
+    location: "Section 3.3"
+    relationship: background
+    note: >-
+      The definition of dense cyclic orders, and the known fact that their theory is complete and has quantifier
+      elimination.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). The theorems use some of its basic facts on formulas. The comparison of the
+      definitions with those in a monster model also uses facts on compactness and on saturated models. The statement
+      file does not use it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C64"]
+
+status:
+  scope: >-
+    Theorem 1.3 of the paper, the answer to Question 1.2, and the answer to a third question of Guingona and Laskowski
+    in Remark 4.3 of the paper. The equivalence in Lemma 4.1 of the paper is not formalized; the library has the weaker
+    statement that the proof needs, that all instances of a formula with independence dimension at most one are finite
+    or cofinite in this theory (P0076.finite_or_finite_compl_unarySet in Formalized/P0076.lean). Remark 4.2 of the
+    paper, that dense cyclic orders with a named point are VC-minimal, is not formalized either. The library also
+    contains general facts that are not compared: every theory with low VC-density and every convexly orderable theory
+    is dp-minimal (Formalized/Common/VCMinimalBasic.lean), and for complete theories the definitions agree with those in
+    a monster model (Formalized/Common/VCMinimalMonster.lean). That the theory of dense cyclic orders is convexly
+    orderable is in the paper of Guingona and Laskowski, and its low VC-density also follows from a theorem of
+    Aschenbrenner, Dolich, Haskell, Macpherson and Starchenko (see sources). Whether the other results of this entry are
+    new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0076.exists_theory_of_denseCyclicOrders"
+      file: "P0076/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0076/comparator.json"
+    - declaration: "P0076.not_forall_isDpMinimal_isWeaklyVCMinimal"
+      file: "P0076/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0076/comparator.json"
+    - declaration: "P0076.not_forall_hasLowVCDensity_isWeaklyVCMinimal"
+      file: "P0076/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0076/comparator.json"
+    - declaration: "P0076.not_forall_isConvexlyOrderable_isWeaklyVCMinimal"
+      file: "P0076/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0076/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files, the statement file, this file and the README.
+        They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. Guingona and Laskowski define weak VC-minimality and VC-density in a monster model of a complete theory. In
+    Lean the conditions are required in all models of the theory, up to a bound of Lean for their size. For complete
+    theories this is the same. The library proves it, also for dp-minimality (Theory.IsComplete.isWeaklyVCMinimal_iff,
+    Theory.IsComplete.hasLowVCDensity_iff and Theory.IsComplete.isDpMinimal_iff in
+    Formalized/Common/VCMinimalMonster.lean). Weak VC-minimality is stated for definable sets in one variable; Definition
+    3.1 of Guingona and Laskowski speaks of all instances of formulas in one variable, and these are the same sets. In the
+    definition of VC-density the empty set of parameters is left out, as in the paper; Definition 2.7 of Guingona and
+    Laskowski does not mention it, but the inequality is false for it. For a finite set of parameters only the types that
+    are realized in the model are counted, and these are all types. Dolich, Goodrick and Lippel define dp-minimality by
+    the consistency of certain sets of formulas; here some element satisfies all formulas of such a set. A theory is
+    convexly orderable if all its models are, as in the source. The paper gives the theory of dense cyclic orders by its
+    axioms. The first theorem says that there is a theory whose models are the dense cyclic orders; all such theories have
+    the same consequences.
+
+
+    The proof. The paper uses quantifier elimination and the automorphisms of a monster model. In Lean both are replaced
+    by a back-and-forth argument for finite tuples, in an arbitrary model. The paper cuts a cyclic order at a point p and
+    gets a linear order on the other points; in Lean p stays in the order, as its least element. For the main step, the
+    paper takes two points of an instance and two points of its complement that follow one another around the circle, and
+    rotates these four points by one step. This gives two independent instances if both sets have at least two elements. In
+    Lean both sets are infinite, and three points of each are used. This is enough for the theorem. The paper cites the
+    proof of Proposition 3.2 of Dolich, Goodrick and Lippel for the step from low VC-density to dp-minimality, and adds a
+    direct argument for the example; in Lean the general step is proved. The paper derives from general facts that the
+    theory is convexly orderable; in Lean this is proved directly.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the questions and with the paper, and tested them with small
+    proofs in Lean: the theory of dense linear orders without end points is weakly VC-minimal and convexly orderable;
+    the theory of the finite sets of numbers with a membership relation, where a formula has the independence property,
+    does not have low VC-density and is not dp-minimal; the points of the circle, with the cyclic order of Mathlib, are
+    a dense cyclic order; the formula whose instances are the arcs does not have independence dimension at most one, but
+    two arcs that begin at the same point are never independent; and the answers follow in a form in which a Boolean
+    combination is a truth function of finitely many instances. The agent compared the account of the proof with the
+    explanations in the Lean files, and it found with a program that the theorems use four of the ten files in
+    Formalized/, as the README says, but it did not check the proof. This file, the README and one explanation in the
+    statement file were revised during the reading; the definitions and the theorems were not changed. No person has
+    checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by the program
+    "lake comparator", which compares the statement file with the solution, and by the independent kernels con-ron and
+    nanoda.
+
+alignment:
+  namespace: "P0076"
+  statements:
+    - source: "Theorem 1.3 of the paper, and Remark 4.3 for convex orderability"
+      lean: "P0076.exists_theory_of_denseCyclicOrders"
+      module: "P0076.Challenge"
+      status: proved
+      note: >-
+        The theory is described by its models. That it is complete is well known and is also proved in the paper
+        (Lemma 2.1).
+    - source: "Question 1.2 of the paper, first part; Guingona and Laskowski, Section 4"
+      lean: "P0076.not_forall_isDpMinimal_isWeaklyVCMinimal"
+      module: "P0076.Challenge"
+      status: proved
+      note: "The answer is no."
+    - source: "Question 1.2 of the paper, second part; Guingona and Laskowski, Section 4"
+      lean: "P0076.not_forall_hasLowVCDensity_isWeaklyVCMinimal"
+      module: "P0076.Challenge"
+      status: proved
+      note: "The answer is no."
+    - source: "Remark 4.3 of the paper; Guingona and Laskowski, Section 4, the question on convexly orderable theories, second part"
+      lean: "P0076.not_forall_isConvexlyOrderable_isWeaklyVCMinimal"
+      module: "P0076.Challenge"
+      status: proved
+      note: "The answer is no. The first part of that question, on reducts of VC-minimal theories, is not treated here."
+    - source: "Independent sets, independence dimension at most one, and weakly VC-minimal theories (Section 1 of the paper; Guingona and Laskowski, Section 1 and Definition 3.1)"
+      lean: "Set.Crosses, Formula.unarySet, Theory.IndependenceDimensionLEOne, Theory.IsWeaklyVCMinimal"
+      module: "P0076.Challenge"
+      status: definition
+      note: "The full names of the last three begin with FirstOrder.Language."
+    - source: "Low VC-density (Section 1 of the paper; Guingona and Laskowski, Definition 2.7 and Section 3)"
+      lean: "Formula.typeOver, Theory.HasVCDensityLE, Theory.HasLowVCDensity"
+      module: "P0076.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Dp-minimal theories (Section 1 of the paper; Dolich, Goodrick and Lippel, Definitions 2.1 and 2.2)"
+      lean: "Theory.IsDpMinimal"
+      module: "P0076.Challenge"
+      status: definition
+      note: "The full name begins with FirstOrder.Language."
+    - source: "Convexly orderable structures and theories (Remark 4.3 of the paper; Guingona and Laskowski, Definition 2.1)"
+      lean: "IsConvexlyOrderable, Theory.IsConvexlyOrderable"
+      module: "P0076.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Dense cyclic orders (Section 2 of the paper; Chernikov and Mennen, Section 3.3)"
+      lean: "P0076.IsDenseCyclicOrder, P0076.cyclicLang, P0076.symbC, P0076.C"
+      module: "P0076.Challenge"
+      status: definition
+      note: "The language has one ternary relation symbol."
+
+acknowledgements: "The formalization is based on Mathlib and TauCeti."

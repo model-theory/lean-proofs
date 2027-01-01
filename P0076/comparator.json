@@ -1,0 +1,11 @@
+{
+  "challenge_module": "P0076.Challenge",
+  "solution_module": "P0076.Solution",
+  "theorem_names": [
+    "P0076.exists_theory_of_denseCyclicOrders",
+    "P0076.not_forall_isDpMinimal_isWeaklyVCMinimal",
+    "P0076.not_forall_hasLowVCDensity_isWeaklyVCMinimal",
+    "P0076.not_forall_isConvexlyOrderable_isWeaklyVCMinimal"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
