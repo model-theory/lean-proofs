@@ -33,9 +33,9 @@ definable means definable with parameters.
 
 The condition on single formulas and the condition with `d` are due to B. Poizat, *Quelques
 tentatives de définir une notion générale de groupes et de corps de dimension un et de déterminer
-leurs propriétés algébriques*, Confluentes Math. 1 (2009), 111–122, Sections 3 and 5. He showed that
-a field with one of these properties is algebraically closed if its characteristic is positive. The
-first two steps of the following proof are essentially his.
+leurs propriétés algébriques*, Confluentes Math. 1 (2009), 111–122, Sections 3 and 5. Poizat showed
+that a field with one of these properties is algebraically closed if its characteristic is positive.
+The first two steps of the following proof are essentially Poizat's.
 
 ## The proof
 

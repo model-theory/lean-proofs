@@ -32,7 +32,8 @@ Languages, theories, models and formulas are those of Mathlib. The following not
   is definable with parameters is a Boolean combination of instances of formulas in this family.
   Two subsets of a model are independent if they are neither disjoint nor nested, and their union is
   not the whole model. This is Adler's definition. Guingona requires that any two instances are
-  disjoint or nested. This is a stronger condition, so the theorem holds for his definition, too.
+  disjoint or nested. This is a stronger condition, so the theorem holds for Guingona's definition,
+  too.
 * `T.HasVCDensityLE φ d`: there is a constant `K` such that in every model of `T`, for every finite
   nonempty set `B` of `y`-tuples, there are at most `K * |B| ^ d` types of `x`-tuples over `B` in
   the formula `φ(x; y)`.

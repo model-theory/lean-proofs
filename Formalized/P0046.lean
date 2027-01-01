@@ -151,7 +151,7 @@ The proof follows the paper on P0046, *A characterization of NTP₂ theories by 
 character*. There are these differences.
 
 * The paper quotes the theorems on NTP₂ theories that it needs. Here all of them are proved. The
-  proof of the theorem of Chernikov on resilience is a copy of his formalization
+  proof of the theorem of Chernikov on resilience is a copy of Chernikov's formalization
   (`Formalized/Vendor/NTP2Resilience`). The proof that forking is the same as dividing over models
   does not use the broom lemma of Chernikov and Kaplan, but another combinatorial lemma
   (`FirstOrder.Language.exists_reducesTo`).

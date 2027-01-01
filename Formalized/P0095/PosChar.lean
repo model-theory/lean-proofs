@@ -17,9 +17,9 @@ import TauCeti.FieldTheory.Finite.FrobeniusFixed
 # P0095: minimal fields of positive characteristic
 
 F. O. Wagner proved that infinite minimal fields of positive characteristic are algebraically closed
-(*Minimal fields*, J. Symb. Log. 65 (2000), 1833–1835). This file follows his proof, as T. Gogacz
-and K. Krupiński outline it (*On regular groups and fields*, J. Symb. Log. 79 (2014), 826–844). Let
-`K` be a minimal field of characteristic `p > 0`.
+(*Minimal fields*, J. Symb. Log. 65 (2000), 1833–1835). This file follows Wagner's proof, as T.
+Gogacz and K. Krupiński outline it (*On regular groups and fields*, J. Symb. Log. 79 (2014),
+826–844). Let `K` be a minimal field of characteristic `p > 0`.
 
 1. Every element of `K` is an `n`-th power, for all `n > 0`, and has the form `x ^ p - x`
    (`P0095.exists_pow_eq`, `P0095.exists_pow_sub_eq`).

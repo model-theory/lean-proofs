@@ -13,7 +13,7 @@ that is defined over `B`. The canonical base of the strong type of `(a, b)` over
 of the coefficients of the curve, and its SU-rank is the dimension of the family of all conjugates
 of the curve. B. Kim (*The group configuration theorem and its applications*, RIMS Kôkyûroku 1555
 (2007), 61–69, Definition 3.2) calls `D` *`k`-linear* if the SU-ranks of all these canonical bases
-are at most `k`. He conjectures (3.4):
+are at most `k`. Kim conjectures (3.4):
 
 *If `D` is `k`-linear for some `k < ω`, then `D` is `1`-linear.*
 

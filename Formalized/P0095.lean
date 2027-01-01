@@ -120,8 +120,8 @@ Wagner (Theorem 1 and Lemma 1.1). The proof of the cutting theorem has the follo
 If `g'` is the fractional linear transformation that belongs to a pattern of the points
 `l / (u - b)`, then the cutting theorem holds with `g x = g' (l / (u - x))`.
 
-In positive characteristic, the file `Formalized.P0095.PosChar` follows Wagner's proof of his
-theorem, which Gogacz and Krupiński outline.
+In positive characteristic, the file `Formalized.P0095.PosChar` follows Wagner's own proof, which
+Gogacz and Krupiński outline.
 
 The proof is divided into the following files.
 
