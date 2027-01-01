@@ -49,6 +49,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0112b](P0112b) | Kim's pseudolinearity conjecture for simple theories | [Challenge.lean](P0112b/Challenge.lean) |
 | [P0117](P0117) | Every foliation on a surface without rational first integrals supports a strongly minimal vector field | [Challenge.lean](P0117/Challenge.lean) |
 | [P0128](P0128) | Finitely axiomatizable ω-categorical supersimple theories from alternating forms | [Challenge.lean](P0128/Challenge.lean) |
+| [P0140](P0140) | Randomly generically stable Keisler measures are generically stable | [Challenge.lean](P0140/Challenge.lean) |
 | [P0144](P0144) | Real-valued functions with a tree of height O(2^k) have a ladder of length k | [Challenge.lean](P0144/Challenge.lean) |
 | [P0153](P0153) | Monadically dependent classes have few types over finite sets | [Challenge.lean](P0153/Challenge.lean) |
 

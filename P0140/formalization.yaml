@@ -1,0 +1,267 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Randomly generically stable Keisler measures are generically stable"
+  description: >-
+    Let T be a complete theory with a monster model U, and let M be a small submodel. A global Keisler measure μ, a
+    regular Borel probability measure on the space of the types over U in finitely many variables, is a frequency
+    interpretation measure over M if it is definable over M and long random samples approximate it uniformly. A type is
+    generically stable if and only if, as a measure, it has this property. K. Khanaki (2026) called μ randomly
+    generically stable over M if, in the randomization of T, some type that extends μ is generically stable over the
+    random elements of M. G. Conant, K. Gannon and J. E. Hanson proved that a definable measure μ is a frequency
+    interpretation measure if and only if the canonical extension of μ is generically stable in this way, and they
+    asked, after Khanaki, whether it is enough that some extension of μ is generically stable. It was known that the
+    answer is yes for types, and that randomly generically stable measures are finitely approximable. Conant, Gannon and
+    Hanson also report that a query to an AI system had resulted in a proposed proof of a positive answer, which they
+    had not fully checked and do not present; they left the question open. The theorem says that the answer is yes in
+    general, in classical and in continuous logic: every randomly generically stable measure is definable over M and a
+    frequency interpretation measure over M. The proof divides the probability space into finitely many cells on which
+    finitely many random elements are constant, and compares samples on the cells with samples for the measure.
+
+
+    The statement is Theorem 1.3 of the paper named under sources, for theories with one sort. The proof differs in part
+    from the one in the paper: it uses finitely additive measures on the tuples of the monster model in place of Keisler
+    measures on the cells. The proof was written by AI agents and is checked by Lean. No human expert has checked it or
+    the statement. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Randomly generically stable Keisler measures are generically stable"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0140/"
+    type: paper
+    location: "Version 1 of 26 December 2026, Theorem 1.3"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statement in Lean is that of the paper, for theories with one sort. The proof in Lean differs in part from the
+      one in the paper; the places are listed under fidelity.divergences and in the README. The paper says of itself
+      that AI agents found its results and proofs and wrote most of the text, and that no human expert has checked the
+      proofs. The paper and the formalization come from the same project, Open problems in model theory, and the author
+      of the formalization takes part in it.
+  - title: "Generically stable Keisler measures"
+    authors: ["G. Conant", "K. Gannon", "J. E. Hanson"]
+    id: "arXiv:2608.24605v2"
+    type: paper
+    location: "Question 6.5 and Definition 6.4; Theorem 1.1 and Definition 1.2; Definitions 2.3 and 3.1, Section 2 and Section 6.3"
+    relationship: background
+    note: >-
+      The source of the question in the form that is answered here, and of the definitions of randomly generically
+      stable measures, of generically stable types and of the structure of random elements. By Theorem 1.1, μ is a
+      frequency interpretation measure if and only if its canonical extension is generically stable. In Section 6.3 of
+      this version the authors report that a query to an AI system had resulted in proposed proofs of positive answers
+      to this question and to another one. They had not fully checked the details, nor looked for the proper attribution
+      of the arguments; they do not present the proofs, and they left both questions open. As far as we know, the proofs
+      have not been published.
+  - title: "Keisler measures and generically stable random types"
+    authors: ["K. Khanaki"]
+    id: "arXiv:2605.15870v5"
+    type: paper
+    location: "Definition 3.1, Proposition 3.5, Corollary 3.7, Example 3.8 and Question 3.9"
+    relationship: background
+    note: >-
+      The notion of randomly generically stable measures and the question, in the form "Does there exist an rgs measure
+      which is not irgs?", for classical theories in a countable language. Proposition 3.5 is the answer for types. By
+      Corollary 3.7 randomly generically stable measures are finitely approximable. Example 3.8 shows that a generically
+      stable extension need not be the canonical one.
+  - title: "Generic stability, randomizations and NIP formulas"
+    authors: ["G. Conant", "K. Gannon", "J. E. Hanson"]
+    id: "doi:10.1142/S0219061325500163, arXiv:2308.01801v3"
+    type: paper
+    location: "Definitions 1.4, 1.7, 3.2, 3.3 and 3.5 and Lemma 3.6 of the arXiv version"
+    relationship: background
+    note: >-
+      The definitions of definable measures, Morley products and frequency interpretation measures. The definition in
+      Lean is the condition of Lemma 3.6, which says that it is equivalent to Definition 3.3.
+  - title: "Generically stable and smooth measures in NIP theories"
+    authors: ["E. Hrushovski", "A. Pillay", "P. Simon"]
+    id: "doi:10.1090/S0002-9947-2012-05626-1, arXiv:1002.4763v1"
+    type: paper
+    location: "Definition 2.7 of the arXiv version"
+    relationship: background
+    note: "The original definition of frequency interpretation measures, for classical theories."
+  - title: "Continuous first order logic and local stability"
+    authors: ["I. Ben Yaacov", "A. Usvyatsov"]
+    id: "doi:10.1090/S0002-9947-10-04837-3, arXiv:0801.4303v1"
+    type: paper
+    location: "Section 1, Definitions 2.4, 2.6 and 2.9 and Section 4.2 of the arXiv version"
+    relationship: background
+    note: "The definitions of structures, formulas, elementary maps, types and monster models in continuous logic."
+  - title: "On theories of random variables"
+    authors: ["I. Ben Yaacov"]
+    id: "doi:10.1007/s11856-012-0155-4, arXiv:0901.1584v3"
+    type: paper
+    location: "Theorem 3.32 of the arXiv version"
+    relationship: background
+    note: >-
+      The randomization of a theory of continuous logic. By Theorem 3.32 every formula of the randomization in variables
+      for random elements reduces to the formulas 𝔼[φ]. This is one of the reasons why the language of the randomization
+      in Lean, which has only these relations, gives the same notions.
+  - title: "Randomizations of models as metric structures"
+    authors: ["I. Ben Yaacov", "H. J. Keisler"]
+    id: "doi:10.1142/S1793744209000080, arXiv:0901.1583v2"
+    type: paper
+    location: "Section 2 of the arXiv version"
+    relationship: background
+    note: "The randomization of a classical theory as a theory of continuous logic."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: other
+    note: >-
+      A dependency (version v4.37.0). It is loaded with the part of the library on monster models of classical logic,
+      and four lemmas of a later version are copied to Formalized/Vendor/TauCeti for this part. The compared theorem
+      uses neither; its proof uses only Mathlib. The statement file does not use TauCeti.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C66"]
+
+status:
+  scope: >-
+    Theorem 1.3, the first main theorem of the paper, for theories with one sort. The other results of the introduction
+    are not formalized: Corollary 1.4, that randomly generically stable measures, frequency interpretation measures and
+    self-averaging measures are the same, for which the paper uses Theorem 1.1 of Conant, Gannon and Hanson; Corollary
+    1.5, on Morley products and on dependent measures; and Theorem 1.6, which characterizes generically stable measures
+    by an order property. So the negative answer to Khanaki's question in its original form, which follows with Theorem
+    1.1 of Conant, Gannon and Hanson, is not a theorem in Lean. The library contains two theorems on the definition of
+    frequency interpretation measures that the compared theorem does not use: the definition is equivalent to the usual
+    one, with formulas whose realizations approximate the measure (P0140.isFim_iff in Formalized/P0140/Original.lean),
+    and for classical structures the conclusion is stated with classical formulas
+    (P0140.isFimClassical_of_isRandomlyGenericallyStable in Formalized/P0140.lean). Whether the results of this entry
+    are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0140.rgs_implies_fim"
+      file: "P0140/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0140/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statement: the logic. (1) The formulas have real values, and every relation is bounded; in the sources the values
+    lie in [0, 1]. Every formula here is of the form r φ + s, where r and s are real numbers and φ is a formula with
+    values in [0, 1]. All continuous functions are connectives. A supremum is taken over a finite tuple of variables.
+    (2) No metric is singled out: the metric of a metric structure is one of its relations. That it is complete, and
+    that the symbols are uniformly continuous, is not assumed. (3) Structures have one sort; the paper allows several.
+    (4) A structure of classical logic is a structure in this sense if its relations and the equality have the values 0
+    and 1. (5) The theory is not mentioned. It is the theory of the monster model U, which is saturated and strongly
+    homogeneous for some infinite cardinal κ, and small means of size less than κ. (6) A complete type is given by the
+    values of the formulas, and any finitely many of these values can be approximated in the structure. By compactness
+    this is the usual notion.
+
+
+    Statement: measures. (7) A measure is definable over M if for every formula φ(x, y) the function that maps b to
+    μ(φ(x, b)) is a uniform limit of formulas over M. In a monster model, for small M, these are the continuous
+    functions of the type of b over M, as in the sources. (8) The Morley power of μ is defined as a function on the real
+    functions of n tuples, by iterated integrals. For this the integral of an arbitrary function is defined as an
+    infimum over the formulas above it. If μ is definable, then in the definition of frequency interpretation measures
+    only uniform limits of formulas occur, and for them this is the usual integral. (9) A frequency interpretation
+    measure is defined by the expected error of random samples. By Lemma 3.6 of Conant, Gannon and Hanson, Generic
+    stability, randomizations and NIP formulas, this is equivalent to the usual definition; the library proves it, too
+    (P0140.isFim_iff). (10) M is any small subset of U and need not be an elementary submodel.
+
+
+    Statement: the randomization. (11) The random elements of U are the measurable maps with finitely many values. In
+    the sources this structure is completed, and it has a second sort, for events or random variables. In Lean it is not
+    completed, maps that are equal almost everywhere are not identified, and there is no second sort; the only relations
+    are the expected values 𝔼[φ]. This makes no difference for the notions that are used. The structure is dense in its
+    completion, and all formulas are uniformly continuous. By a theorem of Ben Yaacov, every formula of the
+    randomization in variables for random elements reduces to the formulas 𝔼[φ]. The elements of the second sort are not
+    needed as parameters: an event is determined by the random element that has one value on the event and another value
+    outside. (12) The monster model of the randomization is given together with an elementary map from the random
+    elements of U, which need not be injective, because of the maps that are equal almost everywhere. That such monster
+    models exist is a standard fact and is not proved. (13) As in the article of Conant, Gannon and Hanson, a randomly
+    generically stable measure is not assumed to be definable; Khanaki assumes it, and Conant, Gannon and Hanson remark
+    that it follows.
+
+
+    The proof. Both proofs approximate the generically stable type by finitely many random elements of U, divide the
+    probability space into finitely many cells on which these random elements are constant, and use an estimate for
+    convex combinations. In the paper every cell gives a Keisler measure, which is shown to be definable over M, and its
+    Morley powers are compared with those of the type. In Lean every cell gives a finitely additive probability measure
+    on the set of all tuples from U, for which all bounded functions can be integrated. The comparison of Morley powers
+    is replaced by another argument: after a symmetrization, the variables of a formula in 2k variables are replaced by
+    the values of the given random elements, one variable after the other. That μ is definable over M follows in the
+    paper from approximations by formulas over M; in Lean it follows from approximations by formulas over U and from the
+    invariance of μ under the automorphisms of U that fix M. As in the paper, random signs are coded by formulas; this
+    is taken from the proof of Theorem 3.4 of Conant, Gannon and Hanson.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorem with the question and with the paper, and tested them with small
+    proofs in Lean. The tests are about Example 3.8 of Khanaki. Let two tuples from M have the weight 1/2 each; this
+    gives a measure that is in general not a type. By the definitions of the statement file, its values and its Morley
+    powers are the usual ones, and the expected error of a sample of length n tends to 0, so it is a frequency
+    interpretation measure over M. On the other side, a random element of M that has the two tuples as values, with
+    probability 1/2 each, has a type that extends this measure and is generically stable over M^Ω, in every monster
+    model of the randomization. So the measure is randomly generically stable over M, and the theorem agrees with the
+    example. The agent that wrote the statement file, which had not written the proof either, had tested it before:
+    every global type is a Keisler measure, by its Dirac measure, whose values are those of the type; every tuple gives
+    a global type; the unit interval is an atomless probability space, and in a structure with one element all
+    hypotheses of the theorem hold, so they can be satisfied; in an ordered set without a greatest element there are
+    types that contain all formulas b < x, and none of them is a frequency interpretation measure, because every sample
+    has the error 1. The reader compared the account of the proof with the explanations in the Lean files, but it did
+    not check the proof. During the reading the account of the report of Conant, Gannon and Hanson was made more exact
+    in the introduction of the statement file, in this file and in the README, and two other sentences of this file were
+    corrected; the definitions and the theorem were not changed. No person has checked that the statement says what the
+    paper says. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares the
+    statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0140"
+  statements:
+    - source: "Theorem 1.3 of the paper; Question 6.5 of G. Conant, K. Gannon and J. E. Hanson, arXiv:2608.24605v2"
+      lean: "P0140.rgs_implies_fim"
+      module: "P0140.Challenge"
+      status: proved
+      note: "For theories with one sort. In the paper M is an elementary submodel; here it is any small subset."
+    - source: "Continuous logic (I. Ben Yaacov and A. Usvyatsov, Definitions 2.4, 2.6 and 2.9 and Section 4.2)"
+      lean: "Structure, Formula, Formula.realize, IsElementary, SameType, IsSaturated, IsStronglyHomogeneous, IsMonster"
+      module: "P0140.Challenge"
+      status: definition
+      note: "The full names of all definitions except for the last ones in this list begin with ContinuousLogic."
+    - source: "Generically stable types (G. Conant, K. Gannon and J. E. Hanson, arXiv:2608.24605v2, Definition 3.1)"
+      lean: "GlobalType, GlobalType.IsInvariant, GlobalType.IsMorley, GlobalType.IsGenericallyStable"
+      module: "P0140.Challenge"
+      status: definition
+    - source: "Keisler measures, Morley powers and frequency interpretation measures (Sections 1 and 2 of the paper; G. Conant, K. Gannon and J. E. Hanson, arXiv:2308.01801v3, Definitions 1.4, 1.7, 3.2 and 3.5 and Lemma 3.6)"
+      lean: "KeislerMeasure, KeislerMeasure.IsDefinable, KeislerMeasure.morleyPow, KeislerMeasure.sampleError, KeislerMeasure.IsFim"
+      module: "P0140.Challenge"
+      status: definition
+    - source: "The randomization and randomly generically stable measures (Section 2.4 and Definition 1.1 of the paper; G. Conant, K. Gannon and J. E. Hanson, arXiv:2608.24605v2, Section 2 and Definition 6.4)"
+      lean: "randomization, RandomElement, Formula.expect, P0140.Extends, P0140.IsRandomlyGenericallyStable"
+      module: "P0140.Challenge"
+      status: definition
+
+acknowledgements: >-
+  The formalization is based on Mathlib.

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "P0140.Challenge",
+  "solution_module": "P0140.Solution",
+  "theorem_names": ["P0140.rgs_implies_fim"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
