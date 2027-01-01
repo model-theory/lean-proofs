@@ -41,6 +41,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0080](P0080) | Topological dimension is a dimension function in d-minimal expansions of ordered groups | [Challenge.lean](P0080/Challenge.lean) |
 | [P0081](P0081) | The Kₖ-free EPPA numbers of graphs are superexponential but not doubly exponential | [Challenge.lean](P0081/Challenge.lean) |
 | [P0083](P0083) | Short limit models can be isomorphic without tameness | [Challenge.lean](P0083/Challenge.lean) |
+| [P0086](P0086) | A tame valued field is NTP₂ if and only if its residue field is | [Challenge.lean](P0086/Challenge.lean) |
 | [P0087](P0087) | Elimination down to additive formulas in Hahn fields over finite fields | [Challenge.lean](P0087/Challenge.lean) |
 | [P0088](P0088) | One rational function defines all henselian valuation rings with a given finite residue field | [Challenge.lean](P0088/Challenge.lean) |
 | [P0089](P0089) | Two existential quantifiers, but not one, define henselian valuation rings with pseudo-algebraically closed residue field | [Challenge.lean](P0089/Challenge.lean) |

@@ -1,0 +1,421 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A tame valued field is NTP₂ if and only if its residue field is"
+  description: >-
+    The class of NTP₂ theories was introduced by S. Shelah. It contains all simple theories and all NIP theories. Which
+    henselian valued fields are NTP₂? S. Anscombe and B. Boissonneau conjectured in 2026 that a henselian valued field
+    of characteristic p > 0 is NTP₂ if and only if it is tame and its residue field is NTP₂. A valued field whose
+    residue field has characteristic p > 0 is tame if it has no proper immediate algebraic extension, its value group is
+    p-divisible and its residue field is perfect; if the residue field has characteristic 0, then tame means henselian.
+    The first theorem says that a tame valued field, of any characteristic, is NTP₂ if and only if its residue field is.
+    In residue characteristic 0 this is a theorem of A. Chernikov. So one direction of the conjecture is true. The
+    second theorem is about the field F_q((t^Γ)) of Hahn series over a finite field of characteristic p, for an ordered
+    abelian group Γ: this field is NTP₂ if and only if every element of Γ is divisible by p, and the same is true for
+    the field with its valuation. For Γ = ℚ this answers a question of Anscombe and Boissonneau. The third theorem is
+    about perfect henselian valued fields of characteristic p with a finite residue field and a nonzero divisible
+    archimedean value group. Such a field is NTP₂ if and only if it has only finitely many extensions of each degree,
+    and if and only if every finite extension of it has only finitely many Artin–Schreier extensions; it makes no
+    difference whether one considers the field or the valued field. The fourth theorem says that for every prime p there
+    is a field of this kind with the residue field F_p and the value group ℚ that is NTP₂ and has exactly p immediate
+    Artin–Schreier extensions. So it is not tame, and the other direction of the conjecture is false. This field also
+    answers a question of E. Hrushovski, whether the residue field of an NTP₂ (henselian) valued field of positive
+    characteristic must be infinite, and a question of Boissonneau, whether an NTP₂ field can have defect.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper. The
+    theorems of F.-V. Kuhlmann on tame fields, which the paper cites, are proved as far as they are needed. In the proof
+    of the first theorem the paper chooses a section of a homomorphism of Galois groups at random; here an argument with
+    an ultrafilter takes the place of the measure. The field in the fourth theorem is another one. The proof was written
+    by AI agents and is checked by Lean. No human expert has checked it or the statements. The formalization is part of
+    the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A tame valued field is NTP₂ if and only if its residue field is"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0086/"
+    type: paper
+    location: "Version 5 of 1 January 2027, Theorems 1.1, 1.3 and 1.4 and Corollary 1.2, with the definitions in Sections 1.1 and 1.2"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "Elimination results for tame fields with finite residue fields"
+    authors: ["S. Anscombe", "B. Boissonneau"]
+    id: "arXiv:2604.26129v1"
+    type: paper
+    location: "Question 5.1, Definition 5.2, Proposition 5.3 and Conjecture 5.4, page 7"
+    relationship: background
+    note: >-
+      The source of the conjecture and of the question whether the field F_q((t^ℚ)) is NTP₂. The definition of the tree
+      property of the second kind is taken from there. Corollary 5.7 is a partial answer: in this field all formulas of
+      the so-called additive fragment are NTP₂.
+  - title: "Combinatorial complexity in henselian valued fields: pushing Anscombe–Jahnke up the ladder"
+    authors: ["B. Boissonneau"]
+    id: "doi:10.17879/82039669398"
+    type: other
+    location: "Ph.D. thesis, University of Münster, 2022, Sections 0.4, 2.5.7, 2.5.8 and 4.3.2 and Propositions 2.5.17 and 2.5.19"
+    relationship: background
+    note: >-
+      The question on the field F_p((t^ℚ)) for the prime fields, and the question whether NTP₂ fields can have defect
+      (Section 2.5.7). By Proposition 2.5.17 the value group of a nontrivially valued henselian NTP₂ field of
+      characteristic p is p-divisible and its residue field is perfect. Proposition 2.5.19 contains the first theorem
+      here for tame Kaplansky fields, that is, tame fields of residue characteristic p whose residue field has no finite
+      extension of a degree that is divisible by p. Section 4.3.2 has a field to which the first theorem applies and for
+      which the question was left open there.
+  - title: "NIP henselian valued fields"
+    authors: ["F. Jahnke", "P. Simon"]
+    id: "doi:10.1007/s00153-019-00685-8, arXiv:1606.08472v2"
+    type: paper
+    location: "Theorem 3.3 of the arXiv version and the remark after it"
+    relationship: background
+    note: >-
+      The first theorem for tame Kaplansky fields: a separably algebraically maximal Kaplansky field whose degree of
+      imperfection is finite is NTP₂ if its residue field and its value group are.
+  - title: "A note on valued fields with finite group actions"
+    authors: ["P. Błaszkiewicz", "J. Gogolok"]
+    id: "arXiv:2506.13742v2"
+    type: paper
+    location: "Remark 2.5, Corollary 3.19, Theorem 5.3, Corollary 5.4 and Remark 5.5"
+    relationship: background
+    note: >-
+      The existentially closed valued fields with an action of a finite group G. The fixed field of G is a tame valued
+      field, in which the whole structure can be interpreted. By Corollary 5.4 the structure has finite burden, and so
+      it is NTP₂, if the residue characteristic does not divide the order of G. Remark 5.5 suspects that it is NTP₂ in
+      the other case as well. This follows from the first theorem here, as the paper explains. This is not formalized.
+  - title: "Groups and fields with NTP₂"
+    authors: ["A. Chernikov", "I. Kaplan", "P. Simon"]
+    id: "doi:10.1090/S0002-9939-2014-12229-5, arXiv:1212.6213v2"
+    type: paper
+    location: "Theorem 3.1, Proposition 3.2 and Problem 5.4 of the arXiv version"
+    relationship: background
+    note: >-
+      Problem 5.4 is the question of E. Hrushovski: "Assume that (K, v) is an NTP₂ (Henselian) valued field of positive
+      characteristic. Does it follow that the residue field is infinite?" By Theorem 3.1 an infinite NTP₂ field of
+      characteristic p has only finitely many Artin–Schreier extensions, and by Proposition 3.2 the value group of every
+      valuation on it is p-divisible. Both are proved in Formalized/P0086/ValueGroup.lean. They are used for the first
+      three theorems, and they give one direction of the second one.
+  - title: "Theories without the tree property of the second kind"
+    authors: ["A. Chernikov"]
+    id: "doi:10.1016/j.apal.2013.10.002, arXiv:1204.0832v3"
+    type: paper
+    location: "Definition 3.1, Lemma 3.2 and Theorem 7.6 of the arXiv version"
+    relationship: background
+    note: >-
+      By Theorem 7.6 a henselian valued field whose residue field has characteristic 0 is NTP₂ if the residue field is.
+      The paper cites this theorem for the first theorem here; in Lean it is a part of the proof. That a theory is NTP₂
+      if no formula with a single variable x has the tree property is proved as well
+      (Formalized/Common/NTP2OneVariable.lean).
+  - title: "Simple unstable theories"
+    authors: ["S. Shelah"]
+    id: "doi:10.1016/0003-4843(80)90009-1"
+    type: paper
+    location: "Ann. Math. Logic 19 (1980), pages 177 to 203"
+    relationship: background
+    note: "Cited after S. Anscombe and B. Boissonneau, page 7, for the origin of the notion NTP₂."
+  - title: "The algebra and model theory of tame valued fields"
+    authors: ["F.-V. Kuhlmann"]
+    id: "doi:10.1515/crelle-2014-0029, arXiv:1304.0194v2"
+    type: paper
+    location: "Page 2, Theorems 1.4, 3.2 and 7.1 and Lemma 3.7 of the arXiv version"
+    relationship: background
+    note: >-
+      Tame fields and the language of valued fields. The definition on page 2 uses the finite extensions of the field;
+      by Theorem 3.2 it agrees with the one of the paper and of the statement file. The paper cites the other results.
+      In Lean they are proved in the form in which the proof needs them.
+  - title: "Elimination of ramification I: The generalized stability theorem"
+    authors: ["F.-V. Kuhlmann"]
+    id: "doi:10.1090/S0002-9947-2010-04973-6"
+    type: paper
+    location: "Trans. Amer. Math. Soc. 362 (2010), pages 5697 to 5727"
+    relationship: background
+    note: >-
+      The generalized stability theorem is proved in Lean for henselian fields without defect and extensions that are
+      generated by elements with independent values or independent residues, with another proof
+      (Formalized/P0086/Tame/StabilityTheorem.lean).
+  - title: "Immediate and purely wild extensions of valued fields"
+    authors: ["F.-V. Kuhlmann", "M. Pank", "P. Roquette"]
+    id: "doi:10.1007/BF01168612"
+    type: paper
+    location: "Manuscripta Math. 55 (1986), pages 39 to 67"
+    relationship: background
+    note: >-
+      The theorem that the ramification group has a complement in the Galois group. It is proved in Lean in a form for
+      finite extensions, and it is the reason why algebraically maximal fields with a p-divisible value group and a
+      perfect residue field have no defect.
+  - title: "Maximally complete fields"
+    authors: ["B. Poonen"]
+    id: "doi:10.5169/seals-60414"
+    type: paper
+    location: "Section 3 and Theorem 1, in the numbering of the author's version"
+    relationship: background
+    note: >-
+      The fields of Hahn series, with their valuation. Theorem 1, which is due to W. Krull, says that they have no
+      proper immediate extensions.
+  - title: "The theory of ordered abelian groups does not have the independence property"
+    authors: ["Y. Gurevich", "P. H. Schmitt"]
+    id: "doi:10.1090/S0002-9947-1984-0742419-0"
+    type: paper
+    location: "Trans. Amer. Math. Soc. 284 (1984), pages 171 to 182"
+    relationship: background
+    note: "The library proves this theorem in a different way (OAG.isNIP_completeTheory) and uses it for the value groups."
+  - title: "Beyond the Fontaine–Wintenberger theorem"
+    authors: ["F. Jahnke", "K. Kartas"]
+    id: "doi:10.1090/jams/1056, arXiv:2304.05881v3"
+    type: paper
+    location: "Theorem 4.3.1 of the arXiv version"
+    relationship: background
+    note: >-
+      The theorem that the defect disappears if one passes to an ℵ₁-saturated elementary extension and ignores
+      infinitesimal values, for example for perfect henselian fields of characteristic p with a nonzero archimedean
+      value group. The proof of the third theorem uses this idea.
+  - title: "Valued difference fields and NTP₂"
+    authors: ["A. Chernikov", "M. Hils"]
+    id: "doi:10.1007/s11856-014-1094-z, arXiv:1208.1341v3"
+    type: paper
+    location: "The proof of Theorem 4.1 of the arXiv version"
+    relationship: background
+    note: "The reduction to an immediate extension in the proof of the first theorem follows this proof."
+  - title: "Forking and dividing in fields with several orderings and valuations"
+    authors: ["W. Johnson"]
+    id: "doi:10.1142/S0219061321500252, arXiv:2001.02415v1"
+    type: paper
+    location: "Lemma 6.5 and Theorem 6.7 of the arXiv version"
+    relationship: background
+    note: >-
+      The idea for the choice of a row in the proof of the third theorem comes from the proof of Theorem 6.7. The paper
+      names both places for the idea to average over automorphisms.
+  - title: "An independence theorem for NTP₂ theories"
+    authors: ["I. Ben Yaacov", "A. Chernikov"]
+    id: "doi:10.1017/jsl.2013.22, arXiv:1207.0289v2"
+    type: paper
+    location: "Definition 4.8 and Question 4.14"
+    relationship: background
+    note: >-
+      The definition of resilient theories, and the question whether all NTP₂ theories are resilient. They are, by a
+      theorem of A. Chernikov; see related_formalizations. The proof in Lean uses this for the value group and for the
+      residue field of a tame field.
+
+related_formalizations:
+  - id: "https://github.com/archernikov/ntp2-resilience"
+    relationship: builds-on
+    note: >-
+      NTP₂ and resilience, by A. Chernikov, a proof in Lean that a theory is NTP₂ if and only if it is resilient (Apache
+      License 2.0; PALOMAR-2026-12-24-000151). The files for the implication from NTP₂ to resilience are copied to
+      Formalized/Vendor/NTP2Resilience, from the commit 7b32e4c2c37f3692162cf235b9260c688c733550, with the licence, the
+      notice and small changes that the head of each file lists. The theorem there has a bound of Lean for the size of
+      the languages and of the models (Type 0); Formalized/Common/ResilienceTransfer.lean removes it. The statement file
+      does not use this project.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0) of the proof, among other things for valued fields as structures, for saturated
+      structures, for henselizations, for Artin–Schreier extensions and for the valuation of the fields of Hahn series.
+      Some files of a later version are copied to Formalized/Vendor/TauCeti. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files that are needed are copied to the folder PaperLib, and parts of others to
+      Formalized/Vendor/PaperLib. The proof uses its files on the defect and the ramification groups of extensions of
+      henselian fields, on the henselization, on fields of Hahn series and of Novikov series, on ultrapowers and on
+      theorems of Ramsey type. The statement file does not use it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C60", "12J10", "12L12"]
+
+status:
+  scope: >-
+    All theorems in the introduction of the paper: Theorem 1.1, Corollary 1.2, Theorem 1.3 and Theorem 1.4. Together
+    they answer Question 5.1 of Anscombe and Boissonneau and Problem 5.4 of Chernikov, Kaplan and Simon, and they show
+    that Conjecture 5.4 of Anscombe and Boissonneau is true in one direction and false in the other one. Not formalized:
+    Theorem 5.6 of the paper in its general form, for bounded fields in which the extensions have elements of trace 1
+    with small values, but whose value group is not archimedean; and the remarks in the introduction, among them that
+    there are NTP₂ valued fields that are not perfect, and three consequences of Theorem 1.1: a question of Boissonneau
+    on separable-algebraically maximal fields (Section 2.5.7 of the thesis) has a positive answer for perfect fields and
+    in characteristic 0; a field in Section 4.3.2 of the thesis is NTP₂; and the existentially closed valued fields with
+    an action of a finite group that Błaszkiewicz and Gogolok study are NTP₂. In residue characteristic 0 the first
+    theorem is a theorem of Chernikov, and for tame Kaplansky fields it follows from theorems of Jahnke and Simon and of
+    Boissonneau. One direction of the second theorem follows from theorems of Chernikov, Kaplan and Simon (see sources).
+    Whether the other results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0086.isNTP2_valuedField_iff_residueField"
+      file: "P0086/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0086/comparator.json"
+    - declaration: "P0086.tfae_isNTP2_hahnSeries"
+      file: "P0086/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0086/comparator.json"
+    - declaration: "P0086.tfae_isNTP2_isBounded"
+      file: "P0086/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0086/comparator.json"
+    - declaration: "P0086.exists_isNTP2_not_isTame"
+      file: "P0086/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0086/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor and PaperLib, the
+        statement file, this file and the README. They worked with the Lean compiler, with Lake, and with a full-text
+        search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) A valuation of K is a map v from K to an ordered abelian group Γ with an additional element ∞, and
+    v(0) = ∞. In the first theorem the value group, that is, the set of the values of the elements x ≠ 0, can be smaller
+    than Γ. In the third and the fourth theorem it is Γ. The valuation may be trivial in the first theorem, as in the
+    paper. (2) The valued field K is the structure on K in the language of rings with one more relation symbol, for v(x)
+    ≤ v(y). This is the language of the paper. Anscombe and Boissonneau use a language with further sorts for the
+    residue field and the value group. Both sorts can be interpreted in the structure with one sort, so the theory is
+    NTP₂ in one language if and only if it is so in the other. (3) A valued field is henselian if Hensel's lemma holds
+    in its valuation ring. The paper says that the valuation has only one extension to the algebraic closure, which is
+    equivalent. (4) For an immediate extension (L, w) of (K, v) the values of w are taken in the same group Γ. This is
+    no restriction, because the value group remains the same. In the definition of the algebraically maximal fields, L
+    belongs to the same universe as K. This is no restriction either, because an algebraic extension of K is not larger
+    than K or ℕ. (5) Tame fields are defined as in the paper. The definition of Kuhlmann uses the finite extensions of
+    the field, and it is equivalent by Theorem 3.2 in his article. The library contains a proof of a similar
+    characterization (ValuationSubring.isTame_iff). (6) The Artin–Schreier extensions of a field of characteristic p are
+    defined as the Galois extensions of degree p, in its algebraic closure. (7) An ordered abelian group is archimedean
+    if for all γ and all δ > 0 in it there is a natural number n with γ ≤ nδ. The paper says that it is isomorphic to a
+    subgroup of the ordered group of real numbers, which is equivalent by a theorem of O. Hölder. (8) In the definition
+    of bounded fields the degree n is at least 1. (9) In the second theorem a finite field F of characteristic p takes
+    the place of the field with q elements. (10) The fourth theorem says that the valued field is NTP₂. By the third
+    theorem the field without its valuation is then NTP₂ as well. (11) NTP₂ is defined by patterns in some model of the
+    theory, and the consistency of infinitely many formulas is replaced by the consistency of any finitely many of them.
+    By compactness this gives the usual notion. The number k in the tree property of the second kind is arbitrary; the
+    paper demands at least 2, which follows from the other conditions. In Definition 3.1 of Chernikov k = 2; by the
+    proof of Lemma 3.2 there this gives the same NTP₂ theories.
+
+
+    The proof. Theorem 1.1. (a) The paper cites theorems of Kuhlmann on tame fields: the axioms, the extensions, the
+    relatively algebraically closed subfields and the embedding theorem. In Lean they are proved, as far as they are
+    needed. The generalized stability theorem, which belongs to the proof of the embedding theorem, is proved by
+    counting: the functions of bounded degree in a finite extension of a field of rational functions form a space of
+    known dimension, this space has an orthogonal basis, and there are only few possible values for the elements of the
+    basis. Immediate extensions are reduced to this theorem with an approximation in an ultrapower. (b) In residue
+    characteristic 0 the paper cites the theorem of Chernikov. In Lean the same proof covers all characteristics. (c)
+    The pattern with an immediate extension is found in countably many steps, as in the paper. But in Lean the array of
+    the parameters remains the same, and every step improves all approximations at the same time. The value group and
+    the residue field enter by the theorem that NTP₂ theories are resilient. (d) The shifts of a row extend to M(a),
+    because a is a limit of elements that they fix. In the paper the reason is that quantifier-free formulas are NIP.
+    (e) The paper chooses a section of a homomorphism of Galois groups at random, with an invariant measure on the set
+    of all sections, and uses cohomology for their existence. In Lean it is shown with an ultrafilter that one immediate
+    extension contains many copies of a finite set, and a maximal immediate algebraic extension takes the place of the
+    fixed field of a section.
+
+
+    Corollary 1.2. The proof is that of the paper. Krull's theorem, which the paper cites, is proved from the fact that
+    the fields of Hahn series are spherically complete.
+
+
+    Theorem 1.3. The steps are those of the paper. (f) That a field has only finitely many extensions of each degree is
+    expressed by commuting matrices over this field. In the paper the restriction of the Galois groups is an
+    isomorphism. (g) Two models that contain the same subfield are compared by a back-and-forth argument in one
+    saturated model and not by a chain of embeddings. (h) The paper shows that the Galois group of a model is projective
+    and obtains a field with the same Galois group that contains many copies of a finite set. In Lean the field that is
+    generated by these copies is embedded directly, and no cohomology is needed.
+
+
+    Theorem 1.4. (i) The field of the paper is an algebraic extension of F_p(t), the fixed field of two automorphisms.
+    In Lean it is the fixed field of two automorphisms of an algebraically closed subfield of k((t^ℚ)), where k is the
+    algebraic closure of F_p. One of them applies the map x ↦ x^p to the coefficients. The other one fixes all series
+    with only finitely many exponents below every bound and moves a root of X^p - X - 1/t.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had not written the statement file"]
+  notes: >-
+    An AI agent that had not written the statement file compared its definitions and its theorems with the paper, and
+    tested them with small proofs in Lean: the definition of tame fields agrees with that of the library, which is
+    stated with valuation rings; the fields k((t^Γ)) are tame in the sense of the statement file, for every perfect
+    field k of characteristic p > 0 and every p-divisible ordered abelian group Γ; the relation symbol of the language
+    is the comparison of the values; and the field in the fourth theorem satisfies the assumptions of the third one, so
+    that the field without its valuation is NTP₂ and has only finitely many extensions of each degree. The definitions
+    and the theorems were not changed. The same agent wrote the proof of the second theorem, this file and the README.
+    Then a second agent, which had written nothing of this entry, compared the statement file, this file and the README
+    with the paper, and the account of the proof with the explanations in the Lean files. It corrected one sentence of
+    the README, on the first step of the proof of the first theorem, and it did not check the proof. Both agents read an
+    earlier form of the paper. In version 5 the definitions, the theorems and their numbers are the same, the
+    introduction has new remarks, and some details of the proofs are explained. Another agent compared this file and the
+    README with version 5. No person has checked that the statements say what the paper says. The proof has been checked
+    by Lean's kernel, by the program "lake comparator", which compares the statement file with the solution, and by the
+    independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0086"
+  statements:
+    - source: "Theorem 1.1 of the paper; one direction of Conjecture 5.4 of S. Anscombe and B. Boissonneau"
+      lean: "P0086.isNTP2_valuedField_iff_residueField"
+      module: "P0086.Challenge"
+      status: proved
+      note: "For tame valued fields of all characteristics."
+    - source: "Corollary 1.2 of the paper; Question 5.1 of S. Anscombe and B. Boissonneau"
+      lean: "P0086.tfae_isNTP2_hahnSeries"
+      module: "P0086.Challenge"
+      status: proved
+      note: "The question is the case Γ = ℚ. The answer is yes."
+    - source: "Theorem 1.3 of the paper"
+      lean: "P0086.tfae_isNTP2_isBounded"
+      module: "P0086.Challenge"
+      status: proved
+      note: "The four statements are in the same order as in the paper."
+    - source: "Theorem 1.4 of the paper; the other direction of Conjecture 5.4 of S. Anscombe and B. Boissonneau; Problem 5.4 of A. Chernikov, I. Kaplan and P. Simon"
+      lean: "P0086.exists_isNTP2_not_isTame"
+      module: "P0086.Challenge"
+      status: proved
+      note: "The field shows that this direction of the conjecture is false and that the answer to Problem 5.4 is no."
+    - source: "NTP₂ theories (Section 1.1 of the paper; S. Anscombe and B. Boissonneau, Definition 5.2)"
+      lean: "Formula.HasTreePropertyTwoIn, Theory.HasTreePropertyTwo, Theory.IsNTP2"
+      module: "P0086.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language. See (11) under fidelity.divergences."
+    - source: "Fields and valued fields as structures (Section 1.1 of the paper; F.-V. Kuhlmann, page 2)"
+      lean: "P0086.fieldTheory, P0086.ValRel, P0086.valuedFieldLang, P0086.valuedFieldStructure, P0086.valuedFieldTheory"
+      module: "P0086.Challenge"
+      status: definition
+    - source: "The valuation ring and the residue field (Section 1.1 of the paper)"
+      lean: "P0086.valuationRing, P0086.ResidueField"
+      module: "P0086.Challenge"
+      status: definition
+    - source: "Immediate extensions, algebraically maximal fields and tame fields (Section 1.1 of the paper)"
+      lean: "P0086.IsImmediateExtension, P0086.IsAlgebraicallyMaximal, P0086.IsTameValuedField"
+      module: "P0086.Challenge"
+      status: definition
+      note: "See (3), (4) and (5) under fidelity.divergences."
+    - source: "Artin–Schreier extensions (Section 1.1 of the paper) and bounded fields (Section 1.2 of the paper)"
+      lean: "P0086.artinSchreierExtensions, P0086.IsBounded"
+      module: "P0086.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti, PaperLib and ntp2-resilience."

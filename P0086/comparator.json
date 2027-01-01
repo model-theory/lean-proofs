@@ -1,0 +1,11 @@
+{
+  "challenge_module": "P0086.Challenge",
+  "solution_module": "P0086.Solution",
+  "theorem_names": [
+    "P0086.isNTP2_valuedField_iff_residueField",
+    "P0086.tfae_isNTP2_hahnSeries",
+    "P0086.tfae_isNTP2_isBounded",
+    "P0086.exists_isNTP2_not_isTame"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
