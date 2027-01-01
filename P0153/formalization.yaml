@@ -44,7 +44,7 @@ sources:
         role: "the project from which the paper comes"
     id: "https://model-theory.github.io/papers/P0153/"
     type: paper
-    location: "Version 4 of 1 January 2027, Theorem 1.1 and the example after it, Corollaries 1.2 and 1.3, with the definitions in Section 1"
+    location: "Version 5 of 1 January 2027, Theorem 1.1 and the example after it, Corollaries 1.2 and 1.3, with the definitions in Section 1"
     relationship: formalizes
     license: "CC-BY-4.0"
     author_endorsement: other
@@ -199,11 +199,10 @@ related_formalizations:
     relationship: independent
     note: >-
       A. Chernikov, Bounding VC density by dp-rank (2026), a proof in Lean (Apache License 2.0). By its theorem VC.home,
-      vc^T(n) = n for all n ≥ 1 in every complete dp-minimal theory T with infinite models; this answers a question in
-      Section 1.3 of the paper. Monadically NIP theories are dp-minimal (S. Braunfeld and M. C. Laskowski,
-      Characterizations of monadic NIP, arXiv:2104.12989v3, Theorem 1.1). So the fourth theorem here is a special case.
-      The other three theorems here are about classes of structures, which are not treated there. Nothing here is taken
-      from that project.
+      vc^T(n) = n for all n ≥ 1 in every complete dp-minimal theory T with infinite models. Monadically NIP theories are
+      dp-minimal (S. Braunfeld and M. C. Laskowski, Characterizations of monadic NIP, arXiv:2104.12989v3, Theorem 1.1).
+      So the fourth theorem here is a special case. The other three theorems here are about classes of structures, which
+      are not treated there. Nothing here is taken from that project.
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: builds-on
     note: >-
@@ -236,7 +235,7 @@ status:
     form a monadically dependent class. The fourth theorem uses one direction of this equivalence. Apart from that,
     these facts only test the definitions. Two remarks of the paper are not formalized: that a class of structures is
     monadically dependent if and only if it has monadically low VC-density (after Corollary 1.2), and that Theorem 1.1
-    and Corollary 1.2 become false if monadic dependence is replaced by dp-minimality (Section 1.3). Cases of the first,
+    and Corollary 1.2 become false if monadic dependence is replaced by dp-minimality (Section 1.2). Cases of the first,
     the second and the fourth theorem were proved by others, among them the first theorem for nowhere dense classes of
     graphs and, for classes of finite graphs, for k = q = 1. That ε cannot be omitted in general, which is the third
     theorem, is said in the source of the conjecture (see sources). The fourth theorem also follows from a theorem of A.
