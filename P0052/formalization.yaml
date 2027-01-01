@@ -1,0 +1,284 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "VC-minimal theories have low VC-density"
+  description: >-
+    The VC-density of a formula φ(x; y) measures how many subsets of a finite set its instances can define. It is at
+    most d if there is a constant K such that every finite nonempty set A of x-tuples has at most K·|A|^d subsets of the
+    form {a ∈ A : φ(a; b)}. VC-minimal theories, introduced by H. Adler, generalize the strongly minimal and the weakly
+    o-minimal theories. V. Guingona and M. C. Laskowski, who attribute the question to M. Aschenbrenner, A. Dolich, D.
+    Haskell, D. Macpherson and S. Starchenko, asked whether in a VC-minimal theory every formula φ(x; y) has VC-density
+    at most |y|, the number of its parameter variables. This was known for |y| ≤ 2 and, for all y, in several classes of
+    VC-minimal theories; the sources name them. The answer is yes for all complete VC-minimal theories, with one
+    constant K for all models of the theory. The first theorem is this statement, and the second one is the same in the
+    terms of Guingona and Laskowski: every complete VC-minimal theory has low VC-density. By the third theorem this is
+    also true for every complete theory that is the reduct of a VC-minimal theory. The proof eliminates the parameter
+    variables one after the other. It proves a more general bound, for families in which boundedly many sets belong to
+    every value of the parameters.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper:
+    finitely supported weights take the place of centres of bounded sets in a Hilbert space, and ultrafilters take the
+    place of elements of elementary extensions. The proof was written by AI agents and is checked by Lean. No human
+    expert has checked it or the statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "VC-minimal theories have low VC-density"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0052/"
+    type: paper
+    location: "Version 3 of 1 January 2027, Theorem 1.4 and Section 1.2"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "On VC-density in VC-minimal theories"
+    authors: ["V. Guingona"]
+    id: "doi:10.1215/00294527-2022-0019, arXiv:1409.8060v1"
+    type: paper
+    location: "Open Question 1.3; Theorem 1.4; Definitions 2.1 and 2.4"
+    relationship: background
+    note: >-
+      The source of the question that the first theorem answers. By Theorem 1.4 the answer is yes if y consists of at
+      most two variables. Definition 2.4 is the definition of VC-minimal theories by a directed family.
+  - title: "On VC-minimal theories and variants"
+    authors: ["V. Guingona", "M. C. Laskowski"]
+    id: "doi:10.1007/s00153-013-0341-z, arXiv:1110.4274v1"
+    type: paper
+    location: "The questions in Sections 3 and 4; Definitions 1.1 and 2.7; Example 1.3; Theorem 3.14"
+    relationship: background
+    note: >-
+      The source of the question that the second theorem answers, whether every VC-minimal theory has low VC-density. It
+      is attributed there to Aschenbrenner, Dolich, Haskell, Macpherson and Starchenko. The definitions of VC-minimal
+      theories, of the VC-density and of low VC-density in the statement file are those of this paper. By Theorem 3.14
+      the answer is yes for fully VC-minimal theories. By Example 1.3 the theory of dense cyclic orders is the reduct of
+      a VC-minimal theory, but not VC-minimal.
+  - title: "On definability of types in dependent theories"
+    authors: ["V. Guingona"]
+    id: "https://hdl.handle.net/1903/11660"
+    type: other
+    location: "Conjecture 4.4.1"
+    relationship: background
+    note: >-
+      Ph.D. thesis, University of Maryland, College Park, 2011. States the positive answer as a conjecture, with the
+      VC-density defined as an infimum of exponents.
+  - title: "VC*-density and (p,q)-theorems"
+    authors: ["S. Starchenko"]
+    id: "doi:10.4171/OWR/2013/01"
+    type: paper
+    location: "Page 22"
+    relationship: background
+    note: >-
+      Oberwolfach Rep. 10 (2013), no. 1, 22–23. States the positive answer as a conjecture, with the VC-density defined
+      as an infimum of exponents.
+  - title: "Vapnik-Chervonenkis density in some theories without the independence property, I"
+    authors: ["M. Aschenbrenner", "A. Dolich", "D. Haskell", "D. Macpherson", "S. Starchenko"]
+    id: "doi:10.1090/tran/6659, arXiv:1109.5438v1"
+    type: paper
+    location: "Sections 1.4, 3.1 and 3.2; Example 3.12; Theorem 1.1"
+    relationship: background
+    note: >-
+      Asks in general whether the VC-density of a formula can be bounded in terms of the number of its parameter
+      variables (Section 1.4), and whether a finite bound for one variable gives finite bounds for any number of them
+      (Section 3.2). Theorem 1.1 is the bound |y| for weakly o-minimal theories. By Example 3.12 the bound holds in
+      VC-minimal theories if y is a single variable. Guingona and Laskowski attribute the question to its authors.
+  - title: "Vapnik-Chervonenkis density in some theories without the independence property, II"
+    authors: ["M. Aschenbrenner", "A. Dolich", "D. Haskell", "D. Macpherson", "S. Starchenko"]
+    id: "doi:10.1215/00294527-2143862, arXiv:1109.5437v2"
+    type: paper
+    location: "Theorem 1.1; Section 3.4, after Corollary 3.12"
+    relationship: background
+    note: "The bound |y| for strongly minimal theories."
+  - title: "VC density of definable families over valued fields"
+    authors: ["S. Basu", "D. Patel"]
+    id: "doi:10.4171/jems/1056, arXiv:1804.06429v3"
+    type: paper
+    location: "Corollary 1"
+    relationship: background
+    note: >-
+      The bound for algebraically closed valued fields and formulas whose variables are all of the field sort.
+  - title: "Theories controlled by formulas of Vapnik-Chervonenkis codimension 1"
+    authors: ["H. Adler"]
+    id: "https://web.archive.org/web/20091211055520/http://www.logic.univie.ac.at/~adler/docs/vcm.pdf"
+    type: paper
+    location: "Preprint of 9 July 2008, Remark 1, Definition 3 and Proposition 6"
+    relationship: background
+    note: >-
+      Introduces VC-minimal theories. Proposition 6 compares this definition with the one by directed families.
+  - title: "Group actions with commensurated subsets, wallings and cubings"
+    authors: ["Y. Cornulier"]
+    id: "arXiv:1302.5982v2"
+    type: paper
+    location: "Theorem 4.E.1"
+    relationship: background
+    note: >-
+      A set that differs from each of its images under a group in boundedly many elements differs in finitely many
+      elements from an invariant set. The proof there uses the centre of a bounded set in a Hilbert space. The paper
+      extends this argument to functions with different domains (Section 3). The Lean proof uses a similar argument
+      without Hilbert spaces.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0) of the proof. A part of a later version of it is copied to
+      Formalized/Vendor/TauCeti. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. No file of it is imported. A part of one of its files, on the definable and the algebraic closure, is
+      copied to Formalized/Vendor/PaperLib/ModelTheory/DefinableClosure.lean. In this entry only additional results
+      (Formalized/P0052/Algebraic.lean) use it, and not the proofs of the three theorems.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "05D05"]
+
+status:
+  scope: >-
+    Theorem 1.4 of the paper, for the more general definition of Adler, and the result for reducts (Section 1.2 of the
+    paper). The library also contains the theorem of the paper on finite covers (Theorem 1.5) and its corollary on
+    parameters that are algebraic over |y| elements (Corollary 1.6), both in Formalized/P0052/Algebraic.lean, and a
+    proof that the exponent |y| cannot be replaced by a smaller real number in general (Formalized/P0052/Sharp.lean).
+    These results are not compared, and the compared theorems do not use them. Theorem 5.5 of the paper, for a larger
+    class of theories, is not formalized. Whether the results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0052.vcDensity_le_card_parameters"
+      file: "P0052/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0052/comparator.json"
+    - declaration: "P0052.hasLowVCDensity"
+      file: "P0052/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0052/comparator.json"
+    - declaration: "P0052.hasLowVCDensity_of_reduct"
+      file: "P0052/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0052/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) A theory is VC-minimal if one family of definable sets in one variable generates all others. In the
+    paper and in Definition 2.4 of Guingona any two sets of this family are disjoint or nested. Here, as in the
+    definition of Adler and in that of Guingona and Laskowski, their union may also be the whole model. This condition
+    is weaker, so the theorems hold for both definitions. (2) The sources work in a monster model of a complete theory.
+    Here the conditions are required in all models of the theory. For complete theories this is the same by the
+    compactness theorem and the theorem of Löwenheim and Skolem; the library proves it
+    (FirstOrder.Language.Theory.IsComplete.isVCMinimal_iff and FirstOrder.Language.Theory.IsComplete.hasVCDensityLE_iff
+    in Formalized/Common/VCMinimalMonster.lean). (3) In the papers of Guingona and of Guingona and Laskowski the finite
+    set in the definition of the VC-density may be empty. This has to be excluded if the exponent is positive. (4) The
+    exponent in this definition is a natural number, and it is a real number in the sources. The constant K belongs to
+    the exponent itself, as in the papers of Guingona and of Guingona and Laskowski. For Aschenbrenner et al. the
+    VC-density is the infimum of the possible exponents, which gives a weaker statement. (5) Types over a finite set in
+    one formula are given by sets of tuples, and the types of the tuples in the model are counted. These are all types,
+    because the set is finite. (6) The first theorem counts the subsets that are defined by the instances of φ(x; y)
+    with parameters for y, as the question of Guingona and the paper. The second one counts the types of x-tuples, as
+    Guingona and Laskowski do. So the two tuples exchange their roles. (7) Theories are one-sorted. Guingona also allows
+    several sorts. (8) The theorem on reducts is stated for theories: a sentence of the smaller language follows from T
+    if and only if it follows from T'. The paper has this result in the text of Section 1.2.
+
+
+    The proof. It has the same main steps as in the paper, with the following differences. The components of balls are
+    defined by the balls between two given ones, and not as the connected components of a graph. Points just outside of
+    a component, and generic points of a component, are ultrafilters and not elements of an elementary extension. The
+    paper bounds the number of balls in the shortest representations of a set by compactness; in Lean there is an
+    explicit bound for all reduced representations. In the invariant choice (Proposition 3.1 of the paper), finitely
+    supported weights that nearly maximize a certain function replace the centres of bounded sets in a Hilbert space,
+    and a limit along an ultrafilter replaces the compactness theorem for propositional logic. Sets of pairs that
+    contain the graph of a bijection replace sets of bijections. The finite sets of balls that belong to a parameter
+    have to control the traces on small sets, and need not contain all balls at which these traces change. The induction
+    works with tuples of elements of the model, and not with imaginary elements.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean: the theory of dense linear orders without end points is VC-minimal; in the theory of the natural
+    numbers with divisibility a formula has no polynomial bound, so this theory does not have low VC-density and, by the
+    first theorem, is not VC-minimal; for a formula with two parameters there is no linear bound in any infinite
+    structure; a theory that is VC-minimal by a directed family, as Guingona defines it, is VC-minimal in the sense of
+    the file; the answer in terms of the shatter function, and the bound for the infimum of the exponents, follow from
+    the first theorem; and the third theorem covers the theories that become VC-minimal when constants are added. The
+    agent compared the account of the proof with the explanations in the Lean files, but it did not check the proof.
+    According to a program, the theorems use 37 of the 42 files in Formalized/ that the solution imports. This file, the
+    README and some explanations in the statement file were revised during the reading; the definitions and the theorems
+    were not changed. No person has checked that the statements say what the paper says. The proof has been checked by
+    Lean's kernel, by the program "lake comparator", which compares the statement file with the solution, and by the
+    independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0052"
+  statements:
+    - source: "Theorem 1.4 of the paper; Open Question 1.3 of V. Guingona, arXiv:1409.8060v1"
+      lean: "P0052.vcDensity_le_card_parameters"
+      module: "P0052.Challenge"
+      status: proved
+      note: >-
+        The number m is the length of x, and n is the length of y. The constant K depends on the theory and the formula
+        only. The models may have any size.
+    - source: "Theorem 1.4 of the paper; the question in Sections 3 and 4 of V. Guingona and M. C. Laskowski, arXiv:1110.4274v1"
+      lean: "P0052.hasLowVCDensity"
+      module: "P0052.Challenge"
+      status: proved
+      note: "The same result as the first theorem. The two tuples exchange their roles, as in the paper of Guingona and Laskowski."
+    - source: "Section 1.2 of the paper (reducts)"
+      lean: "P0052.hasLowVCDensity_of_reduct"
+      module: "P0052.Challenge"
+      status: proved
+      note: >-
+        ι is a map from the symbols of the smaller language to those of the larger one. The hypothesis h says that T is
+        the reduct of T'. The theorem contains the case that T becomes VC-minimal when constants are added to the
+        language.
+    - source: "Independent sets (H. Adler, Remark 1; M. Aschenbrenner et al., arXiv:1109.5438v1, Example 2.3)"
+      lean: "Set.Crosses"
+      module: "P0052.Challenge"
+      status: definition
+      note: "Two sets that are not disjoint and not nested, and whose union is not the whole set."
+    - source: "VC-minimal theories (H. Adler, Definition 3; V. Guingona and M. C. Laskowski, Definition 1.1)"
+      lean: "Formula.unarySet, Theory.IsVCMinimal"
+      module: "P0052.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language. The condition is required in all models, as in Example 3.12 of M. Aschenbrenner et al."
+    - source: "VC-density and low VC-density (V. Guingona and M. C. Laskowski, Definition 2.7 and Section 3)"
+      lean: "Formula.typeOver, Theory.HasVCDensityLE, Theory.HasLowVCDensity"
+      module: "P0052.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+
+acknowledgements: "The formalization is based on Mathlib and TauCeti. Additional results use a part of a file of PaperLib."

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "P0052.Challenge",
+  "solution_module": "P0052.Solution",
+  "theorem_names": [
+    "P0052.vcDensity_le_card_parameters",
+    "P0052.hasLowVCDensity",
+    "P0052.hasLowVCDensity_of_reduct"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

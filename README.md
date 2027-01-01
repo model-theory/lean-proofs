@@ -14,6 +14,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0041](P0041) | A simple 1-based theory that does not eliminate hyperimaginaries | [Challenge.lean](P0041/Challenge.lean) |
 | [P0041b](P0041b) | A simple theory in which forking and thorn-forking are different | [Challenge.lean](P0041b/Challenge.lean) |
 | [P0046](P0046) | A characterization of NTP₂ theories by singular local character | [Challenge.lean](P0046/Challenge.lean) |
+| [P0052](P0052) | VC-minimal theories have low VC-density | [Challenge.lean](P0052/Challenge.lean) |
 | [P0076](P0076) | Dense cyclic orders are not weakly VC-minimal | [Challenge.lean](P0076/Challenge.lean) |
 | [P0077](P0077) | A convexly orderable theory that is not a reduct of a VC-minimal theory | [Challenge.lean](P0077/Challenge.lean) |
 | [P0079](P0079) | An unstable theory whose generic automorphisms are axiomatizable | [Challenge.lean](P0079/Challenge.lean) |
