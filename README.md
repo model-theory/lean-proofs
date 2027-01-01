@@ -65,7 +65,7 @@ The libraries and the compiled files of Mathlib need at least 10 GB of disk spac
 
 AI agents have written the proofs, the statement files and the explanations, except for the files in `Formalized/Vendor/` and `PaperLib/` and for parts of two other files, which come from other projects (see [Licence](#licence)). Lean has checked the proofs. Other AI agents have compared the theorems and the definitions with the papers and with the literature, and no human expert has checked this. The papers say of themselves that AI agents found their results and proofs, and that no human expert has checked them. Each `formalization.yaml` has the details.
 
-What Lean proves follows from ZFC and the existence of $n$ inaccessible cardinals, where $n$ depends on the proof; see L. Bresolin and M. Mamino, *Reflections on Trusting Lean*, [arXiv:2610.30433v1](https://arxiv.org/abs/2610.30433v1). Lean does not check whether ZFC alone is enough.
+Lean is based on a type theory, not on ZFC. A statement of second-order arithmetic can be proved in this theory if and only if it follows from ZFC and the existence of some finite number of inaccessible cardinals ([Bresolin and Mamino](https://arxiv.org/abs/2610.30433)). The same is expected of other ordinary statements of mathematics, but it has not been proved in general. So a proof of a theorem in Lean does not show that the theorem can be proved in ZFC alone. This is not just a theoretical possibility: the consistency of ZFC can be proved in Lean, but not in ZFC itself (if ZFC is consistent).
 
 ## Licence
 
