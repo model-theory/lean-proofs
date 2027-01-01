@@ -6,7 +6,9 @@
     "P0091.ntp2_simple_iff_nsopn",
     "P0091.ntp2_sopm_iff_sopn",
     "P0091.exists_nsop_ntp2_not_simple_binary",
-    "P0091.exists_nsop_npm2_not_nsop3"
+    "P0091.exists_nsop_npm2_not_nsop3",
+    "P0091.exists_nsop_ntp2_closed_walks",
+    "P0091.ntp2_resilient"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

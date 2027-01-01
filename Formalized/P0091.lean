@@ -144,8 +144,9 @@ The proof differs from the paper in the following points.
 
 The paper also answers a question of M. Bailetti, *Toward a new dichotomy in NSOP theories*,
 arXiv:2611.36324 (2026), Question 1.1. The file `Formalized.P0091.Bailetti` derives this corollary
-from `P0091.main`. The rest of Section 7 of the paper is not formalized, in particular Proposition
-7.1 on closed walks in the theory of the example.
+from `P0091.main`. Proposition 7.1, on closed walks in the theory of the example, is proved in
+`Formalized.P0091.LongWalks`, and `Formalized.P0091.Questions` has some of the remarks on Question
+7.3.
 -/
 
 @[expose] public section
