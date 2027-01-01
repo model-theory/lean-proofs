@@ -7,7 +7,11 @@
     "P0128.not_forall_strictOrderProperty",
     "P0128.independent_iff",
     "P0128.theory_of_graph",
-    "P0128.theory_of_group"
+    "P0128.theory_of_group",
+    "P0128.not_approximated_by_finite_central_products",
+    "P0128.theory_of_baudisch_group",
+    "P0128.independent_iff_of_group",
+    "P0128.theory_of_generic_maps"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

@@ -3,8 +3,12 @@ module
 public import Formalized.P0128
 public import Formalized.P0128.Graph
 public import Formalized.P0128.GroupsForking
+public import Formalized.P0128.GroupsSmooth
+public import Formalized.P0128.LimitsTwoSorts
 public import Formalized.P0128.Pseudofinite
 import Formalized.Common.AlgebraicRank
+import Formalized.P0128.BaudischFraisse
+import Formalized.P0128.GroupsIndependence
 import Formalized.P0128.GroupsOrder
 import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.GroupTheory.NoncommPiCoprod
@@ -13,9 +17,13 @@ import Mathlib.GroupTheory.NoncommPiCoprod
 # Finitely axiomatizable ω-categorical supersimple theories from alternating forms
 
 The theorems of `P0128.Challenge` with their proofs. The first part of this file repeats the
-definitions of `P0128.Challenge`. Two languages are not repeated: `P0128.mixedLang` comes from
-`Formalized.P0128.MixedLanguage`, and the language of groups comes from TauCeti. The comparison of
-the two files checks that all definitions are the same.
+definitions of `P0128.Challenge`. Some are not repeated, because they come from the library: the
+language of groups from TauCeti, `P0128.mixedLang` from `Formalized.P0128.MixedLanguage`, smooth
+approximation from `Formalized.P0128.GroupsSmooth`, the groups of Baudisch from
+`Formalized.P0128.Baudisch`, generic maps from `Formalized.P0128.LimitsGeneric`, and the languages
+`P0128.altLang` and `P0128.sortsLang` from `Formalized.P0128.Limits` and
+`Formalized.P0128.LimitsSorts`. The comparison of the two files checks that all definitions are the
+same.
 
 Then the definitions are compared with those of the library, in which the theorems are proved.
 
@@ -27,6 +35,13 @@ Then the definitions are compared with those of the library, in which the theore
 * `isCentralProduct_centralPower`: the central product in the library, a quotient of a restricted
   direct product, is a central product in the sense of the statement file. By
   `IsCentralProduct.nonempty_mulEquiv` there is only one such group up to isomorphism.
+* `independent_iff_of_typeForks_iff`: independence of sets in the groups, from the description of
+  forking in `Formalized.P0128.GroupsIndependence`.
+* `finitelyAxiomatizable_iff_isFinitelyAxiomatizable`, `pseudofinite_iff_isPseudofiniteTheory`,
+  `infiniteGenericTheory_eq`: the same for the notions and theories in Theorem 7.1.
+
+The file `Formalized.P0128.BaudischFraisse`, which is imported here, compares the definition of
+Baudisch's groups with the definition of Fraïssé limits in Mathlib.
 -/
 
 @[expose] public section
@@ -151,6 +166,63 @@ def IsCentralProduct (M G : Type) [Group M] [Group G] : Prop :=
   ∃ j : ℕ → M →* G, (∀ i, Function.Injective (j i)) ∧ Subgroup.closure {g | ∃ i x, j i x = g} = ⊤ ∧
     ∀ i k, i ≠ k → ∀ x y : M, j i x * j k y = j k y * j i x ∧
       (j i x = j k y ↔ x = y ∧ x ∈ Subgroup.center M)
+
+/-- The group `G` is the **central product** `M(r)` of `r` copies of the group `M` over its
+centre. -/
+def IsFiniteCentralProduct (r : ℕ) (M G : Type) [Group M] [Group G] : Prop :=
+  ∃ j : Fin r → M →* G, (∀ i, Function.Injective (j i)) ∧
+    Subgroup.closure {g | ∃ i x, j i x = g} = ⊤ ∧
+    ∀ i k, i ≠ k → ∀ x y : M, j i x * j k y = j k y * j i x ∧
+      (j i x = j k y ↔ x = y ∧ x ∈ Subgroup.center M)
+
+/-- The **limit theory** of the groups `M(0), M(1), M(2), …`. -/
+def centralProductLimitTheory (M : Type) [Group M] : Language.group.Theory :=
+  {φ | ∃ s : ℕ, ∀ r ≥ s, ∀ (G : Type) [Group G], IsFiniteCentralProduct r M G → G ⊨ φ}
+
+/-- The structure on `V` that belongs to an alternating map `C : V^(r+1) → K^w`, that is, to `w`
+alternating forms in `r + 1` variables. -/
+@[instance_reducible]
+def mapStructure {K : Type} {r w : ℕ} [Field K] {V : Type} [AddCommGroup V] [Module K V]
+    (C : V [⋀^Fin (r + 1)]→ₗ[K] (Fin w → K)) : (altLang K r w).Structure V where
+  funMap := fun f => match f with
+    | .zero => fun _ => 0
+    | .add => fun x => x 0 + x 1
+    | .smul c => fun x => c • x 0
+  RelMap := fun R => match R with
+    | .form i c => fun x => C x i = c
+
+/-- The theory of all generic alternating maps `V^(r+1) → K^w`: the set of all sentences that are
+true in all of them. -/
+def genericTheory (K : Type) [Field K] (r w : ℕ) : (altLang K r w).Theory :=
+  {φ | ∀ (V : Type) [AddCommGroup V] [Module K V] (C : V [⋀^Fin (r + 1)]→ₗ[K] (Fin w → K)),
+    IsGenericMap C → letI := mapStructure C; V ⊨ φ}
+
+/-- **The structure `(V, W, C)` with two sorts**, for an alternating map `C : V^(r+1) → W`. In
+Mathlib a structure has only one sort. As usual, the elements of the structure are those of the
+disjoint union `V ⊕ W`, and there is a predicate for the elements of `V`. The functions have to be
+defined for all elements, and so arguments of the wrong sort are replaced by `0`. -/
+@[instance_reducible]
+def twoSortedStructure {K : Type} {r : ℕ} {V W : Type} [Field K] [AddCommGroup V] [Module K V]
+    [AddCommGroup W] [Module K W] (C : V [⋀^Fin (r + 1)]→ₗ[K] W) :
+    (sortsLang K r).Structure (V ⊕ W) where
+  funMap := fun f => match f with
+    | .zero true => fun _ => .inl 0
+    | .zero false => fun _ => .inr 0
+    | .add true => fun x => .inl (toFirst (x 0) + toFirst (x 1))
+    | .add false => fun x => .inr (toSecond (x 0) + toSecond (x 1))
+    | .smul true c => fun x => .inl (c • toFirst (x 0))
+    | .smul false c => fun x => .inr (c • toSecond (x 0))
+    | .map => fun x => .inr (C fun i => toFirst (x i))
+  RelMap := fun R => match R with
+    | .first => fun x => (x 0).isLeft
+
+/-- The theory of all generic alternating maps `C : V^(r+1) → W` for which `W` has infinite
+dimension: the set of all sentences that are true in all structures `(V, W, C)` of this kind. The
+field `K` will be finite, and then a space has infinite dimension if and only if it is infinite. -/
+def infiniteGenericTheory (K : Type) [Field K] (r : ℕ) : (sortsLang K r).Theory :=
+  {φ | ∀ (V W : Type) [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
+    (C : V [⋀^Fin (r + 1)]→ₗ[K] W), IsGenericMap C → Infinite W →
+      letI := twoSortedStructure C; (V ⊕ W) ⊨ φ}
 
 /-! ### The definitions of the statement file and those of the library -/
 
@@ -522,7 +594,7 @@ open scoped commutatorElement
 variable {M G : Type} [Group M] [Group G] {p : ℕ}
 
 /-- The subgroup that is generated by the images of the homomorphisms `jᵢ`. -/
-theorem closure_eq_iSup_range (j : ℕ → M →* G) :
+theorem closure_eq_iSup_range {I : Type} (j : I → M →* G) :
     closure {g | ∃ i x, j i x = g} = ⨆ i, (j i).range := by
   refine le_antisymm ((closure_le _).2 ?_) (iSup_le fun i => ?_)
   · rintro _ ⟨i, x, rfl⟩
@@ -530,25 +602,27 @@ theorem closure_eq_iSup_range (j : ℕ → M →* G) :
   · rintro _ ⟨x, rfl⟩
     exact subset_closure ⟨i, x, rfl⟩
 
-/-- The group `CentralPower ℕ (center M) le_rfl` of the library, a quotient of the restricted direct
-product, is a central product in the sense of the statement file. -/
-theorem isCentralProduct_centralPower :
-    IsCentralProduct M (CentralPower ℕ (center M) le_rfl) := by
-  let j (i : ℕ) : M →* CentralPower ℕ (center M) le_rfl :=
-    (QuotientGroup.mk' (amalgam ℕ (center M) le_rfl)).comp (CentralPower.single i)
-  have hj (i : ℕ) : Function.Injective (j i) := (injective_iff_map_eq_one _).2 fun g hg =>
+/-- The group `CentralPower I (center M) le_rfl` of the library, a quotient of the restricted direct
+product, is a central product in the sense of the statement file, for every set `I` of indices. -/
+theorem exists_copies_centralPower (I : Type) [DecidableEq I] :
+    ∃ j : I → M →* CentralPower I (center M) le_rfl, (∀ i, Function.Injective (j i)) ∧
+      closure {g | ∃ i x, j i x = g} = ⊤ ∧ ∀ i k, i ≠ k → ∀ x y : M,
+        j i x * j k y = j k y * j i x ∧ (j i x = j k y ↔ x = y ∧ x ∈ center M) := by
+  let j (i : I) : M →* CentralPower I (center M) le_rfl :=
+    (QuotientGroup.mk' (amalgam I (center M) le_rfl)).comp (CentralPower.single i)
+  have hj (i : I) : Function.Injective (j i) := (injective_iff_map_eq_one _).2 fun g hg =>
     CentralPower.eq_one_of_single_mem ((QuotientGroup.eq_one_iff _).1 hg)
-  have hcomm {i k : ℕ} (hik : i ≠ k) (x y : M) : j i x * j k y = j k y * j i x := by
+  have hcomm {i k : I} (hik : i ≠ k) (x y : M) : j i x * j k y = j k y * j i x := by
     refine commutatorElement_eq_one_iff_mul_comm.1 ((map_commutatorElement
-      (QuotientGroup.mk' (amalgam ℕ (center M) le_rfl)) _ _).symm.trans ?_)
+      (QuotientGroup.mk' (amalgam I (center M) le_rfl)) _ _).symm.trans ?_)
     rw [CentralPower.commutator_single, CentralPower.single_apply, ite_eq_right hik.symm,
       commutatorElement_one_left, map_one, map_one]
-  have hcenter (i k : ℕ) {z : M} (hz : z ∈ center M) : j i z = j k z := by
-    have h (i : ℕ) : CentralPower.single i z ∈ familiesIn ℕ (center M) := fun k => by
+  have hcenter (i k : I) {z : M} (hz : z ∈ center M) : j i z = j k z := by
+    have h (i : I) : CentralPower.single i z ∈ familiesIn I (center M) := fun k => by
       rw [CentralPower.single_apply]
       split_ifs
       exacts [hz, one_mem _]
-    refine QuotientGroup.eq.2 ⟨(⟨CentralPower.single i z, h i⟩ : familiesIn ℕ (center M))⁻¹ *
+    refine QuotientGroup.eq.2 ⟨(⟨CentralPower.single i z, h i⟩ : familiesIn I (center M))⁻¹ *
       ⟨CentralPower.single k z, h k⟩, ?_, rfl⟩
     refine MonoidHom.mem_ker.2 (Subtype.ext ?_)
     rw [map_mul, map_inv, Subgroup.coe_mul, Subgroup.coe_inv, CentralPower.familyProd_single,
@@ -558,8 +632,8 @@ theorem isCentralProduct_centralPower :
     rw [closure_eq_iSup_range]
     refine eq_top_iff.2 fun g _ => ?_
     obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective g
-    suffices ∀ (s : Finset ℕ) (x : restrictedPower ℕ M), Function.mulSupport x.1 ⊆ s →
-        (x : CentralPower ℕ (center M) le_rfl) ∈ ⨆ i, (j i).range from
+    suffices ∀ (s : Finset I) (x : restrictedPower I M), Function.mulSupport x.1 ⊆ s →
+        (x : CentralPower I (center M) le_rfl) ∈ ⨆ i, (j i).range from
       have hx : (Function.mulSupport x.1).Finite := x.2
       this hx.toFinset x hx.coe_toFinset.ge
     intro s
@@ -588,6 +662,25 @@ theorem isCentralProduct_centralPower :
     exact ⟨hj k ((hcenter k i hx).trans h), hx⟩
   · rintro ⟨rfl, hx⟩
     exact hcenter i k hx
+
+/-- The group `M(ω)` exists. -/
+theorem isCentralProduct_centralPower : IsCentralProduct M (CentralPower ℕ (center M) le_rfl) :=
+  exists_copies_centralPower ℕ
+
+/-- The groups `M(r)` exist. -/
+theorem isFiniteCentralProduct_centralPower (r : ℕ) :
+    IsFiniteCentralProduct r M (CentralPower (Fin r) (center M) le_rfl) :=
+  exists_copies_centralPower (Fin r)
+
+/-- If `M` is finite, then the groups `M(r)` are finite. -/
+theorem IsFiniteCentralProduct.finite [Finite M] {r : ℕ} (h : IsFiniteCentralProduct r M G) :
+    Finite G := by
+  obtain ⟨j, -, hgen, hjk⟩ := h
+  rw [closure_eq_iSup_range] at hgen
+  have hcm : Pairwise fun i k : Fin r => ∀ x y : M, Commute (j i x) (j k y) :=
+    fun i k hik x y => (hjk i k hik x y).1
+  refine Finite.of_surjective (MonoidHom.noncommPiCoprod j hcm) (MonoidHom.range_eq_top.1 ?_)
+  rw [MonoidHom.noncommPiCoprod_range, hgen]
 
 /-- Let `M` be a group whose centre has `p` elements, such that all `p`-th powers and all
 commutators are central, and such that `x ^ p ≠ 1` for some `x`. Then every central product `M(ω)`
@@ -760,5 +853,219 @@ theorem theory_of_group (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) (M : Type) [Grou
   have hG' := hG.powerNotInner h₁ h₂ h₃ ((exponent_eq_sq_iff hM hne).1 hexp)
   have := hG'.properties_completeTheory hp
   rwa [← groupStructure_eq] at this
+
+/-! ### The question of Macpherson and Tent -/
+
+section Group
+
+open Subgroup
+
+attribute [-instance] groupStructure
+attribute [local instance] TauCeti.Group.structureOfGroup
+
+/-- The limit theory of the groups `M(r)` with the structures of TauCeti. -/
+theorem mem_centralProductLimitTheory_iff {M : Type} [Group M] {φ : Language.group.Sentence} :
+    φ ∈ centralProductLimitTheory M ↔
+      ∃ s : ℕ, ∀ r ≥ s, ∀ (G : Type) [Group G], IsFiniteCentralProduct r M G → G ⊨ φ :=
+  exists_congr fun _ => forall₂_congr fun _ _ => forall_congr' fun G => forall₂_congr fun _ _ => by
+    rw [groupStructure_eq]
+
+end Group
+
+theorem not_approximated_by_finite_central_products (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) (M : Type)
+    [Group M] (hM : Nat.card M = p ^ 3) (hexp : Monoid.exponent M = p ^ 2)
+    (hne : ∃ x y : M, x * y ≠ y * x) :
+    (∀ r : ℕ, ∃ (G : Type) (_ : Group G), Finite G ∧ IsFiniteCentralProduct r M G) ∧
+    ∀ (G : Type) [Group G], IsCentralProduct M G →
+      ¬ G ⊨ centralProductLimitTheory M ∧ ¬ IsSmoothlyApproximated G := by
+  have : Finite M := Nat.finite_of_card_ne_zero (hM ▸ pow_ne_zero 3 (Fact.out : p.Prime).ne_zero)
+  refine ⟨fun r => ⟨_, _, ?_, isFiniteCentralProduct_centralPower r⟩, fun G _ hG => ?_⟩
+  · exact (isFiniteCentralProduct_centralPower (M := M) r).finite
+  obtain ⟨h₁, h₂, h₃⟩ := center_of_card_eq_cube hM hne
+  have hG' := hG.powerNotInner h₁ h₂ h₃ ((exponent_eq_sq_iff hM hne).1 hexp)
+  have := hG.countable
+  refine ⟨fun h => ?_, hG'.not_isSmoothlyApproximated hp⟩
+  -- a sentence that is true in `M(ω)` and in no finite group
+  obtain ⟨φ, hφ⟩ := exists_sentence p
+  rw [groupStructure_eq] at h
+  refine (h.realize_of_mem φ.not (mem_centralProductLimitTheory_iff.2
+    ⟨0, fun r _ H _ hH hn => ?_⟩)) ((hφ G).2 hG')
+  exact not_finite_iff_infinite.2 (((hφ H).1 hn).infinite hp) hH.finite
+
+/-! ### Baudisch's groups, and independence in the groups -/
+
+section Group
+
+open Subgroup
+
+attribute [-instance] groupStructure
+attribute [local instance] TauCeti.Group.structureOfGroup
+
+/-- The properties of the theory of Baudisch's group. -/
+theorem IsBaudischGroup.properties_completeTheory {p n : ℕ} [Fact p.Prime] (hp : p ≠ 2)
+    (hn : 2 ≤ n) {D : Type} [Group D] {c : Fin n → D} (hD : IsBaudischGroup p c) :
+    let T := Language.group.completeTheory D
+    FinitelyAxiomatizable T ∧ OmegaCategorical T ∧ ¬ Pseudofinite T ∧ Supersimple T ∧
+      SURankOne T ∧ OneBased T := by
+  obtain ⟨φ, h₂, h₃, h₄⟩ := main_baudisch hp hn hD
+  obtain ⟨h₅, -, h₆, h₇⟩ := hD.properties hp (one_le_two.trans hn)
+  have hφ (N : Type) [Language.group.Structure N] :
+      N ⊨ φ ↔ N ⊨ Language.group.completeTheory D := by
+    have : Nonempty N := ⟨funMap TauCeti.Group.oneFunc ![]⟩
+    rw [h₂]
+    refine ⟨fun h => (Theory.model_iff _).2 fun ψ hψ => (h ψ).2 hψ, fun h ψ => ?_⟩
+    exact (completeTheory.isComplete Language.group D).realize_sentence_iff ψ N |>.trans
+      ((completeTheory.isComplete Language.group D).realize_sentence_iff ψ D).symm
+  have hDφ : D ⊨ φ := (hφ D).2 inferInstance
+  have := h₃ D hDφ
+  refine ⟨⟨φ, fun N _ _ => hφ N⟩, ⟨⟨D, inferInstance, this, inferInstance⟩, ?_⟩, fun h => ?_,
+    supersimple_iff.2 h₅, suRankOne_iff.2 fun N _ _ hN a C => (h₆ N hN a C).1,
+    oneBased_iff.2 fun N _ _ => h₇ N⟩
+  · intro N N' _ _ _ _ _ _ hN hN'
+    obtain ⟨e⟩ := h₄ N ((hφ N).2 hN)
+    obtain ⟨e'⟩ := h₄ N' ((hφ N').2 hN')
+    exact ⟨e'.symm.comp e⟩
+  · obtain ⟨N, _, hfin, -, hN⟩ := h φ hDφ
+    exact not_finite_iff_infinite.2 (h₃ N hN) hfin
+
+/-- If `x` belongs to the subgroup that is generated by `A ∪ S`, then finitely many elements of `A`
+are enough. -/
+theorem exists_finite_subset_mem_closure {N : Type} [Group N] {A S : Set N} {x : N}
+    (hx : x ∈ closure (A ∪ S)) : ∃ A₀ ⊆ A, A₀.Finite ∧ x ∈ closure (A₀ ∪ S) := by
+  induction hx using closure_induction with
+  | mem x hx =>
+    obtain hx | hx := hx
+    · exact ⟨{x}, Set.singleton_subset_iff.2 hx, Set.finite_singleton x,
+        subset_closure (.inl rfl)⟩
+    · exact ⟨∅, Set.empty_subset _, Set.finite_empty, subset_closure (.inr hx)⟩
+  | one => exact ⟨∅, Set.empty_subset _, Set.finite_empty, one_mem _⟩
+  | mul x y _ _ hx hy =>
+    obtain ⟨S₁, h₁, h₁', hx⟩ := hx
+    obtain ⟨S₂, h₂, h₂', hy⟩ := hy
+    exact ⟨S₁ ∪ S₂, Set.union_subset h₁ h₂, h₁'.union h₂', mul_mem
+      (closure_mono (Set.union_subset_union_left _ Set.subset_union_left) hx)
+      (closure_mono (Set.union_subset_union_left _ Set.subset_union_right) hy)⟩
+  | inv x _ hx =>
+    obtain ⟨S₁, h₁, h₁', hx⟩ := hx
+    exact ⟨S₁, h₁, h₁', inv_mem hx⟩
+
+/-- Algebraic closure and independence in the models of the theories of the groups. -/
+theorem independent_iff_of_typeForks_iff {N : Type} [Group N]
+    (h₁ : ∀ S : Set N, Language.group.acl N S = closure (S ∪ center N))
+    (h₂ : ∀ {q : ℕ} (a : Fin q → N) {B C : Set N}, C ⊆ B →
+      (¬ Language.group.TypeForks a B C ↔
+        (closure (Set.range a ∪ C ∪ center N) : Set N) ∩ closure (B ∪ center N) =
+          closure (C ∪ center N))) (A B C : Set N) :
+    let gen (S : Set N) : Set N := closure (S ∪ center N)
+    acl Language.group C = gen C ∧
+      (Independent Language.group A C B ↔ gen (A ∪ C) ∩ gen (B ∪ C) = gen C) := by
+  refine ⟨h₁ C, independent_iff_not_typeForks.trans ?_⟩
+  simp only [h₂ _ Set.subset_union_right]
+  have hmono {S S' : Set N} (h : S ⊆ S') :
+      (closure (S ∪ center N) : Set N) ⊆ closure (S' ∪ center N) :=
+    closure_mono (Set.union_subset_union_left _ h)
+  refine ⟨fun h => Set.Subset.antisymm ?_ (Set.subset_inter (hmono Set.subset_union_right)
+    (hmono Set.subset_union_right)), fun h q a ha => Set.Subset.antisymm ?_
+      (Set.subset_inter (hmono Set.subset_union_right) (hmono Set.subset_union_right))⟩
+  · -- finitely many elements of `A` are enough
+    rintro x ⟨hxA, hxB⟩
+    obtain ⟨q, a, ha, hx⟩ : ∃ (q : ℕ) (a : Fin q → N), (∀ i, a i ∈ A) ∧
+        x ∈ closure (Set.range a ∪ C ∪ center N) := by
+      rw [Set.union_assoc] at hxA
+      obtain ⟨S, hS, hfin, hx⟩ := exists_finite_subset_mem_closure hxA
+      obtain ⟨q, a, -, rfl⟩ := hfin.fin_param
+      exact ⟨q, a, fun i => hS ⟨i, rfl⟩, by rwa [Set.union_assoc]⟩
+    rw [← h q a ha]
+    exact ⟨hx, hxB⟩
+  · refine (Set.inter_subset_inter_left _ (hmono ?_)).trans h.subset
+    exact Set.union_subset_union_left _ (Set.range_subset_iff.2 ha)
+
+end Group
+
+theorem theory_of_baudisch_group (p n : ℕ) [Fact p.Prime] (hp : p ≠ 2) (hn : 2 ≤ n) :
+    (∃ (D : Type) (_ : Group D) (c : Fin n → D), IsBaudischGroup p c) ∧
+    ∀ (D : Type) [Group D] (c : Fin n → D), IsBaudischGroup p c →
+      let T := Language.group.completeTheory D
+      FinitelyAxiomatizable T ∧ OmegaCategorical T ∧ ¬ Pseudofinite T ∧ Supersimple T ∧
+        SURankOne T ∧ OneBased T := by
+  refine ⟨exists_isBaudischGroup p n hp, fun D _ c hD => ?_⟩
+  have := hD.properties_completeTheory hp hn
+  rwa [← groupStructure_eq] at this
+
+theorem independent_iff_of_group (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) (G : Type) [Group G]
+    (hG : (∃ (M : Type) (_ : Group M), Nat.card M = p ^ 3 ∧ Monoid.exponent M = p ^ 2 ∧
+        (∃ x y : M, x * y ≠ y * x) ∧ IsCentralProduct M G) ∨
+      ∃ n ≥ 1, ∃ c : Fin n → G, IsBaudischGroup p c)
+    (N : Type) [Group N] (hN : N ⊨ Language.group.completeTheory G) (A B C : Set N) :
+    let gen (S : Set N) : Set N := Subgroup.closure (S ∪ Subgroup.center N)
+    acl Language.group C = gen C ∧
+      (Independent Language.group A C B ↔ gen (A ∪ C) ∩ gen (B ∪ C) = gen C) := by
+  rw [groupStructure_eq, groupStructure_eq] at hN
+  have := independent_iff_of_typeForks_iff (N := N) ?_ ?_ A B C
+  · rwa [← groupStructure_eq] at this
+  · obtain ⟨M, _, hM, hexp, hne, hG⟩ | ⟨n, hn, c, hc⟩ := hG
+    · obtain ⟨h₁, h₂, h₃⟩ := center_of_card_eq_cube hM hne
+      exact ((hG.powerNotInner h₁ h₂ h₃ ((exponent_eq_sq_iff hM hne).1
+        hexp)).acl_eq_and_typeForks_iff hp hN).1
+    · exact fun S => hc.acl_eq hp hn hN S
+  · obtain ⟨M, _, hM, hexp, hne, hG⟩ | ⟨n, hn, c, hc⟩ := hG
+    · obtain ⟨h₁, h₂, h₃⟩ := center_of_card_eq_cube hM hne
+      exact fun a _ _ hC => (((hG.powerNotInner h₁ h₂ h₃ ((exponent_eq_sq_iff hM hne).1
+        hexp)).acl_eq_and_typeForks_iff hp hN).2 a hC).not_left
+    · exact fun a _ _ hC => hc.typeForks_iff hp hn hN a hC
+
+/-! ### Generic alternating maps -/
+
+/-- Finitely axiomatizable theories in the sense of the statement file and of the library. -/
+theorem finitelyAxiomatizable_iff_isFinitelyAxiomatizable {T : L.Theory} :
+    FinitelyAxiomatizable T ↔ IsFinitelyAxiomatizable T := by
+  constructor
+  · rintro ⟨φ, hφ⟩
+    refine ⟨{φ}, Set.finite_singleton _, fun ψ => ?_⟩
+    simp only [Theory.models_sentence_iff]
+    refine ⟨fun h N => ?_, fun h N => ?_⟩
+    · have : N ⊨ ({φ} : L.Theory) := Theory.model_singleton_iff.2 ((hφ N).2 N.is_model)
+      exact h (.of {φ} N)
+    · have := (hφ N).1 (Theory.model_singleton_iff.1 N.is_model)
+      exact h (.of T N)
+  · rintro ⟨T', hT', h⟩
+    refine ⟨BoundedFormula.iInf fun ψ : hT'.toFinset => ψ.1, fun M _ _ => ?_⟩
+    have hM : M ⊨ (BoundedFormula.iInf fun ψ : hT'.toFinset => ψ.1 : L.Sentence) ↔ M ⊨ T' := by
+      rw [Theory.model_iff]
+      simp [Sentence.Realize, Formula.Realize]
+    rw [hM]
+    refine ⟨fun hM => (Theory.model_iff _).2 fun ψ hψ => ?_,
+      fun hM => (Theory.model_iff _).2 fun ψ hψ => ?_⟩
+    · exact ((h ψ).2 (Theory.models_sentence_of_mem hψ)).realize_sentence M
+    · exact ((h ψ).1 (Theory.models_sentence_of_mem hψ)).realize_sentence M
+
+/-- Pseudofinite theories in the sense of the statement file and of the library, if the theory
+contains all its consequences. -/
+theorem pseudofinite_iff_isPseudofiniteTheory {T : L.Theory} (hT : ∀ ψ, T ⊨ᵇ ψ ↔ ψ ∈ T) :
+    Pseudofinite T ↔ IsPseudofiniteTheory T := by
+  simp only [Pseudofinite, IsPseudofiniteTheory, hT]
+
+theorem genericTheory_eq (F : Type) [Field F] (r w : ℕ) : genericTheory F r w = altTheory F r w :=
+  rfl
+
+/-- A space over a finite field has infinite dimension if and only if it is infinite. -/
+theorem infiniteGenericTheory_eq (F : Type) [Field F] [Finite F] (r : ℕ) :
+    infiniteGenericTheory F r = sortsTheory F r ⊤ := by
+  ext φ
+  simp only [infiniteGenericTheory, sortsTheory, toENat_rank_eq_top_iff]
+
+theorem theory_of_generic_maps (F : Type) [Field F] [Finite F] (r : ℕ) (hr : 1 ≤ r) :
+    (∀ w : ℕ, 1 ≤ w → (FinitelyAxiomatizable (genericTheory F r w) ↔ r = 1 ∧ 2 ≤ w) ∧
+      (Pseudofinite (genericTheory F r w) ↔ r = 1 ∧ w = 1)) ∧
+    ¬ FinitelyAxiomatizable (infiniteGenericTheory F r) ∧
+    ¬ Pseudofinite (infiniteGenericTheory F r) := by
+  refine ⟨fun w hw => ?_, ?_⟩
+  · rw [genericTheory_eq, finitelyAxiomatizable_iff_isFinitelyAxiomatizable,
+      pseudofinite_iff_isPseudofiniteTheory altTheory_models_iff]
+    exact main_limits_finite F hr hw
+  · obtain ⟨h₁, h₂⟩ := main_limits F hr (w := ⊤) le_top
+    rw [infiniteGenericTheory_eq, finitelyAxiomatizable_iff_isFinitelyAxiomatizable,
+      pseudofinite_iff_isPseudofiniteTheory sortsTheory_models_iff, h₁, h₂]
+    simp
 
 end P0128

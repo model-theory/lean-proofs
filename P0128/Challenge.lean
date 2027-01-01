@@ -1,7 +1,9 @@
 module
 
+public import Mathlib.Algebra.Group.Commutator
 public import Mathlib.GroupTheory.Exponent
 public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.LinearAlgebra.Alternating.Basic
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.ModelTheory.Complexity
 public import Mathlib.ModelTheory.Graph
@@ -36,6 +38,12 @@ anonymath:JMVPDMB1VR2Bv1.
 * `P0128.theory_of_graph`: Theorem 1.2 of [P], on a graph.
 * `P0128.theory_of_group`: Theorem 1.3 of [P], on a group. It answers a question of D. Macpherson
   and K. Tent (*Omega-categorical pseudofinite groups*, J. Symb. Log. (2025), Question 2.15).
+  `P0128.not_approximated_by_finite_central_products` answers the other two parts of this question
+  (Proposition 6.4 of [P]).
+* `P0128.theory_of_baudisch_group`: Corollary 1.5 of [P], on the groups `D(n)` of A. Baudisch.
+* `P0128.independent_iff_of_group`: independence in these groups (Proposition 6.5 of [P]).
+* `P0128.theory_of_generic_maps`: Theorem 7.1 of [P], on alternating forms in more than two
+  variables and on infinitely many forms.
 
 ## How to read the statements
 
@@ -295,6 +303,216 @@ theorem theory_of_group (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) (M : Type) [Grou
       let T := Language.group.completeTheory G
       ¬ Pseudofinite T ∧ FinitelyAxiomatizable T ∧ OmegaCategorical T ∧ Supersimple T ∧
         SURankOne T ∧ OneBased T := by
+  sorry
+
+/-! ### The question of Macpherson and Tent ([P], Section 6.2) -/
+
+/-- The group `G` is the **central product** `M(r)` of `r` copies of the group `M` over its centre.
+This is the definition of `M(ω)` with `r` in place of `ω`. -/
+def IsFiniteCentralProduct (r : ℕ) (M G : Type) [Group M] [Group G] : Prop :=
+  ∃ j : Fin r → M →* G, (∀ i, Function.Injective (j i)) ∧
+    Subgroup.closure {g | ∃ i x, j i x = g} = ⊤ ∧
+    ∀ i k, i ≠ k → ∀ x y : M, j i x * j k y = j k y * j i x ∧
+      (j i x = j k y ↔ x = y ∧ x ∈ Subgroup.center M)
+
+/-- The **limit theory** of the groups `M(0), M(1), M(2), …`: the set of all sentences that are true
+in `M(r)` for all but finitely many `r`. -/
+def centralProductLimitTheory (M : Type) [Group M] : Language.group.Theory :=
+  {φ | ∃ s : ℕ, ∀ r ≥ s, ∀ (G : Type) [Group G], IsFiniteCentralProduct r M G → G ⊨ φ}
+
+/-- A subgroup `S` of a group `G` is *homogeneous* if any two finite tuples of elements of `S` that
+are conjugate under the automorphism group of `G` are conjugate under an automorphism of `G` that
+maps `S` onto itself. -/
+def IsHomogeneous {G : Type*} [Group G] (S : Subgroup G) : Prop :=
+  ∀ (n : ℕ) (a b : Fin n → S), (∃ g : G ≃* G, ∀ i, g (a i) = b i) →
+    ∃ g : G ≃* G, S.map g.toMonoidHom = S ∧ ∀ i, g (a i) = b i
+
+/-- A group is **smoothly approximated** if it is the union of an increasing sequence of finite
+homogeneous subgroups. This notion is used for countable groups with an ω-categorical theory. -/
+def IsSmoothlyApproximated (G : Type*) [Group G] : Prop :=
+  ∃ S : ℕ → Subgroup G, Monotone S ∧ (∀ x, ∃ i, x ∈ S i) ∧ ∀ i, Finite (S i) ∧ IsHomogeneous (S i)
+
+/-- **The question of Macpherson and Tent** (Proposition 6.4 of [P]). Let `p` and `M` be as in
+`theory_of_group`. The groups `M(r)` exist and are finite. The group `M(ω)` does not satisfy their
+limit theory, and it is not smoothly approximated, neither by groups that are isomorphic to some
+`M(r)` nor by other finite subgroups. Macpherson and Tent asked whether every group of this kind
+satisfies the limit theory and is smoothly approximated. By `theory_of_group` the group `M(ω)` is
+not pseudofinite either. -/
+theorem not_approximated_by_finite_central_products (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) (M : Type)
+    [Group M] (hM : Nat.card M = p ^ 3) (hexp : Monoid.exponent M = p ^ 2)
+    (hne : ∃ x y : M, x * y ≠ y * x) :
+    (∀ r : ℕ, ∃ (G : Type) (_ : Group G), Finite G ∧ IsFiniteCentralProduct r M G) ∧
+    ∀ (G : Type) [Group G], IsCentralProduct M G →
+      ¬ G ⊨ centralProductLimitTheory M ∧ ¬ IsSmoothlyApproximated G := by
+  sorry
+
+/-! ### Baudisch's groups, and independence in the groups ([P], Sections 6.3 and 6.4) -/
+
+open scoped commutatorElement in
+/-- **The class of groups of Baudisch.** Let `G` be a group with elements `c₁, …, cₙ`, the
+*constants*. The property says that `x ^ p = 1` for all `x` in `G`, that the constants are central,
+that the subgroup that they generate has `p ^ n` elements, and that this subgroup contains all
+commutators `⁅x, y⁆ = x * y * x⁻¹ * y⁻¹`. -/
+structure InBaudischClass (p : ℕ) {n : ℕ} {G : Type*} [Group G] (c : Fin n → G) : Prop where
+  pow_eq_one : ∀ x : G, x ^ p = 1
+  mem_center : ∀ i, c i ∈ Subgroup.center G
+  card_closure : Nat.card (Subgroup.closure (Set.range c)) = p ^ n
+  commutator_mem : ∀ x y : G, ⁅x, y⁆ ∈ Subgroup.closure (Set.range c)
+
+/-- **Baudisch's group `D(n)`.** The property says that the group `D` with the constants
+`c₁, …, cₙ` is the Fraïssé limit of the finite groups in the class `InBaudischClass p`. All maps
+preserve the constants.
+
+1. The group `D` is countable and belongs to the class.
+2. Every finite group in the class can be embedded into `D`.
+3. Every embedding of a finite subgroup of `D` that contains the constants into `D` can be extended
+   to an automorphism of `D`. -/
+structure IsBaudischGroup (p : ℕ) {n : ℕ} {D : Type} [Group D] (c : Fin n → D) : Prop where
+  countable : Countable D
+  mem_class : InBaudischClass p c
+  exists_embedding : ∀ (A : Type) [Group A] [Finite A] (a : Fin n → A), InBaudischClass p a →
+    ∃ f : A →* D, Function.Injective f ∧ ∀ i, f (a i) = c i
+  homogeneous : ∀ (A : Subgroup D) [Finite A] (hA : ∀ i, c i ∈ A) (f : A →* D),
+    Function.Injective f → (∀ i, f ⟨c i, hA i⟩ = c i) → ∃ σ : D ≃* D, ∀ x : A, σ x = f x
+
+/-- **Baudisch's groups** (Corollary 1.5 and Proposition 6.5 of [P]). Let `p` be an odd prime and
+let `n ≥ 2`. The group `D = D(n)` exists. The theory of this group, in the language of groups
+without the constants, is finitely axiomatizable. It is ω-categorical, not pseudofinite, supersimple
+of SU-rank one and one-based. Baudisch constructed `D(n)` and proved that its theory is
+ω-categorical and supersimple of SU-rank one, and Macpherson and Tent proved that it is not
+pseudofinite. -/
+theorem theory_of_baudisch_group (p n : ℕ) [Fact p.Prime] (hp : p ≠ 2) (hn : 2 ≤ n) :
+    (∃ (D : Type) (_ : Group D) (c : Fin n → D), IsBaudischGroup p c) ∧
+    ∀ (D : Type) [Group D] (c : Fin n → D), IsBaudischGroup p c →
+      let T := Language.group.completeTheory D
+      FinitelyAxiomatizable T ∧ OmegaCategorical T ∧ ¬ Pseudofinite T ∧ Supersimple T ∧
+        SURankOne T ∧ OneBased T := by
+  sorry
+
+/-- **Independence in the groups** (Proposition 6.5 of [P]). Let `p` be an odd prime, and let `G` be
+one of the groups `M(ω)` of `theory_of_group` or one of Baudisch's groups `D(n)` with `n ≥ 1`. Let
+`N` be a group that is a model of the theory of `G`, and for `S ⊆ N` let `⟨S⟩` be the subgroup that
+is generated by `S` and by the centre of `N`. Then `acl(C) = ⟨C⟩`, and `A` and `B` are independent
+over `C` if and only if `⟨A ∪ C⟩ ∩ ⟨B ∪ C⟩ = ⟨C⟩`. (In [P] the statement on `acl(C)` is not written
+down, and there `n ≥ 2`.) For the groups `D(n)` Baudisch proved this description of independence. -/
+theorem independent_iff_of_group (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) (G : Type) [Group G]
+    (hG : (∃ (M : Type) (_ : Group M), Nat.card M = p ^ 3 ∧ Monoid.exponent M = p ^ 2 ∧
+        (∃ x y : M, x * y ≠ y * x) ∧ IsCentralProduct M G) ∨
+      ∃ n ≥ 1, ∃ c : Fin n → G, IsBaudischGroup p c)
+    (N : Type) [Group N] (hN : N ⊨ Language.group.completeTheory G) (A B C : Set N) :
+    let gen (S : Set N) : Set N := Subgroup.closure (S ∪ Subgroup.center N)
+    acl Language.group C = gen C ∧
+      (Independent Language.group A C B ↔ gen (A ∪ C) ∩ gen (B ∪ C) = gen C) := by
+  sorry
+
+/-! ### Forms in more variables, and infinitely many forms ([P], Section 7) -/
+
+/-- An alternating map `C : V^(r+1) → W` is **generic** if `V` is infinite and if for every finite
+subspace `A` of `V` every alternating map `δ : A^r → W` has the form
+`(a₁, …, a_r) ↦ C(x, a₁, …, a_r)` for some `x` in `V`. In Lean, `V [⋀^Fin k]→ₗ[K] W` is the type of
+all alternating `k`-linear maps from `V^k` to `W`, and `Fin.cons x a` is the tuple
+`(x, a₁, …, a_r)`. -/
+structure IsGenericMap {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W]
+    [Module K W] {r : ℕ} (C : V [⋀^Fin (r + 1)]→ₗ[K] W) : Prop where
+  infinite : Infinite V
+  exists_eq : ∀ A : Submodule K V, Finite A → ∀ δ : A [⋀^Fin r]→ₗ[K] W,
+    ∃ x : V, ∀ a : Fin r → A, C (Fin.cons x fun i => (a i : V)) = δ a
+
+/-- The relation symbols: `form i c` stands for the condition `C(x₁, …, x_{r+1})ᵢ = c`. -/
+inductive AltRel (K : Type) (r w : ℕ) : ℕ → Type
+  | form (i : Fin w) (c : K) : AltRel K r w (r + 1)
+
+/-- The language of the spaces `V` over `K` with an alternating map `C : V^(r+1) → K^w`. If `K` is
+finite, then it has only finitely many symbols. -/
+def altLang (K : Type) (r w : ℕ) : Language.{0, 0} := ⟨MixedFunc K, AltRel K r w⟩
+
+/-- The structure on `V` that belongs to an alternating map `C : V^(r+1) → K^w`, that is, to `w`
+alternating forms in `r + 1` variables. -/
+@[instance_reducible]
+def mapStructure {K : Type} {r w : ℕ} [Field K] {V : Type} [AddCommGroup V] [Module K V]
+    (C : V [⋀^Fin (r + 1)]→ₗ[K] (Fin w → K)) : (altLang K r w).Structure V where
+  funMap := fun f => match f with
+    | .zero => fun _ => 0
+    | .add => fun x => x 0 + x 1
+    | .smul c => fun x => c • x 0
+  RelMap := fun R => match R with
+    | .form i c => fun x => C x i = c
+
+/-- The theory of all generic alternating maps `V^(r+1) → K^w`: the set of all sentences that are
+true in all of them. -/
+def genericTheory (K : Type) [Field K] (r w : ℕ) : (altLang K r w).Theory :=
+  {φ | ∀ (V : Type) [AddCommGroup V] [Module K V] (C : V [⋀^Fin (r + 1)]→ₗ[K] (Fin w → K)),
+    IsGenericMap C → letI := mapStructure C; V ⊨ φ}
+
+/-- The function symbols for two spaces `V` and `W` and a map `C : V^(r+1) → W`. The argument `b` is
+the sort: `true` stands for `V`, and `false` for `W`. For each sort there are the constant `0`, the
+sum, and the multiplication by every scalar `c`. The symbol `map` stands for `C`. -/
+inductive SortsFunc (K : Type) (r : ℕ) : ℕ → Type
+  | zero (b : Bool) : SortsFunc K r 0
+  | add (b : Bool) : SortsFunc K r 2
+  | smul (b : Bool) (c : K) : SortsFunc K r 1
+  | map : SortsFunc K r (r + 1)
+
+/-- The only relation symbol is a predicate for the elements of `V`. -/
+inductive SortsRel : ℕ → Type
+  | first : SortsRel 1
+
+/-- The language of the structures `(V, W, C)` with two sorts `V` and `W` and an alternating map
+`C : V^(r+1) → W`. -/
+def sortsLang (K : Type) (r : ℕ) : Language.{0, 0} := ⟨SortsFunc K r, SortsRel⟩
+
+/-- The elements of `V` are not changed, and the elements of `W` are replaced by `0`. -/
+def toFirst {V W : Type} [Zero V] : V ⊕ W → V := Sum.elim id 0
+
+/-- The elements of `W` are not changed, and the elements of `V` are replaced by `0`. -/
+def toSecond {V W : Type} [Zero W] : V ⊕ W → W := Sum.elim 0 id
+
+/-- **The structure `(V, W, C)` with two sorts**, for an alternating map `C : V^(r+1) → W`. In
+Mathlib a structure has only one sort. As usual, the elements of the structure are those of the
+disjoint union `V ⊕ W`, and there is a predicate for the elements of `V`. The functions have to be
+defined for all elements, and so arguments of the wrong sort are replaced by `0`. -/
+@[instance_reducible]
+def twoSortedStructure {K : Type} {r : ℕ} {V W : Type} [Field K] [AddCommGroup V] [Module K V]
+    [AddCommGroup W] [Module K W] (C : V [⋀^Fin (r + 1)]→ₗ[K] W) :
+    (sortsLang K r).Structure (V ⊕ W) where
+  funMap := fun f => match f with
+    | .zero true => fun _ => .inl 0
+    | .zero false => fun _ => .inr 0
+    | .add true => fun x => .inl (toFirst (x 0) + toFirst (x 1))
+    | .add false => fun x => .inr (toSecond (x 0) + toSecond (x 1))
+    | .smul true c => fun x => .inl (c • toFirst (x 0))
+    | .smul false c => fun x => .inr (c • toSecond (x 0))
+    | .map => fun x => .inr (C fun i => toFirst (x i))
+  RelMap := fun R => match R with
+    | .first => fun x => (x 0).isLeft
+
+/-- The theory of all generic alternating maps `C : V^(r+1) → W` for which `W` has infinite
+dimension: the set of all sentences that are true in all structures `(V, W, C)` of this kind. The
+field `K` will be finite, and then a space has infinite dimension if and only if it is infinite. -/
+def infiniteGenericTheory (K : Type) [Field K] (r : ℕ) : (sortsLang K r).Theory :=
+  {φ | ∀ (V W : Type) [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
+    (C : V [⋀^Fin (r + 1)]→ₗ[K] W), IsGenericMap C → Infinite W →
+      letI := twoSortedStructure C; (V ⊕ W) ⊨ φ}
+
+/-- **Generic alternating maps** (Theorem 7.1 of [P]). Let `F` be a finite field and let `r ≥ 1`. We
+consider the generic alternating maps `V^(r+1) → W`. In [P] the number of variables is `k = r + 1`.
+
+1. Let `1 ≤ w < ∞`. The theory of all these maps with `W = F^w` is finitely axiomatizable if and
+   only if `r = 1` and `w ≥ 2`, and it is pseudofinite if and only if `r = 1` and `w = 1`.
+2. The theory of all these maps for which `W` has infinite dimension is neither finitely
+   axiomatizable nor pseudofinite.
+
+For `r = 1` the first part is about the theory of the infinite spaces with `w` alternating bilinear
+forms that satisfy (S), that is, about the case `n = w` and `m = 0` of the main theorem.
+
+No clause is true for the trivial reason that there are no such maps. Without them the theory would
+contain all sentences. Then it would be finitely axiomatizable and not pseudofinite, and this is the
+case only for `r = 1` and `2 ≤ w < ∞`, where such maps exist by the main theorem. -/
+theorem theory_of_generic_maps (F : Type) [Field F] [Finite F] (r : ℕ) (hr : 1 ≤ r) :
+    (∀ w : ℕ, 1 ≤ w → (FinitelyAxiomatizable (genericTheory F r w) ↔ r = 1 ∧ 2 ≤ w) ∧
+      (Pseudofinite (genericTheory F r w) ↔ r = 1 ∧ w = 1)) ∧
+    ¬ FinitelyAxiomatizable (infiniteGenericTheory F r) ∧
+    ¬ Pseudofinite (infiniteGenericTheory F r) := by
   sorry
 
 end P0128

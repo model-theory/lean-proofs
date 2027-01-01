@@ -23,23 +23,27 @@ project:
     Two theorems give examples. Join two different finite sets of natural numbers by an edge if they have an odd number
     of common elements. The theory of this graph is finitely axiomatizable, ω-categorical, supersimple of SU-rank one
     and one-based. The same is true for the central product of infinitely many copies of the nonabelian group of order
-    p³ and exponent p², for every odd prime p. This group is not pseudofinite, which answers a question of D. Macpherson
-    and K. Tent. The examples also refute a conjecture of T. de Piro, B. Kim and J. Young of 2002, by which no one-based
-    ω-categorical theory is finitely axiomatizable.
+    p³ and exponent p², for every odd prime p. This group is not pseudofinite, it does not satisfy the limit theory of
+    the central products of finitely many copies, and it is not smoothly approximated. This answers all parts of a
+    question of D. Macpherson and K. Tent. The theories of the groups D(n) of A. Baudisch, for n ≥ 2, are finitely
+    axiomatizable, too, and independence in all these groups is described by subgroups. The examples also refute a
+    conjecture of T. de Piro, B. Kim and J. Young of 2002, by which no one-based ω-categorical theory is finitely
+    axiomatizable.
 
 
     The idea is linear duality. Condition (S) implies that the values of the functionals at a new vector x, and the
     values of the forms between x and the vectors of a finite subspace A, can be prescribed arbitrarily, however large
     the dimension of A is. It also excludes finite spaces in the finitely axiomatizable cases, by a comparison of
-    dimensions.
+    dimensions. The last theorem shows the limits of the method: the theory of all generic alternating maps in k ≥ 3
+    variables, or with values in a space of infinite dimension, is neither finitely axiomatizable nor pseudofinite.
 
 
-    The statements are those of the paper named first under sources, its Theorems 1.4, 1.2 and 1.3. The proof differs in
-    part from the one in the paper: a general theorem on theories with finitely many types gives the isomorphism between
-    two countable models, and a counting argument, which is not in the paper, shows that no formula has the tree
-    property and describes forking. The proof was written by AI agents and is checked by Lean. No human expert has
-    checked it or the statements. The formalization is part of the project Open problems in model theory,
-    https://model-theory.github.io/.
+    The statements are those of the paper named first under sources, its Theorems 1.4, 1.2, 1.3 and 7.1, its Corollary
+    1.5 and its Propositions 6.4 and 6.5. The proof differs in part from the one in the paper: a general theorem on
+    theories with finitely many types gives the isomorphism between two countable models, and a counting argument, which
+    is not in the paper, shows that no formula has the tree property and describes forking. The proof was written by AI
+    agents and is checked by Lean. No human expert has checked it or the statements. The formalization is part of the
+    project Open problems in model theory, https://model-theory.github.io/.
   authors:
     - "Yawara Ishida"
   responsible_maintainers:
@@ -55,17 +59,19 @@ sources:
     type: paper
     location: >-
       Theorem 1.4 with Propositions 3.2, 3.4 and 4.3 and Corollaries 3.3 and 4.4; Conjecture 1.1; Theorems 1.2 and 1.3;
-      https://anonymath.ai/papers/JMVPDMB1VR2B, version 1 of 30 December 2026 (UTC)
+      Corollary 1.5; Propositions 6.4 and 6.5; Theorem 7.1; https://anonymath.ai/papers/JMVPDMB1VR2B, version 1 of 30
+      December 2026 (UTC)
     relationship: formalizes
     license: "CC0-1.0"
     author_endorsement: other
     note: >-
       The statements in Lean are those of the paper: Theorem 1.4, which is the main theorem, for all finite fields and
-      all n and m, Theorem 1.2, Theorem 1.3, and the answers to the question of D. Lippel and to Conjecture 1.1. The
-      proof in Lean differs in part from the one in the paper; the places are listed under fidelity.divergences and in
-      the README. The paper says of itself that AI agents found its results and proofs and wrote most of the text, and
-      that no human expert has checked the proofs. The paper and the formalization come from the same project, Open
-      problems in model theory, and the author of the formalization takes part in it.
+      all n and m, Theorem 1.2, Theorem 1.3, the answers to the question of D. Lippel and to Conjecture 1.1, Proposition
+      6.4, Corollary 1.5, Proposition 6.5 and Theorem 7.1. The proof in Lean differs in part from the one in the paper;
+      the places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found
+      its results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and
+      the formalization come from the same project, Open problems in model theory, and the author of the formalization
+      takes part in it.
   - title: "Finitely axiomatizable ω-categorical theories and the Mazoyer hypothesis"
     authors: ["D. Lippel"]
     id: "doi:10.2178/jsl/1120224723"
@@ -111,7 +117,7 @@ sources:
     authors: ["B. Kim"]
     id: "http://math.univ-lyon1.fr/~wagner/simpleton.html"
     type: other
-    location: "Abstract of a talk at the workshop Simpleton 2002, Luminy, 8 to 12 July 2002"
+    location: "Abstract of a talk at the workshop Simpleton 2002, Luminy"
     relationship: background
     note: >-
       The source of the conjecture on one-based theories. After results on the non-finite axiomatizability of theories
@@ -147,11 +153,29 @@ sources:
     relationship: background
     note: >-
       Question 2.15 asks whether the central product of infinitely many copies of a finite group of nilpotency class 2
-      over a central subgroup that contains all commutators is always pseudofinite, and it has two more parts. The sixth
-      theorem says that the answer to the first part is no. By Theorem 1.4 and Corollary 2.8 some supersimple
-      ω-categorical theories contain a sentence that has no finite model, among them the theories of the groups D(n) of
-      A. Baudisch for n ≥ 2. This is necessary for a finite axiomatization. By the remark, D(n) is one of the groups of
-      A. B. Apps.
+      over a central subgroup that contains all commutators is always pseudofinite, whether it satisfies the limit
+      theory of the central products of finitely many copies, and whether it is smoothly approximated by them. The sixth
+      theorem says that the answer to the first part is no, and the seventh says this for the other two parts. The last
+      part of the question has the addition "(and hence supersimple of finite rank)"; by the sixth theorem the group
+      here does have this property. By Theorem 1.4 and Corollary 2.8 some supersimple ω-categorical theories contain a
+      sentence that has no finite model, among them the theories of the groups D(n) of A. Baudisch for n ≥ 2. This is
+      necessary for a finite axiomatization. By the remark, D(n) is one of the groups of A. B. Apps.
+  - title: "Nice enumerations of ω-categorical groups"
+    authors: ["A. Ivanov", "K. Majcher"]
+    id: "doi:10.1080/00927870802620134, arXiv:math/0611515v1"
+    type: paper
+    location: "Communications in Algebra 37 (2009), pages 2236 to 2245; Proposition 2.3 and the definition before it in the arXiv version; page 9 of a later version, https://web.archive.org/web/20120712182522/http://www.math.uni.wroc.pl/~ivanov/Maj14gr.pdf"
+    relationship: background
+    note: >-
+      The article considers the central products G(ω;K) of infinitely many copies of a finite group G of nilpotency
+      class 2 over a central subgroup K that contains all commutators. The group of the sixth and seventh theorems is
+      one of them. By Proposition 2.3 of the arXiv version, G(ω;K) with names for the elements of K is smoothly
+      approximable. In the definition before this proposition the following condition is required for lists of all
+      elements of a finite substructure: two such lists have the same type in the substructure if and only if they have
+      the same type in the whole structure. In the usual definition there is such a condition for all tuples of elements
+      of the substructure, and so there is in the definition of the statement file (see point (12) under
+      fidelity.divergences). So these are two different notions. The later version has the usual definition. It asks on
+      page 9 whether G(ω;K) is a reduct of a smoothly approximable structure.
   - title: "Neostability-properties of Fraïssé limits of 2-nilpotent groups of exponent p > 2"
     authors: ["A. Baudisch"]
     id: "doi:10.1007/s00153-015-0456-5, arXiv:1406.2964v1"
@@ -159,12 +183,15 @@ sources:
     location: "Theorems 3.2 and 5.1"
     relationship: background
     note: >-
-      The groups D(n), which are ω-categorical and supersimple of SU-rank 1. Over the field with p elements, for odd p,
-      the countable model of the theory with n forms and without functionals is the quotient of D(n) by its centre, with
-      the forms that are given by the commutator (Sections 1.5 and 6.3 of the paper named first); so the structure is
-      not new. The axioms for D(n) in this source contain an extension axiom for every pair of finite groups of this
-      kind. By Corollary 1.5 of the paper named first finitely many axioms are enough for D(n) with n ≥ 2. This
-      corollary is proved in the library, but it is not one of the compared theorems.
+      The groups D(n), which are ω-categorical and supersimple of SU-rank 1. By Theorem 5.1 independence in these groups
+      is described by subgroups, as in the ninth theorem. Over the field with p elements, for odd p, the countable model
+      of the theory with n forms and without functionals is the quotient of D(n) by its centre, with the forms that are
+      given by the commutator (Sections 1.5 and 6.3 of the paper named first); so the structure is not new. The axioms
+      for D(n) in this source contain an extension axiom for every pair of finite groups of this kind, and it asks for
+      an easier axiomatization for n ≥ 2. By the eighth theorem, which is Corollary 1.5 of the paper named first,
+      finitely many axioms are enough. In this source the constants belong to the language, and the eighth theorem is
+      about the language of groups without constants; the library proves the same with constants
+      (P0128.main_baudisch_constants).
   - title: "On ℵ₀-categorical class two groups"
     authors: ["A. B. Apps"]
     id: "doi:10.1016/0021-8693(83)90164-3"
@@ -205,7 +232,9 @@ sources:
       The theory of an infinite vector space over a finite field with one nondegenerate alternating form
       (skew-symmetric, in the words of the source) is complete, ω-categorical and supersimple of SU-rank 1, and it has
       quantifier elimination. So for n = 1 and m = 0 these parts of the first theorem were known (Section 8.2 of the
-      paper named first).
+      paper named first). For the infinite extraspecial p-groups of exponent p, which are the groups D(1), it follows
+      also from Proposition 3.11 and Lemma 4.1 of D. Macpherson and C. Steinhorn, One-dimensional asymptotic classes of
+      finite structures, Trans. Amer. Math. Soc. 360 (2008), that the theory is supersimple of rank 1.
   - title: "Bilinear spaces over a fixed field are simple unstable"
     authors: ["M. Kamsma"]
     id: "doi:10.1016/j.apal.2023.103268, arXiv:2203.04844v3"
@@ -216,15 +245,51 @@ sources:
       Generic vector spaces with one bilinear form over a fixed field. The space that belongs to the graph of the fifth
       theorem is one of them, and so it was known that its theory is simple and ω-categorical. Cited after Section 8.2
       of the paper named first.
+  - title: "Demuškin groups of rank ℵ₀"
+    authors: ["J. P. Labute"]
+    id: "doi:10.24033/bsmf.1640"
+    type: paper
+    location: "Bulletin de la Société Mathématique de France 94 (1966), pages 211 to 244, Propositions 10 and 11"
+    relationship: background
+    note: >-
+      Proposition 11, which is due to I. Kaplansky (Forms in infinite-dimensional spaces, An. Acad. Brasil. Ci. 22,
+      1950), classifies the nondegenerate symmetric bilinear forms that are not alternating on a space of countably
+      infinite dimension over a perfect field of characteristic 2. So the space that belongs to the graph of the fifth
+      theorem is, up to isomorphism, the only space of countably infinite dimension over the field with two elements
+      with a nondegenerate symmetric form b for which no a satisfies b(x, x) = b(x, a) for all x. By Proposition 10,
+      which generalizes a result of Kaplansky, the theory of the first theorem with n = m = 1 over a field with a prime
+      number of elements has only one countable model up to isomorphism.
+  - title: "Is the hereditary version of this weak finiteness notion nontrivial?"
+    authors: ["H. West"]
+    id: "https://mathoverflow.net/a/377442"
+    type: web discussion
+    location: "Answer to a question on MathOverflow, 2020"
+    relationship: background
+    note: >-
+      The answer names the space of all sequences with finitely many entries different from 0 over the field with two
+      elements, with the form B(x, y) = Σ x_i y_i. This is the space that belongs to the graph of the fifth theorem. The
+      answer says that it is not pseudofinite, because finite spaces of this kind satisfy the sentence ∃z ∀y B(y, y) =
+      B(y, z) and this space does not, and that no order seems to be involved.
+  - title: "Demushkin groups of uncountable rank"
+    authors: ["T. Bar-On", "N. Nikolov"]
+    id: "doi:10.1112/jlms.12875, arXiv:2309.04007v3"
+    type: paper
+    location: "Definition 12 and the proof of Theorem 13 of the arXiv version"
+    relationship: background
+    note: >-
+      The proof contains first-order axioms for the nondegenerate symmetric bilinear forms over the field with two
+      elements that are not alternating, in three cases. The space that belongs to the graph of the fifth theorem is in
+      the case t = 0. The axioms are used to show that there are 2^μ such spaces in every uncountable dimension μ.
   - title: "On n-dependent groups and fields III. Multilinear forms and invariant connected components"
     authors: ["A. Chernikov", "N. Hempel"]
     id: "arXiv:2412.19921v3"
     type: paper
-    location: "Lemma 2.5"
+    location: "Lemma 2.5 and Proposition 2.20"
     relationship: background
     note: >-
       The same use of linear duality for a single alternating form with several arguments: if it is nondegenerate, then
-      it satisfies all extension axioms.
+      it satisfies all extension axioms. By Proposition 2.20 the theory of a single generic form in three or more
+      variables is not pseudofinite. So for k ≥ 3 and w = 1 this part of the tenth theorem was known.
   - title: "Stable and simple theories"
     authors: ["E. Casanovas"]
     id: "https://www.ub.edu/modeltheory/documentos/stability.pdf"
@@ -285,25 +350,24 @@ status:
     Theorem 1.4 of the paper, completely, for all finite fields and all n and m, with quantifier elimination
     (Proposition 3.2), the algebraic closure (the first part of Corollary 3.3) and the description of independence
     (Proposition 4.3). The answer to the question of D. Lippel and the refutation of Conjecture 1.1, completely.
-    Theorems 1.2 and 1.3 of the paper, completely; the second one answers the first part of Question 2.15 of D.
-    Macpherson and K. Tent.
+    Theorems 1.2 and 1.3 and Proposition 6.4 of the paper, completely; the last two answer the three parts of Question
+    2.15 of D. Macpherson and K. Tent. Corollary 1.5 on the groups D(n) of A. Baudisch, Proposition 6.5 on independence
+    in the groups, and Theorem 7.1 on forms in more variables and on infinitely many forms, completely.
 
 
-    Not part of this entry: Corollary 1.5 and Proposition 6.5 for the groups D(n) of A. Baudisch; the other two parts of
-    the question of Macpherson and Tent (Proposition 6.4) and the description of independence in the group of Theorem
-    1.3 (Proposition 6.5); the independence property (the second part of Corollary 3.3); the three axioms in Proposition
-    5.3; Theorem 7.1, on forms in more variables; and the remarks and questions of the paper.
+    Not part of this entry: the independence property (the second part of Corollary 3.3); the three axioms in
+    Proposition 5.3; and the remarks and questions of the paper, among them Remark 6.6 on more groups.
 
 
-    The library also contains the following results, which are not compared. The groups D(n) exist, for n ≥ 2 their
-    theory is axiomatized by one sentence, and for n ≥ 1 it is supersimple of SU-rank one and one-based
-    (P0128.exists_isBaudischGroup, P0128.main_baudisch, P0128.IsBaudischGroup.properties). The group of Theorem 1.3 does
-    not satisfy the limit theory of the finite central products (P0128.not_isPseudofinite_centralPower), which is the
-    second part of the question. An explicit axiom for all F, n and m (P0128.mixedAxiom); for n = 2, m = 0 and the field
-    with two elements the theory has twelve short axioms (P0128.model_twelveAxioms_iff). Lemma 2.1 of the paper for all
-    spaces without functionals (P0128.Forms.separates_tfae). For n ≥ 2, m = 0 and the fields with a prime number of
-    elements: the SU-rank of all finite tuples, which is the dimension (P0128.suRankGE_iff), and that the theories are
-    not stable (P0128.not_isStable_theory).
+    The library also contains the following results, which are not compared. The groups D(n) are the Fraïssé limits in
+    the sense of Mathlib (P0128.isFraisseLimit_iff), their theory with names for the constants is axiomatized by one
+    sentence for n ≥ 2 (P0128.main_baudisch_constants), and for n = 1 their theory is supersimple of SU-rank one and
+    one-based, too (P0128.IsBaudischGroup.properties). Theorem 7.1 for structures with two sorts also in the case that W
+    has finite dimension (P0128.main_limits). An explicit axiom for all F, n and m (P0128.mixedAxiom); for n = 2, m = 0
+    and the field with two elements the theory has twelve short axioms (P0128.model_twelveAxioms_iff). Lemma 2.1 of the
+    paper for all spaces without functionals (P0128.Forms.separates_tfae). For n ≥ 2, m = 0 and the fields with a prime
+    number of elements: the SU-rank of all finite tuples, which is the dimension (P0128.suRankGE_iff), and that the
+    theories are not stable (P0128.not_isStable_theory).
 
 
     The theorems do not settle the cases of the conjecture that the paper names as open in Question 8.1: theories that
@@ -340,6 +404,26 @@ status:
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "P0128/comparator.json"
     - declaration: "P0128.theory_of_group"
+      file: "P0128/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0128/comparator.json"
+    - declaration: "P0128.not_approximated_by_finite_central_products"
+      file: "P0128/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0128/comparator.json"
+    - declaration: "P0128.theory_of_baudisch_group"
+      file: "P0128/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0128/comparator.json"
+    - declaration: "P0128.independent_iff_of_group"
+      file: "P0128/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0128/comparator.json"
+    - declaration: "P0128.theory_of_generic_maps"
       file: "P0128/Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -404,12 +488,37 @@ fidelity:
     there is one and, up to isomorphism, only one; the library proves the first of these two well-known facts
     (P0128.exists_card_eq_cube). (11) The language of groups has symbols for the element 1, for the inverse and for the
     product; in the paper there is only the multiplication. The others can be defined by it, so the theorem is the same
-    for both languages.
+    for both languages. (12) Proposition 6.4 says that the group M(ω) is not smoothly approximated by the central
+    products of finitely many copies of M. In Lean a group is smoothly approximated if it is the union of an increasing
+    sequence of finite homogeneous subgroups, where a subgroup is homogeneous if any two of its finite tuples that are
+    conjugate under the automorphism group of the whole group are conjugate under an automorphism that maps the subgroup
+    onto itself. The usual definition (G. Cherlin and E. Hrushovski, Finite structures with few types, Definition 2.1.1)
+    speaks of types in place of automorphisms, and for countable groups it implies the one in Lean. So the theorem is
+    also true for the usual definition. It says that M(ω) is not smoothly approximated by any finite subgroups. The
+    usual notion is only used for ω-categorical structures, and the theory of M(ω) is ω-categorical by the sixth
+    theorem. The central product M(r) of r copies is described like M(ω), by its characteristic properties, and the
+    theorem says that there is such a group for every r and that it is finite. (13) The paper describes D(n) as the
+    Fraïssé limit of the finite groups in a class of groups with n constants. The statement file spells this out: D(n)
+    is a countable group in the class, every finite group in the class can be embedded into it, and every embedding of a
+    finite subgroup with the constants into D(n) extends to an automorphism. The theorem says that there is such a group
+    and that every such group has the listed properties. The library proves that this is the definition of Mathlib
+    (P0128.isFraisseLimit_iff) and that there is only one such group up to isomorphism
+    (P0128.IsBaudischGroup.exists_mulEquiv). (14) In the theorem on independence in the groups the model N is a group;
+    every model of the theory of a group is one. The theorem contains two things that Proposition 6.5 does not mention:
+    that the algebraic closure of a set is the subgroup that is generated by the set and the centre, and the case n = 1
+    of D(n). (15) Theorem 7.1: the number of variables is r + 1, which is k in the paper. For w < ∞ the structure is the
+    space V with w alternating forms, in the language of Section 2.1. For w = ∞ it has two sorts, V and W. In Lean the
+    two sorts are coded in one: the elements are those of the disjoint union of V and W, there is a predicate for V, and
+    arguments from the wrong sort are replaced by 0. The coding does not change what finitely axiomatizable and
+    pseudofinite mean. That W has infinite dimension is written as the condition that W is infinite, which is the same
+    because F is finite. The theorem says for w = ∞ that the theory has neither property; for w < ∞ the two equivalences
+    are those of the paper.
 
 
     Solution.lean proves that the definitions of the statement file for theories mean the same as those of the library
-    (P0128.simple_iff, P0128.supersimple_iff, P0128.suRankOne_iff, P0128.oneBased_iff), and that the theory of the
-    spaces has the same models as the theory of the library, which is given by axioms (P0128.model_spaceTheory_iff).
+    (P0128.simple_iff, P0128.supersimple_iff, P0128.suRankOne_iff, P0128.oneBased_iff,
+    P0128.finitelyAxiomatizable_iff_isFinitelyAxiomatizable), and that the theory of the spaces has the same models as
+    the theory of the library, which is given by axioms (P0128.model_spaceTheory_iff).
 
 
     The proof. The first step is the one of the paper: by linear duality (S) implies that the values of the forms and
@@ -433,12 +542,20 @@ fidelity:
     lifts isomorphisms between the spaces with normal forms, and it uses the theorem of Kim and Pillay again. In Lean
     the lifting lemma is proved without normal forms, and the counting argument is carried out for all structures whose
     elements are given by a vector and by a label from a finite set. The paper cites that simple theories do not have
-    the strict order property; in Lean this is proved. We claim nothing about the novelty of the arguments that are not
-    in the paper.
+    the strict order property; in Lean this is proved. The description of independence in the groups uses the same
+    argument for one direction. For the other one a formula is given that divides: it isolates the type of a tuple
+    together with finitely many parameters. The paper cites that smooth approximation implies pseudofiniteness; in Lean
+    this is proved for structures whose automorphism group has only finitely many orbits on tuples of each length. The
+    proof for Baudisch's groups follows the paper, but the finite groups that are needed for (S) are defined on a
+    product V × C by an alternating bilinear map, and not as semidirect products. For Theorem 7.1 the two steps are
+    those of the paper, a comparison of dimensions with two bilinear forms and a map with a very long linear relation.
+    But there are no exterior powers in Lean: the maps that are needed are given by determinants, and the maps on a
+    space of infinite dimension are written down with respect to a basis and not constructed as the union of a chain. We
+    claim nothing about the novelty of the arguments that are not in the paper.
 
 review:
   status: agent-reviewed
-  reviewers: ["AI agents that had not written the proof, the definitions or the theorems of the library", "An AI agent that had written nothing of this entry"]
+  reviewers: ["AI agents that had not written the proof, the definitions or the theorems of the library", "AI agents that had written nothing of this entry"]
   notes: >-
     The library was read in parts by several AI agents, each of which had written neither the part that it read nor its
     proofs. They compared the definitions with the sources and the theorems with the paper: the case m = 0, n ≥ 2, the
@@ -464,7 +581,7 @@ review:
 
     An agent that had written nothing of this entry then read the statement file, this file and the README. Before it
     opened the statement file it wrote down the statements that it expected from the paper, and it compared them clause
-    by clause with the six theorems and their definitions. With the statement file and Mathlib only it proved the
+    by clause with the first six theorems and their definitions. With the statement file and Mathlib only it proved the
     following, among other things. A theory is ω-categorical in the sense of the statement file if and only if it has an
     infinite model and is ℵ₀-categorical in the sense of Mathlib. Condition (S) says that a linear map to the dual space
     of V is injective, as in Section 1.4 of the paper. For every group M, a group with the properties in the definition
@@ -474,6 +591,23 @@ review:
     theory of the rational numbers with their order has the strict order property. The agent compared quotations and
     numbers in this file with the sources, and the account of the proof with the explanations in the Lean files, but it
     did not check the proof. Some sentences of this file and of the README were changed; the statement file was not.
+
+
+    The last four theorems and their definitions were added in the second version of this entry, by an agent that had
+    written the part of the library on algebraic closure and independence in the groups
+    (Formalized/P0128/GroupsIndependence.lean). Other agents had written the rest of the library for these theorems, and
+    agents that had not written it had compared its theorems with the paper. The agent that wrote the four statements
+    compared them with the paper, too.
+
+
+    Another agent, which had written neither the library nor the entry, then read the four statements and their
+    definitions and compared them with the paper and, for the groups D(n) and for smooth approximation, with the
+    sources. With the statement file and Mathlib only it proved the following. M(0) is trivial, and M(1) is isomorphic
+    to M. An element of one copy of M that is a product of elements of the other copies is central, and so M(r) is the
+    quotient of the direct power in Section 6.2. The infinite group of all complex roots of unity is smoothly
+    approximated in the sense of the statement file. The zero map to a space W ≠ 0 is not generic for r = 1. This agent
+    did not check the proof. After its reading some explanations in the statement file and some sentences of this file
+    and of the README were changed; the definitions and the theorems were not.
 
 
     No person has checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by
@@ -519,6 +653,28 @@ alignment:
       status: proved
       note: >-
         The answer to the question is no. For the description of the group see point (10) under fidelity.divergences.
+    - source: "Proposition 6.4 of the paper; the other two parts of Question 2.15 of D. Macpherson and K. Tent (2025)"
+      lean: "P0128.not_approximated_by_finite_central_products"
+      module: "P0128.Challenge"
+      status: proved
+      note: >-
+        The answer is no for both parts. The first part of the proposition, that the group is not pseudofinite, is in
+        the theorem before. See point (12) under fidelity.divergences.
+    - source: "Corollary 1.5 and, for the groups D(n), the first sentence of Proposition 6.5 of the paper"
+      lean: "P0128.theory_of_baudisch_group"
+      module: "P0128.Challenge"
+      status: proved
+      note: "See point (13) under fidelity.divergences."
+    - source: "The second part of Proposition 6.5 of the paper"
+      lean: "P0128.independent_iff_of_group"
+      module: "P0128.Challenge"
+      status: proved
+      note: "See point (14) under fidelity.divergences."
+    - source: "Theorem 7.1 of the paper"
+      lean: "P0128.theory_of_generic_maps"
+      module: "P0128.Challenge"
+      status: proved
+      note: "See point (15) under fidelity.divergences."
     - source: "Finitely axiomatizable, ω-categorical and pseudofinite theories (Sections 1.1, 1.2 and 1.4 of the paper; D. Macpherson, 2011, Definition 3.1.1(ii))"
       lean: "P0128.FinitelyAxiomatizable, P0128.OmegaCategorical, P0128.Pseudofinite"
       module: "P0128.Challenge"
@@ -575,5 +731,24 @@ alignment:
       module: "P0128.Challenge"
       status: definition
       note: "See point (11) under fidelity.divergences. The symbols of the language are TauCeti.groupFunc."
+    - source: "The central product of finitely many copies, the limit theory and smooth approximation (Section 6.2 of the paper)"
+      lean: "P0128.IsFiniteCentralProduct, P0128.centralProductLimitTheory, P0128.IsSmoothlyApproximated, with P0128.IsHomogeneous"
+      module: "P0128.Challenge"
+      status: definition
+      note: "See point (12) under fidelity.divergences."
+    - source: "Baudisch's groups D(n) (Section 6.3 of the paper)"
+      lean: "P0128.IsBaudischGroup, with P0128.InBaudischClass"
+      module: "P0128.Challenge"
+      status: definition
+      note: "See point (13) under fidelity.divergences."
+    - source: "Generic alternating maps (Section 7.1 of the paper)"
+      lean: "P0128.IsGenericMap"
+      module: "P0128.Challenge"
+      status: definition
+    - source: "The languages, structures and theories of the generic maps (Section 7.1 of the paper)"
+      lean: "P0128.altLang, P0128.mapStructure, P0128.genericTheory, P0128.sortsLang, P0128.twoSortedStructure, P0128.infiniteGenericTheory, with P0128.AltRel, P0128.SortsFunc, P0128.SortsRel, P0128.toFirst and P0128.toSecond"
+      module: "P0128.Challenge"
+      status: definition
+      note: "See point (15) under fidelity.divergences."
 
 acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."
