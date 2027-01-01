@@ -1,0 +1,11 @@
+{
+  "challenge_module": "P0144.Challenge",
+  "solution_module": "P0144.Solution",
+  "theorem_names": [
+    "P0144.exists_treeGivesLadder",
+    "P0144.T_isLeast",
+    "P0144.exists_T_le_two_pow_add",
+    "P0144.T_ge_two_rpow"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

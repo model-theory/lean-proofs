@@ -24,6 +24,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0102](P0102) | The model companion of globally valued fields | [Challenge.lean](P0102/Challenge.lean) |
 | [P0103](P0103) | Uniform local character over finite sets in NTP₂ theories | [Challenge.lean](P0103/Challenge.lean) |
 | [P0128](P0128) | Finitely axiomatizable ω-categorical supersimple theories from alternating forms | [Challenge.lean](P0128/Challenge.lean) |
+| [P0144](P0144) | Real-valued functions with a tree of height O(2^k) have a ladder of length k | [Challenge.lean](P0144/Challenge.lean) |
 
 <!-- end of the table -->
 

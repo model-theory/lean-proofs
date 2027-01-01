@@ -1,0 +1,259 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Real-valued functions with a tree of height O(2^k) have a ladder of length k"
+  description: >-
+    Ladders and trees for functions f : X × Y → [0, 1] are real-valued versions of the configurations that define the
+    order property and Shelah's 2-rank. A (k, δ)-ladder consists of elements x_1, …, x_k of X, y_1, …, y_k of Y and
+    numbers r_1, …, r_k in [0, 1] such that f(x_i, y_j) is at least r_i + δ if i ≤ j, and at most r_i if i > j. A
+    (t, δ)-tree has nodes in X and leaves in Y, which are given by the binary sequences of length less than t and of
+    length t; at every node there is a number r such that the values of f at the node and the leaves on its left side are
+    at most r, and those for the leaves on its right side are at least r + δ. G. Conant and C. Terry proved that every
+    function with a (t, 2δ)-tree has a (k, δ)-ladder if t = binom(2k, k) - 1, a number of the order of 4^k/√k. For
+    relations, a height of the order of 2^k was known to be enough, by a theorem of W. Hodges. Conant and Terry asked
+    whether the height in their theorem can be bounded on the order of 2^k.
+
+
+    The answer is yes: there is a constant C such that every function with a (t, 2δ)-tree has a (k, δ)-ladder if
+    t ≥ C 2^k, for all k, X, Y and δ > 0. This is the first theorem. The second one says that for every k there is a
+    least height T(k) with this property. By the third one, T(k) is at most 2^k + C k^3 2^(k/2) for a constant C. By the
+    fourth one, T(k) is at least 2^((k-6)/8) for all k ≥ 1. So functions do not behave like relations, for which C. Terry
+    proved that a height of the order of k^6 is enough.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper: some
+    estimates are proved in another way. The proof was written by AI agents and is checked by Lean. No human expert has
+    checked it or the statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Real-valued functions with a tree of height O(2^k) have a ladder of length k"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0144/"
+    type: paper
+    location: "Version 1 of 27 December 2026, Definition 1.1, Question 1.2 and Theorems 1.3 and 1.4"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "Encoding orders and trees in real-valued functions"
+    authors: ["G. Conant", "C. Terry"]
+    id: "arXiv:2607.21761v1"
+    type: paper
+    location: "Question 3.3; Definitions 1.2 and 1.4(1), Theorems 1.6 and 1.11, Remark 3.2, Proposition 3.4"
+    relationship: background
+    note: >-
+      The source of the question and of the definitions. Theorem 1.11 is the bound that was known: a tree of height
+      binom(2k, k) - 1 and scale 2δ gives a ladder of length k and scale δ. By Proposition 3.4, the number 2δ cannot be
+      replaced by a smaller one. Theorem 1.6 is the corresponding theorem for relations, by S. Shelah and W. Hodges.
+      Remark 3.2 compares the two bounds and leads to the question.
+  - title: "Quantitative analytic stable regularity"
+    authors: ["G. Conant", "C. Terry"]
+    id: "arXiv:2607.21762v1"
+    type: paper
+    location: "Theorems 1.9, 1.12 and 1.13"
+    relationship: background
+    note: >-
+      Regularity lemmas for functions without long ladders. They are derived from regularity lemmas for functions without
+      high trees, in which the height of the trees is a factor of the exponent. So a better bound for this height gives a
+      better exponent.
+  - title: "Encoding orders and trees in binary relations"
+    authors: ["W. Hodges"]
+    id: "doi:10.1112/S0025579300015357"
+    type: paper
+    location: "Mathematika 28 (1981), 67–71"
+    relationship: background
+    note: >-
+      For relations, a tree of height 2^(k+1) - 2 gives a ladder of length k. Cited after Conant and Terry, Encoding
+      orders and trees in real-valued functions, Theorem 1.6.
+  - title: "Stability, the f.c.p., and superstability; model theoretic properties of formulas in first order theory"
+    authors: ["S. Shelah"]
+    id: "doi:10.1016/0003-4843(71)90015-5"
+    type: paper
+    location: "Theorem 2.9"
+    relationship: background
+    note: >-
+      A formula has the order property if and only if there is no finite bound for its ranks. This is the qualitative form
+      of the theorem for relations.
+  - title: "A polynomial bound on Shelah 2-rank"
+    authors: ["C. Terry"]
+    id: "arXiv:2612.17912v1"
+    type: paper
+    location: "Theorem 1.1"
+    relationship: background
+    note: >-
+      For relations, a height of the order of k^6 is enough. For functions there is no polynomial bound, by the fourth
+      theorem.
+  - title: "Online learning via sequential complexities"
+    authors: ["A. Rakhlin", "K. Sridharan", "A. Tewari"]
+    id: "arXiv:1006.1138v3"
+    type: paper
+    location: "Section 3"
+    relationship: background
+    note: "The sequential fat-shattering dimension, which is the largest height of a tree of a given scale."
+  - title: "Fast rates for nonparametric online learning: from realizability to learning in games"
+    authors: ["C. Daskalakis", "N. Golowich"]
+    id: "doi:10.1145/3519935.3519950, arXiv:2111.08911v2"
+    type: paper
+    location: "Lemma 8.2"
+    relationship: background
+    note: >-
+      A theorem of this kind: high trees give ladders in which all values are close to one of two numbers. The height
+      depends on the scales, too.
+  - title: "From learnable objects to learnable random objects"
+    authors: ["A. Anderson", "M. Benedikt"]
+    id: "arXiv:2504.00847v2"
+    type: paper
+    location: "Theorem 45"
+    relationship: background
+    note: >-
+      Another theorem of this kind, for ladders that are defined by the differences of the values at (x_i, y_j) and at
+      (x_j, y_i).
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.LO", "math.CO"]
+  msc2020: ["03C45", "03C66", "05D10", "68Q32"]
+
+status:
+  scope: >-
+    Theorems 1.3 and 1.4 of the paper and the answer to Question 1.2, which is Question 3.3 of Conant and Terry. The
+    remarks in Section 8 of the paper are not formalized, and neither is the bound for small k in Remark 6.2. The library
+    also contains an explicit bound from which the first three theorems follow (P0144.HasTree.le_of_not_hasLadder in
+    Formalized/P0144.lean), which is not compared. The second theorem, that the number T(k) exists, also follows from
+    Theorem 1.11 of Conant and Terry (see sources). Whether the other results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0144.exists_treeGivesLadder"
+      file: "P0144/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0144/comparator.json"
+    - declaration: "P0144.T_isLeast"
+      file: "P0144/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0144/comparator.json"
+    - declaration: "P0144.exists_T_le_two_pow_add"
+      file: "P0144/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0144/comparator.json"
+    - declaration: "P0144.T_ge_two_rpow"
+      file: "P0144/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0144/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files, the statement file, this file and the README.
+        They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. The indices 1, …, k of a ladder are 0, …, k-1 in Lean. In Definition 1.2 of Conant and Terry one condition
+    speaks of a leaf on the left side and a leaf on the right side of a node. In Lean there is one condition for each
+    side; this is the same, because every node has leaves on both sides. The function f has real values, and that they lie
+    in [0, 1] is a hypothesis. The numbers k and t may be 0 in Lean. For k ≥ 1 this does not change T(k), because a tree of
+    height 0 consists of one element of Y and is not enough for a ladder of length k ≥ 1. In Lean, T(k) is defined as an
+    infimum, and the second theorem says that it is a minimum.
+
+
+    The proof. It has the same main steps as in the paper, with the following differences. In the files of the proof a
+    binary sequence is a list with the last entry first. The paper uses ladders with rows of two types, and many steps
+    are done for each type. In Lean both types are treated at the same time. The paper bounds the size of a dense set of
+    leaves whose paths can be predicted with few errors by an estimate for binomial coefficients and the exponential
+    function. In Lean every path gets a weight, a product of factors 1 + η and 1 - η, and the mean value of the weights
+    is 1. The same argument replaces two other estimates of the paper: the first bound for the height of the tree, and
+    the bound for the number of nodes of a given set that a path meets before it leaves one of them in a given direction
+    for the first time. The paper chooses certain elements and leaves at random. In Lean they are chosen one after the
+    other, or two mean values are compared. The constants in the error terms are different: in the third theorem the
+    paper gets C = 1000, and Lean gets C = 2^15. In the first theorem Lean gets C = 2^22. The proof of the fourth theorem
+    is that of the paper, with two changes. Nodes and leaves are infinite sequences there, of which only the first
+    entries matter. In the count of the functions on pairs of numbers, all 2q numbers of a pattern are counted, and not
+    only the 2q-2 numbers that occur in the condition on it.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the source and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean: a function has a tree of height t if and only if the set Y has rank at least t in a recursive
+    definition like that of Shelah's 2-rank; for the characteristic function of a relation and δ ≤ 1, ladders and trees
+    are those that Conant and Terry define for relations (Definitions 1.1 and 1.3); for every t there is a function with
+    a tree of height t; with a smaller scale than 2δ the theorem is false, by the example of Conant and Terry
+    (Proposition 3.4); a tree of height 0 is not enough for k = 1, and one of height 1 is not enough for k = 2; and the
+    answer in the words of the question, Hodges' theorem up to the constant, and T(k) ≤ (1 + o(1)) 2^k follow from the
+    theorems. The agent compared the account of the proof with the explanations in the Lean files, but it did not check
+    the proof. This file and the README were revised during the reading; the statement file was not changed. The fourth
+    theorem was added after this reading. Then a second agent, which had written nothing of this entry, compared the
+    statement file, this file and the README with the paper. It changed some sentences of this file and of the README,
+    and it did not check the proof. No person has checked that the statements say what the paper says. The proof has been
+    checked by Lean's kernel, by the program "lake comparator", which compares the statement file with the solution, and
+    by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0144"
+  statements:
+    - source: "Question 1.2 of the paper, which is Question 3.3 of Conant and Terry"
+      lean: "P0144.exists_treeGivesLadder"
+      module: "P0144.Challenge"
+      status: proved
+      note: >-
+        The question is whether t in Theorem 1.11 of Conant and Terry can be bounded on the order of 2^k. The theorem says
+        that all heights from C 2^k on are enough.
+    - source: "Definition of T(k) before Question 1.2 of the paper"
+      lean: "P0144.T_isLeast"
+      module: "P0144.Challenge"
+      status: proved
+      note: "In the paper this follows from Theorem 1.11 of Conant and Terry."
+    - source: "Theorem 1.3 of the paper"
+      lean: "P0144.exists_T_le_two_pow_add"
+      module: "P0144.Challenge"
+      status: proved
+      note: "The exponent k/2 is a real number. In Lean the bound also holds for k = 0, where T(0) = 0."
+    - source: "Theorem 1.4 of the paper"
+      lean: "P0144.T_ge_two_rpow"
+      module: "P0144.Challenge"
+      status: proved
+      note: "The exponent (k-6)/8 is a real number."
+    - source: "Definition 1.1 of the paper; Definitions 1.4(1) and 1.2 of Conant and Terry"
+      lean: "P0144.HasLadder, P0144.HasTree"
+      module: "P0144.Challenge"
+      status: definition
+      note: "A binary sequence is a list of the values false and true, which stand for 0 and 1."
+    - source: "The number T(k), before Question 1.2 of the paper"
+      lean: "P0144.TreeGivesLadder, P0144.T"
+      module: "P0144.Challenge"
+      status: definition
+      note: >-
+        TreeGivesLadder t k says that a tree of height t and scale 2δ gives a ladder of length k and scale δ, for all
+        functions.
+
+acknowledgements: "The formalization is based on Mathlib."
