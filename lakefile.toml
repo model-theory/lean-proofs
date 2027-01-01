@@ -1,5 +1,5 @@
 name = "leanProofs"
-defaultTargets = ["P0038", "P0041", "P0041b", "P0046", "P0052", "P0076", "P0077", "P0079", "P0091", "P0092", "P0095", "P0102", "P0103", "P0128", "P0144"]
+defaultTargets = ["P0038", "P0041", "P0041b", "P0046", "P0052", "P0076", "P0077", "P0079", "P0088", "P0091", "P0092", "P0095", "P0102", "P0103", "P0128", "P0144"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -59,6 +59,10 @@ globs = ["P0077.+"]
 [[lean_lib]]
 name = "P0079"
 globs = ["P0079.+"]
+
+[[lean_lib]]
+name = "P0088"
+globs = ["P0088.+"]
 
 [[lean_lib]]
 name = "P0091"

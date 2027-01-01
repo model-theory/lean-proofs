@@ -1,0 +1,6 @@
+{
+  "challenge_module": "P0088.Challenge",
+  "solution_module": "P0088.Solution",
+  "theorem_names": ["P0088.range_eq_valuationRing", "P0088.exists_rational_function"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

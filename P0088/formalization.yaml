@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "One rational function defines all henselian valuation rings with a given finite residue field"
+  description: >-
+    Let q be a prime power. S. Anscombe and B. Boissonneau asked whether the valuation ring of the henselian valued
+    fields with q elements in the residue field is defined by a rational formula, that is, by a formula "x = h(y) for
+    some y" with a rational function h and without parameters. Others have found existential definitions without
+    parameters, among them one of the form "g(x) = h(y) for some y" with a polynomial g; the sources name them. The
+    answer is yes. The function Y/(1 + (Y^q - Y)^2) has integer coefficients and depends only on q, it has no poles in
+    any henselian valued field whose residue field has q elements, and its image is the valuation ring. The
+    characteristic of the field, the value group and the ramification are arbitrary, and the trivial valuation is
+    allowed. The first theorem is this statement about the explicit function, and the second one is the answer in the
+    form of the question, with one rational function over the integers for all these fields.
+
+
+    The statements are those of the paper named under sources, and the proof is the same. The proof was written by AI
+    agents and is checked by Lean. No human expert has checked it or the statements. The formalization is part of the
+    project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "One rational function defines all henselian valuation rings with a given finite residue field"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0088/"
+    type: paper
+    location: "Version 1 of 26 December 2026, Theorem 1.2"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper, and the proof is the same. The paper says of itself that AI agents
+      found its results and proofs and wrote most of the text, and that no human expert has checked the proofs. The
+      paper and the formalization come from the same project, Open problems in model theory, and the author of the
+      formalization takes part in it.
+  - title: "Elimination results for tame fields with finite residue fields"
+    authors: ["S. Anscombe", "B. Boissonneau"]
+    id: "arXiv:2604.26129v1"
+    type: paper
+    location: "Question 3.10"
+    relationship: background
+    note: >-
+      The source of the question. It also has the notion of a rational formula, and Theorem 3.3 and Remark 3.4 there
+      give a definition of the valuation ring of the form "g(x) = h(y) for some y", with a polynomial g and a rational
+      function h.
+  - title: "Uniformly defining valuation rings in Henselian valued fields with finite or pseudo-finite residue fields"
+    authors: ["R. Cluckers", "J. Derakhshan", "E. Leenknegt", "A. Macintyre"]
+    id: "doi:10.1016/j.apal.2013.06.010, arXiv:1306.1802v1"
+    type: paper
+    location: "Theorems 5 and 6"
+    relationship: background
+    note: >-
+      Theorem 6: for the finite extensions of the fields of p-adic numbers, the valuation ring is defined by an
+      existential formula of the language of rings without parameters. By Theorem 5, no such formula defines the ring of
+      p-adic integers for all prime numbers p. So the rational function has to depend on q.
+  - title: "An existential ∅-definition of F_q[[t]] in F_q((t))"
+    authors: ["S. Anscombe", "J. Koenigsmann"]
+    id: "doi:10.1017/jsl.2014.27, arXiv:1306.6760v1"
+    type: paper
+    location: "Theorem 1.1"
+    relationship: background
+    note: "An existential definition without parameters of the ring of formal power series over a finite field."
+  - title: "Existential ∅-definability of henselian valuation rings"
+    authors: ["A. Fehm"]
+    id: "doi:10.1017/jsl.2014.13, arXiv:1307.1956v2"
+    type: paper
+    location: "Theorem 2.6"
+    relationship: background
+    note: >-
+      An existential definition without parameters of the valuation ring for all henselian valued fields with a finite
+      residue field.
+  - title: "The Nullstellensatz over p-adically closed fields"
+    authors: ["M. Jarden", "P. Roquette"]
+    id: "doi:10.2969/jmsj/03230425"
+    type: paper
+    location: "Lemma 4.1(iii) and footnote 6"
+    relationship: background
+    note: >-
+      The Kochen operator, a rational function of a similar shape, has the valuation ring of a henselian valued field
+      with a finite residue field as its image if the value group has a smallest positive element. Its coefficients
+      depend on an element of smallest positive value.
+  - title: "Principal ideal theorems for holomorphy rings in fields"
+    authors: ["P. Roquette"]
+    id: "doi:10.1515/crll.1973.262-263.361"
+    type: paper
+    location: "J. Reine Angew. Math. 262/263 (1973), 361–374, proof of Theorem 1, pages 366 and 367"
+    relationship: background
+    note: >-
+      One half of the theorem follows from this proof. Let f be a nonconstant monic polynomial with coefficients in the
+      valuation ring whose reduction has no zero in the residue field. Then f has no zero in the field, and for every y
+      in the field and every i that is at most the degree of f the element y^i/f(y) lies in the valuation ring. The
+      polynomial 1 + (Y^q - Y)^2 is of this kind.
+  - title: "A Nullstellensatz for the field of complex Laurent series"
+    authors: ["P. Cubides Kovacsics", "S. Uribe Rincón"]
+    id: "arXiv:2610.14417v1"
+    type: paper
+    location: "Proposition 6.3"
+    relationship: background
+    note: >-
+      The image of the function Y/(1 + tY^2) is the valuation ring in every model of the theory of the valued field of
+      complex Laurent series with a constant for t. This function depends on t, an element of smallest positive value.
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.LO", "math.AC"]
+  msc2020: ["12J10", "03C60", "12L12"]
+
+status:
+  scope: >-
+    Theorem 1.2 of the paper and the answer to the question of Anscombe and Boissonneau. The remarks of the paper on
+    other functions with this property are not formalized. The library also contains the corresponding formula in the
+    first-order language of rings (P0088.realize_ratFormula_iff in Formalized/P0088.lean), which is not compared. One
+    half of the theorem, that the function has no poles and that its values lie in the valuation ring, also follows from
+    the proof of Theorem 1 in P. Roquette's paper of 1973 (see sources). Whether the other results of this entry are new
+    is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0088.range_eq_valuationRing"
+      file: "P0088/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0088/comparator.json"
+    - declaration: "P0088.exists_rational_function"
+      file: "P0088/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0088/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files, the statement file, this file and the README.
+        They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    There are none in the statements. A valued field is given by its valuation ring, a valuation subring of the field in
+    the sense of Mathlib, and it is henselian if this ring is a henselian local ring. The residue field has q elements
+    if its cardinality as a natural number is q and q is not 0; in Mathlib this number is 0 for infinite sets.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its notions with Mathlib and with the literature and its theorems with the question and with the paper, and tested
+    them with small proofs in Lean: the p-adic numbers and the finite fields with the trivial valuation satisfy the
+    hypotheses, and over the field of rational numbers with the 2-adic valuation, where Hensel's lemma fails, the image
+    of the function for q = 2 is not the valuation ring. The explanations in the file were revised after this reading;
+    the theorems were not changed. No person has checked that the statements say what the paper says. The proof has been
+    checked by Lean's kernel, by the program "lake comparator", which compares the statement file with the solution, and
+    by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0088"
+  statements:
+    - source: "Theorem 1.2 of the paper"
+      lean: "P0088.range_eq_valuationRing"
+      module: "P0088.Challenge"
+      status: proved
+      note: "The two parts of the theorem, that the denominator has no zero and that the image is the valuation ring, are the two parts of the conclusion."
+    - source: "Question 1.1 of the paper, which is Question 3.10 of Anscombe and Boissonneau"
+      lean: "P0088.exists_rational_function"
+      module: "P0088.Challenge"
+      status: proved
+      note: "The rational function is a quotient f/g of polynomials with integer coefficients. It is chosen before the field, so one function works for all fields."
+
+acknowledgements: "The formalization is based on Mathlib."
