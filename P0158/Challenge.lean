@@ -50,11 +50,11 @@ The answer is yes for all dp-minimal theories.
 * `P0158.exists_finite_part_of_dpRank_le_one`: in this situation a finite part of `p` is enough for
   every exponent `r > 1`.
 
-**What is open.** These theorems answer a part of a more general question: if `p(x)` has dp-rank at
-most `n` in a complete theory, does every formula have VC-density at most `n` with respect to `p`?
-They answer it for `n = 1` in theories without the independence property. The question is open for
-`n ≥ 2`, also in theories without the independence property, and for `n = 1` in theories with the
-independence property.
+**The general question.** If `p(x)` has dp-rank at most `n` in a complete theory, does every formula
+have VC-density at most `n` with respect to `p`? The answer is yes for every `n` and in every
+complete theory: A. Chernikov, *Bounding VC density by dp-rank*, 2026, a proof in Lean,
+https://github.com/archernikov/vc-density-dp-rank. The theorems here are another proof of the case
+`n = 1` in theories without the independence property.
 
 V. Guingona and C. D. Hill ask this with the bound `C * |B| ^ n` in the place of the infimum (*On
 Vapnik–Chervonenkis density over indiscernible sequences*, Math. Log. Q. 60 (2014),

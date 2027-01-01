@@ -10,12 +10,13 @@ project:
     and A. Usvyatsov asked whether in a dp-minimal theory all formulas φ(x; y) with a single variable x have VC-density
     at most 1. The answer is yes. This is the first theorem; the second one says the same for finitely many formulas
     together, and the third one that 1 is the best bound if the theory has an infinite model. The fourth and the fifth
-    theorem are more general. They answer a part of the following question, which is problem P0158 of the collection
+    theorem are more general. They answer a case of the following question, which is problem P0158 of the collection
     Open problems in model theory: if a partial type p(x) has dp-rank at most n, does every formula have VC-density at
     most n with respect to p, that is, if one counts only the subsets that belong to realizations a of p? The answer is
-    yes for n = 1 in all theories without the independence property, where x can be a tuple of any length, and for every
-    exponent r > 1 a finite part of p is enough. Dp-minimal theories are a special case. The question is open for n ≥ 2,
-    also in theories without the independence property, and for n = 1 in theories with the independence property.
+    yes for every n and in every complete theory, by a theorem of A. Chernikov (Bounding VC density by dp-rank, 2026),
+    which has a proof in Lean (see related_formalizations). This entry is another proof of the case n = 1 in theories
+    without the independence property. Here x can be a tuple of any length, and for every exponent r > 1 a finite part
+    of p is enough. Dp-minimal theories are a special case.
 
 
     The statements are those of the paper named under sources. The proof differs in part from the one in the paper:
@@ -83,20 +84,6 @@ sources:
       Another paper of the same project. There is a dp-minimal theory with a formula in two single variables that has no
       bound C |B|. So the number ε in the second theorem cannot be omitted. The folder P0050 of the repository has a
       proof of this in Lean.
-  - title: "VC-density is bounded in terms of dp-rank"
-    contributors:
-      - name: "Open problems in model theory"
-        role: "the project from which the paper comes"
-    id: "https://model-theory.github.io/papers/P0051/"
-    type: paper
-    location: "Version 4 of 1 January 2027, Theorem 1.2"
-    relationship: background
-    license: "CC-BY-4.0"
-    author_endorsement: other
-    note: >-
-      Another paper of the same project. In theories without the independence property there is a bound for the
-      VC-density with respect to a partial type of finite dp-rank that depends only on the dp-rank. It is much larger
-      than the dp-rank.
   - title: "Vapnik–Chervonenkis density in some theories without the independence property, I"
     authors: ["M. Aschenbrenner", "A. Dolich", "D. Haskell", "D. Macpherson", "S. Starchenko"]
     id: "doi:10.1090/tran/6659, arXiv:1109.5438v1"
@@ -106,10 +93,10 @@ sources:
     note: >-
       It studies the VC-density of all formulas of a theory, and its function vc is the one in the third theorem. By
       Corollary 5.13, which is due to A. Dolich, J. Goodrick and D. Lippel, a theory is dp-minimal if all formulas φ(x;
-      y) with a single variable x have a VC-density less than 2; page 41 leaves open whether the converse is true. In
-      weakly quasi-o-minimal theories every formula φ(x; y) has VC-density at most |x|, the length of the tuple x
-      (Corollary 5.8 and Theorem 6.8), in the field of p-adic numbers at most 2|x| - 1 (Theorem 1.2), and in VC-minimal
-      theories at most 1 if x is a single variable (page 20).
+      y) with a single variable x have a VC-density less than 2; page 41 leaves open whether the converse is true; by
+      the first theorem here it is. In weakly quasi-o-minimal theories every formula φ(x; y) has VC-density at most |x|,
+      the length of the tuple x (Corollary 5.8 and Theorem 6.8), in the field of p-adic numbers at most 2|x| - 1
+      (Theorem 1.2), and in VC-minimal theories at most 1 if x is a single variable (page 20).
   - title: "Dp-minimality: basic facts and examples"
     authors: ["A. Dolich", "J. Goodrick", "D. Lippel"]
     id: "doi:10.1215/00294527-1435456, arXiv:0910.3189v2"
@@ -218,6 +205,21 @@ sources:
       groups with bounded regular rank; for dp-minimal ordered groups see Proposition 4.4.
 
 related_formalizations:
+  - id: "https://github.com/archernikov/vc-density-dp-rank/tree/104fdf8c45ddc68061bb06145d59516e007522cd"
+    relationship: independent
+    note: >-
+      A. Chernikov, Bounding VC density by dp-rank (2026), a proof in Lean (Apache License 2.0). Its theorem VC.main
+      says that in every complete theory, for every partial type of finite dp-rank r, the supremum of the VC-densities
+      of all formulas with respect to it is equal to r. This is the answer to problem P0158, and it contains the first
+      and the fourth theorem here. By VC.jointDensity_eq in its library the supremum is the same for finitely many
+      formulas together, and this gives the second theorem here. Its theorem VC.home says that in a complete theory with
+      infinite models, if the partial type x = x in a single variable has dp-rank r, then the supremum for tuples x of
+      length m is m r, for every m ≥ 1. This contains the third theorem here. The fifth theorem here, on finite parts of
+      a partial type, is not among the three theorems of its statement file. VC.Endpoint.sharp: for every function h ≥ 1
+      that is smaller than every power with a positive exponent for large arguments, there is a countable graph with an
+      ω-stable, dp-minimal theory in which the largest number of types over n elements in the formula "x and y are
+      adjacent" grows faster than n h(n). The theorems are stated for languages and models in Type 0, a bound of Lean
+      for their size. Nothing here is taken from that project.
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: builds-on
     note: >-
@@ -239,17 +241,17 @@ status:
   scope: >-
     Theorems 1.2 and 1.3 of the paper, with the remarks in its Section 1.2 that the bound holds for finitely many
     formulas together and that 1 is the best bound. Theorem 1.2 answers Question 5.6 of Kaplan, Onshuus and Usvyatsov.
-    Theorem 1.3 answers a part of problem P0158, which is Question 1.4 of the paper: does dp-rank at most n imply
-    VC-density at most n, for all partial types in all complete theories? The part is the case n = 1 in theories without
-    the independence property. The question is open for n ≥ 2, also in theories without the independence property, and
-    for n = 1 in theories with the independence property. Nothing is proved about these cases here. Not formalized: the
-    converses of the two theorems, which are known, with the infimum in their hypotheses, and so the equivalence of the
-    three properties of a theory in Section 1.2 of the paper; and the remark in Section 1.3 that the VC-density is
-    finite if the dp-rank is finite. In addition, Solution.lean proves that the definitions of the possible exponents
-    and of dp-rank at most 1 agree with those in a monster model, and the library proves the facts from the literature
-    that the proof uses, among them that dp-minimal theories do not have the independence property. Cases of the
-    theorems for special theories were proved by others (see sources). Whether the other results of this entry are new
-    is not known.
+    Theorem 1.3 answers a case of problem P0158, which is Question 1.4 of the paper: does dp-rank at most n imply
+    VC-density at most n, for all partial types in all complete theories? The case is n = 1 in theories without the
+    independence property. The answer is yes for every n and in every complete theory, by the theorem of A. Chernikov
+    that is named under related_formalizations. Theorem 1.2 and the first sentence of Theorem 1.3 are special cases of
+    it. Version 1 of the paper does not name this theorem, and its Section 1.3 calls the other cases open. Nothing is
+    proved about the other cases here. Not formalized: the converses of the two theorems, which are known, with the
+    infimum in their hypotheses, and so the equivalence of the three properties of a theory in Section 1.2 of the paper;
+    and the remark in Section 1.3 that the VC-density is finite if the dp-rank is finite. In addition, Solution.lean
+    proves that the definitions of the possible exponents and of dp-rank at most 1 agree with those in a monster model,
+    and the library proves the facts from the literature that the proof uses, among them that dp-minimal theories do not
+    have the independence property. Cases of the theorems for special theories were also proved by others (see sources).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -359,8 +361,10 @@ review:
     right sides are Definition 1.1 of Guingona and Hill, and Definition 2.1 of Kaplan, Onshuus and Usvyatsov for partial
     types without parameters and dp-rank at most 1. It compared the numbers of theorems and definitions in this file
     with the sources, and the account of the proof with the explanations in the Lean files and with the paper, but it
-    did not check the proof. After its reading one sentence of this file and one of the README were changed; the
-    statement file was not.
+    did not check the proof. After its reading one sentence of this file and one of the README were changed. Later the
+    explanations on the general question were changed in the statement file, in this file and in the README, because of
+    the theorem of A. Chernikov; the definitions and the theorems were not changed. The agent compared the new
+    explanations with the statement file of that theorem.
 
 
     No person has checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by
@@ -392,8 +396,9 @@ alignment:
       module: "P0158.Challenge"
       status: proved
       note: >-
-        It answers problem P0158, which is Question 1.4 of the paper, for n = 1 in theories without the independence
-        property. The other cases of the question are open.
+        This is the case n = 1 of problem P0158, which is Question 1.4 of the paper, for theories without the
+        independence property. The answer is yes in all cases, by the theorem VC.main of A. Chernikov (see
+        related_formalizations).
     - source: "Theorem 1.3 of the paper, second sentence"
       lean: "P0158.exists_finite_part_of_dpRank_le_one"
       module: "P0158.Challenge"

@@ -27,9 +27,10 @@ complete and dp-minimal theory of graphs in which the formula `E(x; y)` does not
 most one.
 
 This is the question as it is stated in the paper of Guingona and Hill, with the exponent `n` and an
-arbitrary constant `C`. Nothing is claimed here about the weaker form of condition 2 in which for
-every `ε > 0` there is a constant `C` for the exponent `n + ε`. This version of the question is
-open; the last section of the paper on P0050 describes what is known about it.
+arbitrary constant `C`. Nothing is proved here about the weaker form of condition 2 in which for
+every `ε > 0` there is a constant `C` for the exponent `n + ε`. With this form the two conditions
+are equivalent for every `n`, by a theorem of A. Chernikov (*Bounding VC density by dp-rank*, 2026,
+a proof in Lean, https://github.com/archernikov/vc-density-dp-rank).
 
 ## The notions in Lean
 
