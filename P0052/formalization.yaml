@@ -37,7 +37,7 @@ sources:
         role: "the project from which the paper comes"
     id: "https://model-theory.github.io/papers/P0052/"
     type: paper
-    location: "Version 3 of 1 January 2027, Theorem 1.4 and Section 1.2"
+    location: "Version 4 of 1 January 2027, Theorem 1.4 and Section 1.2"
     relationship: formalizes
     license: "CC-BY-4.0"
     author_endorsement: other
@@ -95,8 +95,10 @@ sources:
     note: >-
       Asks in general whether the VC-density of a formula can be bounded in terms of the number of its parameter
       variables (Section 1.4), and whether a finite bound for one variable gives finite bounds for any number of them
-      (Section 3.2). Theorem 1.1 is the bound |y| for weakly o-minimal theories. By Example 3.12 the bound holds in
-      VC-minimal theories if y is a single variable. Guingona and Laskowski attribute the question to its authors.
+      (Section 3.2). It does, by the theorem VC.vcFunction_linear in the library of the project of A. Chernikov (see
+      related_formalizations). Theorem 1.1 is the bound |y| for weakly o-minimal theories. By Example 3.12 the bound
+      holds in VC-minimal theories if y is a single variable. Guingona and Laskowski attribute the question to its
+      authors.
   - title: "Vapnik-Chervonenkis density in some theories without the independence property, II"
     authors: ["M. Aschenbrenner", "A. Dolich", "D. Haskell", "D. Macpherson", "S. Starchenko"]
     id: "doi:10.1215/00294527-2143862, arXiv:1109.5437v2"
@@ -142,9 +144,8 @@ related_formalizations:
       theories are dp-minimal (Aschenbrenner, Dolich, Haskell, Macpherson and Starchenko, arXiv:1109.5438v1, page 41 and
       Corollary 5.13). So this gives the first two theorems here with |A|^(|y| + ε) in the place of |A|^|y|, for every ε
       > 0 and a constant K that depends on ε. The same is true for the third theorem, because reducts of dp-minimal
-      theories are dp-minimal. The theorem VC.home also answers Question 1.7(ii) of the paper. The exponent |y| itself
-      is not possible in all dp-minimal theories, by the theorem VC.Endpoint.sharp there and by the folder P0050 of this
-      repository. Nothing here is taken from that project.
+      theories are dp-minimal. The exponent |y| itself is not possible in all dp-minimal theories, by the theorem
+      VC.Endpoint.sharp there and by the folder P0050 of this repository. Nothing here is taken from that project.
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: builds-on
     note: >-
