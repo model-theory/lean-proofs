@@ -1,0 +1,11 @@
+{
+  "challenge_module": "P0057.Challenge",
+  "solution_module": "P0057.Solution",
+  "theorem_names": [
+    "P0057.ellisGroup_isomorphic",
+    "P0057.realization_and_product",
+    "P0057.minimalFlow_and_idempotent",
+    "P0057.smallest_subgroup"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

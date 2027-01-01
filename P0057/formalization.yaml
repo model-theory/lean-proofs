@@ -1,0 +1,312 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Ellis group of a definably amenable NIP group"
+  description: >-
+    Let G be a group that is definable in a monster model of an NIP theory, and let M be a small elementary substructure
+    over which G is defined. The group G(M) acts on the space of the external types on G over M, that is, of the
+    ultrafilters on the Boolean algebra of the externally definable subsets of G(M). This space is a semigroup. If F is a
+    minimal flow in it and u is an idempotent in F, then uF is a group, the Ellis group. There is a natural homomorphism
+    from uF onto G/G⁰⁰, where G⁰⁰ is the smallest type-definable subgroup of bounded index of G. A. Chernikov, A. Pillay
+    and P. Simon, who followed a suggestion of L. Newelski, conjectured that it is an isomorphism if G is definably
+    amenable, that is, if there is a finitely additive probability measure on the definable subsets of G that is
+    invariant under left translation.
+
+
+    This is true. It is a theorem of A. Chernikov and P. Simon, and the first theorem here. So, up to isomorphism, the
+    Ellis group depends neither on F and u nor on M. The other three theorems show that no part of the statement is
+    empty. Every external type is realized by an element of G, and any two external types have exactly one product.
+    There is a minimal flow, and every minimal flow contains an idempotent. The intersection of all type-definable
+    subgroups of bounded index is itself type-definable and of bounded index.
+
+
+    The statement is that of the paper of Chernikov and Simon that is named under sources. The proof begins like the one
+    in the paper, with a type all of whose translates are invariant and with the stabilizer of this type, and then it is
+    a different one. The theorem is due to Chernikov and Simon. Only the formal proof was made in the project Open
+    problems in model theory, https://model-theory.github.io/. It was written by AI agents and is checked by Lean. No
+    human expert has checked it or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Definably amenable NIP groups"
+    authors: ["A. Chernikov", "P. Simon"]
+    id: "arXiv:1502.04365v3, doi:10.1090/jams/896"
+    type: paper
+    location: "Theorems 1.5 and 5.7; Sections 2.2, 2.4 and 5.1 to 5.3, Definition 3.1, Fact 3.3 and Corollary 5.8, of the arXiv version"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The theorem. The proof in Lean was made for this entry. It has the following in common with the one in the paper: a
+      type all of whose translates are invariant over a small model, the theorem that its stabilizer is G⁰⁰, the finite
+      alternation of NIP formulas on a Morley sequence of this type, and an external type that gives the same product with
+      two elements of the Ellis group over the same coset of G⁰⁰ (in Lean after a multiplication by a fixed external type
+      from the right). It uses neither the expansion of the model by the externally definable sets nor the topology of
+      G/G⁰⁰. See fidelity.divergences and the README. The other results of the paper are not formalized.
+  - title: "External definability and groups in NIP theories"
+    authors: ["A. Chernikov", "A. Pillay", "P. Simon"]
+    id: "doi:10.1112/jlms/jdu019, arXiv:1307.4794v1"
+    type: paper
+    location: "The Ellis group conjecture in Section 5.3; Theorem 1.4 and Fact 5.1, of the arXiv version"
+    relationship: background
+    note: >-
+      The source of the question and of the definitions of the product, of minimal flows and of the Ellis group. Theorem
+      1.4 proves the conjecture for definably extremely amenable groups, for fsg groups, for groups with a definable
+      f-generic type, for definably amenable dp-minimal groups, and for definably amenable groups in o-minimal expansions
+      of real closed fields.
+  - title: "Topological dynamics of definable group actions"
+    authors: ["L. Newelski"]
+    id: "doi:10.2178/jsl/1231082302"
+    type: paper
+    location: "J. Symb. Log. 74 (2009), 50–72"
+    relationship: background
+    note: >-
+      The comparison of the Ellis group with G/G⁰⁰, cited after the two papers above.
+  - title: "Some model theory of SL(2,R)"
+    authors: ["J. Gismatullin", "D. Penazzi", "A. Pillay"]
+    id: "arXiv:1208.0196v1"
+    type: paper
+    location: "Abstract and Section 1"
+    relationship: background
+    note: >-
+      The example that the Ellis group of an NIP group need not be G/G⁰⁰ if the group is not definably amenable. This is
+      not formalized.
+  - title: "On NIP and invariant measures"
+    authors: ["E. Hrushovski", "A. Pillay"]
+    id: "arXiv:0710.2330v2"
+    type: paper
+    location: "Propositions 5.6 and 5.9 and Lemma 5.8 of the arXiv version; J. Eur. Math. Soc. 13 (2011), 1005–1061"
+    relationship: background
+    note: >-
+      The theorems that a definably amenable NIP group has a type all of whose translates are invariant over a small
+      model, and that the stabilizer of such a type is G⁰⁰. Both are proved in Lean. The argument for the second one is
+      that of Proposition 5.6. The first one is proved in another way, which also takes averages of invariant measures as
+      in Lemma 5.8.
+  - title: "Invariant types in NIP theories"
+    authors: ["P. Simon"]
+    id: "arXiv:1401.6715v2, doi:10.1142/S0219061315500063"
+    type: paper
+    location: "Section 3.1 of the arXiv version"
+    relationship: background
+    note: >-
+      The canonical retraction from the types that are invariant over M to the types that are finitely satisfiable in M.
+      The external type p₀ in the proof is the image of the type p under this retraction. In the paper the retraction is
+      defined with a saturated elementary extension of a pair of models. In Lean p₀ comes from a Morley sequence of p.
+  - title: "On tame amenable flows and generalized Newelski's conjecture"
+    authors: ["D. M. Hoffmann", "K. Krupiński"]
+    id: "arXiv:2610.33830v1"
+    type: paper
+    location: "Theorem 4.4 and Corollary 6.5"
+    relationship: background
+    note: >-
+      Two proofs of a more general theorem on tame flows, which implies the theorem of Chernikov and Simon. They are not
+      used here.
+  - title: "A guide to NIP theories"
+    authors: ["P. Simon"]
+    id: "doi:10.1017/CBO9781107415133"
+    type: book
+    location: "Definitions 2.1 and 2.10, Remark 2.3 and Lemma 2.5 of the author's version of 16 October 2015"
+    relationship: background
+    note: "The definition of NIP theories."
+  - title: "(Yet) a(nother) course in model theory"
+    authors: ["R. Mennuni"]
+    id: "https://poisson.phc.dm.unipi.it/~mennuni/MT_course_notes.pdf"
+    type: other
+    location: "Lecture notes, Definition 4.4.3, Proposition 4.4.5, Section 4.6 and Corollary 4.6.10"
+    relationship: background
+    note: "The definitions of saturated structures and of monster models, and the theorem that every structure has an elementary extension that is a monster model."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency of the proof (version v4.37.0): saturated structures and facts on definable sets. Some lemmas from a
+      later version are copied to Formalized/Vendor/TauCeti. The statement file repeats the definition of saturated
+      structures, so that it can be read without TauCeti.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses, on pregeometries and on the definable and the algebraic closure, are
+      copied without changes to the folder PaperLib. The statement file does not use PaperLib.
+
+classification:
+  arxiv: ["math.LO", "math.GR", "math.DS"]
+  msc2020: ["03C45", "03C60", "37B05"]
+
+status:
+  scope: >-
+    Theorem 5.7 of Chernikov and Simon, for every small model over which the group is defined, every minimal flow and
+    every idempotent in it. Moreover the facts that external types have realizations and products, that minimal flows and
+    idempotents exist, and that G⁰⁰ is itself type-definable and of bounded index. Not formalized are the theorem of S.
+    Shelah on the expansion of a model by its externally definable sets, which is not needed for the statements here, and
+    the other results of Chernikov and Simon, among them generic compact domination.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0057.ellisGroup_isomorphic"
+      file: "P0057/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0057/comparator.json"
+    - declaration: "P0057.realization_and_product"
+      file: "P0057/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0057/comparator.json"
+    - declaration: "P0057.minimalFlow_and_idempotent"
+      file: "P0057/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0057/comparator.json"
+    - declaration: "P0057.smallest_subgroup"
+      file: "P0057/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0057/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent wrote down the proof on paper. Then it wrote the Lean files in Formalized/P0057, the files
+        FinitelyAdditivePacking, TupleSpace and TupleSpaceNIP in Formalized/Common, and the statement file. Another AI
+        agent read the proof on paper and wrote this file and the README. The other files in Formalized/Common, on monster
+        models, on NIP theories and on definable maps, had been written by AI agents for other proofs of the project. The
+        agents worked with the Lean compiler, with Lake, and with a full-text search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the papers and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization answers the question and is stated with the usual definitions, and that facts which the
+    papers cite are proved as well, and they allow another proof than that of the source. People chose the problem, set
+    the goals and decide what is published. They did not write Lean code for this project, and they have not checked the
+    proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) In the two papers the external types are the complete types over the structure M^ext, in which all
+    externally definable sets are added to M. In Lean they are the ultrafilters on the Boolean algebra of the externally
+    definable subsets of G(M). This is the same, because by a theorem of S. Shelah (Fact 5.4 in the paper of Chernikov and
+    Simon) the definable sets of M^ext are exactly the externally definable ones if the theory is NIP. (2) The product is
+    defined as in Fact 5.1 of Chernikov, Pillay and Simon, but without coheirs: a set A belongs to p * q if the set of
+    all g in G(M) with g⁻¹A in q belongs to p. In Lean it is a relation between three external types. By the second
+    theorem it is an operation. (3) In the paper G⁰⁰ is the intersection of the subgroups of bounded index that are
+    type-definable over the empty set. By Fact 2.12 there one gets the same group for every small set of parameters. In
+    Lean all small sets of parameters are allowed at the same time. By the fourth theorem this intersection is itself one
+    of these subgroups. (4) The cardinal κ of the monster model is a strong limit cardinal, as in the paper. What
+    "sufficiently large" means there is made precise: κ is uncountable and larger than the number of the symbols of the
+    language. (5) The theory need not be complete. (6) The group is a definable set of n-tuples with a group structure
+    such that the graph of the multiplication is definable. (7) The first theorem contains the statement that G⁰⁰ is a
+    normal subgroup. It gives a bijection from the Ellis group onto G/G⁰⁰ that respects products and sends the type of an
+    element g to the coset of g.
+
+
+    The proof. Chernikov and Simon work in a monster model of the theory of M^ext. They take a type p all of whose
+    translates do not fork over M, and prove a form of compact domination: for every definable set, the cosets of G⁰⁰ over
+    which the closure of the orbit of p has types both in this set and outside of it form a closed subset of the compact
+    group G/G⁰⁰ with empty interior (Theorem 5.3). A limit along an ultrafilter that contains all comeagre subsets of
+    G/G⁰⁰ then gives an external type r with r p₁ = r p₂, if p₁ and p₂ are elements of the Ellis group over the same coset.
+    The proof in Lean stays in the monster model of the given theory. It begins with a type p of the same kind, which
+    comes from invariant measures, from a bound for the size of separated families of sets, and from compactness. Its
+    stabilizer is G⁰⁰. A Morley sequence of p then gives an external type p₀, which is the image of p under the canonical
+    retraction of P. Simon (Invariant types in NIP theories, Section 3.1). For an externally definable set A consider
+    the elements g of G(M) with g⁻¹A in p₀. The finite alternation of NIP formulas shows that every definable set over M
+    that contains a coset of G⁰⁰ contains a smaller one on which this property is constant. By compactness this gives an
+    external type r with r p₁ p₀ = r p₂ p₀, and in the Ellis group one can cancel. No topology on G/G⁰⁰ is used, and the
+    minimal flow is arbitrary. The README has a table of the differences.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    The agent that wrote the proof and the statement file tested the definitions with proofs in Lean. The hypotheses of
+    the first theorem are satisfied by an infinite group, the additive group of a monster model of the theory of the
+    ordered group of integers, for every uncountable strong limit cardinal κ. If the group is finite, then G⁰⁰ is trivial.
+
+
+    Another AI agent, which had written neither the proof nor the statement file, read the proof on paper step by step
+    and found every step right. It read the statement file and compared the definitions and the theorems with Sections
+    1, 5.1 and 5.3 of Chernikov, Pillay and Simon and with Theorems 1.5 and 5.7, Definition 3.1 and Sections 2.2, 2.4,
+    5.2 and 5.3 of Chernikov and Simon. The differences are those under fidelity.divergences. With the library of the
+    proof it proved the following in Lean. The product p * q is the type of ab, if b realizes q and a realizes the
+    coheir of p over M and b, as in Fact 5.1 of Chernikov, Pillay and Simon. It extends the multiplication of G(M), and
+    an element of G(M) acts on the external types like the product with its own type. A subset of G is the intersection
+    of fewer than κ definable sets if and only if it is type-definable over a set with fewer than κ elements. Every
+    definable subgroup of finite index contains G⁰⁰. If a set is definable in an elementary extension of M, then its
+    intersection with M is also the intersection of M with a set that is definable in the monster model. So the
+    externally definable sets do not depend on the monster model. This agent wrote this file and the README.
+
+
+    A third agent, which had written nothing of this entry, read the statement file, this file, the README and the
+    explanations in the Lean files in Formalized/P0057. It compared the statements and the definitions with the same
+    places of the two papers, and the accounts of the other proofs with Sections 5.1 to 5.3 of Chernikov and Simon, with
+    Propositions 5.6 and 5.9 and Lemma 5.8 of Hrushovski and Pillay, and with Theorem 4.4 and Corollary 6.5 of Hoffmann
+    and Krupiński. With the statement file and Mathlib only it proved what the first two theorems say together: with the
+    product of the external types uF is a group with the neutral element u, and the natural map is an isomorphism of
+    groups from uF onto G/G⁰⁰; so the Ellis groups of two minimal flows, also over different models, are isomorphic
+    (Corollary 5.8 of Chernikov and Simon). It did not check the proof. On its advice some sentences of this file, of
+    the README and of the explanations in the statement file were changed; the definitions and the theorems were not
+    changed. No person has checked that the statements say what the sources say.
+
+
+    The proof has been checked by Lean's kernel, by the program "lake comparator", which compares the statement file
+    with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0057"
+  statements:
+    - source: "A. Chernikov and P. Simon, arXiv:1502.04365v3, Theorems 1.5 and 5.7; the Ellis group conjecture of A. Chernikov, A. Pillay and P. Simon, arXiv:1307.4794v1, Section 5.3"
+      lean: "P0057.ellisGroup_isomorphic"
+      module: "P0057.Challenge"
+      status: proved
+      note: "For every minimal flow and every idempotent in it."
+    - source: "Every external type is realized, and external types have a product (A. Chernikov, A. Pillay and P. Simon, Fact 5.1 (2) and (5))"
+      lean: "P0057.realization_and_product"
+      module: "P0057.Challenge"
+      status: proved
+      note: "For all definable groups, in every theory. The Ellis group is closed under the product."
+    - source: "Minimal flows and idempotents exist (A. Chernikov and P. Simon, Section 5.3)"
+      lean: "P0057.minimalFlow_and_idempotent"
+      module: "P0057.Challenge"
+      status: proved
+      note: "For all definable groups, in every theory."
+    - source: "G⁰⁰ is the smallest type-definable subgroup of bounded index (A. Chernikov and P. Simon, Section 2.4)"
+      lean: "P0057.smallest_subgroup"
+      module: "P0057.Challenge"
+      status: proved
+      note: "For definably amenable groups in NIP theories."
+    - source: "NIP theories (P. Simon, A guide to NIP theories, Definitions 2.1 and 2.10)"
+      lean: "Formula.HasIndependencePropertyAt, Theory.HasIndependenceProperty, Theory.IsNIP"
+      module: "P0057.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Monster models (A. Chernikov and P. Simon, Section 2.2; R. Mennuni, Definition 4.4.3, Proposition 4.4.5 and Section 4.6)"
+      lean: "IsSaturated, IsMonster"
+      module: "P0057.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language. Types in one variable are enough for saturated structures."
+    - source: "Definable groups and definably amenable groups (A. Chernikov and P. Simon, Definition 3.1)"
+      lean: "P0057.IsDefinableSubset, P0057.IsDefinableGroup, P0057.IsDefinablyAmenable"
+      module: "P0057.Challenge"
+      status: definition
+    - source: "Type-definable subgroups of bounded index and G⁰⁰ (A. Chernikov and P. Simon, Section 2.4)"
+      lean: "P0057.IsTypeDefinable, P0057.connectedComponent"
+      module: "P0057.Challenge"
+      status: definition
+      note: "See point (3) under fidelity.divergences."
+    - source: "Externally definable sets, and the types over the structure M^ext (A. Chernikov and P. Simon, Sections 5.2 and 5.3)"
+      lean: "P0057.points, P0057.IsExternallyDefinable, P0057.ExternalType, P0057.Realizes"
+      module: "P0057.Challenge"
+      status: definition
+      note: "See point (1) under fidelity.divergences."
+    - source: "Translates, the product, minimal flows and the Ellis group (A. Chernikov, A. Pillay and P. Simon, Fact 5.1)"
+      lean: "P0057.IsTranslate, P0057.IsProduct, P0057.IsSubflow, P0057.IsMinimalFlow, P0057.ellisGroup"
+      module: "P0057.Challenge"
+      status: definition
+      note: "See point (2) under fidelity.divergences."
+
+acknowledgements: "The formalization is based on Mathlib and on the libraries TauCeti and PaperLib."
