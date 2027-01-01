@@ -1,0 +1,15 @@
+{
+  "challenge_module": "P0153.Challenge",
+  "solution_module": "P0153.Solution",
+  "theorem_names": [
+    "P0153.ncard_types_le",
+    "P0153.ncard_formulaTypes_le",
+    "P0153.exists_class_not_ncard_types_le",
+    "P0153.vc_eq_of_isMonadicallyNIP"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,393 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Monadically dependent classes have few types over finite sets"
+  description: >-
+    A class of structures is monadically independent if one formula θ(x, y), in which finitely many additional unary
+    predicates may occur, encodes all finite graphs in structures of the class: every finite graph is an induced
+    subgraph of the graph that θ defines in some structure of the class, for some interpretation of the predicates.
+    Otherwise the class is monadically dependent. Examples are the nowhere dense classes of graphs, such as the class of
+    all planar graphs, and the classes of graphs of bounded twin-width. J. Dreier, N. Mählmann and S. Toruńczyk proved
+    that first-order model checking is fixed-parameter tractable on every monadically dependent class of graphs. An
+    essential part of their proof is that a finite set A of parameters has only polynomially many types of k-tuples of a
+    fixed quantifier rank q. They conjecture that in a monadically dependent class of structures in a finite relational
+    signature the number of these types is at most c |A|^(k + ε), for every ε > 0 and a constant c that depends only on
+    the class, k, q and ε (arXiv:2611.08143v2, Conjecture 6.10). For nowhere dense classes of graphs, as they note, it
+    follows from the proof of a theorem of M. Pilipczuk, S. Siebertz and S. Toruńczyk. The first theorem says that the
+    conjecture is true. The second theorem gives the same bound for the number of φ-types for a single formula φ(x; y),
+    where x has length k. Here the signature may be infinite. For monadically stable classes of graphs this is
+    Conjecture 3 of J. Dreier, I. Eleftheriadis, N. Mählmann, R. McCarty, M. Pilipczuk and S. Toruńczyk
+    (arXiv:2311.18740v1). The third theorem says that ε cannot be omitted, not even for finite graphs. The fourth theorem
+    is about a complete theory T without finite models that is monadically NIP, which means that no expansion of a model
+    by unary predicates has the independence property: the function vc^T of M. Aschenbrenner, A. Dolich, D. Haskell,
+    D. Macpherson and S. Starchenko, the supremum of the VC-densities of all formulas with n parameter variables, has its
+    smallest possible values vc^T(n) = n. In the proof, types are coded by tuples of elements of A. Too many types would
+    give a graph on A with many edges, and from such a graph every finite graph could be read off by one formula.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper:
+    three theorems that the paper cites, on the VC-dimension of formulas, on uniform definability of types over finite
+    sets and on subdivisions in graphs with many edges, are replaced by direct proofs of what is needed. The proof was
+    written by AI agents and is checked by Lean. No human expert has checked it or the statements. The formalization is
+    part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Monadically dependent classes have few types over finite sets"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0153/"
+    type: paper
+    location: "Version 4 of 1 January 2027, Theorem 1.1 and the example after it, Corollaries 1.2 and 1.3, with the definitions in Section 1"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "First-Order Model Checking on Monadically Dependent Graph Classes"
+    authors: ["J. Dreier", "N. Mählmann", "S. Toruńczyk"]
+    id: "arXiv:2611.08143v2"
+    type: paper
+    location: "Conjecture 6.10 and the paragraph after it, page 21; Section 4; Theorems 1.1 and 5.4; Remark 6.9"
+    relationship: background
+    note: >-
+      The source of the question. The first version does not have the conjecture. Section 4 has the definitions of
+      monadically dependent classes of graphs and of types of a given quantifier rank. Theorem 5.4 is the polynomial
+      bound for classes of graphs, Remark 6.9 extends it to finitely many binary relations, and Theorem 1.1 is the
+      application to model checking. The paragraph after the conjecture says that an inspection of a proof of Pilipczuk,
+      Siebertz and Toruńczyk confirms it for nowhere dense classes of graphs, that ε cannot be omitted, not even for
+      these classes, and that the conjecture implies the bound for single formulas.
+  - title: "Almost linear neighborhood complexity in monadically dependent classes, via UDTFS"
+    authors: ["J. Duron", "N. Mählmann", "S. Toruńczyk"]
+    id: "arXiv:2612.26832v1"
+    type: paper
+    location: "Definitions 2.1 and 2.2, Theorem 1.1, Section 3"
+    relationship: background
+    note: >-
+      Definition 2.2 is that of a monadically dependent class of structures. Theorem 1.1 is the case of the second
+      theorem for the neighbourhoods of single vertices in graphs. The proof there codes neighbourhoods by tuples of
+      elements of A; the paper and the proof here extend this method to types of any quantifier rank.
+  - title: "First-Order Model Checking on Monadically Stable Graph Classes"
+    authors: ["J. Dreier", "I. Eleftheriadis", "N. Mählmann", "R. McCarty", "M. Pilipczuk", "S. Toruńczyk"]
+    id: "arXiv:2311.18740v1"
+    type: paper
+    location: "Conjecture 3 in Section 5, page 40"
+    relationship: background
+    note: "The conjecture that the second theorem proves in a more general form. The paper has appeared in the proceedings of FOCS 2024, doi:10.1109/FOCS61266.2024.00012."
+  - title: "On the number of types in sparse graphs"
+    authors: ["M. Pilipczuk", "S. Siebertz", "S. Toruńczyk"]
+    id: "arXiv:1705.09336v2"
+    type: paper
+    location: "Theorems 4 and 5"
+    relationship: background
+    note: >-
+      The bound of the second theorem for nowhere dense classes of graphs, and the bound without ε for classes of
+      bounded expansion. By Theorem 5, a class of graphs that is closed under subgraphs and does not have bounded
+      expansion does not satisfy the bound without ε. The paper has appeared in the proceedings of LICS 2018,
+      doi:10.1145/3209108.3209178.
+  - title: "VC density of set systems definable in tree-like graphs"
+    authors: ["A. Paszke", "M. Pilipczuk"]
+    id: "doi:10.4230/LIPIcs.MFCS.2020.78, arXiv:2003.14177v1"
+    type: paper
+    location: "Theorem 1"
+    relationship: background
+    note: >-
+      The bound of the second theorem for classes of graphs of bounded clique-width, without ε, also for formulas of
+      monadic second-order logic.
+  - title: "Twin-width and types"
+    authors: ["J. Gajarský", "M. Pilipczuk", "W. Przybyszewski", "S. Toruńczyk"]
+    id: "doi:10.4230/LIPIcs.ICALP.2022.123, arXiv:2206.08248v1"
+    type: paper
+    location: "Theorem 1.3"
+    relationship: background
+    note: "The bound of the second theorem for classes of graphs of bounded twin-width, without ε."
+  - title: "Neighborhood Complexity and Radius-1 Merge-Width in Monadically Dependent Graph Classes"
+    authors: ["J. Dreier", "N. Mählmann", "R. McCarty", "M. Pilipczuk", "S. Toruńczyk"]
+    id: "arXiv:2607.10941v1"
+    type: paper
+    location: "Theorem 2, footnote 1"
+    relationship: background
+    note: >-
+      Theorem 2 is the bound for the neighbourhoods of single vertices in monadically dependent classes of graphs.
+      The footnote describes the class of graphs that is the example in the paper. The third theorem uses a part of it.
+  - title: "Monadically Dependent Graph Classes Have Almost Bounded Merge-Width"
+    authors: ["J. Dreier", "N. Mählmann", "M. Pilipczuk", "S. Toruńczyk"]
+    id: "arXiv:2611.06804v1"
+    type: paper
+    location: "Lemmas 5.1 and 5.3"
+    relationship: background
+    note: >-
+      For monadically dependent classes of graphs this article contains the first theorem for k = q = 1, and the second
+      theorem for formulas φ(x, y) in two single variables.
+  - title: "Classes of graphs with low complexity: The case of classes with bounded linear rankwidth"
+    authors: ["J. Nešetřil", "P. Ossona de Mendez", "R. Rabinovich", "S. Siebertz"]
+    id: "arXiv:1909.01564v1"
+    type: paper
+    location: "Section 2.4 and Figure 1"
+    relationship: background
+    note: >-
+      Leaves open whether every monadically stable class of graphs has monadically low VC-density, that is, whether the
+      bound of the second theorem holds for all formulas with additional unary predicates. The paper explains in Section
+      1 how this follows. The article has appeared in European J. Combin. 91 (2021), doi:10.1016/j.ejc.2020.103223.
+  - title: "Vapnik-Chervonenkis density in some theories without the independence property, I"
+    authors: ["M. Aschenbrenner", "A. Dolich", "D. Haskell", "D. Macpherson", "S. Starchenko"]
+    id: "doi:10.1090/tran/6659, arXiv:1109.5438v1"
+    type: paper
+    location: "Sections 1.4, 3.1 and 3.2; Corollary 6.10"
+    relationship: background
+    note: >-
+      Defines the VC-density of a formula in a theory and the function vc^T, and asks for bounds in terms of the number
+      of parameter variables. Corollary 6.10 is a case of the fourth theorem, for infinite ordered sets of finite width
+      with additional unary predicates.
+  - title: "VC-density for trees"
+    authors: ["A. Bobkov"]
+    id: "doi:10.1007/s00153-018-0652-1"
+    type: paper
+    location: "Arch. Math. Logic 58 (2019), 587–603; cited after Section 1.2 of the paper of the first entry"
+    relationship: background
+    note: "The function vc^T is optimal for the theory of infinite trees. This is another known case of the fourth theorem."
+  - title: "Elements of Finite Model Theory"
+    authors: ["L. Libkin"]
+    id: "doi:10.1007/978-3-662-07003-1"
+    type: book
+    location: "Definition 3.8"
+    relationship: background
+    note: "The definition of the quantifier rank. The numbering is that of the author's version of 2012."
+  - title: "On uniform definability of types over finite sets for NIP formulas"
+    authors: ["S. Eshel", "I. Kaplan"]
+    id: "arXiv:1904.10336v2"
+    type: paper
+    location: "Theorem 14"
+    relationship: background
+    note: >-
+      The paper cites this theorem. In Lean it is replaced by a statement on families of sets, P0153.exists_decode,
+      whose proof uses the same ideas. The article has appeared in J. Math. Log. 21 (2021),
+      doi:10.1142/S021906132150015X.
+  - title: "Second-order quantifiers and the complexity of theories"
+    authors: ["J. T. Baldwin", "S. Shelah"]
+    id: "doi:10.1305/ndjfl/1093870870"
+    type: paper
+    location: "Theorem 8.1.8"
+    relationship: background
+    note: >-
+      Monadic dependence of theories goes back to this article. The paper uses the consequence that in a monadically
+      dependent class all formulas in tuples of variables have bounded VC-dimension; for classes of structures it cites
+      S. Braunfeld and M. C. Laskowski, arXiv:2209.05120v3, Proposition 4.9. In Lean this is proved directly
+      (P0153.Uniform.tame).
+  - title: "The extremal number of longer subdivisions"
+    authors: ["O. Janzer"]
+    id: "arXiv:1905.08001v1"
+    type: paper
+    location: "Theorem 1.6"
+    relationship: background
+    note: >-
+      The paper cites this theorem on subdivisions in graphs with many edges. In Lean a weaker statement is proved and
+      used, P0153.exists_linked. The article has appeared in Bull. London Math. Soc. 53 (2021), doi:10.1112/blms.12404.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency of the proof (version v4.37.0), for the quantifier rank, the back-and-forth game, sublanguages,
+      Rademacher averages and a lemma on the VC-dimension of finite families of sets. The statement file does not use
+      it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib, for the theorem of P. Erdős and H. Sachs on regular graphs without short cycles, which the proof of the
+      third theorem uses. The file of it that is needed is copied without changes to the folder PaperLib. The statement
+      file does not use it.
+  - id: "https://laxarchive.org/lax-185574/"
+    relationship: independent
+    note: >-
+      The formalization in Lean of the results of Dreier, Mählmann and Toruńczyk, among them the polynomial bound for
+      classes of graphs. It was not used here.
+
+classification:
+  arxiv: ["math.LO", "math.CO"]
+  msc2020: ["03C45", "03C13", "05C75"]
+
+status:
+  scope: >-
+    Theorem 1.1 and Corollaries 1.2 and 1.3 of the paper, and the example after Theorem 1.1, which shows that ε cannot
+    be omitted. Theorem 1.1 is Conjecture 6.10 of Dreier, Mählmann and Toruńczyk, without a restriction. The library
+    also proves, in Formalized/P0153/Examples.lean, that the class of all finite graphs is monadically independent, that
+    the class of all sets without structure is monadically dependent, and that there are always at least |A|^k types of
+    k-tuples over A; and in Formalized/P0153/Theories.lean, that a theory is monadically NIP if and only if its models
+    form a monadically dependent class. The fourth theorem uses one direction of this equivalence. Apart from that,
+    these facts only test the definitions. Two remarks of the paper are not formalized: that a class of structures is
+    monadically dependent if and only if it has monadically low VC-density (after Corollary 1.2), and that Theorem 1.1
+    and Corollary 1.2 become false if monadic dependence is replaced by dp-minimality (Section 1.3). Cases of the first,
+    the second and the fourth theorem were proved by others, among them the first theorem for nowhere dense classes of
+    graphs and, for classes of finite graphs, for k = q = 1. That ε cannot be omitted in general, which is the third
+    theorem, is said in the source of the conjecture (see sources). Whether the other results of this entry are new is
+    not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0153.ncard_types_le"
+      file: "P0153/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0153/comparator.json"
+    - declaration: "P0153.ncard_formulaTypes_le"
+      file: "P0153/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0153/comparator.json"
+    - declaration: "P0153.exists_class_not_ncard_types_le"
+      file: "P0153/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0153/comparator.json"
+    - declaration: "P0153.vc_eq_of_isMonadicallyNIP"
+      file: "P0153/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0153/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files of this problem, the statement file, this file and
+        the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib, TauCeti and
+        PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The definitions of the statement file are its own; P0153/Solution.lean proves that they agree with
+    those of the library. (2) A class of structures is a property of the structures whose underlying sets belong to one
+    of the collections in which Lean orders all sets by their size. This can be any of the collections. (3) The
+    interpretation of the additional unary predicates is given as a second structure on the same set, for the language
+    of these predicates; this is the same as finitely many subsets. (4) A formula with parameters from A is a formula
+    with one more variable for each element of A, and this variable has this element as its value. (5) In Lean a formula
+    is built from the false formula, equations, relations, implications and universal quantifiers. The quantifier rank
+    does not depend on this, because the abbreviations for the other connectives and for the existential quantifier do
+    not change the depth of nesting. (6) The first theorem also says that the set of the types is finite. In the sources
+    this is clear. (7) Structures may be empty in Lean. The theorems are about nonempty finite subsets A, so this plays
+    no role. (8) In Conjecture 3 of Dreier, Eleftheriadis, Mählmann, McCarty, Pilipczuk and Toruńczyk the class is a
+    monadically stable class of finite graphs, and the roles of the two tuples of variables are exchanged. Monadically
+    stable classes are not defined here. That they are monadically dependent is well known. The set A is not said to be
+    nonempty there; over the empty set at most two φ-types are realized. (9) Dreier, Mählmann and Toruńczyk define
+    monadically dependent classes for graphs only (Section 4). For classes of structures the definition here is that of
+    Duron, Mählmann and Toruńczyk (Definition 2.2), with the same graph on the elements of the structure. The original
+    definition is one for theories: no expansion of a model by unary predicates has the independence property. A
+    footnote there says that for the theory of a class, which consists of the sentences that are true in all its
+    structures, this is equivalent to the definition here. In the library this is proved for the class of all models of a
+    theory (P0153.monadicallyNIP_iff). (10) In the definition of a monadically NIP theory only finitely many unary
+    predicates are allowed. This makes no difference, because a formula contains only finitely many of them. (11) The
+    conditions on the models of a theory are required for the models in the smallest collection of sets that has room
+    for the language. By the Löwenheim–Skolem theorem this makes no difference. (12) The paper has the fourth theorem for
+    n ≥ 1. In Lean n may be 0, and then both sides are 0.
+
+
+    The proof. It has the same three steps as the paper: codes for types, types of single elements, types of tuples. The
+    differences are these. (a) That formulas on tuples have bounded VC-dimension in a monadically dependent class
+    (Baldwin and Shelah) is proved by induction on the number of variables. (b) The theorem of Eshel and Kaplan is
+    replaced by a statement on families of sets: a set from a family of VC-dimension d is described on every finite
+    nonempty set by a number of its elements and of bits that depends only on d. As in their paper, the proof combines
+    the sample compression schemes of S. Moran and A. Yehudayoff with a theorem of X. Chen, Y. Cheng and B. Tang on
+    teaching sequences. It uses neither theories nor compactness. (c) The theorem of Janzer is replaced by a weaker
+    statement: a large graph with n vertices and at least n^(1 + η) edges has a set of edges from which a given finite
+    graph can be read off by means of walks whose length depends only on η. (d) A code has an index from a finite set in
+    addition to the tuple of elements of A, and A may have only one element. (e) Types are compared by means of the
+    back-and-forth game. (f) The sets that select one code for many types are found with random colourings of A, and in
+    the paper with the initial segments of a random enumeration. (g) The library has the theorem for finite relational
+    languages; P0153/Solution.lean derives the bound for single formulas from it, as in the paper, by passing to the
+    symbols that occur in the formula. (h) The class of graphs in the third theorem is smaller than that in the paper:
+    for every d it has one regular graph of degree d + 2 without cycles of length less than d + 3, with all edges
+    subdivided once. The paper uses that nowhere dense classes are monadically dependent. In Lean the monadic dependence
+    of this class is proved directly, with an Ehrenfeucht-Fraïssé game in which only short distances matter. (i) The
+    paper derives Corollary 1.3 from Corollary 1.2 and replaces function symbols by relation symbols for their graphs. In
+    Lean it follows from Theorem 1.1 for q = 0, applied to the models of the theory as structures with one relation,
+    which is defined by the given formula.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean: the quantifier rank has the values of Libkin's definition for the connectives and for both
+    quantifiers; the conjecture follows from the first theorem in the words of its authors, that is, with a constant
+    symbol for every element of A, with subsets in place of the additional predicates, and with arbitrary finite graphs;
+    there are always at least |A|^k types of k-tuples over A; the class of all graphs without edges is monadically
+    dependent; the class of all graphs is monadically independent, and for it no polynomial in |A| bounds the number of
+    types, not even for single elements and for formulas without quantifiers; and the second theorem gives the bound for
+    the number of the sets in which the neighbourhoods of the vertices of a graph meet A. The agent compared the account
+    of the proof with the explanations in the Lean files, but it did not check the proof. This file and the README were
+    corrected in some places during the reading; the statement file was not changed. The third and the fourth theorem and
+    their definitions were added after this reading. Then a second agent, which had written nothing of this entry,
+    compared the statement file, this file and the README with the paper, and the definitions for the fourth theorem also
+    with Section 3.2 of Aschenbrenner and others. It changed some sentences of this file and of the README, and it did
+    not check the proof. No person has checked that the statements say what the paper says. The proof has been checked by
+    Lean's kernel, by the program "lake comparator", which compares the statement file with the solution, and by the
+    independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0153"
+  statements:
+    - source: "Theorem 1.1 of the paper; Conjecture 6.10 of J. Dreier, N. Mählmann and S. Toruńczyk, arXiv:2611.08143v2"
+      lean: "P0153.ncard_types_le"
+      module: "P0153.Challenge"
+      status: proved
+      note: "The structures may be finite or infinite, and the relations may have any number of arguments."
+    - source: "Corollary 1.2 of the paper; for monadically stable classes of graphs Conjecture 3 of J. Dreier and others, arXiv:2311.18740v1"
+      lean: "P0153.ncard_formulaTypes_le"
+      module: "P0153.Challenge"
+      status: proved
+      note: "The language is relational and may have infinitely many symbols."
+    - source: "The example after Theorem 1.1 of the paper"
+      lean: "P0153.exists_class_not_ncard_types_le"
+      module: "P0153.Challenge"
+      status: proved
+      note: "One class of finite graphs is an example for all k ≥ 1 and all q."
+    - source: "Corollary 1.3 of the paper"
+      lean: "P0153.vc_eq_of_isMonadicallyNIP"
+      module: "P0153.Challenge"
+      status: proved
+      note: "The language of the theory may have function symbols."
+    - source: "Monadically dependent classes (J. Duron, N. Mählmann and S. Toruńczyk, arXiv:2612.26832v1, Definition 2.2)"
+      lean: "P0153.IsMonadicallyDependent, P0153.IsMonadicallyIndependent, with P0153.unaryPredicates and P0153.UnarySymbol"
+      module: "P0153.Challenge"
+      status: definition
+    - source: "The quantifier rank of a formula (L. Libkin, Elements of Finite Model Theory, Definition 3.8)"
+      lean: "P0153.quantifierRank"
+      module: "P0153.Challenge"
+      status: definition
+    - source: "Types of quantifier rank q over a set (J. Dreier, N. Mählmann and S. Toruńczyk, arXiv:2611.08143v2, Section 4)"
+      lean: "P0153.tp, P0153.Types"
+      module: "P0153.Challenge"
+      status: definition
+    - source: "The φ-types over a finite set (Section 1.1 of the paper)"
+      lean: "P0153.FormulaTypes"
+      module: "P0153.Challenge"
+      status: definition
+    - source: "Monadically NIP theories (Section 1.1 of the paper)"
+      lean: "P0153.IsMonadicallyNIP, P0153.HasIndependenceProperty"
+      module: "P0153.Challenge"
+      status: definition
+    - source: "VC-density and vc^T (Section 1.1 of the paper; M. Aschenbrenner et al., arXiv:1109.5438v1, Sections 3.1 and 3.2)"
+      lean: "P0153.vcDensity, P0153.vc, P0153.IsVCExponent"
+      module: "P0153.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."
