@@ -32,7 +32,7 @@ As in the paper, everything takes place in a monster model, a $\kappa$-saturated
 
 ## The proof in Lean
 
-The main file is [`Formalized/P0058.lean`](../Formalized/P0058.lean). Its explanations also name the file `Formalized.P0042`, which is not here; the proof does not use it. The files that it needs are in `Formalized/Common`; those about the theory are in `Formalized/Common/Rounded`.
+The main file is [`Formalized/P0058.lean`](../Formalized/P0058.lean). Its explanations also name the file `Formalized.P0042`, which belongs to the entry [`P0042`](../P0042); the proof does not use it. The files that it needs are in `Formalized/Common`; those about the theory are in `Formalized/Common/Rounded`.
 
 **The theory** (`Rounded/Basic` to `Rounded/Theory`, `ModelCompanion`, `UniversalClass`). The points of a model are divided into *components*, and in every component they have *positions* on the real line. The language does not contain the positions. For every number $k$ it has relations that give the difference of the positions of two points of one component, rounded to a multiple of $2^{-(k+4)}$ with an error of at most $2^{-(k+5)}$. This is the *colour* of precision $k$ of the two points. The language also has unary functions, and for a point and its image under a function the error may be slightly larger. Because of this, finitely much information about a structure decides whether it can be extended by new points with given properties. The theory is the model completion of the class of all these structures. It is complete and has quantifier elimination, and it is simple (`TreeProperty`, `Rounded/Diagram`, `Rounded/Simple`). Simple theories are NSOP₁ (`SimpleNSOP1`).
 

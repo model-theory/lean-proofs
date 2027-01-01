@@ -1,0 +1,324 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A simple theory without dependent dividing"
+  description: >-
+    A. Chernikov asked whether every NTP₂ theory has dependent dividing. The answer is no, even for simple theories, and
+    it follows from results of others: a theorem of J. Freitag and S. Mutchnik (2026), who constructed a simple theory
+    without stable forking, and a remark of Chernikov, by which a simple theory has dependent dividing if and only if it
+    has stable forking. This entry has a proof of the answer in Lean with another simple theory. It does not use the
+    theorem or the remark, and it does not check them.
+
+
+    A first-order theory has dependent dividing if, whenever a type over a model N divides over an elementary submodel
+    M, the type contains a formula φ(x; c) that divides over M and for which φ(x; y) does not have the independence
+    property. Chernikov introduced this notion and proved that every theory with dependent dividing is NTP₂. The first
+    theorem is the answer to the question. By the second theorem there is a complete simple theory in a countable
+    language that does not have dependent dividing. By the third theorem there is such a theory for which this happens
+    over every model M and for types of single elements: over some model N that extends M elementarily there are two
+    types that contain the same instances of formulas without the independence property, also of formulas with
+    parameters from M, but only one of the two types divides over M. In the proof the points of a model lie on lines,
+    and the language contains the distances of the points only in rounded form.
+
+
+    The entry belongs to the note named under sources. The note explains how the answer follows from the two results, it
+    contains a proof of the remark of Chernikov, and its main theorem shows directly that dependent dividing fails over
+    every model of the theory of Freitag and Mutchnik. The second and the third theorem here say for some simple theory
+    what the main theorem of the note says for that theory. The theory in the Lean proof is another example, which the
+    note names at its end. It is not supersimple, and the theory of Freitag and Mutchnik is. Dividing is computed from
+    its definition, without the general theory of simple theories. The proof was written by AI agents, except for parts
+    of one file that are taken from a project of A. Chernikov (see related_formalizations), and it is checked by Lean.
+    No human expert has checked it or the statements. The formalization is part of the project Open problems in model
+    theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Dependent dividing and stable forking in simple theories"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the note comes"
+    id: "https://model-theory.github.io/notes/N007/"
+    type: paper
+    location: "Version 3 of 31 December 2026, Question 1.2, Theorem 1.3 and the last paragraph of Section 5"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      A note on the question. The first theorem is the answer to its Question 1.2. The second and the third theorem say
+      that there is a complete simple theory with the properties that Theorem 1.3 of the note has for the theory of
+      Freitag and Mutchnik; they do not say which theory it is, and the theory in the proof is the one that the last
+      paragraph of Section 5 names. The proof in Lean differs from the one in the note; the places are listed under
+      fidelity.divergences and in the README. Proposition 5.1 of the note, the remark of Chernikov, is not formalized.
+      The note says of itself that AI agents found its proofs and wrote most of the text, and that no human expert has
+      checked the proofs. The note and the formalization come from the same project, Open problems in model theory, and
+      the author of the formalization takes part in it.
+  - title: "Theories without the tree property of the second kind"
+    authors: ["A. Chernikov"]
+    id: "doi:10.1016/j.apal.2013.10.002, arXiv:1204.0832v3"
+    type: paper
+    location: "Definition 4.13, Proposition 4.14 and the question after it (page 16); Definition 3.1, Lemma 3.2 and Proposition 3.9"
+    relationship: background
+    note: >-
+      The source of the question: "It is natural to ask if every NTP₂ theory T has dependent dividing." The definitions
+      of dependent dividing and of NTP₂ theories are in this paper. It proves that theories with dependent dividing are
+      NTP₂ and that simple theories are NTP₂. Right before the question it has the remark, without a proof, that for
+      simple theories dependent dividing is equivalent to the stable forking conjecture. With the theorem of Freitag and
+      Mutchnik this remark gives the answer. Proposition 5.1 of the note named first is a proof of it.
+  - title: "A counterexample to the stable forking conjecture"
+    authors: ["J. Freitag", "S. Mutchnik"]
+    id: "arXiv:2609.00436v2"
+    type: paper
+    location: "Theorem 1.3, Section 4 and Remark 4.6; page 3"
+    relationship: background
+    note: >-
+      Theorem 1.3: there is a simple theory without stable forking. With the remark of Chernikov, the answer to the
+      question follows from it. By Remark 4.6 this theory is even supersimple. The main theorem of the note named first
+      is about this theory. The preprint names the dependent dividing conjecture on page 3 among the generalizations of
+      the stable forking conjecture, but it does not say whether the theory has dependent dividing. The Lean proof does
+      not use this theory.
+  - title: "Around stable forking"
+    authors: ["B. Kim", "A. Pillay"]
+    id: "doi:10.4064/fm170-1-6"
+    type: paper
+    location: "Section 1, Definition 2.1 and Remark 2.4"
+    relationship: background
+    note: "The definition of stable forking and the stable forking conjecture, which goes back to discussions between B. Hart, B. Kim and A. Pillay in 1996."
+  - title: "Reducing stable forking dependence to finitely many pregeometries"
+    authors: ["S. Mutchnik"]
+    id: "arXiv:2607.09069v3"
+    type: paper
+    location: "Section 1, page 3 with footnote 3"
+    relationship: background
+    note: "Explains why one wants to know the answer: if every NTP₂ theory had dependent dividing, then every NTP₂ theory without the strict order property would be simple."
+  - title: "Consequences of dependent dividing on burden"
+    authors: ["Y. Takahashi"]
+    id: "arXiv:2511.00282v2"
+    type: paper
+    location: "Section 1"
+    relationship: background
+    note: "Calls the positive answer the dependent dividing conjecture, and studies what dependent dividing implies for the burden of types."
+  - title: "A simple 1-based theory that does not eliminate hyperimaginaries"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0041/"
+    type: paper
+    location: "Version 5 of 31 December 2026, Section 6, Theorem 6.1"
+    relationship: background
+    note: >-
+      The theory in the Lean proof is the theory T' of this section. Theorem 6.1 is the third theorem for this theory,
+      with a proof on paper, and it also says that T' is 1-based, which is not formalized. This paper, too, was found
+      and for the most part written by AI agents, and no human expert has checked it.
+  - title: "Stable and simple theories"
+    authors: ["E. Casanovas"]
+    id: "https://www.ub.edu/modeltheory/documentos/stability.pdf"
+    type: other
+    location: "Lecture notes of 5 September 2007, Definitions 2.15, 2.18, 2.21, 3.6 and 4.1, Remarks 2.16 and 4.2"
+    relationship: background
+    note: "The definitions of the independence property, of simple theories and of dividing."
+  - title: "A course in model theory"
+    authors: ["K. Tent", "M. Ziegler"]
+    id: "doi:10.1017/CBO9781139015417"
+    type: book
+    location: "Definition 7.2.1"
+    relationship: background
+    note: "The definition of the tree property and of simple theories. It is quoted in arXiv:2010.08791v1, page 55."
+  - title: "A guide to NIP theories"
+    authors: ["P. Simon"]
+    id: "doi:10.1017/CBO9781107415133"
+    type: book
+    location: "Definition 2.1 and Lemma 2.5 of the author's version of 16 October 2015"
+    relationship: background
+    note: "The independence property, and the fact that it does not matter whether x or y is called the variable."
+
+related_formalizations:
+  - id: "https://github.com/archernikov/compact-lascar"
+    relationship: adapts
+    note: >-
+      The definition of the axioms of a model completion and the construction of their models as unions of chains, in
+      Formalized/Common/ModelCompanion.lean, are taken from this project by A. Chernikov (Apache License 2.0). The
+      characterization of universal classes by ultraproducts in Formalized/Common/UniversalClass.lean is proved there
+      too, and the proof here has the same structure.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). Some lemmas from a later version are copied to Formalized/Vendor/TauCeti. The
+      statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The proof uses
+      its form of Ramsey's theorem. The statement file does not use PaperLib.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45"]
+
+status:
+  scope: >-
+    The answer to Question 1.2 of the note, and Theorem 1.3 of the note as an existence statement for some simple
+    theory, with single elements in the place of finite tuples. In the note, Theorem 1.3 is about the theory of Freitag
+    and Mutchnik, which is supersimple. The theory in Lean is simple, but not supersimple; the library proves this
+    (P0042.exists_forall_finite_typeForks in Formalized/P0042.lean). So the theorems do not say that there is a
+    supersimple theory without dependent dividing. Not formalized: the theorem of Freitag and Mutchnik; that their
+    theory does not have dependent dividing; Proposition 5.1 of the note, which is the remark of Chernikov that a simple
+    theory has dependent dividing if and only if it has stable forking; and that the countably categorical supersimple
+    example in Section 5 does not have dependent dividing. The library also has a test of the definition: every theory
+    without the independence property has dependent dividing (P0042.hasDependentDividing_of_isNIP). The first two
+    theorems follow from Theorem 1.3 of Freitag and Mutchnik and the remark of Chernikov. Whether the third theorem is
+    new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0042.not_forall_ntp2_hasDependentDividing"
+      file: "P0042/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0042/comparator.json"
+    - declaration: "P0042.exists_simple_not_hasDependentDividing"
+      file: "P0042/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0042/comparator.json"
+    - declaration: "P0042.exists_simple_two_types_over_every_model"
+      file: "P0042/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0042/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, except for the parts
+        of Formalized/Common/ModelCompanion.lean that are taken from compact-lascar (see related_formalizations). They
+        also wrote the statement file, this file and the README. They worked with the Lean compiler, with Lake, and with
+        a full-text search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, an earlier form of the note and the rules for the statements were given to the agents. The rules ask
+    that the main theorem of the formalization agrees with that of the text and is stated with the usual definitions,
+    and that facts which the text cites are proved as well. People chose the problem, set the goals and decide what is
+    published. They did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The sources define the notions in a monster model of a complete theory. In Lean the tuples lie in
+    some model of the theory, or in an elementary extension of a given model, and the condition that infinitely many
+    formulas are consistent is replaced by the condition that any finitely many of them have a common solution. By
+    compactness this gives the same notions for complete theories. (2) In the note a formula φ(x; c) divides over a set
+    A if there is a sequence that is indiscernible over A, begins with c and makes the instances of the formula
+    inconsistent. In Lean, as in Definition 3.6 of the notes of Casanovas, there is an infinite sequence of tuples with
+    the type of c over A such that no k of the instances have a common solution, for some number k. By Ramsey's theorem
+    and compactness both say the same. (3) TP₂: in Definition 3.1 of Chernikov k = 2; by the proof of Lemma 3.2 there
+    this gives the same NTP₂ theories. (4) The independence property is stated with x and y exchanged, which does not
+    change which formulas have it. (5) A type over the model N is the type of a tuple in an elementary extension U of N,
+    and M and N are elementary substructures of U. In the third theorem M is embedded into U by an elementary embedding.
+    (6) Lean has bounds for the size of the models in the definitions. For dependent dividing the theorems say that the
+    property fails, so the bound makes them only stronger. (7) Theorem 1.3 of the note is about the theory of Freitag
+    and Mutchnik and finite tuples a and a*. The second and the third theorem say that there is a simple theory with the
+    same properties, and in the third one a and a' are single elements; this is what the last paragraph of Section 5 of
+    the note says of the theory in the Lean proof. The theorems do not name the theory. So they do not say anything
+    about the theory of Freitag and Mutchnik, and they do not say that the theory can be supersimple. The third theorem
+    allows that the theory depends on the bound for the size of M; in the proof it does not.
+
+
+    The example. The theory that Freitag and Mutchnik construct comes from modules over a division ring. The example in
+    Lean is another theory, which the note names in the last paragraph of Section 5. The points of its models are
+    divided into components, and in every component they have positions on the real line. The language contains the
+    differences of the positions only in rounded form, for infinitely many precisions, and it has unary functions; for a
+    point and its image under a function a slightly larger error is allowed. In contrast to the theory of Freitag and
+    Mutchnik this theory is not supersimple.
+
+
+    The proof. The note quotes the properties of the theory of Freitag and Mutchnik, the basic theorems on forking in
+    simple theories, and a theorem of Shelah, by which formulas without the independence property are stable in simple
+    theories, and it extracts an indiscernible sequence with the theorem of Erdős and Rado. In Lean the theory is
+    constructed as a model completion, and that it is simple is proved from the definition of the tree property. The two
+    types are written down directly, dividing is computed from its definition, and for a formula that distinguishes them
+    a pattern for the independence property is constructed.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Three AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the question and with an earlier form of the note, and tested
+    them with small proofs in Lean: whether a formula divides over a set can be seen inside of the given structure, by
+    finitely many formulas at a time, and so it does not depend on the elementary extension in which one looks; in every
+    structure the formula x = b divides over every elementary submodel that does not contain b, and the type over a
+    model N of an element of N divides over a submodel M if and only if the element is not in M; the theory of the
+    random graph has dependent dividing, although its edge relation has the independence property; the theory of the
+    order of the rational numbers is not simple; in a theory in which no formula has the independence property there are
+    no two types as in the third theorem; the third theorem implies the second one, and the second one implies the first
+    one; and the answer to the question follows from the second theorem in a form that speaks of the models M ≼ N and of
+    the complete types over N in the sense of Mathlib. The agent compared the account of the proof with the explanations
+    in the Lean files, but it did not check the proof. According to a program, the three theorems use all files in
+    Formalized/ that Solution.lean imports. This file and the README were revised during this reading. A second agent,
+    which had not written them either, then read the statement file, this file and the README with the notes of the
+    first one. It found nothing to correct, and it did not repeat the tests. The statement file was not changed. This
+    file, the README and one explanation in the statement file were then written anew for the note in its present form,
+    and a third agent, which had written nothing of this entry, compared them with the note. On its advice some words
+    were changed. No person has checked that the statements say what is described here. The proof has been checked by
+    Lean's kernel, by the program "lake comparator", which compares the statement file with the solution, and by the
+    independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0042"
+  statements:
+    - source: "Question 1.2 of the note; the question after Proposition 4.14 of A. Chernikov, arXiv:1204.0832v3, page 16"
+      lean: "P0042.not_forall_ntp2_hasDependentDividing"
+      module: "P0042.Challenge"
+      status: proved
+      note: "The negation of the statement that every complete NTP₂ theory has dependent dividing."
+    - source: "The last statement of Theorem 1.3 of the note, for some simple theory"
+      lean: "P0042.exists_simple_not_hasDependentDividing"
+      module: "P0042.Challenge"
+      status: proved
+      note: >-
+        In the note this is said of the theory of Freitag and Mutchnik, which is supersimple. The theorem in Lean says
+        that there is a simple theory with this property.
+    - source: "(i) and (ii) of Theorem 1.3 of the note, for some simple theory and for single elements"
+      lean: "P0042.exists_simple_two_types_over_every_model"
+      module: "P0042.Challenge"
+      status: proved
+      note: >-
+        The element a' is called a* in the note. The theorem in Lean only says that there is such a theory; in the proof
+        it is the one that the last paragraph of Section 5 names.
+    - source: "Dependent dividing (Definition 1.1 of the note; A. Chernikov, Definition 4.13)"
+      lean: "P0042.HasDependentDividing"
+      module: "P0042.Challenge"
+      status: definition
+      note: "The type over N is given by a tuple that realizes it."
+    - source: "Dividing (Section 1 of the note; E. Casanovas, Definitions 3.6 and 4.1)"
+      lean: "Language.SameType, Language.SameTypeOver, Formula.Divides, Language.TypeDivides"
+      module: "P0042.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder and with FirstOrder.Language."
+    - source: "Simple theories (K. Tent and M. Ziegler, Definition 7.2.1; E. Casanovas, Definitions 2.18 and 2.21)"
+      lean: "Formula.HasTreePropertyIn, Theory.HasTreeProperty, Theory.IsSimple"
+      module: "P0042.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "NTP₂ theories (A. Chernikov, Definition 3.1)"
+      lean: "Formula.HasTreePropertyTwoIn, Theory.HasTreePropertyTwo, Theory.IsNTP2"
+      module: "P0042.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "The independence property (E. Casanovas, Definition 2.15 and Remark 2.16; P. Simon, Definition 2.1 and Lemma 2.5)"
+      lean: "Formula.HasIndependencePropertyAt, Theory.HasIndependenceProperty, P0042.HasIndependencePropertyOver"
+      module: "P0042.Challenge"
+      status: definition
+      note: >-
+        The third one is about formulas with parameters from a model; the full names of the first two begin with
+        FirstOrder.Language.
+
+acknowledgements: >-
+  The formalization is based on Mathlib, TauCeti and PaperLib, and it uses constructions from the project compact-lascar
+  by A. Chernikov.

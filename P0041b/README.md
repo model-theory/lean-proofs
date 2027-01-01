@@ -50,7 +50,7 @@ In the question, $a$, $B$ and $C$ may consist of elements of $T^{\mathrm{eq}}$, 
 
 ## The proof in Lean
 
-The main file is [`Formalized/P0041/Thorn.lean`](../Formalized/P0041/Thorn.lean). The explanations at its beginning also name the file `Formalized.P0042`, which is not here. It is about another property of the same theory, which the theorems of this entry do not need.
+The main file is [`Formalized/P0041/Thorn.lean`](../Formalized/P0041/Thorn.lean). The explanations at its beginning also name the file `Formalized.P0042`, which belongs to the entry [`P0042`](../P0042). It is about another property of the same theory, which the theorems of this entry do not need.
 
 **1. The theory** (files in `Formalized/Common/Rounded`, `Formalized/Common/ModelCompanion.lean`). The points of a model are divided into *components*, and in every component they have *positions* on the real line. The language does not contain the positions. For every number $k$ it has binary relations that give the difference of the positions of two points of one component, rounded to a multiple of $2^{-(k+4)}$ with an error of at most $2^{-(k+5)}$. It also has unary functions, and for a point and its image under a function the error may be slightly larger. Because of this, finitely much information about a structure decides whether it can be extended by new points with given properties. So the class of all these structures has a model completion, and this is the theory of the theorem. It is complete and has quantifier elimination.
 

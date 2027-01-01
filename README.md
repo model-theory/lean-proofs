@@ -1,6 +1,6 @@
 # Lean proofs of results in model theory
 
-Proofs in [Lean 4](https://lean-lang.org/) of results from public papers of the project [Open problems in model theory](https://model-theory.github.io/). When a paper becomes public, its entry is added here. The project is by three people: [Yawara Ishida](https://yawara.github.io/), [Kota Takeuchi](https://sites.google.com/site/kota3takeuchi/) and Ryosuke Mizuno.
+Proofs in [Lean 4](https://lean-lang.org/) of results from public papers and notes of the project [Open problems in model theory](https://model-theory.github.io/). When a paper becomes public, its entry is added here. The project is by three people: [Yawara Ishida](https://yawara.github.io/), [Kota Takeuchi](https://sites.google.com/site/kota3takeuchi/) and Ryosuke Mizuno.
 
 Every entry has a folder, whose name is the number of the problem in this project. In each of them `Challenge.lean` states the results, with all definitions that they need beyond [Mathlib](https://github.com/leanprover-community/mathlib4), and `Solution.lean` proves them. So to know what is proved it is enough to read the short first file, with the definitions of Mathlib that it uses. The program `lake comparator`, which belongs to Lean, checks that the second file proves exactly these statements. `README.md` names the paper, describes the results and the proof, and says how both are related to the paper and to the results of others. `formalization.yaml` names the sources and gives an account of the work with AI and of what has been checked.
 
@@ -17,6 +17,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0038](P0038) | Noncommutative groups with a homogeneous pregeometry | [Challenge.lean](P0038/Challenge.lean) |
 | [P0041](P0041) | A simple 1-based theory that does not eliminate hyperimaginaries | [Challenge.lean](P0041/Challenge.lean) |
 | [P0041b](P0041b) | A simple theory in which forking and thorn-forking are different | [Challenge.lean](P0041b/Challenge.lean) |
+| [P0042](P0042) | A simple theory without dependent dividing | [Challenge.lean](P0042/Challenge.lean) |
 | [P0045](P0045) | Invariant types with the same Morley sequences need not be compatible in NTP₂ theories | [Challenge.lean](P0045/Challenge.lean) |
 | [P0046](P0046) | A characterization of NTP₂ theories by singular local character | [Challenge.lean](P0046/Challenge.lean) |
 | [P0047](P0047) | The chain condition for uniformly definable subgroups in NTP₂ theories does not need normality | [Challenge.lean](P0047/Challenge.lean) |

@@ -1,0 +1,10 @@
+{
+  "challenge_module": "P0042.Challenge",
+  "solution_module": "P0042.Solution",
+  "theorem_names": [
+    "P0042.not_forall_ntp2_hasDependentDividing",
+    "P0042.exists_simple_not_hasDependentDividing",
+    "P0042.exists_simple_two_types_over_every_model"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
