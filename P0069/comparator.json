@@ -1,0 +1,11 @@
+{
+  "challenge_module": "P0069.Challenge",
+  "solution_module": "P0069.Solution",
+  "theorem_names": [
+    "P0069.exists_smooth_integral_not_definable",
+    "P0069.exists_integral_not_definable_square",
+    "P0069.definable_fracIntegral_nat",
+    "P0069.exists_fracIntegral_eq"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

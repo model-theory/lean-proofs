@@ -1,0 +1,317 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Integrals of definable functions need not be definable in any o-minimal structure"
+  description: >-
+    Let f be a continuous function on the unit square that is definable in an o-minimal expansion of the real field. L.
+    van den Dries asked in 1998 whether the expansion of this structure by the integral of f(x, t) over 0 ≤ t ≤ 1, as a
+    function of x, is always o-minimal. The answer is no. The first theorem gives one smooth function h on [0, 1] such
+    that the expansion of the real field by h is o-minimal and polynomially bounded, but for every n ≥ 1 the integral of
+    h(1/(1 + |x|² + t²)) over 0 ≤ t ≤ 1, as a function of x in ℝⁿ, is not definable in any o-minimal structure on the
+    ordered set of real numbers, and this function and the field operations define the set of integers. The second
+    theorem is the answer to the original question, on the unit square. The third and the fourth theorem are about the
+    fractional integral of order α > 0 of a continuous function on [0, 1], in the sense of Riemann and Liouville, as a
+    function of its end point. If α is an integer, then it is definable in the Pfaffian closure of every o-minimal
+    expansion of the real field in which the function is definable. If α is not an integer, then every smooth function
+    on a compact interval in (0, 1] is the fractional integral of order α of a smooth function that generates a
+    polynomially bounded o-minimal structure. An anonymous manuscript of 2026, which is named under sources, also proves
+    that the answer to the question is no, with real analytic functions. The proof that is formalized here was found
+    independently, and it has a similar structure. The proof contains a theorem on generic functions: countably many
+    functions on compact intervals with rational end points whose derivatives satisfy an inequality for the
+    transcendence degree generate an o-minimal and polynomially bounded structure.
+
+
+    The statements are Theorems 1.3 and 1.4 of the paper named under sources. The proof differs in part from the one in
+    the paper. For example, the theorem that the paper cites for the o-minimality of the structure is replaced by a
+    proof. The proof was written by AI agents and is checked by Lean. No human expert has checked it or the statements.
+    The formalization is part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Integrals of definable functions need not be definable in any o-minimal structure"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0069/"
+    type: paper
+    location: "Version 4 of 1 January 2027, Theorems 1.3 and 1.4 and Question 1.1"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are Theorems 1.3 and 1.4 of the paper, and the answer to the original question of van den
+      Dries. The example is that of the paper. The proof in Lean differs in part from the one in the paper; the places
+      are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its results
+      and proofs and wrote most of the text, and that no human expert has checked the proofs. It says that the answer is
+      proved in an anonymous manuscript, and it compares the two proofs. The paper and the formalization come from the
+      same project, Open problems in model theory, and the author of the formalization takes part in it.
+  - title: "Analytic counterexamples to parametric integration in o-minimal structures"
+    contributors:
+      - name: "my33GF"
+        role: "the GitHub account that made the manuscript public; the manuscript names no author"
+    id: "https://github.com/my33GF/Mathematics-Preprints/blob/84803f694e652c2a78a494d133b5f4afc1bb4421/02-Parametric-Integration.pdf"
+    type: paper
+    location: "Theorems A and B, Lemma 2.1, Theorem 2.2 and Section 5"
+    relationship: independently-proves
+    note: >-
+      This manuscript also proves that the answer to the question is no, with another example. Theorem A: there are a
+      polynomially bounded o-minimal expansion R of the real field and a definable function f on the unit square, real
+      analytic in a neighbourhood of it, such that the positive integers are definable in the expansion of R by the
+      integral of f(s, t) over 0 ≤ t ≤ 1. Theorem B: there is a real analytic function b on the plane, definable in the
+      same structure, such that the positive integers are definable from its integral over 0 ≤ t ≤ 1 and the field
+      operations. So the manuscript has the statements of the first two theorems here for another example, for n = 1 and
+      with real analytic functions; the functions under the integral here are smooth. It does not have the third and the
+      fourth theorem, on fractional integrals. Its proof has the same plan as the proof in Lean: the functions are
+      generic by the theorem of Baire, and they satisfy a condition on integrals, which does not restrict the
+      derivatives at finitely many points. For the o-minimality the manuscript cites the theorem of Le Gal. Section 1.2
+      of the paper named first compares the paper with the manuscript.
+  - title: "O-minimal structures and real analytic geometry"
+    authors: ["L. van den Dries"]
+    id: "doi:10.4310/CDM.1998.v1998.n1.a4"
+    type: paper
+    location: "Page 147, Question 4"
+    relationship: background
+    note: >-
+      The source of the question, for continuous functions on the unit square. The second theorem answers it in this
+      form. By the same page the integral is definable in an o-minimal structure if f is definable from restricted
+      analytic functions. The definition of an o-minimal structure is that of Definitions 1.1 and 1.4.
+  - title: "De Rham cohomology for o-minimal manifolds"
+    authors: ["R. Bianconi", "R. Figueiredo"]
+    id: "doi:10.1215/00192082-12553977, arXiv:1904.05485v2"
+    type: paper
+    location: "Section 7, page 32 of the arXiv version, which has the title O-minimal de Rham cohomology"
+    relationship: background
+    note: "The form of the question with n parameters, under the name Bröcker's question."
+  - title: "On tameness of zonoids"
+    authors: ["A. Lerario", "L. Mathis"]
+    id: "doi:10.1016/j.jfa.2021.109341, arXiv:2011.10598v2"
+    type: paper
+    location: "Remark 4"
+    relationship: background
+    note: >-
+      Calls a more general form of the question, for integrals over ℝ^m, "a major open question in o-minimal geometry".
+  - title: "First order tameness of measures"
+    authors: ["T. Kaiser"]
+    id: "doi:10.1016/j.apal.2012.06.002"
+    type: paper
+    relationship: background
+    note: >-
+      A positive answer for one structure (Theorem 1.9) is cited after Bianconi and Figueiredo, page 32. That page 1904
+      states a positive answer for all structures as a conjecture is cited after the introduction of T. Kaiser and J.
+      Ruppert, arXiv:1710.07085v1.
+  - title: "Intégration des fonctions sous-analytiques et volumes des sous-ensembles sous-analytiques"
+    authors: ["J.-M. Lion", "J.-P. Rolin"]
+    id: "doi:10.5802/aif.1637"
+    type: paper
+    location: "Théorème 1"
+    relationship: background
+    note: >-
+      A positive answer for the expansion of the real field by all restricted analytic functions: the integral is given
+      piecewise by polynomials in globally subanalytic functions and their logarithms, and so it is definable in the
+      expansion of this structure by the exponential function.
+  - title: "Finiteness property for generalized abelian integrals"
+    authors: ["R. Soufflet"]
+    id: "doi:10.5802/aif.1959"
+    type: paper
+    location: "Theorem 1.3"
+    relationship: background
+    note: >-
+      A positive answer for finite compositions of globally subanalytic maps and power functions: if the subanalytic
+      maps are fixed, then for almost all values of the real exponents the integral is definable in the expansion of the
+      real field by all restricted analytic functions and the exponential function.
+  - title: "A generic condition implying o-minimality for restricted C^∞-functions"
+    authors: ["O. Le Gal"]
+    id: "doi:10.5802/afst.1252"
+    type: paper
+    location: "Theorem 1.2"
+    relationship: background
+    note: >-
+      The paper cites this theorem for the o-minimality and the polynomial boundedness of its structures. The Lean proof
+      does not use it. It proves a theorem of the same kind for countably many functions. The condition in Lean allows
+      fewer algebraic relations than the one of Le Gal, but it concerns only the points of the given compact intervals
+      and not those of a neighbourhood.
+  - title: "The Pfaffian closure of an o-minimal structure"
+    authors: ["P. Speissegger"]
+    id: "doi:10.1515/crll.1999.508.189, arXiv:math/9710220v1"
+    type: paper
+    location: "Page 1 of the arXiv version"
+    relationship: background
+    note: >-
+      Every o-minimal expansion of the real field has an o-minimal expansion that is closed under the addition of Rolle
+      leaves. The third theorem is about structures with this property. The theorem of Speissegger is proved in PaperLib
+      (Real.speissegger_pfaffianClosure_proof). The proof of the third theorem does not use it, and the file with it is
+      not copied here; it shows that the theorem can be applied.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The definitions
+      of an o-minimal structure and of a Rolle leaf are taken from it, and the statement file repeats them word for
+      word.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: "A dependency (version v4.37.0) of the proof. The statement file does not use it."
+
+classification:
+  arxiv: ["math.LO", "math.CA"]
+  msc2020: ["03C64", "26E10"]
+
+status:
+  scope: >-
+    Theorems 1.3 and 1.4 of the paper, and the answer to the original question, for functions on the unit square. Not
+    formalized are the other remarks in the introduction of the paper, for example that the answer remains no if one
+    considers only expansions of the real exponential field. The anonymous manuscript that is named under sources also
+    proves that the answer to the question is no. Whether the other results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0069.exists_smooth_integral_not_definable"
+      file: "P0069/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0069/comparator.json"
+    - declaration: "P0069.exists_integral_not_definable_square"
+      file: "P0069/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0069/comparator.json"
+    - declaration: "P0069.definable_fracIntegral_nat"
+      file: "P0069/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0069/comparator.json"
+    - declaration: "P0069.exists_fracIntegral_eq"
+      file: "P0069/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0069/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files of this problem, the statement file, this file and
+        the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib, TauCeti and
+        PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) A smooth function on [0, 1] is given in Lean by a smooth function on the real line, of which only
+    the values on [0, 1] are used; this is the definition of the paper. In the fourth theorem the function φ is only
+    required to have derivatives of all orders on the interval, with one-sided derivatives at the end points. (2) In the
+    first theorem the integral is a function B on ℝⁿ for a given n ≥ 1, and the theorem holds for the same h for all n.
+    It says that the set of integers is definable without parameters. (3) The second theorem is not stated as a theorem
+    in the paper, which remarks after Theorem 1.3 that it also answers the original question. (4) In the third theorem
+    the structure is any o-minimal expansion of the real field that is closed under the addition of Rolle leaves. The
+    Pfaffian closure of a structure is the least expansion of this kind. So if a function is definable in an o-minimal
+    expansion of the real field, then the theorem can be applied to it in the Pfaffian closure. (5) The fourth theorem
+    allows intervals with one point and empty intervals.
+
+
+    The o-minimality. The paper takes it, and the polynomial boundedness, from Theorem 1.2 of Le Gal. In Lean they are
+    proved: countably many functions on compact intervals with rational end points generate an o-minimal and
+    polynomially bounded structure if, for any N different pairs of a function and a point of its interval and for every
+    m, the points and the values there of the function and of its derivatives up to the order m have at least the
+    transcendence degree N(m + 1) over the rational numbers. The proof is a back-and-forth argument in the field of
+    hyperreal numbers. The functions may have expansions in rational powers at the left end points of their intervals.
+    This is not needed here.
+
+
+    The existence of the functions. Both proofs use the theorem of Baire, but for different spaces. In the paper this is
+    the closed subset of a Fréchet space that consists of all smooth functions with the given integrals, and by the open
+    mapping theorem it is enough that the integrals of the functions that vanish near finitely many points are dense in
+    the space of smooth functions. In Lean it is the space of all sequences c of numbers in [-1, 1], where c stands for
+    the function f₀ + Σ c_k e_k with fixed functions e_k whose integrals are zero. The proof shows directly that the
+    values and derivatives of such functions at finitely many points are arbitrary: a linear combination of derivatives
+    that vanishes on all functions with integrals zero would give a relation between powers with negative exponents.
+
+
+    The function φ in the proof of Theorem 1.3 is given by a formula in the paper. In Lean it is any smooth function
+    with the same zeros.
+
+
+    Theorem 1.4(i). The paper takes it from the theorem that the antiderivatives of continuous functions that are
+    definable in the Pfaffian closure are definable there. In Lean this is proved from the definition with Rolle leaves.
+    PaperLib has the case of continuously differentiable functions on the real line.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI agent that had not written the proof"
+    - "Two AI agents that had written neither the proof nor the statement file"
+  notes: >-
+    An AI agent that had not written the proof read the theorem that is now the second one, and a theorem for n
+    parameters in the unit cube that stood beside it. It followed all definitions in them down to Mathlib, and compared
+    them with the question, with the paper and with the sources. It also derived the negative answer to the question in
+    a formulation of its own from the theorem. Another agent that had written neither the proof nor the statement file
+    read the statement file by itself and derived from this theorem that the expansion of the structure by the function
+    is not o-minimal, which answers the original question. The first, the third and the fourth theorem and their
+    definitions were added after these readings. The agent that wrote them compared them with the paper and tested them
+    with small proofs in Lean: the expansion of the real field by the exponential function is not polynomially bounded
+    in the sense of the file; the answer to the question with n parameters follows from the first theorem; by the
+    theorem of Speissegger in PaperLib, every o-minimal expansion of the real field has an expansion that satisfies the
+    hypotheses of the third theorem; and for every α that is not an integer there is a function h as in the fourth
+    theorem whose fractional integral is not definable in any o-minimal structure on the real numbers. Then a third
+    agent, which had written nothing of this entry, compared the statement file, this file and the README with the
+    paper, and the account of the proof with the explanations in the Lean files. Nothing had to be changed in the
+    statement file, and the agent did not check the proof. No person has checked that the statements say what the paper
+    says. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares the statement
+    file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0069"
+  statements:
+    - source: "Theorem 1.3 of the paper"
+      lean: "P0069.exists_smooth_integral_not_definable"
+      module: "P0069.Challenge"
+      status: proved
+      note: "The function h is the same for all n ≥ 1. The integral is not definable with parameters in any o-minimal structure on the ordered set of real numbers, whether it expands the real field or not."
+    - source: "The original question of van den Dries, Question 4, which is Question 1.1 of the paper for functions on the unit square; answered in the paper by Theorem 1.3 and the remarks after it"
+      lean: "P0069.exists_integral_not_definable_square"
+      module: "P0069.Challenge"
+      status: proved
+      note: "The function is defined and continuous on the whole plane. The statement uses only its values on the unit square."
+    - source: "Theorem 1.4(i) of the paper"
+      lean: "P0069.definable_fracIntegral_nat"
+      module: "P0069.Challenge"
+      status: proved
+      note: "Stated for every o-minimal expansion of the real field that is closed under the addition of Rolle leaves. The Pfaffian closure is the least one that contains a given structure."
+    - source: "Theorem 1.4(ii) of the paper"
+      lean: "P0069.exists_fracIntegral_eq"
+      module: "P0069.Challenge"
+      status: proved
+    - source: "O-minimal structures on the ordered set of real numbers (before Theorem 1.3 of the paper)"
+      lean: "FirstOrder.Language.IsOMinimal, with Set.IsOpenIntervalOrRay and Set.IsFiniteUnionOfPointsAndIntervals"
+      module: "P0069.Challenge"
+      status: definition
+    - source: "Polynomially bounded structures (before Theorem 1.3 of the paper)"
+      lean: "FirstOrder.Language.IsPolynomiallyBounded"
+      module: "P0069.Challenge"
+      status: definition
+    - source: "The expansion of the real field by a function (Section 1 of the paper)"
+      lean: "FirstOrder.Language.realFieldWith, with FirstOrder.Language.realFieldLang, FirstOrder.Language.RealFieldFun, FirstOrder.Language.RealFieldRel and P0069.onUnit"
+      module: "P0069.Challenge"
+      status: definition
+    - source: "Fractional integrals (before Theorem 1.4 of the paper)"
+      lean: "P0069.fracIntegral"
+      module: "P0069.Challenge"
+      status: definition
+    - source: "The Pfaffian closure (Fact 1.2 of the paper, after Speissegger)"
+      lean: "FirstOrder.Language.IsPfaffianClosed, with Real.IsRolleLeaf"
+      module: "P0069.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."
