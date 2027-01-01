@@ -2,7 +2,7 @@
 
 This folder contains a proof in [Lean 4](https://lean-lang.org/) of Theorems 1.3, 1.5, 1.6 and 4.2 and of Corollaries 1.7 and 4.7 of the paper
 
-> *Elimination down to additive formulas in Hahn fields over finite fields*, version 2 of 1 January 2027, <https://model-theory.github.io/papers/P0087/>.
+> *Elimination down to additive formulas in Hahn fields over finite fields*, version 3 of 1 January 2027, <https://model-theory.github.io/papers/P0087/>.
 
 These are all theorems and corollaries of the paper.
 
@@ -41,7 +41,7 @@ For all $`q`$ there is an elimination of this kind if one may also substitute ce
 
 F.-V. Kuhlmann asks whether tame valued fields admit quantifier elimination in a suitable language ([arXiv:2512.06386v1](https://arxiv.org/abs/2512.06386v1), Open problem 1). The field $`K`$ is tame, and the last two statements are results of this kind for $`K`$.
 
-Whether the results of this entry are new is not known. The theorems do not say whether the theory of $`K`$ is NTP₂. This is Question 5.1 in the article of Anscombe and Boissonneau. The answer is yes, by Theorem 1.1 of another paper of the same project, *A Hahn series field over a finite field is NTP₂ if and only if its value group is $`p`$-divisible*, version 4 of 30 December 2026, <https://model-theory.github.io/papers/P0086/>.
+Whether the results of this entry are new is not known. The theorems do not say whether the theory of $`K`$ is NTP₂. This is Question 5.1 in the article of Anscombe and Boissonneau. The answer is yes, by Corollary 1.2 of another paper of the same project, *A tame valued field is NTP₂ if and only if its residue field is*, version 5 of 1 January 2027, <https://model-theory.github.io/papers/P0086/>.
 
 The definitions are these:
 
