@@ -1,0 +1,19 @@
+{
+  "challenge_module": "P0092.Challenge",
+  "solution_module": "P0092.Solution",
+  "theorem_names": [
+    "P0092.exists_forall_not_orderIso",
+    "P0092.exists_forall_not_orderIso_of_isArithmetical",
+    "P0092.isArithmetical_PA",
+    "P0092.exists_nonstandardOrderTypes_ne",
+    "P0092.exists_isComplete_ne_trueArithmetic",
+    "P0092.exists_isComplete_forall_not_orderIso",
+    "P0092.exists_sq_not_embeds",
+    "P0092.models_PA_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

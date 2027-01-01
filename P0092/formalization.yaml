@@ -1,0 +1,350 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The order types of nonstandard models of Peano arithmetic depend on the theory"
+  description: >-
+    For a consistent extension T of Peano arithmetic let O_T be the class of the order types of all nonstandard models
+    of T. L. Galeotti and B. Löwe (2022, Question 2) ask whether there are two such extensions T and T' with O_T ≠ O_T'.
+    The question goes back to Problem 14 in H. Friedman's list of 1975, which they give in the form in which T' is true
+    arithmetic Th(ℕ), the set of all sentences that are true in the natural numbers. Countable models do not help,
+    because all countable nonstandard models have isomorphic orders. The answer is yes. The first two theorems are the
+    main theorem of the paper named under sources: some nonstandard model of Peano arithmetic, with as many elements as
+    there are real numbers, has an order that is not isomorphic to the order of any model of true arithmetic, and every
+    consistent arithmetical extension T of Peano arithmetic has a nonstandard model with these properties. X. Zhao has
+    also proved the first statement, in a preprint of 2026, arXiv:2612.21609v1. The proof that is formalized here was
+    found independently of that preprint, and it has a similar structure. The third theorem says that Peano arithmetic
+    is arithmetical, so that the first theorem is a special case of the second one. The fourth one is the answer to the
+    question of Galeotti and Löwe. The fifth one says that some complete extension T satisfies O_T ≠ O_Th(ℕ) and O_T ≠
+    O_PA. The sixth one gives the reason: there are a complete extension T of Peano arithmetic and a nonstandard model
+    of true arithmetic whose order is not isomorphic to the order of any model of T. The seventh one is a property of
+    such models: for some nonstandard element B of a model of true arithmetic, no strictly increasing map, definable or
+    not, takes the elements below B² to elements below B. The eighth theorem is a check of the definitions: Peano
+    arithmetic is defined by its models and as a set of sentences, and the two definitions agree.
+
+
+    The proof differs in part from the one in the paper: the orders of two models are compared by logarithms of their
+    elements, without standard systems, and the models are constructed in ultraproducts, with finite sets of natural
+    numbers that are defined by formulas. The proof was written by AI agents and is checked by Lean. No human expert has
+    checked it or the statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A model of Peano arithmetic that is not order isomorphic to any model of true arithmetic"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0092/"
+    type: paper
+    location: "Version 2 of 31 December 2026, Theorem 1.2, and Question 1.1, Proposition 1.4 and Corollary 8.5, the last two
+    for true arithmetic"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The first two theorems in Lean are the two statements of Theorem 1.2. The sixth theorem is Corollary 8.5 for T =
+      Th(ℕ), and the fourth and the fifth follow from it. The seventh one is a part of Proposition 1.4 for models of
+      true arithmetic. The proof in Lean differs in part from the one in the paper; the places are listed under
+      fidelity.divergences and in the README. The paper says of itself that AI agents found its results and proofs and
+      wrote most of the text, and that no human expert has checked the proofs. It says that X. Zhao has also proved the
+      first statement of its main theorem, and that the two proofs were found independently of each other. The paper and
+      the formalization come from the same project, Open problems in model theory, and the author of the formalization
+      takes part in it.
+  - title: "Order-types of uncountable models of Peano arithmetic"
+    authors: ["X. Zhao"]
+    id: "arXiv:2612.21609v1"
+    type: paper
+    location: "Theorem 1.1, Corollary 1.2, Lemma 1.3 and Corollary 1.4"
+    relationship: independently-proves
+    note: >-
+      This preprint also proves the answer. Theorem 1.1: every countable model A of Peano arithmetic with a nonstandard
+      element a has a cofinal elementary extension M with the same standard system and as many elements as there are
+      real numbers such that no strictly increasing map takes the elements of M below a² to elements below a. Corollary
+      1.2: some nonstandard model of Peano arithmetic has an order that is not isomorphic to the order of any model of
+      true arithmetic. Corollary 1.4: if every order type of an uncountable model of the complete extension T is also
+      one of T', then every set of natural numbers that is represented in T' is represented in T; and there are as many
+      complete extensions as there are real numbers for which these classes of order types are pairwise incomparable.
+      The first theorem here is Corollary 1.2. The other theorems here on order types can also be derived from these
+      results: the second one follows from Theorem 1.1 and Lemma 1.3, as the paper that is formalized here shows, the
+      seventh one is Theorem 1.1 for a model A of true arithmetic, and the fourth to the sixth follow from the first
+      part of Corollary 1.4 and the existence of a complete extension in which some set is represented that is not
+      arithmetical. The introduction of the paper that is formalized here compares the two proofs.
+  - title: "Order types of models of fragments of Peano arithmetic"
+    authors: ["L. Galeotti", "B. Löwe"]
+    id: "doi:10.1017/bsl.2021.48"
+    type: paper
+    location: "Section 1.1 with Question 2 and footnote 1, Section 2.1 (the axioms)"
+    relationship: background
+    note: >-
+      The source of the question in the form of the fourth theorem, and of the axioms of Peano arithmetic. Section 1.1
+      describes what was known: the order types N + Z · D, and the result on saturated models that the statement file
+      mentions. Footnote 1 gives Friedman's formulation, and says that all variants of the question are open.
+  - title: "One hundred and two problems in mathematical logic"
+    authors: ["H. Friedman"]
+    id: "doi:10.2307/2271891"
+    type: paper
+    location: "Problem 14"
+    relationship: background
+    note: >-
+      Galeotti and Löwe quote the problem as the question whether some extension T of Peano arithmetic satisfies O_T ≠
+      O_Th(ℕ). Zhao describes it as the question whether, for every consistent extension T, the nonstandard models of T
+      have the same order types as those of Peano arithmetic. The first and the fifth theorem answer both.
+  - title: "Models of PA: when two elements are necessarily order automorphic"
+    authors: ["S. Shelah"]
+    id: "doi:10.1002/malq.200920124, arXiv:1004.3342v4"
+    type: paper
+    location: "Observation 2.8, Main Claim 4.5 and Theorem 4.6 of the published version; Observation 1.13, Main Claim 3.7 and Theorem 3.10 of the arXiv version"
+    relationship: background
+    note: >-
+      How much the order of a model of Peano arithmetic determines the model. Two ideas of the proof come from here: the
+      use of lexicographic products of intervals, and the measurement of definable sets by the logarithms of their
+      numbers of elements. The numbering of the published version is cited after the paper that is formalized here.
+  - title: "Closure properties of countable non-standard integers"
+    authors: ["J. B. Paris", "G. Mills"]
+    id: "doi:10.4064/fm-103-3-205-215"
+    type: paper
+    location: "Proof of Theorem 2"
+    relationship: background
+    note: >-
+      Cited after the paper that is formalized here: elementary extensions that are generated by elements indexed by the
+      branches of a tree, constructed from definable sets of tuples of large relative size.
+  - title: "Hierarchical incompleteness results for arithmetically definable extensions of fragments of arithmetic"
+    authors: ["R. Blanck"]
+    id: "doi:10.1017/S1755020321000307, arXiv:1803.01762v2"
+    type: paper
+    location: "Theorem 4.2 of the arXiv version"
+    relationship: background
+    note: >-
+      The paper takes from here a theorem of A. Mostowski: there is a formula ψ(x) such that every pattern of truth
+      values of the sentences ψ(0), ψ(1), ψ(2), … is consistent with Peano arithmetic. The proof in Lean does not use
+      it; it proves a weaker form of the theorem of Gödel and Rosser that is enough.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The proof uses
+      its axioms of Peano arithmetic, the coding of finite sequences by Gödel's β-function inside of a model, and its
+      theorems on provability in Peano arithmetic. The proof of one theorem in Formalized/P0092/Theory.lean, on normal
+      forms of formulas, is adapted from another file of the library,
+      PaperLib/ModelTheory/Decidability/RosserGuard.lean, as the head of Theory.lean says. The statement file does not
+      use PaperLib. P0092/Solution.lean proves that the models of Peano arithmetic in the statement file are exactly
+      those of the axioms of PaperLib.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). The proof takes from it the perfect set theorem for analytic sets and related
+      facts on trees and perfect sets. The statement file does not use it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03H15", "03C62", "06A05"]
+
+status:
+  scope: >-
+    Theorem 1.2 of the paper, with both statements, Corollary 8.5 for T = Th(ℕ), with its consequences for the classes
+    of order types, and the part of Proposition 1.4 that is used for it, also for models of true arithmetic. Not
+    formalized: Proposition 1.3 and Proposition 1.4 on standard systems, the models of larger cardinality (Corollary
+    8.3), and Corollary 8.5 for other theories than Th(ℕ). The library contains the fifth theorem in a stronger form:
+    there is one complete extension T' of Peano arithmetic such that O_T is not contained in O_T' for any theory T that
+    is true in the natural numbers (P0092.complete_theories). X. Zhao has also proved the first statement of Theorem 1.2
+    (arXiv:2612.21609v1, 2026), and the other theorems here on order types can also be derived from the results of that
+    preprint (see sources).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0092.exists_forall_not_orderIso"
+      file: "P0092/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0092/comparator.json"
+    - declaration: "P0092.exists_forall_not_orderIso_of_isArithmetical"
+      file: "P0092/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0092/comparator.json"
+    - declaration: "P0092.isArithmetical_PA"
+      file: "P0092/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0092/comparator.json"
+    - declaration: "P0092.exists_nonstandardOrderTypes_ne"
+      file: "P0092/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0092/comparator.json"
+    - declaration: "P0092.exists_isComplete_ne_trueArithmetic"
+      file: "P0092/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0092/comparator.json"
+    - declaration: "P0092.exists_isComplete_forall_not_orderIso"
+      file: "P0092/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0092/comparator.json"
+    - declaration: "P0092.exists_sq_not_embeds"
+      file: "P0092/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0092/comparator.json"
+    - declaration: "P0092.models_PA_iff"
+      file: "P0092/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0092/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files, except for the proof of one theorem in
+        Formalized/P0092/Theory.lean that is adapted from PaperLib (see related_formalizations). They also wrote the
+        statement file, this file and the README. They worked with the Lean compiler, with Lake, and with a full-text
+        search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) Galeotti and Löwe do not say that the models in the class O_T have to be nonstandard. If the
+    standard model were allowed, the answer would be yes for a trivial reason: the order of the natural numbers belongs
+    to a model of T only if T is true in the natural numbers. So the theorems and the paper leave the standard model
+    out. In the first, the second and the sixth theorem, the order of M is compared with the orders of all models N of
+    the other theory, standard or not. (2) The sources state Peano arithmetic by a list of algebraic axioms and the
+    scheme of induction. In Lean a model of Peano arithmetic is a commutative semiring with a linear order, in the sense
+    of Mathlib, that has the algebraic properties and satisfies induction for all sets that are definable with
+    parameters. The axioms of Galeotti and Löwe on the successor function follow by induction. PA.theory is the set of
+    all sentences that are true in all these models. The eighth theorem says that its models are the same ones.
+    P0092/Solution.lean contains a proof that they are also the models of the axioms in PaperLib, where every axiom is
+    written as a sentence. A test in Lean, made when this entry was read, shows the same for the axioms in the article
+    of Galeotti and Löwe (see review). (3) "PA.theory ⊆ T" says that T contains all consequences of the axioms, and not
+    only the axioms. A theory and the set of its consequences have the same models, and they are arithmetical in the
+    same cases. (4) The paper calls a theory arithmetical if it has a set of axioms whose Gödel numbers form a definable
+    subset of the natural numbers, and it does not fix the Gödel numbers. In Lean the Gödel number of a formula is
+    defined by recursion, with the pairing function of Mathlib (PA.goedelNumber). Every other numbering that can be
+    computed from this one, and from which this one can be computed, gives the same arithmetical theories. The third
+    theorem says that Peano arithmetic is arithmetical. (5) The language has the symbols 0, 1, +, · and <. Galeotti and
+    Löwe have a symbol for the function x + 1 instead of the symbol 1, and in the library that the proof uses the
+    language has ≤ instead of <. This changes neither the definable sets nor the models. P0092/Solution.lean contains a
+    proof that the translation of the Gödel numbers of the two languages is a primitive recursive function. (6) A model
+    is nonstandard if it has an element that is larger than all natural numbers; this is equivalent to not being
+    isomorphic to the natural numbers. (7) In Lean every set belongs to one of the collections Type u, in which Lean
+    orders all sets by their size. The theorems that compare orders or order types hold for every u.
+
+
+    The proof. (a) In the paper the order of a model M with the property in the seventh theorem determines the standard
+    system of M, and two theories are distinguished by standard systems. In Lean standard systems do not occur. The
+    order determines which real numbers are logarithms of elements y ≤ B to the base B, that is, standard parts of the
+    quotients log y / log B, and these sets of real numbers are compared. (b) For this step the paper has a lemma on
+    linear orders: if the lexicographic square of I does not embed in I, then no lexicographic power of I embeds in a
+    power with a smaller exponent. In Lean an embedding of intervals is iterated instead. (c) For Corollary 8.5 the
+    paper cites the theorem of Mostowski that is named under sources. In Lean a formula δ is constructed such that no
+    consistent extension of Peano arithmetic by one sentence decides all sentences δ(0), δ(1), δ(2), … (d) The paper
+    constructs the model as an elementary extension of a given countable model P with the same standard system, by a
+    compactness argument, and the finite combinatorics takes place in P. In Lean the model is an elementary substructure
+    of an ultraproduct of models K_n, one for every natural number n. The generators are given directly by sequences of
+    natural numbers, and the combinatorics is about finite sets of natural numbers that depend on n. All these sets are
+    defined in the models K_n by one formula with the parameter n; this takes the place of the condition on the standard
+    system. (e) For the main theorem the paper takes a countable model P of T whose standard system does not contain a
+    given arithmetical set, from a Henkin construction. In Lean the models K_n and the ultrafilter are constructed
+    together, by a recursion that treats one formula after the other. (f) The construction of the tree is simpler. The
+    candidates for a generator form an interval at every node, inversions are removed by one threshold for the values,
+    and there is no separate step that divides every node into two.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the article of Galeotti and Löwe and its theorems with the question, with the preprint of Zhao
+    and with the paper, and tested them with small proofs in Lean, for which it also used lemmas from the tests of the
+    writer: the axioms in Section 2.1 of Galeotti and Löwe, written as sentences of the language, with the axiom of
+    induction for every formula with parameters, have the same models as the definition in the file, and PA.theory
+    consists of the sentences that follow from them; a model is nonstandard if and only if it is not isomorphic to the
+    natural numbers; the answer to the question is also yes if the question is stated with structures, sentences and
+    these axioms only; and in every countable model the elements below B² can be embedded in the elements below B, for
+    every nonstandard B, so the model in the seventh theorem is uncountable. It also ran the tests of the writer again:
+    the natural numbers are a model of Peano arithmetic and not a nonstandard one; every consistent extension T of Peano
+    arithmetic has nonstandard models, so that the classes O_T are not empty; the question of R. Kossak and J. Schmerl
+    whether the order of every uncountable model can be expanded to a model of every complete extension, in the words of
+    Zhao, has a negative answer for nonstandard models by the sixth theorem; the classes of the order types of all
+    models, with the standard one, are different as well for the theories of the sixth theorem; the ordered semiring of
+    the nonnegative rational numbers is not a model of Peano arithmetic; and the order type of the natural numbers
+    belongs to no class O_T. The agent compared the account of the proof with the explanations in the Lean files, but it
+    did not check the proof. This file and the README were
+    corrected in some places during the reading; the statement file was not changed. The first three theorems and the
+    definitions of the Gödel numbers and of arithmetical theories were added after this reading. Then a second agent,
+    which had written nothing of this entry, compared the statement file, this file and the README with the paper, and
+    the account of the proof with the explanations in the Lean files. It changed some sentences of this file and of the
+    README, and it did not check the proof. No person has checked that the statements say what the paper says. The proof
+    has been checked by Lean's kernel, by the program "lake comparator", which compares the statement file with the
+    solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0092"
+  statements:
+    - source: "Theorem 1.2 of the paper, first statement; Corollary 1.2 of X. Zhao"
+      lean: "P0092.exists_forall_not_orderIso"
+      module: "P0092.Challenge"
+      status: proved
+    - source: "Theorem 1.2 of the paper, second statement"
+      lean: "P0092.exists_forall_not_orderIso_of_isArithmetical"
+      module: "P0092.Challenge"
+      status: proved
+    - source: "Peano arithmetic is an arithmetical theory (Section 7 of the paper)"
+      lean: "P0092.isArithmetical_PA"
+      module: "P0092.Challenge"
+      status: proved
+    - source: "Question 2 of L. Galeotti and B. Löwe, Section 1.1; Question 1.1 of the paper"
+      lean: "P0092.exists_nonstandardOrderTypes_ne"
+      module: "P0092.Challenge"
+      status: proved
+      note: "For nonstandard models, see fidelity.divergences (1)."
+    - source: "Problem 14 of H. Friedman, in the form of L. Galeotti and B. Löwe, footnote 1, and in that of X. Zhao, Section 1"
+      lean: "P0092.exists_isComplete_ne_trueArithmetic"
+      module: "P0092.Challenge"
+      status: proved
+      note: "A consequence of Corollary 8.5 of the paper for T = Th(ℕ)."
+    - source: "Corollary 8.5 of the paper for T = Th(ℕ)"
+      lean: "P0092.exists_isComplete_forall_not_orderIso"
+      module: "P0092.Challenge"
+      status: proved
+      note: "The corollary says that O_T is not contained in O_T'. The theorem gives the model of T whose order type is not in O_T'."
+    - source: "Proposition 1.4 of the paper; Theorem 1.1 of X. Zhao"
+      lean: "P0092.exists_sq_not_embeds"
+      module: "P0092.Challenge"
+      status: proved
+      note: >-
+        For one model of true arithmetic and one element B. The two sources say more: they extend a given countable
+        model without changing its standard system, for every nonstandard element B of it.
+    - source: "The models of Peano arithmetic are the models of its axioms (Section 2.1 of L. Galeotti and B. Löwe)"
+      lean: "P0092.models_PA_iff"
+      module: "P0092.Challenge"
+      status: proved
+    - source: "Peano arithmetic (Section 2.1 of L. Galeotti and B. Löwe)"
+      lean: "PA.lang, PA.instStructure, PA.Model, PA.theory"
+      module: "P0092.Challenge"
+      status: definition
+    - source: "Arithmetical theories (Section 1 of the paper)"
+      lean: "PA.termNumber, PA.goedelNumber, PA.IsArithmetical"
+      module: "P0092.Challenge"
+      status: definition
+      note: "The paper does not fix the Gödel numbers, see fidelity.divergences (4)."
+    - source: "The class of the order types of the nonstandard models of T (Section 1 of the paper; L. Galeotti and B. Löwe, Section 1.1)"
+      lean: "PA.IsNonstandard, P0092.nonstandardOrderTypes"
+      module: "P0092.Challenge"
+      status: definition
+
+acknowledgements: >-
+  The formalization is based on Mathlib, PaperLib and TauCeti.
