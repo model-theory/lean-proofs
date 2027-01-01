@@ -12,10 +12,8 @@ J. H. Schmerl, *The Structure of Models of Peano Arithmetic*, 2006.
 
 The answer is yes (`P0034.answer`). This is Theorem 4.2.1 of A. Enayat, *Automorphisms of models of
 arithmetic: a unified view*, Ann. Pure Appl. Logic 145 (2007), 16–36
-(https://doi.org/10.1016/j.apal.2006.05.013). J. H. Schmerl, *Fixed sets of automorphisms of
-countable, arithmetically saturated structures*, 2026 (arXiv:2605.20522), states a more general
-theorem, for all countable arithmetically saturated structures in a finite language. These files are
-about models of Peano arithmetic only, and the proof is another one.
+(https://doi.org/10.1016/j.apal.2006.05.013). The proof uses iterated ultrapowers, as that paper
+does, but it was written for these files.
 
 ## The notions in Lean
 

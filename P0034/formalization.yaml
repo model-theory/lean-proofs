@@ -38,15 +38,6 @@ sources:
     note: >-
       The theorem. Only this theorem of the paper is formalized. The proof in Lean was written for this formalization
       and is described in the README.
-  - title: "Fixed sets of automorphisms of countable, arithmetically saturated structures"
-    authors: ["J. H. Schmerl"]
-    id: "arXiv:2605.20522v1"
-    type: paper
-    location: "Pages 1 and 2"
-    relationship: background
-    note: >-
-      The introduction describes the history of the question and quotes the theorem of Enayat. The paper states a more
-      general theorem, for all countable arithmetically saturated structures in a finite language. It is not formalized.
   - title: "Automorphisms of recursively saturated models of Peano arithmetic: fixed point sets"
     authors: ["R. Kossak"]
     id: "doi:10.1093/jigpal/5.6.787"
@@ -110,8 +101,7 @@ status:
     Theorem 4.2.1 of the paper of Enayat. It answers the question of Schmerl for all countable recursively saturated
     models of Peano arithmetic in which the set of the standard numbers is a strong cut. The third theorem shows that no
     other isomorphism types occur. The fourth one shows that the hypotheses can be satisfied in every completion of
-    Peano arithmetic. Not formalized: the other theorems of the paper, and the theorem for countable arithmetically
-    saturated structures in any finite language that J. H. Schmerl states in arXiv:2605.20522.
+    Peano arithmetic. The other theorems of the paper are not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -186,11 +176,11 @@ review:
 
 
     Another agent, which had written nothing of this entry, read the statement file, this file, the README and the Lean
-    files in Formalized/P0034. It compared the first theorem with the theorem of Enayat as the paper of Schmerl quotes
-    it (arXiv:2605.20522v1, page 2), and the definition of strong cuts with that of Coskey and Kossak. It proved in Lean
-    that the condition on functions can be stated as they state it: f(i) lies above the cut if and only if it is larger
-    than c; that the elements of RingAut M are the automorphisms of M as a structure for the language of arithmetic;
-    that the isomorphism types of the sets of fixed points are exactly those of the elementary submodels; and that some
+    files in Formalized/P0034. It compared the first theorem with the theorem of Enayat as J. H. Schmerl quotes it in
+    arXiv:2605.20522v1, page 2, and the definition of strong cuts with that of Coskey and Kossak. It proved in Lean that
+    the condition on functions can be stated as they state it: f(i) lies above the cut if and only if it is larger than
+    c; that the elements of RingAut M are the automorphisms of M as a structure for the language of arithmetic; that the
+    isomorphism types of the sets of fixed points are exactly those of the elementary submodels; and that some
     automorphism fixes the elements of the given submodel and no others, if all of them are definable without
     parameters. This is a theorem of R. Kaye, R. Kossak and H. Kotlarski. The agent compared the account of the proof in
     the README with the Lean files, but it did not check the proof. On its advice one sentence in the explanations of

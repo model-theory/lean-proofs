@@ -21,8 +21,6 @@ The fixed points of an automorphism of $M$ always form an elementary submodel. W
 * **The converse.** The fixed points of every automorphism of a model of PA form an elementary submodel.
 * **A check of the hypotheses.** For every model $K$ of PA there is a countable recursively saturated model that satisfies the same sentences and in which $\mathbb N$ is a strong cut.
 
-J. H. Schmerl, *Fixed sets of automorphisms of countable, arithmetically saturated structures*, 2026, [arXiv:2605.20522v1](https://arxiv.org/abs/2605.20522v1), states a more general theorem, in which $M$ is any countable arithmetically saturated structure in a finite language, and any algebraically closed subset of $M$ takes the place of the submodel. The theorems here are about models of PA only.
-
 | In the sources | In Lean, in `Challenge.lean` |
 |---|---|
 | PA and its models | `PA.lang`, `PA.Model` |
@@ -46,7 +44,7 @@ Let $M$ and $M_0$ be as in the theorem. The idea is to take the iterated ultrapo
 
 In the library the models of PA and recursive saturation are those of the projects Foundation and AlphaCentauri. The files in `Formalized/Common/PeanoMathlib` and `Transfer` prove that the definitions in `Challenge.lean` agree with them.
 
-Not formalized: the other theorems of the paper of Enayat, and the theorem for arbitrary structures.
+Not formalized: the other theorems of the paper of Enayat.
 
 ## Libraries
 

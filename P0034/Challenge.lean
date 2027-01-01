@@ -42,10 +42,6 @@ unified view*, Ann. Pure Appl. Logic 145 (2007), 16–36, Theorem 4.2.1.
 * `P0034.exists_countable_isStrongCut`: a check of the hypotheses. Every completion of Peano
   arithmetic has a countable recursively saturated model in which `ℕ` is a strong cut.
 
-J. H. Schmerl, *Fixed sets of automorphisms of countable, arithmetically saturated structures*,
-arXiv:2605.20522, states a more general theorem, in which `M` need not be a model of Peano
-arithmetic. This file is about models of Peano arithmetic only.
-
 ## Conventions
 
 * A model `M` of Peano arithmetic is a set with the elements `0` and `1`, the operations `+` and `·`
@@ -160,8 +156,8 @@ and let `p` be a recursive set of formulas `φ(v, x)`; this means that the set o
 of the formulas in `p` is computable. If for every finite subset `s` of `p` some element `x` of `M`
 satisfies `φ(a, x)` for all `φ` in `s`, then some element `x` of `M` satisfies `φ(a, x)` for all `φ`
 in `p`. (H. Kotlarski, *Automorphisms of countable recursively saturated models of PA: a survey*,
-Notre Dame J. Formal Logic 36 (1995), 505–518, Definition 2. He has a recursive sequence of formulas
-in the place of a recursive set. This gives the same notion.) -/
+Notre Dame J. Formal Logic 36 (1995), 505–518, Definition 2. Kotlarski has a recursive sequence of
+formulas in the place of a recursive set. This gives the same notion.) -/
 def IsRecursivelySaturated (M : Type*) [lang.Structure M] : Prop :=
   ∀ (m : ℕ) (a : Fin m → M) (p : Set (lang.BoundedFormula (Fin m) 1)),
     ComputablePred (fun c : ℕ => ∃ φ ∈ p, code φ = c) →
