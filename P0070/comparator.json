@@ -1,0 +1,10 @@
+{
+  "challenge_module": "P0070.Challenge",
+  "solution_module": "P0070.Solution",
+  "theorem_names": [
+    "P0070.exchange_property",
+    "P0070.geometric",
+    "P0070.valued_field"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

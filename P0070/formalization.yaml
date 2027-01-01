@@ -1,0 +1,251 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "C-minimal fields have the exchange property"
+  description: >-
+    A C-minimal field is a field with a nontrivial valuation, possibly with more structure, such that in all
+    elementarily equivalent structures each definable set in one variable, with parameters, is a Boolean combination of
+    balls and points. The main examples are the algebraically closed fields with a nontrivial valuation. The algebraic
+    closure of a set A of parameters is the union of all finite sets that are definable over A. It has the exchange
+    property if the following is always true: if c is algebraic over A and b, but not over A, then b is algebraic over A
+    and c. D. Haskell and D. Macpherson asked whether the algebraic closure has the exchange property in every C-minimal
+    field.
+
+
+    The answer is yes. This is a theorem of W. Johnson. The first theorem here is the answer to the question. The second
+    one says that every C-minimal field is a geometric structure: the exchange property holds in all elementarily
+    equivalent structures, and in every definable family of subsets of the field the finite sets have a bounded number
+    of elements. The third one says that every algebraically closed field with a nontrivial valuation is a C-minimal
+    field. This is a theorem of D. Macpherson and C. Steinhorn.
+
+
+    The statements are those of the papers named under sources. The proof was made for this entry and is not the one of
+    the paper of Johnson. The theorem is due to W. Johnson. Only the formal proof was made in the project Open problems
+    in model theory, https://model-theory.github.io/. It was written by AI agents and is checked by Lean. No human
+    expert has checked it or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "C-minimal fields have the exchange property"
+    authors: ["W. Johnson"]
+    id: "arXiv:2403.17478v2"
+    type: paper
+    location: "Theorem 6.4 and Corollary 6.6; the definition of C-minimal fields in Section 1"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The theorem. The proof in Lean was made for this entry. Its second half has the same plan as the one in the paper.
+      It does not use the dp-rank, stable embeddedness or imaginary elements. The README compares the two proofs. The
+      other theorems of the paper are not formalized.
+  - title: "Cell decompositions of C-minimal structures"
+    authors: ["D. Haskell", "D. Macpherson"]
+    id: "doi:10.1016/0168-0072(94)90064-7"
+    type: paper
+    location: "Problem 6.4; Ann. Pure Appl. Logic 66 (1994), 113–162"
+    relationship: background
+    note: >-
+      The source of the question, cited after the paper of Johnson, Section 1. The same holds for Theorem C, which says
+      that every C-minimal field is algebraically closed. This theorem is neither assumed nor used.
+  - title: "On variants of o-minimality"
+    authors: ["D. Macpherson", "C. Steinhorn"]
+    id: "doi:10.1016/0168-0072(95)00037-2"
+    type: paper
+    location: "Theorem 4.11 and Example 3.2; Ann. Pure Appl. Logic 79 (1996), 165–209"
+    relationship: background
+    note: >-
+      The source of the notion of a C-minimal structure and of the theorem that algebraically closed valued fields are
+      C-minimal, cited after the paper of Johnson, Section 1. Example 3.2 is a C-minimal structure without the exchange
+      property. The proof of this theorem in Lean was made for this repository.
+  - title: "Groups definable in local fields and pseudo-finite fields"
+    authors: ["E. Hrushovski", "A. Pillay"]
+    id: "doi:10.1007/BF02758643"
+    type: paper
+    location: "Section 2; Israel J. Math. 85 (1994), 203–262"
+    relationship: background
+    note: >-
+      The notion of a geometric structure, cited after the paper of Johnson, Section 1.
+  - title: "Integration in valued fields"
+    authors: ["E. Hrushovski", "D. Kazhdan"]
+    id: "doi:10.1007/978-0-8176-4532-8_4, arXiv:math/0510133v3"
+    type: paper
+    location: "Lemma 3.57 of the arXiv version"
+    relationship: background
+    note: >-
+      The exchange property for V-minimal theories. These are certain theories of C-minimal fields of residue
+      characteristic 0.
+  - title: "Unexpected imaginaries in valued fields with analytic structure"
+    authors: ["D. Haskell", "E. Hrushovski", "D. Macpherson"]
+    id: "doi:10.2178/jsl.7802100, arXiv:1112.4990v1"
+    type: paper
+    location: "Lemma 2.2 of the arXiv version"
+    relationship: background
+    note: >-
+      The exchange property for algebraically closed valued fields of characteristic 0 with the analytic functions of L.
+      Lipshitz.
+  - title: "Quantifier elimination and minimality conditions in algebraically closed valued fields"
+    authors: ["Y. Yin"]
+    id: "arXiv:1006.1393v1"
+    type: paper
+    location: "Lemma 4.3"
+    relationship: background
+    note: >-
+      The exchange property for algebraically closed valued fields without more structure.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency of the proof (version v4.37.0): countable saturation of ultraproducts, the language and the theory of
+      valued fields, quantifier elimination, germs, and extensions of valuations. Some lemmas from a later version are
+      copied to Formalized/Vendor/TauCeti. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses, on pregeometries and on the definable and the algebraic closure, are
+      copied without changes to the folder PaperLib. The statement file repeats the definition of the algebraic closure,
+      written as a set and not as a closure operator, so that it can be read without PaperLib.
+
+classification:
+  arxiv: ["math.LO", "math.AC"]
+  msc2020: ["03C60", "03C45", "12J10", "12L12"]
+
+status:
+  scope: >-
+    Theorem 6.4 and Corollary 6.6 of Johnson, for C-minimal fields in an arbitrary language, and the theorem of
+    Macpherson and Steinhorn that algebraically closed valued fields are C-minimal. Not formalized are the other
+    theorems of Johnson, on polynomially bounded C-minimal fields, on limits and asymptotic expansions, and on
+    derivatives, and the theorem of Haskell and Macpherson that every C-minimal field is algebraically closed. Special
+    cases of Theorem 6.4 were also proved by others (see sources).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0070.exchange_property"
+      file: "P0070/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0070/comparator.json"
+    - declaration: "P0070.geometric"
+      file: "P0070/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0070/comparator.json"
+    - declaration: "P0070.valued_field"
+      file: "P0070/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0070/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent wrote down the proof on paper. Another one checked it, changed some steps, and wrote the Lean files
+        in Formalized/P0070, the statement file, this file and the README. It worked with the Lean compiler, with Lake,
+        and with a full-text search in Mathlib. The files in Formalized/Common had been written by AI agents for other
+        proofs of the project, among them the calculus of definable maps, the definition of C-minimal structures, and
+        the proof that algebraically closed valued fields are C-minimal.
+  notes: >-
+    The question, the paper of Johnson and the rules for the statements were given to the agents. The rules ask that the
+    main theorem of the formalization answers the question and is stated with the usual definitions, that facts which
+    the papers cite are proved as well, and they allow another proof than that of the source. People chose the problem,
+    set the goals and decide what is published. They did not write Lean code for this project, and they have not checked
+    the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) A C-minimal field is given by a field K, a valuation ring V different from K, and a structure on K
+    for an arbitrary language in which the addition, the multiplication and the relation C(x; y, z) of the valuation are
+    definable without parameters. C(x; y, z) says that y and z are closer to each other than to x. Johnson speaks of
+    structures (K, O, +, ·, …), where these are symbols of the language. So the definition here includes a little more.
+    With the field operations, the valuation ring and the relation C can be defined from each other; for example, x
+    belongs to V if and only if C(x; 0, 1) is false. (2) Boolean combinations are taken of the sets that are given by
+    C(x; a, b), C(a; x, b) and x = a. These are the complements of the closed balls, the open balls and the points, and
+    all radii in the value group occur. (3) The condition is required for all structures that are elementarily
+    equivalent to K, and not only for the elementary extensions. This makes no difference, because two elementarily
+    equivalent structures have a common elementary extension and the condition passes to elementary substructures. (4)
+    The elementarily equivalent structures belong to the universe of K. This is no restriction: if the condition fails
+    in some elementarily equivalent structure, then it fails in an ultrapower of K for an ultrafilter on the natural
+    numbers, and this ultrapower belongs to the universe of K. (5) That K is algebraically closed is not assumed.
+
+
+    The proof. It was made for this entry. Johnson uses a proposition of Haskell and Macpherson on failures of the
+    exchange property and proves a general theorem on definable subsets of RV × RV, with the dp-rank. Here a failure of
+    the exchange property gives a definable function from K to K that is locally constant outside a finite set and has
+    infinite image. Such a function changes distances in a uniform way on some ball, and a calculation with leading
+    terms gives a contradiction. What is needed about the residue field and the value group is proved directly
+    from the shape of the definable sets. The proof uses one saturated extension, an ultrapower.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    The agent that wrote the proof and the statement file tested the definitions with proofs in Lean. The third theorem
+    shows that the definition of C-minimal fields is satisfied by the main examples. The exchange property is not true
+    in every structure: it fails for the set of all pairs (x, y) of integers with the function that maps (x, y) to (x,
+    0).
+
+
+    Another AI agent, which had written neither the proof nor the statement file, then read the statement file, this
+    file and the README. It compared the theorems with Theorem 6.4 and Corollary 6.6 of Johnson and with the question as
+    it is stated in Section 1 there, and the definitions with this section and with Sections 2.2 and 4.2 of D.
+    Macpherson, Notes on o-minimality and variations (2000). With the statement file and Mathlib only it proved the
+    following on the relation C(x; y, z) of a valuation. The sets that are given by C(x; a, b) and C(a; x, b) are the
+    complements of the closed balls and the open balls, with all radii in the value group. If the valuation is not
+    trivial, then the relation satisfies the axioms of C-relations. If the variable x stands at two of the three places,
+    then the relation is false, or it says that x is different from the other element. An element x belongs to the
+    valuation ring if and only if C(x; 0, 1) is false. With the library the agent proved that a C-minimal field in the
+    sense of this definition has a dense value group and an infinite residue field, and that no structure on the field
+    of rational numbers makes it a C-minimal field with a p-adic valuation.
+
+
+    This agent compared the account of the proof with the explanations in the Lean files, and what the README says of
+    the proof of Johnson with the paper, but it did not check the proof in Lean. On its advice some sentences of this
+    file and of the README were changed; the statement file was not. No person has checked that the statements say what
+    the sources say. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares the
+    statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0070"
+  statements:
+    - source: "W. Johnson, arXiv:2403.17478v2, Theorem 6.4; the question of D. Haskell and D. Macpherson, Problem 6.4"
+      lean: "P0070.exchange_property"
+      module: "P0070.Challenge"
+      status: proved
+      note: "The answer to the question is yes."
+    - source: "W. Johnson, arXiv:2403.17478v2, Corollary 6.6"
+      lean: "P0070.geometric"
+      module: "P0070.Challenge"
+      status: proved
+    - source: "D. Macpherson and C. Steinhorn, Theorem 4.11: the theory of algebraically closed valued fields is C-minimal"
+      lean: "P0070.valued_field"
+      module: "P0070.Challenge"
+      status: proved
+      note: "The language is that of valued fields."
+    - source: "C-minimal structures (D. Macpherson and C. Steinhorn)"
+      lean: "cInstances, FirstOrder.Language.IsCMinimal"
+      module: "P0070.Challenge"
+      status: definition
+      note: "The C-relation is given by a formula without parameters."
+    - source: "C-minimal fields (W. Johnson, Section 1)"
+      lean: "P0070.IsCMinimalField"
+      module: "P0070.Challenge"
+      status: definition
+      note: "See the points (1) to (5) under fidelity.divergences."
+    - source: "The algebraic closure and its exchange property (W. Johnson, Section 1)"
+      lean: "P0070.acl, P0070.HasExchange"
+      module: "P0070.Challenge"
+      status: definition
+    - source: "Geometric theories (W. Johnson, Corollary 6.6)"
+      lean: "P0070.IsGeometric"
+      module: "P0070.Challenge"
+      status: definition
+      note: "The exchange property in all models, and the elimination of the quantifier \"there are infinitely many\"."
+
+acknowledgements: "The formalization is based on Mathlib and on the libraries TauCeti and PaperLib."
