@@ -22,7 +22,7 @@ converse is true (Question 4.14(i)).
 A. Chernikov proved the converse in Lean (*NTP₂ and resilience*, 2026,
 https://github.com/archernikov/ntp2-resilience). According to the documentation of that proof, the
 argument comes from Section 7 of a draft with the title *Simplicity and cuts in indiscernible
-sequences* (18 December 2026). The files of the proof are copied in
+sequences* (2026). The files of the proof are copied in
 `Formalized/Vendor/NTP2Resilience`. Here we state the theorem with the definitions of this library.
 As in the copied files, the language belongs to `Language.{0, 0}` and the models belong to `Type`.
 
