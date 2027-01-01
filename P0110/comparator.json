@@ -1,0 +1,11 @@
+{
+  "challenge_module": "P0110.Challenge",
+  "solution_module": "P0110.Solution",
+  "theorem_names": [
+    "P0110.not_forall_finite_rank_hasStableForking",
+    "P0110.not_forall_categorical_hasStableForking",
+    "P0110.exists_categorical_finite_rank_not_hasStableForking",
+    "P0110.exists_two_elements_without_stable_formula"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

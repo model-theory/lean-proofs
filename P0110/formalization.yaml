@@ -1,0 +1,345 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A countably categorical supersimple theory without stable forking"
+  description: >-
+    A first-order theory has stable forking if all forking is witnessed by stable formulas, that is, by formulas without
+    the order property. The stable forking conjecture of B. Hart, B. Kim and A. Pillay (1996) says that every simple
+    theory has stable forking. J. Freitag and S. Mutchnik gave a counterexample in 2026. They ask, among other things,
+    whether the conclusion of the conjecture holds for supersimple theories of finite SU-rank, and whether it holds for
+    countably categorical simple theories. It was known for countably categorical supersimple theories that are
+    CM-trivial (D. Palacín and F. O. Wagner). In general the answer to both questions is no; these are the first two
+    theorems. By the third theorem one theory is enough for both: there is a complete theory in a finite relational
+    language that is countably categorical and supersimple of finite SU-rank, and that does not have stable forking. By
+    the fourth theorem stable forking fails in such a theory already for the type of a single element over a single
+    element, over the empty set, and the type of an m-tuple over any set has SU-rank at most 200m. The models of the
+    theory consist of points and lines, and of edges between points. The theory is constructed by a method of E.
+    Hrushovski, with a predimension in which triangles have a positive sign.
+
+
+    The statements are parts of the main theorem of the paper named under sources, with a bound for the SU-rank that is
+    also proved there. The proof differs in part from the one in the paper: the theory is a slightly different one, and
+    its properties are proved from the definitions, without the theorem of Kim and Pillay on independence relations. The
+    proof was written by AI agents and is checked by Lean. No human expert has checked it or the statements. The
+    formalization is part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A countably categorical supersimple theory without stable forking"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0110/"
+    type: paper
+    location: "Version 5 of 31 December 2026, Question 1.1 (a) and (b), Theorem 1.2 (i) and (ii), and the bound for the
+    SU-rank in Theorem 6.5"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are parts of those of the paper. The theory in the proof is a variant of the one in the
+      paper, and the proof in Lean differs in part from the one in the paper; the places are listed under
+      fidelity.divergences and in the README. The paper says of itself that AI agents found its results and proofs and
+      wrote most of the text, and that no human expert has checked the proofs. The paper and the formalization come from
+      the same project, Open problems in model theory, and the author of the formalization takes part in it.
+  - title: "A counterexample to the stable forking conjecture"
+    authors: ["J. Freitag", "S. Mutchnik"]
+    id: "arXiv:2609.00436v2"
+    type: paper
+    location: "Question 4.7; Conjecture 1.2, Theorem 1.3 and Remark 4.6; pages 2 and 3 on earlier results; Section 4.2"
+    relationship: background
+    note: >-
+      The source of the question. It has further parts, on tuples of SU-rank 3 and on counterexamples that do not
+      interpret a group, which are not treated here. The theory of this preprint is supersimple; the authors explain in
+      Section 1.1 why they looked for an example of infinite rank. The Lean proof does not use this theory. The argument
+      by which stable forking fails is the same as in Section 4.2 there.
+  - title: "Around stable forking"
+    authors: ["B. Kim", "A. Pillay"]
+    id: "doi:10.4064/fm170-1-6"
+    type: paper
+    location: "Section 1, Definitions 1.1 and 2.1 and Remark 2.4"
+    relationship: background
+    note: >-
+      The stable forking conjecture, which goes back to discussions between B. Hart, B. Kim and A. Pillay in 1996, and
+      the definitions of stable formulas and of stable forking.
+  - title: "Stable forking and imaginaries"
+    authors: ["E. Casanovas", "J. Potier"]
+    id: "doi:10.1215/00294527-2018-0010, arXiv:1508.02199v1"
+    type: paper
+    location: "Section 1 and Corollary 2.3"
+    relationship: background
+    note: >-
+      The definition of stable forking with tuples of elements of the model, as here. By Corollary 2.3 one gets the same
+      theories if imaginary elements are allowed.
+  - title: "Elimination of hyperimaginaries and stable independence in simple CM-trivial theories"
+    authors: ["D. Palacín", "F. O. Wagner"]
+    id: "doi:10.1215/00294527-2143970, arXiv:1006.5526v5"
+    type: paper
+    location: "Corollary 4.4"
+    relationship: background
+    note: "Countably categorical supersimple theories that are CM-trivial have stable forking."
+  - title: "Geometry of forking in simple theories"
+    authors: ["A. Peretz"]
+    id: "doi:10.2178/jsl/1140641179, arXiv:math/0412356v1"
+    type: paper
+    location: "Theorem 2"
+    relationship: background
+    note: "In countably categorical supersimple theories, forking between elements of rank two is witnessed by stable formulas."
+  - title: "Aspects of stability in simple theories"
+    authors: ["D. A. Brower"]
+    id: "doi:10.7274/9306sx63f5x"
+    type: other
+    location: "Ph.D. thesis, University of Notre Dame, 2012, Theorem 2.3.4"
+    relationship: background
+    note: >-
+      For forking over the empty set, countable categoricity is not needed in the theorem of Peretz, and one of the two
+      elements may have any finite rank.
+  - title: "Simplicity, and stability in there"
+    authors: ["B. Kim"]
+    id: "doi:10.2307/2695047"
+    type: paper
+    relationship: background
+    note: >-
+      One-based theories with elimination of hyperimaginaries have stable forking. Cited after Freitag and Mutchnik,
+      page 2.
+  - title: "ℵ₀-categorical structures with a predimension"
+    authors: ["D. M. Evans"]
+    id: "doi:10.1016/S0168-0072(01)00109-9, https://ueaeprints.uea.ac.uk/id/eprint/20035/"
+    type: paper
+    location: "Accepted version, Sections 1, 3 and 4, Theorem 4.6"
+    relationship: background
+    note: >-
+      An axiomatic form of the method by which the theory is constructed, for predimensions that are submodular on all
+      finite sets. For many of the theories that it yields, Evans proves stable forking. The predimension of the paper
+      is submodular only on certain closed sets.
+  - title: "Simplicity and the Lascar group"
+    authors: ["E. Hrushovski"]
+    id: "https://people.maths.ox.ac.uk/hrushovski/Some%20older%20texts/simplicity_and_the_lascar_group.pdf"
+    type: other
+    location: "Unpublished notes, version of 27 April 1998, Section 4.3"
+    relationship: background
+    note: "A countably categorical simple theory of rank one that is constructed by this method."
+  - title: "The stable forking conjecture and generic structures"
+    authors: ["M. Pourmahdian"]
+    id: "doi:10.1007/s00153-002-0147-x"
+    type: paper
+    location: "Arch. Math. Logic 42 (2003), 415-421; review Zbl 1028.03026"
+    relationship: background
+    note: >-
+      The result is about simple theories that are constructed by the method of Fraïssé and Hrushovski: if forking is
+      given by the dimension, then the theory has stable forking. Section 1.3 of the paper named first explains why a
+      result of this kind needs a condition on the predimension.
+  - title: "Simple homogeneous structures and indiscernible sequence invariants"
+    authors: ["J. Baldwin", "J. Freitag", "S. Mutchnik"]
+    id: "arXiv:2405.08211v3"
+    type: paper
+    location: "Theorem 6.2 and Remark 7.5"
+    relationship: background
+    note: "Remark 7.5 is the observation on which the proof rests: stable forking fails if there are elements for which the relation of forking has the order property. By Theorem 6.2, simple theories with quantifier elimination in a finite relational language are one-based and supersimple, and so they have stable forking by the theorem of Kim."
+  - title: "Stable and simple theories"
+    authors: ["E. Casanovas"]
+    id: "https://www.ub.edu/modeltheory/documentos/stability.pdf"
+    type: other
+    location: "Lecture notes of 5 September 2007, Definitions 3.6, 4.3, 13.1 and 13.5, Remark 4.4"
+    relationship: background
+    note: "The definitions of dividing, of forking, of supersimple theories and of the SU-rank."
+  - title: "A course in model theory"
+    authors: ["K. Tent", "M. Ziegler"]
+    id: "doi:10.1017/CBO9781139015417"
+    type: book
+    location: "Definition 7.2.1"
+    relationship: background
+    note: "The definition of the tree property and of simple theories. It is quoted in arXiv:2010.08791v1, page 55."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). The proof uses its theorem on back-and-forth systems between countable structures.
+      Four lemmas on saturated models from a later version are copied to Formalized/Vendor/TauCeti; the compared
+      theorems do not use them. The statement file does not use TauCeti.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: adapts
+    note: >-
+      PaperLib. It is not a dependency of this proof, but parts of two of its files are copied to
+      Formalized/Vendor/PaperLib/ModelTheory: the definitions of the order property and of stable formulas with the
+      compactness theorem for the order property (Stability), and a part of the theorem of Engeler, Ryll-Nardzewski and
+      Svenonius (RyllNardzewski). The statement file repeats the definitions of the order property and of stable
+      formulas, with other explanations.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C15", "03C35"]
+
+status:
+  scope: >-
+    The negative answers to parts (a) and (b) of Question 1.1 of the paper, parts (i) and (ii) of its main theorem, 1.2,
+    and the bound for the SU-rank in Theorem 6.5. These are two parts of Question 4.7 of Freitag and Mutchnik. The paper
+    proves more about its theory, and this is not formalized: the theory has weak elimination of imaginaries, and no
+    infinite group is interpretable or type-definable in it (part (iii) of Theorem 1.2), which answers part (c) of
+    Question 1.1; the SU-rank is equal to the dimension that belongs to the predimension (Theorem 6.7), so that the
+    elements a and b have SU-rank 101 (Remark 7.3); the theory is not CM-trivial (Corollary 9.1); and dependent dividing
+    and stable Kim-forking fail over each of its models (Theorem 9.4). The part of Question 4.7 on tuples of SU-rank 3
+    is not settled by the paper. The library also proves two facts that connect the definitions, and that the compared
+    theorems do not use: in a monster model the SU-rank satisfies the recursion by which the textbooks define it
+    (IsMonster.suRankGE_succ_iff in Formalized/Common/Supersimple.lean), and every stable theory has stable forking
+    (P0110.hasStableForking_of_isStable in Formalized/P0110.lean). Whether the results of this entry are new is not
+    known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0110.not_forall_finite_rank_hasStableForking"
+      file: "P0110/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0110/comparator.json"
+    - declaration: "P0110.not_forall_categorical_hasStableForking"
+      file: "P0110/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0110/comparator.json"
+    - declaration: "P0110.exists_categorical_finite_rank_not_hasStableForking"
+      file: "P0110/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0110/comparator.json"
+    - declaration: "P0110.exists_two_elements_without_stable_formula"
+      file: "P0110/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0110/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib. Before the proofs were written, they also tested some of the combinatorial lemmas by
+        computer on small structures.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The sources define the notions in a monster model of a complete theory. In Lean tuples and sets of
+    parameters lie in some model of the theory, and further tuples and sets may be taken from an elementary extension of
+    it. In the definition of the tree property, the condition that infinitely many formulas are consistent is replaced
+    by the condition that any finitely many of them have a common solution. By compactness this gives the same notions
+    for complete theories. (2) A formula φ(x; b) divides over C if there is an infinite sequence of tuples with the type
+    of b over C such that no k of the instances have a common solution, for some number k. This is Definition 3.6 of the
+    notes of Casanovas, where k is at least 2; here this follows if φ(x; b) has a solution, and a formula without a
+    solution divides in both senses. Other texts ask that the sequence is indiscernible over C. By Ramsey's theorem and
+    compactness both say the same. (3) A complete type forks over C if one of its formulas does. By compactness this is
+    the usual definition (Remark 4.4 (3) of these notes). (4) The SU-rank is an ordinal number or infinite. Lean only
+    has the property that the rank is at least n, for natural numbers n. A theory has finite SU-rank if for every finite
+    tuple a and every set C the rank of the type of a over C is finite, as in the paper. In the fourth theorem there is
+    a common bound for all tuples of the same length. (5) In the notes of Casanovas it is not required that a
+    supersimple theory is simple, because this follows; in Lean it is a part of the definition. (6) In the definition of
+    stable forking the stable formula has no parameters, as in the papers of Kim and Pillay and of Casanovas and Potier.
+    Evans and Peretz also allow parameters from the set C over which the type forks. In the fourth theorem this set is
+    empty, so the answer is the same with their definition. Kim and Pillay allow imaginary elements in the tuples and
+    sets; by a theorem of Casanovas and Potier this makes no difference. (7) Lean has bounds for the size of the models
+    in the definitions. For stable forking the theorems say that the property fails, so the bound makes them only
+    stronger; for the other notions it is no restriction, by the theorem of Löwenheim and Skolem. (8) Theorem 1.2 of the
+    paper is about one theory. The third and the fourth theorem in Lean say that there is a theory with these
+    properties, and the fourth one does not say that its theory is that of the third one. In the proof it is.
+
+
+    The example. The paper assumes that at most one line passes through two distinct points that are not adjacent. This
+    condition is omitted in Lean, because the proof does not need it. So the theory is not literally that of the paper.
+    In the paper the theory is given by axioms, and its models are the rich structures of any size. In Lean it is the
+    complete theory of a rich structure on the set of the natural numbers.
+
+
+    The proof. The paper describes the least closed set that contains a given set, and counts its elements and
+    incidences; in Lean a closed set with the necessary properties is constructed by adding one element at a time. The
+    paper proves that the theory is simple with the theorem of Kim and Pillay, which characterizes nonforking by the
+    properties of an independence relation on a monster model. In Lean it is proved from the definitions that no formula
+    has the tree property and that forking lowers the rank that belongs to the predimension. Both follow from the
+    independence theorem over finite sets, and the argument takes place in the countable model. The paper proves that a
+    type forks if and only if this rank drops; Lean has the direction that is needed, and shows by an explicit sequence
+    that the formula "x and b are adjacent" divides. The paper places an infinite half graph on a line of a monster
+    model; in Lean the countable model contains half graphs of every finite size, and the order property follows by
+    compactness.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean: stable forking in the sense of the statement file is the same as the conclusion of the conjecture in
+    the form of Freitag and Mutchnik (Conjecture 1.2), in which a depends on a finite tuple b over C, so the answers to
+    both questions hold in this form, too; and a formula φ(x; b) that has a solution in C does not fork over C. The
+    agent that wrote the statement file, which had not written the proof either, had tested it before: a complete theory
+    with a finite model has stable forking, so all models of the theory in the third theorem are infinite; the fourth
+    theorem implies the third one, and the third one implies the first two; the type of a tuple over a set that contains
+    its entries does not have SU-rank at least 1, and a type with a forking extension has; the element a in the fourth
+    theorem has a type of rank at least 1 and at most 200 over the empty set; equality is a stable formula in every
+    theory; in an infinite set without structure the type of a over {a} forks over the empty set; and in the order of
+    the rational numbers the formula x < y is not stable, and the theory of this order is not supersimple. The reader
+    compared the account of the proof with the explanations in the Lean files, but it did not check the proof. During
+    the reading one sentence of this file, on the definition of dividing, and the last section of the README were
+    corrected; the statement file was not changed. No person has checked that the statements say what the paper says.
+    The proof has been checked by Lean's kernel, by the program "lake comparator", which compares the statement file
+    with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0110"
+  statements:
+    - source: "Question 1.1 (a) of the paper; the first part of Question 4.7 of J. Freitag and S. Mutchnik, arXiv:2609.00436v2"
+      lean: "P0110.not_forall_finite_rank_hasStableForking"
+      module: "P0110.Challenge"
+      status: proved
+      note: "The negation of the statement that every complete supersimple theory of finite SU-rank has stable forking."
+    - source: "Question 1.1 (b) of the paper; the part of Question 4.7 of J. Freitag and S. Mutchnik on countably categorical theories"
+      lean: "P0110.not_forall_categorical_hasStableForking"
+      module: "P0110.Challenge"
+      status: proved
+      note: "The negation of the statement that every complete, countably categorical, simple theory in a countable language has stable forking."
+    - source: "Theorem 1.2 (i) of the paper and the last sentence of this theorem"
+      lean: "P0110.exists_categorical_finite_rank_not_hasStableForking"
+      module: "P0110.Challenge"
+      status: proved
+      note: "Part (iii) of Theorem 1.2, on imaginary elements and groups, is not formalized."
+    - source: "Theorem 1.2 (i) and (ii) of the paper, and the bound for the SU-rank in Theorem 6.5"
+      lean: "P0110.exists_two_elements_without_stable_formula"
+      module: "P0110.Challenge"
+      status: proved
+      note: >-
+        In the paper the bound is 200 times the length of the tuple as well. The tuple (b, …, b) is written with a bar
+        over b there.
+    - source: "The order property, stable formulas and stable forking (Section 1 of the paper; B. Kim and A. Pillay, Definitions 1.1 and 2.1 and Remark 2.4; E. Casanovas and J. Potier, Section 1)"
+      lean: "Formula.HasOrderPropertyIn, Theory.HasOrderProperty, Theory.IsStableFormula, Theory.HasStableForking"
+      module: "P0110.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Types, dividing and forking (E. Casanovas, Definitions 3.6 and 4.3)"
+      lean: "Language.SameType, Language.SameTypeOver, Formula.Divides, Formula.Forks, Language.TypeForks"
+      module: "P0110.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder and with FirstOrder.Language."
+    - source: "Simple theories (K. Tent and M. Ziegler, Definition 7.2.1)"
+      lean: "Formula.HasTreePropertyIn, Theory.HasTreeProperty, Theory.IsSimple"
+      module: "P0110.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Supersimple theories and finite SU-rank (Section 1 of the paper, after Theorem 1.2; E. Casanovas, Definitions 13.1 and 13.5)"
+      lean: "Theory.IsSupersimple, Language.SURankGE, Theory.HasFiniteSURank"
+      module: "P0110.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder and with FirstOrder.Language."
+
+acknowledgements: >-
+  The formalization is based on Mathlib and TauCeti, and it uses parts of two files of PaperLib.
