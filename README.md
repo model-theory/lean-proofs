@@ -17,6 +17,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0047](P0047) | The chain condition for uniformly definable subgroups in NTP₂ theories does not need normality | [Challenge.lean](P0047/Challenge.lean) |
 | [P0052](P0052) | VC-minimal theories have low VC-density | [Challenge.lean](P0052/Challenge.lean) |
 | [P0058](P0058) | A simple theory without stable Kim-forking over models | [Challenge.lean](P0058/Challenge.lean) |
+| [P0060](P0060) | Kim-stabilizers of Lascar strong types are type-definable | [Challenge.lean](P0060/Challenge.lean) |
 | [P0076](P0076) | Dense cyclic orders are not weakly VC-minimal | [Challenge.lean](P0076/Challenge.lean) |
 | [P0077](P0077) | A convexly orderable theory that is not a reduct of a VC-minimal theory | [Challenge.lean](P0077/Challenge.lean) |
 | [P0079](P0079) | An unstable theory whose generic automorphisms are axiomatizable | [Challenge.lean](P0079/Challenge.lean) |

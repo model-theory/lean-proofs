@@ -1,0 +1,15 @@
+{
+  "challenge_module": "P0060.Challenge",
+  "solution_module": "P0060.Solution",
+  "theorem_names": [
+    "P0060.kimStab_eq_mul_and_typeDefinable",
+    "P0060.exists_kimStab_ne_mul_and_not_typeDefinable",
+    "P0060.closure_eq_mul_and_typeDefinable",
+    "P0060.exists_closure_not_typeDefinable",
+    "P0060.exists_kimStab_index_le",
+    "P0060.kimStab_eq_boundedComponent",
+    "P0060.kimStabSet_and_kimStab_of_pair",
+    "P0060.mul_mem_and_closure_of_triple"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
