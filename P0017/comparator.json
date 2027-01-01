@@ -1,0 +1,12 @@
+{
+  "challenge_module": "P0017.Challenge",
+  "solution_module": "P0017.Solution",
+  "theorem_names": [
+    "P0017.markedGroup_polishSpace",
+    "P0017.quasiIsometric_equivalence",
+    "P0017.quasiIsometric_isSigmaCompact",
+    "P0017.quasiIsometric_universal",
+    "P0017.boundedDifference_reduction"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

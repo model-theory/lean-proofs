@@ -1,0 +1,234 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Quasi-isometry of finitely generated groups is a universal K_σ equivalence relation"
+  description: >-
+    An equivalence relation on a Polish space is K_σ if it is a countable union of compact sets of pairs. S. Thomas
+    proved that quasi-isometry is a K_σ equivalence relation on the Polish space of finitely generated groups with a
+    marked finite tuple of generators. Thomas also conjectured that it is a universal one: for every K_σ equivalence
+    relation E on a Polish space X there is a Borel map f from X into the space of marked groups such that x and y are
+    related by E if and only if f(x) and f(y) are quasi-isometric. The conjecture is true. This is a theorem of M.
+    Lupini.
+
+
+    The five theorems say that the space of marked groups is a Polish space, that quasi-isometry is an equivalence
+    relation on it, that this relation is K_σ (Theorem 3.2 of Thomas), that every K_σ equivalence relation on a Polish
+    space is Borel reducible to it (Corollary B (1) of the paper of Lupini), and that there is a continuous map from the
+    product of the sets {0, …, i} into the space of groups with five marked generators such that two groups are
+    quasi-isometric if and only if the difference of the two points is bounded, and have a bi-Lipschitz bijection between
+    them in this case (Theorem A of that paper). The other theorems of the paper, among them those on virtual
+    isomorphism, are not formalized.
+
+
+    The statements are those of the paper of Lupini that is named under sources. The proof is another one. It uses groups
+    with five generators and explicit relations, which contain a sequence of natural numbers in the exponents of one
+    generator. Two sequences with a bounded difference give bi-Lipschitz equivalent groups. If one sequence is bounded
+    and the other one is unbounded on a common infinite set of indices, then the lengths of loops that are not filled by
+    shorter loops distinguish the groups. The theorems are due to M. Lupini, and the theorem that the relation is K_σ to
+    S. Thomas. Only the formal proof was made in the project Open problems in model theory,
+    https://model-theory.github.io/. It was written by AI agents and is checked by Lean. No human expert has checked it
+    or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Quasi-isometry of finitely generated groups is universal among K_σ equivalence relations"
+    authors: ["M. Lupini"]
+    id: "https://zenodo.org/records/24614278"
+    type: paper
+    location: "Theorem A and Corollary B (1); Section 1.1 for the definitions"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The fourth theorem in Lean is the part of Corollary B (1) that says that every K_σ equivalence relation on a
+      Polish space is Borel reducible to quasi-isometry. The fifth one is Theorem A, with five generators. The proof in
+      Lean is not the one of the paper; the differences are listed under fidelity.divergences and in the README.
+  - title: "On the complexity of the quasi-isometry and virtual isomorphism problems for finitely generated groups"
+    authors: ["S. Thomas"]
+    id: "doi:10.4171/GGD/41"
+    type: paper
+    location: "Conjecture 1.9 and Theorem 3.2, with Definitions 1.1 and 1.8 and Section 2; Groups Geom. Dyn. 2 (2008), 281-307"
+    relationship: background
+    note: >-
+      The source of the conjecture. Theorem 3.2, that quasi-isometry is a K_σ relation, is the third theorem in Lean.
+      Section 2 describes the space of marked groups, which goes back to R. I. Grigorchuk, also in the form that is used
+      in Lean, with normal subgroups of the free group on countably many generators.
+  - title: "Cofinal families of Borel equivalence relations and quasiorders"
+    authors: ["C. Rosendal"]
+    id: "doi:10.2178/jsl/1129642127"
+    type: paper
+    location: "Theorem 17, Definition 18 and Proposition 19; J. Symb. Log. 70 (2005), 1325-1340"
+    relationship: background
+    note: >-
+      The construction of sequences of natural numbers for a K_σ equivalence relation, and the theorem that the relation
+      of bounded difference, which Theorem A of Lupini is about, is a universal K_σ equivalence relation (Proposition
+      19). Rosendal attributes Theorem 17 to A. S. Kechris and to A. Louveau and C. Rosendal. A version of both results
+      is proved here, in Formalized/P0017/Reduction.lean.
+  - title: "Continuously many quasiisometry classes of 2-generator groups"
+    authors: ["B. H. Bowditch"]
+    id: "doi:10.1007/s000140050053"
+    type: paper
+    location: "Comment. Math. Helv. 73 (1998), 232-236"
+    relationship: background
+    note: >-
+      The idea that the lengths of loops which are not filled by shorter loops, the taut loops, distinguish groups up to
+      quasi-isometry. S. Thomas used taut loops in the same way for connected 4-regular graphs (Groups Geom. Dyn. 2
+      (2008), Theorem 4.6, with Lemmas 4.11 and 4.12).
+
+classification:
+  arxiv: ["math.LO", "math.GR"]
+  msc2020: ["03E15", "20F65"]
+
+status:
+  scope: >-
+    Corollary B (1) of the paper of Lupini, which is Conjecture 1.9 of Thomas: quasi-isometry of finitely generated
+    groups is a universal K_σ equivalence relation. Theorem 3.2 of Thomas, that it is a K_σ relation, is also proved,
+    and that the space of marked groups is Polish. Theorem A of the paper is proved as well, with five generators: a
+    continuous map from the product of the sets {0, …, i} into the space of marked groups such that two groups are
+    quasi-isometric if and only if the difference of the two points is bounded, and have a bi-Lipschitz bijection between
+    them in this case. That the relation of bounded difference is a universal K_σ equivalence relation, a theorem of
+    Rosendal, is not stated separately. The other results of the paper are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0017.markedGroup_polishSpace"
+      file: "P0017/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0017/comparator.json"
+    - declaration: "P0017.quasiIsometric_equivalence"
+      file: "P0017/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0017/comparator.json"
+    - declaration: "P0017.quasiIsometric_isSigmaCompact"
+      file: "P0017/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0017/comparator.json"
+    - declaration: "P0017.quasiIsometric_universal"
+      file: "P0017/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0017/comparator.json"
+    - declaration: "P0017.boundedDifference_reduction"
+      file: "P0017/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0017/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        Two AI agents worked on the formalization. One of them found the proof on which it is based and wrote the files on
+        the groups, the other one wrote the files on the space of marked groups and on K_σ relations, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib.
+  notes: >-
+    The question, the paper of Lupini and the rules for the statements were given to the agents. The rules ask that the
+    main theorem of the formalization answers the question and is stated with the usual definitions, and that facts which
+    the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They did
+    not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) A group with a marked tuple of generators is given by the normal subgroup of the words that are
+    trivial in it, as in the sources. Since a tuple is identified with the one that is obtained by appending the
+    identity, this is a normal subgroup of the free group on countably many letters that contains almost all letters.
+    (2) The topology of the space of marked groups is the one of the union of the compact spaces of the groups with at
+    most m marked generators, each of which is open and closed in the next one. In Lean it is given by a subbase. This
+    is the space in Section 2 of the paper of Thomas. Lupini uses the disjoint union of these spaces, without the
+    identification; this makes no difference for the theorems. (3) The word metric is defined with the marked
+    generators. Another finite generating tuple gives a quasi-isometric metric. (4) The fourth theorem is about every
+    equivalence relation on a Polish space that is a countable union of compact sets of pairs, as in Corollary B (1).
+    (5) In Theorem A of the paper the product is taken over the sets {0, …, i} for i ≥ 1, in Lean for all natural
+    numbers i. The factor for i = 0 has one point only, so this makes no difference. The product in Lean is the one in
+    Definition 18 of Rosendal. The paper has some fixed number of generators, in Lean this number is 5.
+
+
+    The proof. The groups of the paper are fundamental groups of stars of groups; the central vertex group is the
+    product of a free abelian group and the group of a closed hyperbolic 3-manifold that maps onto a free group. A
+    quasi-isometry recognizes the parts of these groups by coarse separation and by the rigidity of patterns of
+    geodesics, and the periods of a homomorphism on the relators of a small cancellation presentation give back the
+    sequence up to a bounded error. In Lean the groups have five generators and explicit relations. An action on sets in
+    which one generator acts only inside a box shows that short words that are trivial need only short relations. For
+    two sequences with a bounded difference there is an explicit bi-Lipschitz map, which replaces a letter a by the
+    product of a and a bounded power of t, depending on the position. Loops that are not filled by shorter loops, as in
+    the paper of Bowditch, distinguish the groups of two sequences one of which is bounded and the other unbounded on a
+    common infinite set of indices. The construction of Rosendal gives such sequences for points that are not
+    equivalent. For Theorem A the sequences are explicit: the term for the code of a pair (i, c) is 1 + |x_i - c|.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    Each of the two agents that wrote the entry read the definitions and the statements in the part of the other one,
+    without the fifth theorem, and one of them also checked the proof line by line before it was formalized. They tested
+    the definitions with small proofs in Lean: in the free group the word length is the length of the reduced word, the
+    infinite cyclic group is not quasi-isometric to the trivial group, every group with a finite generating tuple occurs
+    as a point of the space, and two points whose groups are isomorphic are quasi-isometric. A set is open in the space
+    if and only if its part in the space of the groups with at most m marked generators is open for every m, and there
+    are at least as many classes of quasi-isometric groups as real numbers. Another agent, which had written nothing of
+    this entry, read the statement file, this file and the README. It compared the theorems and the definitions with the
+    papers of Thomas and of Lupini, the construction of the sequences with the article of Rosendal, and the account of
+    the proof with the explanations in the Lean files, but it did not check the proof. After its reading some
+    explanations and sources were corrected, and the definition of bi-Lipschitz bijections and the fifth theorem were
+    added; the other definitions and theorems were not changed. This agent had proposed the explicit sequences for the
+    fifth theorem and had named the points in which its statement has to agree with the paper. Then it read the new
+    definition and the new theorem as well, compared them with Theorem A of the paper of Lupini, and derived from the
+    fifth theorem, in Lean, the form with the sets for i ≥ 1. No person has checked that the statements say what the
+    sources say. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares the
+    statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0017"
+  statements:
+    - source: "Corollary B (1) of M. Lupini, Zenodo 24614278; Conjecture 1.9 of S. Thomas"
+      lean: "P0017.quasiIsometric_universal"
+      module: "P0017.Challenge"
+      status: proved
+      note: >-
+        Every K_σ equivalence relation on a Polish space is Borel reducible to quasi-isometry of finitely generated
+        groups. With Theorem 3.2 of Thomas and the theorem that quasi-isometry is an equivalence relation, this is the
+        statement that quasi-isometry is a universal K_σ equivalence relation.
+    - source: "Theorem A of M. Lupini, Zenodo 24614278"
+      lean: "P0017.boundedDifference_reduction"
+      module: "P0017.Challenge"
+      status: proved
+      note: >-
+        A continuous map from the product of the sets {0, …, i} into the space of groups with five marked generators,
+        such that two groups are quasi-isometric if and only if the difference of the two points is bounded, with a
+        bi-Lipschitz bijection between them in this case.
+    - source: "Theorem 3.2 of S. Thomas"
+      lean: "P0017.quasiIsometric_isSigmaCompact"
+      module: "P0017.Challenge"
+      status: proved
+      note: "Quasi-isometry is a K_σ relation on the space of marked groups."
+    - source: "Quasi-isometry is an equivalence relation (known)"
+      lean: "P0017.quasiIsometric_equivalence"
+      module: "P0017.Challenge"
+      status: proved
+      note: "Stated for the points of the space of marked groups."
+    - source: "The space of finitely generated marked groups is a Polish space (S. Thomas, Section 2)"
+      lean: "P0017.markedGroup_polishSpace"
+      module: "P0017.Challenge"
+      status: proved
+      note: "For the topology of the definition in the statement file."
+    - source: "Word metrics, quasi-isometries, bi-Lipschitz bijections (S. Thomas, Definition 1.1; M. Lupini, Section 1.1, Theorem A)"
+      lean: "wordLength, wordDist, QuasiIsometric, BiLipschitzEquivalent"
+      module: "P0017.Challenge"
+      status: definition
+      note: "The full names begin with P0017."
+    - source: "The space of finitely generated marked groups (S. Thomas, Section 2; M. Lupini, Section 1.1)"
+      lean: "MarkedGroup, MarkedGroup.withGenerators and the topology on MarkedGroup"
+      module: "P0017.Challenge"
+      status: definition
+      note: "The full names begin with P0017."
+
+acknowledgements: "The formalization is based on Mathlib."

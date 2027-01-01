@@ -69,6 +69,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | Problem | Result | Authors of the theorem | Statements |
 |---|---|---|---|
 | [P0009](P0009) | NSOP₃ theories are NSOP₂ | A. Chernikov | [Challenge.lean](P0009/Challenge.lean) |
+| [P0017](P0017) | Quasi-isometry of finitely generated groups is a universal K_σ equivalence relation | M. Lupini | [Challenge.lean](P0017/Challenge.lean) |
 | [P0029](P0029) | Recursively saturated models of Peano arithmetic without full satisfaction classes | S. T. Smith | [Challenge.lean](P0029/Challenge.lean) |
 | [P0033](P0033) | An expansion of the standard model of arithmetic without conservative extensions | A. Enayat; S. Shelah | [Challenge.lean](P0033/Challenge.lean) |
 | [P0034](P0034) | Fixed points of automorphisms of arithmetically saturated models of Peano arithmetic | A. Enayat | [Challenge.lean](P0034/Challenge.lean) |
