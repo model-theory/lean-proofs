@@ -1,0 +1,10 @@
+{
+  "challenge_module": "P0079.Challenge",
+  "solution_module": "P0079.Solution",
+  "theorem_names": [
+    "P0079.exists_unstable_modelCompanion_withAut",
+    "P0079.not_forall_modelCompanion_withAut_isStable",
+    "P0079.not_forall_fcp_not_modelCompanion_withAut"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

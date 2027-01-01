@@ -1,0 +1,345 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An unstable theory whose generic automorphisms are axiomatizable"
+  description: >-
+    Let T be a complete and model complete first-order theory, and let T_σ be the theory of all models of T with a
+    distinguished automorphism σ. H. Kikyo and A. Pillay conjectured in 2000 that T_σ has no model companion if T is
+    unstable. A second form of the conjecture, due to Pillay, says that T_σ has no model companion if T has the finite
+    cover property. Both are known to be true for theories without the independence property (Kikyo; for stable theories
+    the second form is a theorem of Kudaibergenov) and for theories with the strict order property (Kikyo and Shelah).
+    In general both are false. A. B. Palabıyık has also proved that the conjecture is false (2026), with a similar
+    example and together with a proof in Lean. The proof that is formalized here was found independently, and it has a
+    similar structure. The first theorem gives a counterexample: the theory T of all infinite symplectic spaces over the
+    field with two elements, that is, of all infinite vector spaces over this field with a nondegenerate alternating
+    bilinear form. This theory is complete and has quantifier elimination. It has the independence property and the
+    finite cover property, and so it is not stable. But T_σ has a model companion, and this model companion is complete.
+    The second theorem says that the conjecture of Kikyo and Pillay is false, and the third one says the same of the
+    form with the finite cover property.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper: the
+    models of the model companion are constructed in one step, and existentially closed models are not used. The proof
+    was written by AI agents and is checked by Lean. No human expert has checked it or the statements. The formalization
+    is part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Unstable theories whose generic automorphisms are axiomatizable"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0079/"
+    type: paper
+    location: "Version 9 of 1 January 2027, Conjecture 1.1 and Theorem 1.2"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. It says that A. B.
+      Palabıyık has also proved the answer, and that the two proofs were found independently of each other. The paper
+      and the formalization come from the same project, Open problems in model theory, and the author of the
+      formalization takes part in it.
+  - title: "An unstable theory with an axiomatizable generic automorphism"
+    authors: ["A. B. Palabıyık"]
+    id: "https://github.com/aliberhanpalabiyik/Axiomatizability-of-generic-automorphisms/blob/4a91e811897bfe8c7822f8f6d6c008d7519a88be/paper/Generic-Automorphisms.pdf"
+    type: paper
+    location: "Version 1.1.0, Theorem 1.1"
+    relationship: independently-proves
+    note: >-
+      This manuscript also proves that the conjecture is false. The counterexample there is the theory of two infinite
+      vector spaces V and W over the field with two elements with a nondegenerate bilinear map from V × W to the field.
+      Such a pair is the same as an infinite symplectic space with two complementary subspaces on which the form is
+      zero, namely V ⊕ W. In this entry no subspaces are given. Section 1.4 of the paper named first compares the two
+      proofs.
+  - title: "The definable multiplicity property and generic automorphisms"
+    authors: ["H. Kikyo", "A. Pillay"]
+    id: "doi:10.1016/S0168-0072(00)00024-5"
+    type: paper
+    location: "Section 1, page 264"
+    relationship: background
+    note: >-
+      The source of the conjecture: "We conjecture that TA does not exist if T is unstable." Here TA is the model
+      companion of T_σ. The theory T is assumed to be complete and to have quantifier elimination there. The
+      counterexample has both properties.
+  - title: "The strict order property and generic automorphisms"
+    authors: ["H. Kikyo", "S. Shelah"]
+    id: "doi:10.2178/jsl/1190150038, arXiv:math/0010306v1"
+    type: paper
+    location: "Section 1 and Theorem 1"
+    relationship: background
+    note: >-
+      Section 1 is the source of the form with the finite cover property, which it attributes to Pillay. Theorem 1: if
+      T has the strict order property, then T_σ has no model companion. The theory in this entry does not have the
+      strict order property, because it is simple. Sections 1.4 and 8 of the paper named first explain how the
+      counterexample is related to this theorem and to the other theorems in print that exclude a model companion.
+  - title: "Model companions of theories with an automorphism"
+    authors: ["H. Kikyo"]
+    id: "doi:10.2307/2586697, arXiv:math/9809191v1"
+    type: paper
+    location: "Definition 2.1, Section 3 with Theorems 3.1 and 3.3 and Fact 3.5"
+    relationship: background
+    note: >-
+      The definitions of model companions and of T_σ. Theorem 3.1: if T is unstable and does not have the independence
+      property, then T_σ has no model companion. Theorem 3.3: the same if T is unstable and T_σ has the amalgamation
+      property. Fact 3.5, a theorem of K. Zh. Kudaibergenov: the same if T is stable and has the finite cover property.
+      It follows from this fact and from Theorem 3.8 of S. Shelah's paper of 1971 that the two forms of the conjecture
+      are equivalent. The proof in Lean does not use this; it refutes both forms separately.
+  - title: "On generic predicates and automorphisms"
+    authors: ["H. Kikyo"]
+    id: "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1390-1.pdf"
+    type: paper
+    location: "RIMS Kôkyûroku 1390 (2004), pages 1 to 8; introduction"
+    relationship: background
+    note: "It repeats the conjecture and says that the general case of simple unstable theories is not settled."
+  - title: "On model completion of T_aut"
+    authors: ["S. Shelah"]
+    id: "arXiv:math/0404180v1"
+    type: paper
+    location: "Question 0.2(8)"
+    relationship: background
+    note: >-
+      It asks for an unstable theory T such that T_σ has a model completion. The abstract of this preprint in the
+      archive of S. Shelah (https://shelah.logic.at/papers/E34/) says that there is such a theory; in the text of the
+      preprint it is a question. Claim 2.6 of the preprint is about T_σ with further axioms, which prescribe σ on a
+      model of T.
+  - title: "Théories o-minimales avec un automorphisme"
+    authors: ["G. Duby"]
+    id: "doi:10.1016/S1631-073X(02)02511-6"
+    type: paper
+    location: "Theorem 2.2"
+    relationship: background
+    note: >-
+      By Theorem 2.2 there is a model companion for ω-categorical o-minimal theories after one expands T_σ by
+      definitions. For the theory in this entry no expansion is needed (Section 1.4 of the paper named first).
+  - title: "PAC fields and difference fields with generic automorphisms"
+    authors: ["Ö. Beyarslan", "P. Kowalski"]
+    id: "arXiv:2609.40251v1"
+    type: paper
+    location: "Theorems 1.1 and 1.2, and the text after them"
+    relationship: background
+    note: >-
+      The conjecture is stated here for complete and model complete theories, as in this entry. The theorems prove it
+      for the completions of ACFA and for certain theories of pseudo-algebraically closed fields with constants.
+  - title: "Melnikov residuals and stationary amalgamation in PAC fields"
+    authors: ["Ö. Beyarslan", "P. Kowalski"]
+    id: "arXiv:2611.21508v1"
+    type: paper
+    location: "Theorem 1.1"
+    relationship: background
+    note: >-
+      The conjecture is proved here for certain theories of pseudo-algebraically closed fields that are not simple.
+  - title: "Finite structures with few types"
+    authors: ["G. Cherlin", "E. Hrushovski"]
+    id: "https://sites.math.rutgers.edu/~cherlin/Paper/2003FSFT.pdf"
+    type: book
+    location: "Annals of Mathematics Studies 152, 2003, Definitions 2.1.4 and 2.1.6 and Lemma 2.2.8"
+    relationship: background
+    note: >-
+      The theory of the counterexample is well known. Its models are among the inner product spaces of Definition
+      2.1.4, and its quantifier elimination is a special case of Lemma 2.2.8.
+  - title: "Bilinear spaces over a fixed field are simple unstable"
+    authors: ["M. Kamsma"]
+    id: "doi:10.1016/j.apal.2023.103268, arXiv:2203.04844v3"
+    type: paper
+    location: "Section 1"
+    relationship: background
+    note: "It recalls that the theories of bilinear spaces over a finite field are simple and unstable."
+  - title: "Stable and simple theories"
+    authors: ["E. Casanovas"]
+    id: "https://www.ub.edu/modeltheory/documentos/stability.pdf"
+    type: other
+    location: "Lecture notes of 5 September 2007, Definitions 2.4, 2.7, 2.15 and 2.21, Proposition 2.10, Remark 2.16"
+    relationship: background
+    note: "The definitions of the order property, of stable theories and of the independence property."
+  - title: "Stability, the f.c.p., and superstability; model theoretic properties of formulas in first order theory"
+    authors: ["S. Shelah"]
+    id: "doi:10.1016/0003-4843(71)90015-5"
+    type: paper
+    location: "Definition 3.2 and Theorem 3.8"
+    relationship: background
+    note: >-
+      The definition of the finite cover property. Theorem 3.8: every unstable theory has the finite cover property.
+
+related_formalizations:
+  - id: "https://github.com/aliberhanpalabiyik/Axiomatizability-of-generic-automorphisms/tree/4a91e811897bfe8c7822f8f6d6c008d7519a88be"
+    relationship: independent
+    note: >-
+      The proof in Lean that belongs to the manuscript of A. B. Palabıyık named under sources (Apache License 2.0). Its
+      theorem GA.Paper.Consequences.same_theories says that the theory of the pairs of spaces is complete, has quantifier
+      elimination, is simple and has the independence property, and that the theory of its models with an automorphism has
+      a model companion, which is complete and simple. This answers the first form of the question. The form with the
+      finite cover property is not among its statements. Formulas are defined there by the project itself, for structures
+      with two sorts, and here they are those of Mathlib. Nothing here is taken from that project.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). Some of its later files, among them those on model complete theories and on model
+      companions, are copied to Formalized/Vendor/TauCeti. The definitions of these two notions in the statement file
+      are the same as there. The statement file does not import TauCeti.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib, and a part of
+      another one, on stable formulas and theories, to Formalized/Vendor/PaperLib. The definitions of these notions in
+      the statement file are the same as there. The statement file does not import PaperLib.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C10", "03C60"]
+
+status:
+  scope: >-
+    Theorem 1.2 of the paper and the answer to both forms of Conjecture 1.1 there. The library also contains most of
+    Theorem 1.3 and Corollary 1.4 of the paper: for every group Γ the theory of all infinite symplectic spaces with an
+    action of Γ by automorphisms has a model companion, which is complete, simple and not stable
+    (P0079.exists_companion_withAction), and the two steps "add an automorphism" and "pass to the model companion" can
+    be repeated for ever (P0079.exists_iterated_model_companions). These theorems need many more definitions, and they
+    are not compared here. The following results of the paper are not formalized: the theory T is countably categorical
+    and has SU-rank 1; for a finitely generated group Γ, the model companion is decidable if Γ is free or has an abelian
+    subgroup of finite index, and undecidable if membership in finitely generated subgroups of Γ is undecidable
+    (Propositions 6.6 and 6.7); T_σ does not have the amalgamation property; and the model companion is supersimple if
+    and only if Γ is finite with cyclic Sylow 2-subgroups, of which the library has only the cases of the trivial group
+    and of the groups that can be mapped onto the group of integers. A. B. Palabıyık has also proved that the conjecture
+    is false, in the manuscript and in the proof in Lean that belongs to it. An abstract of S. Shelah, which is named
+    under sources, says that there is an unstable theory T such that T_σ has a model completion; in the text of that
+    preprint it is a question.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0079.exists_unstable_modelCompanion_withAut"
+      file: "P0079/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0079/comparator.json"
+    - declaration: "P0079.not_forall_modelCompanion_withAut_isStable"
+      file: "P0079/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0079/comparator.json"
+    - declaration: "P0079.not_forall_fcp_not_modelCompanion_withAut"
+      file: "P0079/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0079/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in
+        Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published.
+    They did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. Kikyo and Pillay state the conjecture for theories with quantifier elimination, the paper and the
+    theorems here for model complete theories; the counterexample has quantifier elimination, so it refutes both. The
+    paper and the sources take the tuples in the definitions of the order property, of the independence property and of
+    the finite cover property from a monster model or from some model of a complete theory. In Lean they lie in some
+    nonempty model of the theory, and for the last two properties every number n may have its own model. For complete
+    theories this is the same. Stable theories are defined by the order property; the lecture notes of Casanovas define
+    them by the number of types and prove that this is the same (Proposition 2.10). In the independence property the
+    two tuples of variables are exchanged, compared with Definition 2.15 of Casanovas, which makes no difference for a
+    theory. The theory T of Theorem 1.2 is described by its models: the first theorem says that there is a theory whose
+    models are exactly the infinite symplectic spaces. Part (ii) of Theorem 1.2 names the formula B(x, y) = 1 that has
+    the independence property and the finite cover property; the theorem in Lean says that some formula has them. The
+    two theorems on the conjecture speak of all languages below a bound of Lean for the number of the symbols, and the
+    counterexample has a language with three symbols.
+
+
+    The proof. It has the same main steps as in the paper, for the actions of an arbitrary group, with the following
+    differences. The second axiom scheme prescribes the values of the form at finitely many pairs of linear expressions,
+    where the paper prescribes all values of the form on the entries of a tuple. The two forms are equivalent. In the
+    main step the paper uses this scheme once, for the difference of two matrices of values; in Lean it is used twice,
+    once for each of them. The manuscript of A. B. Palabıyık uses its scheme (O) once, too, in the proof of Theorem 5.1.
+    The paper shows that the models of the model companion are the existentially closed models, and it gets them as
+    unions of chains. In Lean the extension that satisfies the axioms is written down in one step, as in Section 6.3 of
+    the paper, and existentially closed models are not used. The sentences for the two schemes are not written down as
+    formulas; it is proved that there is a sentence for every instance.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean: the countable space with a basis of orthogonal pairs e_i, f_i with B(e_i, f_i) = 1 is an infinite
+    symplectic space, and in it the formula B(x, y) = 1 has the independence property and the finite cover property;
+    for the theory of dense linear orders without endpoints, T_σ has no model companion, as Example 3.2 of Kikyo's
+    paper of 2000 says; every model of a model companion is existentially closed in all models of the original theory
+    that extend it; and the first theorem refutes the conjecture in the words of its source, that is, for theories with
+    quantifier elimination. The agent compared the account of the proof with the explanations in the Lean files, but it
+    did not check the proof. This file, the README and the explanations in the statement file were revised during the
+    reading; the definitions and the theorems were not changed. No person has checked that the statements say what the
+    paper says. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares the
+    statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0079"
+  statements:
+    - source: "Theorem 1.2 of the paper"
+      lean: "P0079.exists_unstable_modelCompanion_withAut"
+      module: "P0079.Challenge"
+      status: proved
+      note: >-
+        The parts (i), (ii) and (iii) of the theorem are the clauses on completeness and quantifier elimination, on the
+        three properties, and on the model companion.
+    - source: "Conjecture 1.1 of the paper, which is the conjecture of H. Kikyo and A. Pillay (2000), page 264"
+      lean: "P0079.not_forall_modelCompanion_withAut_isStable"
+      module: "P0079.Challenge"
+      status: proved
+      note: "The theorem says that the conjecture is false. The counterexample is that of the first theorem."
+    - source: "The second form of the conjecture, after Conjecture 1.1 of the paper; H. Kikyo and S. Shelah (2002), Section 1"
+      lean: "P0079.not_forall_fcp_not_modelCompanion_withAut"
+      module: "P0079.Challenge"
+      status: proved
+      note: "The theorem says that this form is false, too. The counterexample is that of the first theorem."
+    - source: "Stable theories (E. Casanovas, Definitions 2.7 and 2.21 and Proposition 2.10)"
+      lean: "Formula.HasOrderPropertyIn, Theory.HasOrderProperty, Theory.IsStableFormula, Theory.IsStable"
+      module: "P0079.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "The independence property (E. Casanovas, Definition 2.15 and Remark 2.16)"
+      lean: "Formula.HasIndependencePropertyAt, Theory.HasIndependenceProperty, Theory.IsNIP"
+      module: "P0079.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language. Theory.IsNIP says that no formula has the property."
+    - source: "The finite cover property (S. Shelah, 1971, Definition 3.2; Section 1.1 of the paper)"
+      lean: "Formula.HasFiniteCoverPropertyAt, Theory.HasFiniteCoverProperty, Theory.IsNFCP"
+      module: "P0079.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language. Theory.IsNFCP says that no formula has the property."
+    - source: "The theory T_σ (H. Kikyo, 2000, Section 3; Section 1.1 of the paper)"
+      lean: "Theory.withAut"
+      module: "P0079.Challenge"
+      status: definition
+      note: >-
+        The full name begins with FirstOrder.Language. The library proves that the models of T_σ are exactly the models
+        of T with an automorphism (Theory.model_withAut_iff in Formalized/Common/Automorphism.lean).
+    - source: "Model complete theories and model companions (H. Kikyo, 2000, Section 2 and Definition 2.1; Section 1.1 of the paper)"
+      lean: "Theory.IsModelComplete, Theory.IsModelCompanion"
+      module: "P0079.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Symplectic spaces over the field with two elements, and their language (Sections 1.2 and 2 of the paper)"
+      lean: "P0079.sympLanguage, P0079.IsSymplecticSpace"
+      module: "P0079.Challenge"
+      status: definition
+      note: "The language has a constant for the zero vector, a symbol for the addition, and a symbol for the relation B(v, w) = 1."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."
