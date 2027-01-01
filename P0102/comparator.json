@@ -4,7 +4,15 @@
   "theorem_names": [
     "P0102.gvf_has_model_companion",
     "P0102.gvf_models_companion_iff",
-    "P0102.gvf_existentially_closed_tfae"
+    "P0102.gvf_existentially_closed_tfae",
+    "P0102.gvf_models_axioms_iff",
+    "P0102.gvf_axioms_isModelCompanion",
+    "P0102.gvf_existentially_closed_iff_satisfiesB",
+    "P0102.gvf_standardTheory_isModelCompanion_iff",
+    "P0102.gvf_standardTheory_zero_isModelCompanion",
+    "P0102.gvf_standard_height_unique",
+    "P0102.gvf_propertyU_of_slowGrowth",
+    "P0102.gvf_existentially_closed_tfae_growth"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

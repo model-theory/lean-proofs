@@ -14,7 +14,7 @@ project:
     entry, GVF_e has a model companion for every e ≥ 0.
 
 
-    The other two theorems describe the models of the model companion. They are the existentially closed globally valued
+    The next two theorems describe the models of the model companion. They are the existentially closed globally valued
     fields with Archimedean error at most e. A globally valued field is existentially closed if and only if it is
     algebraically closed, contains an element of positive height, and has small bases: every subspace W of dimension r
     of a coordinate space has, for every ε > 0, a basis whose heights add up to at most h(W) + ρ r log r + ε. Here h(W)
@@ -22,11 +22,25 @@ project:
     systems of linear equations is equivalent to this, too.
 
 
-    The statements are those of the paper named first under sources, its Theorem 1.5 and a part of its Theorem 1.7. The
-    proof is not the one in the paper: its main step is that every globally valued field has an algebraically closed
-    extension with small bases in the sense above, and it uses no theorem on the heights of number fields. The proof was
-    written by AI agents and is checked by Lean. No human expert has checked it or the statements. The formalization is
-    part of the project Open problems in model theory, https://model-theory.github.io/.
+    The other eight theorems were added in the second version of the entry. The model companion is given by the explicit
+    list of sentences of the paper, which say that the field is algebraically closed, contains an element of positive
+    height and satisfies the bound for bases in the dimensions r = 2^k. For e = 0 the model companion is the common
+    theory of the algebraic closures of the fields of rational functions over the prime fields of positive
+    characteristic. For e > 0 the paper says that it is the common theory of these fields and of the field of algebraic
+    numbers with multiples of the Weil height; this is not proved here, but it is shown to be equivalent to the bound
+    for bases over the field of algebraic numbers, which the paper deduces from a theorem of S. Zhang. Property (U) of
+    the paper is proved for all algebraically closed fields with an element of positive height in which the bound for
+    bases holds, in a weaker form, in infinitely many dimensions. For an algebraically closed field with an element
+    of positive height, existential closedness can be read off from the growth of the bounds for bases.
+
+
+    The statements are those of the paper named first under sources: its Theorems 1.5, 1.7 and 5.14, Proposition 6.4
+    with Appendix B and Corollary 6.6, with the exception that is named under status.scope. The proof is not the one in
+    the paper. Its main step is that every globally valued field has an algebraically closed extension with small bases
+    in the sense above; this step is proved as in the note that is named second under sources. The first three theorems
+    use no theorem on the heights of number fields. The proof was written by AI agents and is checked by Lean. No human
+    expert has checked it or the statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
   authors:
     - "Yawara Ishida"
   responsible_maintainers:
@@ -42,31 +56,53 @@ sources:
         role: "contributor of the paper"
     id: "hexagon:2612.11326v1"
     type: paper
-    location: "Conjecture 1.3, Theorem 1.5 and a part of Theorem 1.7; https://hexagonmath.org/2612.11326, version 1 of 29 December 2026"
+    location: "Conjecture 1.3, Theorems 1.5, 1.7 and 5.14, Proposition 6.4 with Appendix B and Corollary 6.6; https://hexagonmath.org/2612.11326, version 1 of 29 December 2026"
     relationship: formalizes
     license: "CC-BY-4.0"
     author_endorsement: other
     note: >-
       The statements in Lean are those of the paper: Conjecture 1.3, which is a theorem there, the linear criterion
-      (Theorem 1.5), and the part of Theorem 1.7 that says that the models of the model companion are the existentially
-      closed globally valued fields. The proof in Lean is not the one of the paper, although it has several steps in
-      common with it; the places where it differs are listed under fidelity.divergences. The paper says of itself that
-      AI agents found its results and proofs and wrote most of the text, and that no human expert has checked the
-      proofs. The paper and the formalization come from the same project, Open problems in model theory, and the author
-      of the formalization takes part in it.
+      (Theorem 1.5), Theorem 1.7(b) and (c) with the sentences of Appendix B (Proposition 6.4), apart from what they say
+      about the common theory of the standard fields, Theorem 5.14 and Corollary 6.6. Theorem 1.7(a), which says that
+      the model companion is the common theory of the standard fields, is proved for e = 0. For e > 0 it is not proved;
+      the seventh theorem says that it is equivalent to the bound of Proposition 2.8 for the field of algebraic numbers.
+      Theorem 5.14 is proved without the hypothesis that the field is countable. The proof in Lean is not the one of the
+      paper, although it has several steps in common with it; the places where it differs are listed under
+      fidelity.divergences. The paper says of itself that AI agents found its results and proofs and wrote most of the
+      text, and that no human expert has checked the proofs. The paper and the formalization come from the same project,
+      Open problems in model theory, and the author of the formalization takes part in it.
+  - title: "A proof without number fields that globally valued fields have a model companion"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the note comes"
+    id: "https://model-theory.github.io/notes/N003/"
+    type: paper
+    location: "Version 5 of 1 January 2027, Theorem 1.2, Corollary 1.3 and Theorem 1.4"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      A note of the same project, a supplement to the paper. Its Theorem 1.2 and Corollary 1.3 are step (a) under
+      fidelity.divergences, and the proof in Lean of this step is the one of the note, up to some details that its
+      Section 10 names. Its Theorem 1.4 contains the first, the third, the fifth and the sixth theorem. What the paper
+      says of itself holds for the note, too: AI agents found its results and proofs and wrote most of the text, and no
+      human expert has checked the proofs.
   - title: "Globally valued fields: foundations"
     authors: ["I. Ben Yaacov", "P. Destic", "E. Hrushovski", "M. Szachniewicz"]
     id: "arXiv:2409.04570v2"
     type: paper
     location: >-
       Conjectures 1.4 and 12.7; Definition 1.1; Example 11.4 and Definitions 11.5, 11.6 and 11.8; Definitions 12.1, 12.3
-      and 12.5; Lemma 12.6
+      and 12.5; Lemma 12.6; Lemmas 10.1 and 10.2
     relationship: background
     note: >-
       The source of the conjecture and of the definitions in the statement file, except for those about bases and linear
       equations. The paper of the first entry cites from it that a height on a countable field is an integral over
       absolute values (Theorem 7.7 and Corollary 7.11) and that a height extends to the algebraic closure (Proposition
-      10.5). The Lean files contain proofs of these facts that are different from those in this source.
+      10.5). The Lean files contain proofs of these facts that are different from those in this source. The ninth
+      theorem, by which the heights of the standard fields are unique, corresponds to Lemmas 10.1 and 10.2; it is proved
+      here in another way. The question is older: I. Ben Yaacov named it as a goal in a talk on joint work with E.
+      Hrushovski in 2010, and it is asked in Oberwolfach Reports 10 (2013), page 38.
   - title: "Globally valued function fields: existential closure"
     authors: ["I. Ben Yaacov", "E. Hrushovski"]
     id: "arXiv:2212.07269v1"
@@ -75,7 +111,8 @@ sources:
     relationship: background
     note: >-
       The algebraic closure of k(t), with the height 0 on k and any positive height of t, is existentially closed. The
-      paper of the first entry uses this theorem, the Lean proof does not.
+      paper of the first entry uses this theorem, the Lean proof does not. For the prime fields of positive
+      characteristic the Lean proof of the eighth theorem contains a proof of it, from the third theorem.
   - title: "Existential closedness of ℚ̄ as a globally valued field via Arakelov geometry"
     authors: ["M. Szachniewicz"]
     id: "arXiv:2306.06275v1"
@@ -84,23 +121,38 @@ sources:
     relationship: background
     note: >-
       The field of algebraic numbers with the Weil height is existentially closed. The paper of the first entry uses
-      this theorem, the Lean proof does not.
+      this theorem, the Lean proof does not. By the third and the seventh theorem it is equivalent to the statement
+      that the theory T*_e of the paper is a model companion, for the values e ≥ log 2.
   - title: "Globally valued fields"
     authors: ["I. Ben Yaacov"]
     id: "https://ivv5hpp.uni-muenster.de/u/tent/benyaacov.pdf"
     type: other
-    location: "Slides of a talk on joint work with E. Hrushovski, 10 January 2013, slides 12 and 15 to 18"
+    location: "Slides of a talk on joint work with E. Hrushovski, 2013, slides 12 and 15 to 18"
     relationship: background
     note: >-
       On the subject of the third theorem. For globally valued fields without Archimedean absolute values the slides
       state that existential closedness for types in one variable is characterized by algebraic closedness, a density
       condition and an axiom called fullness, and they contain the conjecture that these conditions axiomatize the model
-      companion in this setting. Cited after Section 1.4 of the paper of the first entry.
+      companion in this setting. See also Section 1.4 of the paper of the first entry.
+  - title: "Amalgamation in full globally valued fields"
+    authors: ["I. Ben Yaacov"]
+    id: "https://web.archive.org/web/20230610191114/https://www.math.uni.wroc.pl/~rzepecki/bedlewo/slides/BenYaacov.pdf"
+    type: other
+    location: "Slides of a talk in Bedlewo, 2017, slides 5, 16 and 17"
+    relationship: background
+    note: >-
+      On the subject of the third theorem, for fields without Archimedean absolute values. A field is called full if it
+      is nontrivial and algebraically closed, satisfies a density condition, and every valued vector space over it
+      contains a vector that is small in comparison with the volume of the space. The slides say that all existentially
+      closed fields are full, and conjecture that this axiomatizes the model companion. They state that a valued vector
+      space over a full field contains a small vector if it contains one over an extension, and that any two extensions
+      of a full field have a common extension. This is close to the implications from condition 1 to condition 3 and
+      from 3 to 2 in the third theorem, with one vector in the place of a basis.
   - title: "One variable extensions of globally valued fields"
     authors: ["M. Szachniewicz"]
     id: "https://its.westlake.edu.cn/info/1227/3197.htm"
     type: other
-    location: "Abstract of a talk on joint work in progress with W. Czerniawska, AGNT Seminar, Westlake University, 13 November 2025"
+    location: "Abstract of a talk on joint work in progress with W. Czerniawska, AGNT Seminar, Westlake University, 2025"
     relationship: background
     note: >-
       Reports on two first-order properties, additive and multiplicative fullness, which hold in existentially closed
@@ -110,23 +162,39 @@ sources:
     authors: ["A. Sédillot"]
     id: "https://www.maths.ox.ac.uk/node/71532"
     type: other
-    location: "Abstract of a talk on joint work with M. Szachniewicz, Logic Seminar, University of Oxford, 5 June 2025"
+    location: "Abstract of a talk on joint work with M. Szachniewicz, Logic Seminar, University of Oxford, 2025"
     relationship: background
     note: >-
       Announces an arithmetic analogue of Siu's inequality for globally valued fields and adelic curves. Cited after
       Section 1.3 of the paper of the first entry. Neither the paper nor the Lean proof uses an inequality of this kind.
+  - title: "New gap principle for semiabelian varieties using globally valued fields"
+    authors: ["N. Hultberg"]
+    id: "arXiv:2601.04972v1"
+    type: paper
+    location: "Definition 2.6.2, Remark 2.6.3 and Proposition 2.6.8"
+    relationship: background
+    note: >-
+      Proposition 2.6.8 is a lower bound for the height of a projective variety over an arbitrary globally valued field,
+      in terms of the minima of the heights of its points over all extensions of the field. For the projective space of
+      the lines in a subspace it gives one vector over an extension that is small in comparison with the height of the
+      subspace, and over the field itself if this is existentially closed (Remark 2.6.3). In the third theorem and in
+      step (a) under fidelity.divergences there is a whole basis in the place of one vector. The proof of the
+      proposition uses Zhang's theorem and the theorems of Ben Yaacov and Hrushovski and of Szachniewicz.
   - title: "Minima, pentes et algèbre tensorielle"
     authors: ["É. Gaudron", "G. Rémond"]
     id: "doi:10.1007/s11856-012-0109-x, arXiv:1109.2812v1"
     type: paper
-    location: "Théorème 3.1 and Section 3.2"
+    location: "Théorèmes 1.1 and 3.1 and Section 3.2"
     relationship: background
     note: >-
       Zhang's theorem on successive minima for Hermitian adelic vector bundles over number fields (Théorème 3.1), and
       the absolute Siegel lemma that follows from it (Section 3.2). The condition on bases in the third theorem follows
       the absolute Siegel lemma of D. Roy and J. L. Thunder (An absolute Siegel's lemma, doi:10.1515/crll.1996.476.1)
-      and of S. Zhang for the field of algebraic numbers. The paper of the first entry uses Théorème 3.1, the Lean proof
-      does not.
+      and of S. Zhang for the field of algebraic numbers. The paper of the first entry uses Théorème 3.1; the compared
+      theorems do not depend on it. The bound for bases in the seventh theorem is the one that the paper deduces from
+      it. Solution.lean contains, outside of the compared statements, the step from Théorème 1.1 (the statement
+      P0102.FirstMinimum in Formalized/P0102/NumberField/Minima.lean, which is not proved) to Theorem 1.7(a) of the
+      paper.
   - title: "Positive line bundles on arithmetic varieties"
     authors: ["S. Zhang"]
     id: "doi:10.1090/S0894-0347-1995-1254133-7"
@@ -134,21 +202,43 @@ sources:
     location: "Theorem 5.2"
     relationship: background
     note: >-
-      The theorem on successive minima, from which Gaudron and Rémond deduce their Théorème 3.1. The new step of the
-      Lean proof, step (a) under fidelity.divergences, is modelled on it: a sum of successive minima is bounded by a
-      height. Cited after Gaudron and Rémond, Section 3.1.
+      The theorem on successive minima, from which Gaudron and Rémond deduce their Théorème 3.1. Step (a) under
+      fidelity.divergences, which is not in the paper of the first entry, is modelled on it: a sum of successive minima
+      is bounded by a height. Cited after Gaudron and Rémond, Section 3.1.
+  - title: "Minorations des hauteurs normalisées des sous-variétés des tores"
+    authors: ["S. David", "P. Philippon"]
+    id: "https://www.numdam.org/item/ASNSP_1999_4_28_3_489_0/"
+    type: paper
+    location: "Théorème 4.6, Lemme 4.7 and Section 6"
+    relationship: background
+    note: >-
+      A predecessor of step (a) under fidelity.divergences. For the field of algebraic numbers, Section 6 contains an
+      elementary proof that the smallest of Zhang's minima of a projective variety is bounded by the height of the
+      variety. As in step (a), the variety is cut by a form that is small on it, and the rest is an induction. Lemme 4.7
+      is an absolute Siegel lemma for one vector.
+  - title: "Hauteur normalisée des variétés toriques projectives"
+    authors: ["P. Philippon", "M. Sombra"]
+    id: "doi:10.1017/S1474748007000138, arXiv:math/0406476v1"
+    type: paper
+    location: "Définition II.1, Proposition II.3 and Section III.1 (arXiv version)"
+    relationship: background
+    note: >-
+      Also for step (a). Over the field of algebraic numbers and for a prime ideal, the height of the space of forms
+      modulo the ideal is the arithmetic Hilbert function of this article, which names similar functions, among them
+      one of M. Laurent. The weights of monomials with which step (a) compares these heights are Hilbert weights, which
+      go back to D. Mumford's work on the stability of projective varieties (Section III.1).
   - title: "Arithmetic intersection theory over adelic curves"
     authors: ["H. Chen", "A. Moriwaki"]
     id: "arXiv:2103.15646v1"
     type: paper
     relationship: background
-    note: "The paper of the first entry uses this intersection theory for its Theorem 5.14, the Lean proof does not."
+    note: "The paper of the first entry uses this intersection theory for its Theorem 5.14, the Lean proof of the tenth theorem does not."
   - title: "Positivity in Arakelov geometry over adelic curves: Hilbert–Samuel formula and equidistribution theorem"
     authors: ["H. Chen", "A. Moriwaki"]
     id: "doi:10.1007/978-3-031-61668-6"
     type: book
     relationship: background
-    note: "The paper of the first entry uses the Hilbert–Samuel formula for its Theorem 5.14, the Lean proof does not."
+    note: "The paper of the first entry uses the Hilbert–Samuel formula for its Theorem 5.14, the Lean proof of the tenth theorem does not."
 
 related_formalizations:
   - id: "https://github.com/TauCetiProject/TauCeti"
@@ -168,28 +258,37 @@ classification:
 status:
   scope: >-
     The conjecture, completely: for all real numbers e ≥ 0, for fields of every size, and without an additional
-    hypothesis. Theorem 1.5 of the paper, completely. Of Theorem 1.7 of the paper: that the model companion exists, and
-    that its models are the existentially closed globally valued fields.
+    hypothesis. Theorem 1.5 of the paper, completely. Theorem 1.7(b) and (c) of the paper with the sentences of its
+    Appendix B (Proposition 6.4), except for what they say about the theory T*_e; see the next paragraph. Theorem 5.14
+    (property (U)) in the generality of the paper, for fields with defects of slow growth, and without the hypothesis
+    that the field is countable. Corollary 6.6, completely.
 
 
-    Not part of the compared statements are the two other descriptions of the model companion in Theorem 1.7. The first
-    one is an explicit list of sentences. The library proves this without a hypothesis
-    (P0102.BigLift.isModelCompanion_axB in Formalized/P0102/BigLift/Companion.lean); its list is not literally that of
-    the paper. What these sentences say is condition 4 in the third theorem for the numbers r = 2^k, together with the
-    conditions that the field is algebraically closed and contains an element of positive height. The second one is that
-    the model companion is the common theory of certain fields of algebraic numbers and of algebraic functions. It is
-    not proved here; for e > 0 it needs the bound for bases over number fields, which this proof avoids. Theorem 5.14 of
-    the paper (property (U)) is proved in the library for fields with condition (S) only (P0102.GVFHeight.propertyU in
-    Formalized/P0102/PropertyU/Main.lean), not for all fields with defects of slow growth, and it is not a compared
-    statement. Corollary 6.6 of the paper, the consequences in its Section 7 and the example in its Section 8 are not
-    formalized.
+    Theorem 1.7(a) of the paper says that the model companion is the common theory T*_e of the standard fields: the
+    algebraic closures of the fields of rational functions over the prime fields of positive characteristic, and the
+    field of algebraic numbers with the multiples a of the Weil height with a log 2 ≤ e. For e = 0 this is proved (the
+    eighth theorem). For e > 0 it is not proved. The same holds for the statements in (b) and (c) that the models of
+    T*_e are the existentially closed models and that the sentences axiomatize T*_e; for e = 0 they follow from the
+    second, the fifth and the eighth theorem. Theorem 1.7(a) for e > 0 needs the bound for bases over the field of
+    algebraic numbers (Proposition 2.8 of the paper), which the paper deduces in its Appendix A from a theorem of S.
+    Zhang on successive minima, and this bound is not formalized. The seventh theorem says that nothing else is missing:
+    for every e ≥ 0, the theory T*_e is a model companion of GVF_e if and only if this bound holds for all heights on
+    the field of algebraic numbers with ht(2) ≤ e. Solution.lean also proves Theorem 1.7(a) for all e from a statement
+    of the literature, the absolute Siegel lemma in the form of Théorème 1.1 of Gaudron and Rémond
+    (P0102.Statement.standardTheory_isModelCompanion_of_firstMinimum, with the hypothesis P0102.FirstMinimum); this is
+    not a compared statement. Not formalized are the consequences in Section 7 of the paper, the example in its Section
+    8, and its Fact 2.7 for other fields than the algebraic closures of the fields of rational functions over the prime
+    fields of positive characteristic; for the field of algebraic numbers it would follow from the same bound.
 
 
-    Other work in this direction is described in Sections 1.3 and 1.4 of the paper. In particular, A. Sédillot and M.
+    Other work in this direction is described in Sections 1.3 and 1.4 of the paper and in the note. For fields without
+    Archimedean absolute values, slides of I. Ben Yaacov contain the conjecture that the model companion is axiomatized
+    by the existence of small vectors, and statements that are close to parts of the third theorem. A theorem of N.
+    Hultberg gives one small vector in an extension, in the place of a small basis (see sources). A. Sédillot and M.
     Szachniewicz have announced an arithmetic analogue of Siu's inequality for globally valued fields and adelic curves
-    (abstract of a talk of 5 June 2025), and M. Szachniewicz has reported on work in progress with W. Czerniawska on
-    first-order properties of existentially closed globally valued fields (abstract of a talk of 13 November 2025).
-    Whether the results of this entry are new is not known.
+    (abstract of a talk, 2025), and M. Szachniewicz has reported on work in progress with W. Czerniawska on first-order
+    properties of existentially closed globally valued fields (abstract of a talk, 2025). Whether the results of this
+    entry are new is not known.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -205,6 +304,46 @@ status:
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "P0102/comparator.json"
     - declaration: "P0102.gvf_existentially_closed_tfae"
+      file: "P0102/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0102/comparator.json"
+    - declaration: "P0102.gvf_models_axioms_iff"
+      file: "P0102/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0102/comparator.json"
+    - declaration: "P0102.gvf_axioms_isModelCompanion"
+      file: "P0102/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0102/comparator.json"
+    - declaration: "P0102.gvf_existentially_closed_iff_satisfiesB"
+      file: "P0102/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0102/comparator.json"
+    - declaration: "P0102.gvf_standardTheory_isModelCompanion_iff"
+      file: "P0102/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0102/comparator.json"
+    - declaration: "P0102.gvf_standardTheory_zero_isModelCompanion"
+      file: "P0102/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0102/comparator.json"
+    - declaration: "P0102.gvf_standard_height_unique"
+      file: "P0102/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0102/comparator.json"
+    - declaration: "P0102.gvf_propertyU_of_slowGrowth"
+      file: "P0102/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0102/comparator.json"
+    - declaration: "P0102.gvf_existentially_closed_tfae_growth"
       file: "P0102/Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -254,7 +393,19 @@ fidelity:
     required that the constant C is ≥ 0, because this follows. (9) Existentially closed models are defined as in [BDHS,
     Definitions 12.1 and 12.3], with formulas without quantifiers. The paper uses finite systems of conditions; its
     Lemma 2.2 says that this is the same. (10) In the definition of the Plücker height some minors are repeated and some
-    are 0, which does not change the height.
+    are 0, which does not change the height. (11) The condition (B_{k,m}) of Definition 1.6 is indexed by k and by the
+    number n = m - 2^k of rows of the matrix B, and its infimum is written with an arbitrary ε > 0. (12) In the
+    sentences of Appendix B the cut-off functions are defined on all real numbers, and the tuple of the minors of size r
+    of the matrix X is indexed by the sets of r rows. (13) The standard fields are given by their fields and by the
+    height of t or of 2, and not by the formulas of Example 1.2 of the paper. By the ninth theorem this determines the
+    heights, and Solution.lean shows that the theory T*_e of the statement file has the same models as the one of the
+    library, which is defined with the formulas (P0102.Statement.models_standardTheory_iff). (14) Property (U)
+    (Definition 3.6 of the paper) is stated for the locus of a point z of an extension, for a tuple of polynomials and
+    for the complement of a hypersurface; the paper has a projective variety, a height on its function field, a tuple of
+    rational functions and an open subset. The two forms are equivalent, because a common denominator changes neither of
+    the two heights; this equivalence is not formalized. The Archimedean error of the extension is arbitrary, which
+    changes nothing. (15) Theorem 5.14 of the paper is about countable fields; the tenth theorem is about fields of
+    every size.
 
 
     The proof. For a subspace W of dimension r of a space K^m let h(W) be the height of the tuple of its Plücker
@@ -276,35 +427,55 @@ fidelity:
     from (a) and (b). For (a) the paper takes an ultraproduct of fields of algebraic numbers and of algebraic functions,
     and it uses theorems of Ben Yaacov and Hrushovski and of Szachniewicz, which say that these fields are existentially
     closed, and bounds for bases over number fields and function fields. In Lean the extension is constructed directly.
-    This step is modelled on the theorem of S. Zhang on successive minima over number fields, in which a sum of
-    successive minima is bounded by a height. The height of a countable field K extends to an extension field that is
-    generated by the coordinates of a point, with a small height of this point, unless there are forms over K with small
-    coefficients that prevent this. With such forms, and with the heights of the spaces of forms modulo an ideal in
-    place of the Hilbert function, one bounds the sum of the smallest heights that r linearly independent vectors of W
-    can have, one after the other, in extensions of K, by h(W) + ρ r log r. For (b) the paper uses arithmetic
-    intersection numbers and the Hilbert–Samuel formula of Chen and Moriwaki to find points of small height on
-    varieties. In Lean, an upper limit of heights of spaces of forms takes their place, and the inequalities for it are
-    proved with determinants and commutative algebra. That a height on a countable field is an integral over absolute
-    values, which the paper cites, is proved with the theorem of Choquet. The sentences in (c) are not literally those
-    of the paper.
+    This is the proof of Theorem 1.2 and Corollary 1.3 of the note that is named second under sources. It is modelled on
+    the theorem of S. Zhang on successive minima over number fields, in which a sum of successive minima is bounded by a
+    height, and its predecessors are named under sources. The height of a countable field K extends to an extension
+    field that is generated by the coordinates of a point, with a small height of this point, unless there are forms
+    over K with small coefficients that prevent this. With such forms, and with the heights of the spaces of forms
+    modulo an ideal in place of the Hilbert function, one bounds the sum of the smallest heights that r linearly
+    independent vectors of W can have, one after the other, in extensions of K, by h(W) + ρ r log r. For (b) the paper
+    uses arithmetic intersection numbers and the Hilbert–Samuel formula of Chen and Moriwaki to find points of small
+    height on varieties. In Lean, an upper limit of heights of spaces of forms takes their place, and the inequalities
+    for it are proved with determinants and commutative algebra. That a height on a countable field is an integral over
+    absolute values, which the paper cites, is proved with the theorem of Choquet. The sentences in (c) are not
+    literally those of the paper. The fourth and the fifth theorem are about the sentences of the paper: their values
+    are computed in Solution.lean, and they have the same models as the sentences in (c).
 
 
-    We have not searched the literature for the arguments that are not in the paper, and we claim nothing about their
-    novelty.
+    The other theorems. The sixth theorem follows from the second, the fourth and the fifth one. For the eighth theorem
+    and for one direction of the seventh one, the bound for bases with the error 0 is proved for the algebraic closures
+    of the fields of rational functions over the prime fields of positive characteristic. The paper uses the theorem of
+    Riemann and Roch for vector bundles on a curve and the Frobenius map; in Lean it is the theorem of Birkhoff and
+    Grothendieck over the field of rational functions, a finite separable extension, and the Frobenius map. By (b) these
+    fields are existentially closed, which the paper cites from Ben Yaacov and Hrushovski. Then the models of the
+    sentences in (c) are the models of the common theory, as in the paper; for fields of characteristic 0 in which 2 has
+    the height 0 the paper uses that the algebraic closure of the field of rational functions over the rational numbers
+    is existentially closed, and the Lean proof uses instead that two globally valued fields have a common extension
+    over a subfield whose elements have the height 0. The other direction of the seventh theorem follows from the second
+    and the third theorem. The ninth theorem, which the paper cites, is proved with the product formula on the places of
+    function fields and of number fields. For the tenth theorem the paper uses the arithmetic Hilbert–Samuel formula, by
+    which the heights of the spaces of forms of degree n, divided by a power of n, converge. In Lean the upper limit in
+    (b) is replaced by a lower limit. The dimensions of these spaces, divided by a power of n, converge, and their
+    heights are monotone in n; so the lower bounds of the re-embedding lemma, which are proved for the degrees in an
+    arithmetic progression, hold for all large degrees, and a degree can be chosen among the infinitely many ones in
+    whose rank the defect is small. The eleventh theorem follows from the tenth one as in the paper.
+
+
+    Whether the arguments that are not in the paper are new is not known.
 
 review:
   status: agent-reviewed
-  reviewers: ["Four AI agents that had not written the proof"]
+  reviewers: ["Five AI agents that had not written the proof"]
   notes: >-
-    Before the main new step of the proof, step (a) under fidelity.divergences, was written in Lean, two AI agents that
-    had not found it checked it on paper, independently of each other. One of them reconstructed parts of it, and the
-    other one tried to refute it. Both found the proof on paper correct; five auxiliary statements that had been
-    prepared in Lean needed one more hypothesis each, and they were changed before their proofs were written. When the
-    proof was finished in Lean, a third AI agent that had no part in it read the main theorems of the library and all
-    definitions below them, and compared them with [BDHS], Sections 11 and 12, and with the paper. It tested them with
-    small proofs in Lean: for every e ≥ 0 there is a globally valued field with an element of positive height; the field
-    of rational numbers with the trivial height is a model of GVF_e, but not of a model companion of GVF_e; and the
-    models of every model companion of GVF_e are the existentially closed models of GVF_e.
+    Before the main step of the proof, step (a) under fidelity.divergences, was written in Lean, two AI agents that had
+    not found it checked it on paper, independently of each other. One of them reconstructed parts of it, and the other
+    one tried to refute it. Both found the proof on paper correct; five auxiliary statements that had been prepared in
+    Lean needed one more hypothesis each, and they were changed before their proofs were written. When the proof was
+    finished in Lean, a third AI agent that had no part in it read the main theorems of the library and all definitions
+    below them, and compared them with [BDHS], Sections 11 and 12, and with the paper. It tested them with small proofs
+    in Lean: for every e ≥ 0 there is a globally valued field with an element of positive height; the field of rational
+    numbers with the trivial height is a model of GVF_e, but not of a model companion of GVF_e; and the models of every
+    model companion of GVF_e are the existentially closed models of GVF_e.
 
 
     The statement file has shorter definitions of its own. Solution.lean proves that they agree with those of the
@@ -317,7 +488,19 @@ review:
     model companion; and a sentence with a quantifier has the value 0 in a field in which all elements have the height
     0, and a value of at least 1/4 in a field with an element of height 1/2. The explanations in the file were revised
     after this reading; the definitions and the theorems were not changed. No person has checked that the statements say
-    what [BDHS] and the paper say. The proof has been checked by Lean's kernel, by the program "lake comparator", which
+    what [BDHS] and the paper say.
+
+
+    The last eight theorems and their definitions were added in the second version of this entry, by an agent that had
+    also written the library files on slow growth (Formalized/P0102/Slow) and the part of Solution.lean that computes
+    the values of the sentences. Another agent, which had written neither the proof nor the entry, then compared them
+    with the paper, its Example 1.2, Definitions 1.4, 1.6 and 3.6, Theorems 1.7 and 5.14, Section 6 and Appendix B. With
+    the statement file and Mathlib only it proved the following. The condition (B_{0,m}) is true in every globally
+    valued field. If all elements have the height 0, then the sentence ι has the value 1. The defects of a field with
+    the trivial height have slow growth. It did not check the proof.
+
+
+    The proof has been checked by Lean's kernel, by the program "lake comparator", which
     compares the statement file with the solution, and by the independent kernels con-ron and nanoda.
 
 alignment:
@@ -338,6 +521,43 @@ alignment:
       module: "P0102.Challenge"
       status: proved
       note: "Conditions 1, 2 and 3 are those of the theorem. Condition 4 is the bound at its end."
+    - source: "Proposition 6.4 and Appendix B of the paper"
+      lean: "P0102.gvf_models_axioms_iff"
+      module: "P0102.Challenge"
+      status: proved
+      note: "The sentences of Σ have the value 0 in a model K of GVF_e if and only if K is algebraically closed, contains an element of positive height and satisfies all conditions (B_{k,m})."
+    - source: "Theorem 1.7(c) of the paper"
+      lean: "P0102.gvf_axioms_isModelCompanion"
+      module: "P0102.Challenge"
+      status: proved
+      note: "GVF_e together with Σ is a model companion of GVF_e, for every e ≥ 0."
+    - source: "Theorem 1.7(b) of the paper, the second and the third condition"
+      lean: "P0102.gvf_existentially_closed_iff_satisfiesB"
+      module: "P0102.Challenge"
+      status: proved
+    - source: "Theorem 1.7(a) of the paper and its Proposition 2.8 for the field of algebraic numbers"
+      lean: "P0102.gvf_standardTheory_isModelCompanion_iff"
+      module: "P0102.Challenge"
+      status: proved
+      note: "Not Theorem 1.7(a) itself: the theorem says that Theorem 1.7(a) for e is equivalent to the bound of Proposition 2.8 for all heights on the field of algebraic numbers with ht(2) ≤ e. This bound is not proved here."
+    - source: "Theorem 1.7(a) of the paper for e = 0"
+      lean: "P0102.gvf_standardTheory_zero_isModelCompanion"
+      module: "P0102.Challenge"
+      status: proved
+    - source: "Lemmas 10.1 and 10.2 of arXiv:2409.04570v2, for the heights of Example 1.2 of the paper"
+      lean: "P0102.gvf_standard_height_unique"
+      module: "P0102.Challenge"
+      status: proved
+      note: "A global height on the algebraic closure of 𝔽_p(t) is determined by the height of t, and one on the field of algebraic numbers by the height of 2."
+    - source: "Theorem 5.14 of the paper"
+      lean: "P0102.gvf_propertyU_of_slowGrowth"
+      module: "P0102.Challenge"
+      status: proved
+      note: "Without the hypothesis that the field is countable."
+    - source: "Corollary 6.6 of the paper"
+      lean: "P0102.gvf_existentially_closed_tfae_growth"
+      module: "P0102.Challenge"
+      status: proved
     - source: "Definitions 1.1 and 11.8 and Example 11.4 of arXiv:2409.04570v2 (global heights with Archimedean error at most e, the models of GVF_e, the height of an element)"
       lean: "GVF.TupleFun, GVF.IsGlobalHeight, GVF.ht"
       module: "P0102.Challenge"
@@ -370,5 +590,29 @@ alignment:
       module: "P0102.Challenge"
       status: definition
       note: "GVF.HasSmallBases h r c says for c ≥ 0 that the defect in rank r is at most c. Condition (S) is a part of condition 3 of the third theorem."
+    - source: "Definition 1.6 of the paper (the matrix X and the conditions (B_{k,m}))"
+      lean: "GVF.stack, GVF.SatisfiesB"
+      module: "P0102.Challenge"
+      status: definition
+      note: "GVF.SatisfiesB h k n is the condition (B_{k,m}) for m = 2^k + n."
+    - source: "Appendix B of the paper (the functions φ_R, the sentences α_{n,L}, ι and β_{k,m,L}, and the set Σ of Proposition 6.4)"
+      lean: "GVF.cut, GVF.monic, GVF.alpha, GVF.iota, GVF.detZ, GVF.BVar, GVF.BCVar, GVF.betaE, GVF.betaP, GVF.beta, GVF.axioms"
+      module: "P0102.Challenge"
+      status: definition
+      note: "GVF.betaE and GVF.betaP are the formulas E and P_L of the appendix, with the bound J = (m r + r² + k r)(L + 1) + 1 of the paper."
+    - source: "Example 1.2 and Theorem 1.7 of the paper (the standard fields and their common theory T*_e)"
+      lean: "GVF.standardTheory"
+      module: "P0102.Challenge"
+      status: definition
+      note: "The heights of the standard fields are given by the height of t and by the height of 2; see the ninth theorem."
+    - source: "Definition 1.4(c) of the paper (defects of slow growth)"
+      lean: "GVF.HasSlowGrowth"
+      module: "P0102.Challenge"
+      status: definition
+    - source: "Definition 3.6 of the paper (property (U))"
+      lean: "GVF.HasPropertyU"
+      module: "P0102.Challenge"
+      status: definition
+      note: "For the locus of a point of an extension, a tuple of polynomials and the complement of a hypersurface; see fidelity.divergences, (14)."
 
 acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."
