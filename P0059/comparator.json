@@ -1,0 +1,15 @@
+{
+  "challenge_module": "P0059.Challenge",
+  "solution_module": "P0059.Solution",
+  "theorem_names": [
+    "P0059.exists_nsop1_rosy_not_simple",
+    "P0059.not_forall_nsop1_rosy_simple",
+    "P0059.exists_nsop1_rosy_not_hasStableKimForking",
+    "P0059.nsop1_and_rosy_of_simple"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

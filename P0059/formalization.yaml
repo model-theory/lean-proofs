@@ -1,0 +1,434 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A rosy NSOP₁ theory that is not simple"
+  description: >-
+    Rosy theories and NSOP₁ theories are two classes of first-order theories that contain all simple theories. In rosy
+    theories thorn-forking gives a notion of independence with good properties, and in NSOP₁ theories Kim-forking over
+    models does. B. Kim and C. d'Elbée asked independently of each other whether there is an NSOP₁ rosy theory that is
+    not simple (Question 1.1 of A. Miguel-Gómez, On stable Kim-forking and rosy theories). Several theories that are
+    NSOP₁ and not simple were known not to be rosy, and Miguel-Gómez proved that the answer is no if the stable
+    Kim-forking conjecture is true. It says that in every NSOP₁ theory Kim-forking over models comes from stable
+    formulas. The answer is yes: there is such a theory. So this conjecture is false, which can also be derived from the
+    results of J. Freitag and S. Mutchnik. The first theorem says that there is a complete theory in a countable
+    language that is NSOP₁ and rosy, but has the tree property of the second kind, and so it is not simple. The second
+    theorem says the same in other words: not every complete theory that is NSOP₁ and rosy is simple. The third theorem
+    adds that the theory has quantifier elimination and weak elimination of imaginaries and that no monster model of it
+    has stable Kim-forking over models. The fourth theorem is the known converse, that every simple theory is NSOP₁ and
+    rosy.
+
+
+    The first three statements are those of the paper named under sources. The proof differs in part from the one in the
+    paper: the example is a variant of the one there, and the properties NSOP₁ and rosy are proved directly from their
+    definitions. The proof was written by AI agents, except for parts of one file that are taken from a project of A.
+    Chernikov (see related_formalizations), and it is checked by Lean. No human expert has checked it or the statements.
+    The formalization is part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A rosy NSOP₁ theory that is not simple"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0059/"
+    type: paper
+    location: "Version 2 of 1 January 2027, Question 1.1, Theorem 1.2, Corollary 1.3 and Proposition 7.3"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The first three statements in Lean are those of the paper. The example is a variant of the one in the paper, and the
+      proof in Lean differs in part from the one in the paper; the places are listed under fidelity.divergences and in
+      the README. The paper says of itself that AI agents found its results and proofs and wrote most of the text, and
+      that no human expert has checked the proofs. The paper and the formalization come from the same project, Open
+      problems in model theory, and the author of the formalization takes part in it.
+  - title: "On stable Kim-forking and rosy theories"
+    authors: ["A. Miguel-Gómez"]
+    id: "doi:10.1017/jsl.2025.10173, arXiv:2503.23936v1"
+    type: paper
+    location: >-
+      Questions 1.1 and 4.2; Definitions 2.2, 2.4 and 3.1, Conjecture 3.2, Example 3.4, Theorem 4.6 and Corollary 4.7
+      (arXiv version)
+    relationship: background
+    note: >-
+      The source of the question in the form in which it is quoted. It attributes the question to B. Kim and to C.
+      d'Elbée. Corollary 4.7 says that every NSOP₁ rosy theory is simple if the stable Kim-forking conjecture holds. The
+      definitions of Kim-forking and of stable Kim-forking in the statement file are those of this paper.
+  - title: "A note on stable Kim-forking"
+    authors: ["Y. Bossut"]
+    id: "arXiv:2510.27347v1"
+    type: paper
+    location: "Definition 3.2, Proposition 3.6, and Question 4 in Section 6"
+    relationship: background
+    note: >-
+      Introduces the property under the name weak stable Kim-forking over models, shows that a theory that has it is
+      NSOP₁, and asks whether there is any theory without it. Kim-dividing is defined there by coheirs and not by
+      invariant types; in NSOP₁ theories this gives the same notion.
+  - title: "Forking, imaginaries, and other features of ACFG"
+    authors: ["C. d'Elbée"]
+    id: "doi:10.1017/jsl.2021.34, arXiv:1812.09378v2"
+    type: paper
+    location: "Section 3.4, Question 2 (arXiv version)"
+    relationship: background
+    note: >-
+      It asks the question and says, in the version of October 2019, that specialists had been asking it for two or
+      three years. It also names NSOP₁ theories that are not rosy.
+  - title: "Weak canonical bases in NSOP₁ theories"
+    authors: ["B. Kim"]
+    id: "doi:10.1017/jsl.2021.45"
+    type: paper
+    location: "Question 6.2"
+    relationship: background
+    note: "Another source of the question. Cited after A. Miguel-Gómez, arXiv:2503.23936v1, page 7."
+  - title: "Generic stability independence and treeless theories"
+    authors: ["I. Kaplan", "N. Ramsey", "P. Simon"]
+    id: "doi:10.1017/fms.2024.35, arXiv:2305.01296v2"
+    type: paper
+    location: "Corollary 4.9 and Theorem 6.5"
+    relationship: background
+    note: >-
+      Treeless theories, among them all stable and all binary theories, are rosy, and treeless NSOP₁ theories are
+      simple. So a theory as in the question cannot be treeless.
+  - title: "On some Fraïssé limits with free amalgamation"
+    authors: ["Y. Bossut"]
+    id: "doi:10.1215/00294527-2026-0011, arXiv:2403.07616v8"
+    type: paper
+    location: "Remark 3.2.17 (arXiv version)"
+    relationship: background
+    note: >-
+      In the NSOP₁ theories that are constructed there as limits of Fraïssé classes with free amalgamation,
+      thorn-forking is the same as forking, and such a theory is rosy if and only if it is simple.
+  - title: "An axiomatic approach to free amalgamation"
+    authors: ["G. Conant"]
+    id: "doi:10.1017/jsl.2016.42, arXiv:1505.00762v5"
+    type: paper
+    location: "Corollary 6.6, Theorem 7.17 and Section 10 (arXiv version)"
+    relationship: background
+    note: >-
+      Modular free amalgamation theories are rosy, and each of them is simple or has SOP₃. Theories with SOP₃ are not
+      NSOP₁ (M. Džamonja and S. Shelah, Claim 2.3). So no theory of this kind is an example for the question.
+  - title: "A counterexample to the stable forking conjecture"
+    authors: ["J. Freitag", "S. Mutchnik"]
+    id: "arXiv:2609.00436v2"
+    type: paper
+    location: "Theorem 1.3"
+    relationship: background
+    note: >-
+      It gives a simple theory without stable forking. The introduction of the paper explains why this theory does not
+      have the stable Kim-forking property over models either. So the stable Kim-forking conjecture is false also by
+      this result. The theory is simple, and so it is not an example for the question.
+  - title: "Properties and consequences of thorn-independence"
+    authors: ["A. Onshuus"]
+    id: "doi:10.2178/jsl/1140641160, arXiv:math/0205004v2"
+    type: paper
+    location: "Definition 3.1, the beginning of Section 4, and Section 5.1 (arXiv version)"
+    relationship: background
+    note: >-
+      The source of the definition of rosy theories by local thorn-ranks. Section 5.1 says that every simple theory is
+      rosy; this is a part of the fourth theorem.
+  - title: "Th-forking, algebraic independence and examples of rosy theories"
+    authors: ["A. Onshuus"]
+    id: "arXiv:math/0306003v1"
+    type: paper
+    location: "Theorem 2.1.1"
+    relationship: background
+    note: "A theory is rosy if and only if thorn-forking has local character."
+  - title: "On ◁*-maximality"
+    authors: ["M. Džamonja", "S. Shelah"]
+    id: "doi:10.1016/j.apal.2003.11.001, arXiv:math/0009087v2"
+    type: paper
+    location: "Definition 2.2 and Claim 2.5 (arXiv version)"
+    relationship: background
+    note: "The source of the property SOP₁. Claim 2.5 says that every simple theory is NSOP₁."
+  - title: "On Kim-independence"
+    authors: ["I. Kaplan", "N. Ramsey"]
+    id: "doi:10.4171/JEMS/948, arXiv:1702.03894v2"
+    type: paper
+    location: "Introduction; Definitions 2.1, 3.1, 3.3, 3.11 and 3.13"
+    relationship: background
+    note: >-
+      The notion of independence in NSOP₁ theories. Definition 2.1 is the same definition of SOP₁. The other definitions
+      are those of invariant types, of Morley sequences and of Kim-forking.
+  - title: "A remark on strict independence relations"
+    authors: ["G. Conant"]
+    id: "doi:10.1007/s00153-016-0479-6, arXiv:1511.02379v2"
+    type: paper
+    location: "Definition 2.1 (arXiv version)"
+    relationship: background
+    note: "The definition of weak elimination of imaginaries."
+  - title: "(Yet) a(nother) course in model theory"
+    authors: ["R. Mennuni"]
+    id: "https://poisson.phc.dm.unipi.it/~mennuni/MT_course_notes.pdf"
+    type: other
+    location: "Lecture notes, Definition 4.4.3, Proposition 4.4.5, Section 4.6 and Corollary 4.6.10"
+    relationship: background
+    note: >-
+      The definitions of saturated structures and of monster models, and the theorem that every structure has an
+      elementary extension that is a monster model.
+  - title: "Theories without the tree property of the second kind"
+    authors: ["A. Chernikov"]
+    id: "doi:10.1016/j.apal.2013.10.002, arXiv:1204.0832v3"
+    type: paper
+    location: "Definition 3.1 and Lemma 3.2 (arXiv version)"
+    relationship: background
+    note: "The definition of the tree property of the second kind."
+  - title: "A course in model theory"
+    authors: ["K. Tent", "M. Ziegler"]
+    id: "doi:10.1017/CBO9781139015417"
+    type: book
+    location: "Definition 7.2.1"
+    relationship: background
+    note: "The definition of the tree property and of simple theories. It is quoted in arXiv:2010.08791v1, page 55."
+  - title: "A simple theory without elimination of hyperimaginaries"
+    authors: ["A. Chernikov"]
+    id: "arXiv:2612.21280v1"
+    type: paper
+    location: "Introduction"
+    relationship: background
+    note: >-
+      It uses the same device as the paper: the language sees only rounded differences of positions, and unary functions
+      mark the pairs of elements for which a larger error is allowed. There the positions are on a circle. The
+      construction builds on an idea of E. Hrushovski.
+  - title: "On model-theoretic tree properties"
+    authors: ["A. Chernikov", "N. Ramsey"]
+    id: "doi:10.1142/S0219061316500094, arXiv:1505.00454v2"
+    type: paper
+    location: "Proposition 5.8 (arXiv version)"
+    relationship: background
+    note: "A criterion for NSOP₁. The paper uses it; the proof in Lean does not."
+  - title: "Explanation of independence"
+    authors: ["H. Adler"]
+    id: "arXiv:math/0511616v1"
+    type: other
+    location: "Dissertation, Freiburg, 2005, Theorem 1.30"
+    relationship: background
+    note: >-
+      A theory T is rosy if and only if there is a strict independence relation for T^eq. The paper uses this; the proof
+      in Lean does not.
+
+related_formalizations:
+  - id: "https://github.com/archernikov/compact-lascar"
+    relationship: adapts
+    note: >-
+      The definition of the axioms of a model completion and the construction of their models as unions of chains, in
+      Formalized/Common/ModelCompanion.lean, are taken from this project by A. Chernikov (Apache License 2.0). The
+      characterization of universal classes by ultraproducts in Formalized/Common/UniversalClass.lean is proved there
+      too, and the proof here has the same structure.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). The definitions of quantifier elimination and of saturated structures are taken from
+      it, and the statement file repeats them. A few lemmas of a later version are copied to Formalized/Vendor/TauCeti.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The proof uses
+      its form of Ramsey's theorem. Parts of two others, Neumann's separation lemma and facts on the definable and the
+      algebraic closure, are copied to Formalized/Vendor/PaperLib. The statement file does not use PaperLib.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C10"]
+
+status:
+  scope: >-
+    Theorem 1.2 and Corollary 1.3 of the paper, for a variant of the theory there, and so the answer to Question 1.1.
+    Corollary 1.3 is stated for the theory T itself, as in Proposition 7.3. Not formalized: the theory is neither
+    superrosy nor pregeometric (Remark 7.4); and Section 8 on hyperimaginaries. The fourth theorem was known (see
+    sources); the paper cites it. The library contains a stronger form of the last part of the third theorem: for every
+    small model M there are an element b and two types of single elements over M and b that contain the same instances
+    of stable formulas with parameters from M, but only one of the two types Kim-forks over M (P0059.exists_points in
+    Formalized/P0059/KimForking.lean). It also has a complete theory that is not rosy
+    (Formalized/Common/RosyExamples.lean). Whether the other results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0059.exists_nsop1_rosy_not_simple"
+      file: "P0059/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0059/comparator.json"
+    - declaration: "P0059.not_forall_nsop1_rosy_simple"
+      file: "P0059/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0059/comparator.json"
+    - declaration: "P0059.exists_nsop1_rosy_not_hasStableKimForking"
+      file: "P0059/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0059/comparator.json"
+    - declaration: "P0059.nsop1_and_rosy_of_simple"
+      file: "P0059/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0059/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, except for the parts
+        of Formalized/Common/ModelCompanion.lean that are taken from compact-lascar (see related_formalizations). They
+        also wrote the statement file, this file and the README. They worked with the Lean compiler, with Lake, and with
+        a full-text search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The literature defines the tree properties and SOP₁ in a monster model of a complete theory. In Lean
+    the tuples lie in some model of the theory, and the condition that infinitely many formulas are consistent is
+    replaced by the condition that any finitely many of them have a common solution. By compactness this is the same for
+    complete theories. (2) TP₂: in Definition 3.1 of Chernikov the formulas in a row are 2-inconsistent. In the paper
+    and in Lean they are k-inconsistent for some k; by the proof of Lemma 3.2 of Chernikov this gives the same NTP₂
+    theories. (3) Rosy: Miguel-Gómez defines rosy theories by the local character of thorn-forking in T^eq, and the
+    paper uses a criterion of Adler. Lean uses the original definition of Onshuus, that all local thorn-ranks are
+    finite. By Theorem 2.1.1 of arXiv:math/0306003v1 this is equivalent; that theorem is not formalized. (4) In the
+    definition of Onshuus all variables and parameters may be imaginary. In Lean only the variable y of the formulas
+    φ(x; y) and ψ(z; y) ranges over imaginary elements, all of them in one sort of T^eq, and x and the parameters are
+    tuples of real elements. (5) Onshuus asks that the ranks of all types are finite, and computes them in a monster
+    model. Lean asks that the rank of the formula x = x has one bound for all models of the theory. The statement file
+    explains why (4) and (5) do not change the notion. This is not formalized in the library; a test in Lean, made when
+    this entry was read, confirms it (see review). (6) The fourth theorem is also about theories that are not complete.
+    (7) Weak elimination of imaginaries: the paper says that every imaginary element e is definable over a finite tuple
+    of elements that are algebraic over e. In Lean e is a class X of a definable equivalence relation in any model, and
+    the condition is that X is defined by a formula φ(x; c) for at least one tuple c, but only for finitely many. The
+    statement file explains why this is the same. (8) Kim-forking is defined as by Kaplan and Ramsey and by
+    Miguel-Gómez, in a κ-saturated and strongly κ-homogeneous model. The theorem holds for every uncountable κ and every
+    such model. Miguel-Gómez asks that the Morley sequence in the definition of Kim-dividing begins with the parameter b;
+    by an automorphism over M this is the same. A type Kim-forks if it contains a formula that does; by compactness this
+    is the same as to say that it implies one. (9) Corollary 1.3 of the paper is about T^eq. The theorem in Lean is about
+    T, as Proposition 7.3, which gives more: it says which points and which formula show this, for every small model M.
+    The statement file explains why the statement for T gives the one for T^eq. (10) The third theorem allows that the
+    theory depends on the bound of Lean for the size of κ; in the proof it does not.
+
+
+    The example. In the paper the structures have two sorts, one for parameters and one for points. In Lean there is
+    only one sort, and every element is both. The language contains the same kinds of symbols, with indices that begin
+    with 0 and not with 1. So the theory is not literally that of the paper.
+
+
+    The proof. That the theory is NSOP₁ is proved in the paper with a criterion of Chernikov and Ramsey, for an
+    independence relation in a monster model. In Lean a tree for SOP₁ gives a sequence of pairs of tuples, and two
+    formulas that should be inconsistent get a common solution by gluing three structures. That the theory is rosy
+    follows in the paper from weak elimination of imaginaries, which uses a lemma of P. M. Neumann, from a strict
+    independence relation for T^eq, and from a theorem of Adler. In Lean the local thorn-ranks are bounded directly, for
+    an arbitrary definable equivalence relation. The main idea is the same: a formula cannot see small shifts, and many
+    small shifts add up to a large one. Weak elimination of imaginaries follows from the same construction, with Neumann's
+    lemma. For stable Kim-forking the paper uses the theorem of Miguel-Gómez, and it gives a direct proof, too; the proof
+    in Lean is the direct one. For TP₂ both proofs use an explicit structure, but not the same one. The model completion
+    comes from a general theorem on universal classes, which is proved in the library. Monster models are used only for
+    imaginary elements and for Kim-forking.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Three AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    Two AI agents that had written neither the proof nor the statement file read this entry, one after the other. The
+    first one read the statement file by itself and compared its definitions with the sources. The second one read the
+    statement file, this file and the README with the notes of the first one, and compared the theorems with the
+    question and with the paper. Together they tested the definitions and the theorems with small proofs in Lean: the
+    definition of rosy theories agrees with that of Onshuus, in which the ranks of all formulas are computed in a
+    monster model, that is, in a model into which all small models embed elementarily, and all variables and parameters
+    may be imaginary elements; the first theorem gives a complete theory such that in every such monster model no
+    formula has SOP₁ in the words of Džamonja and Shelah, all local thorn-ranks are finite in the words of Onshuus, and
+    some formula has the tree property in the words of Tent and Ziegler; the complete theory of the set of all functions
+    from the natural numbers to themselves, with the relation "x and y have the same value at the number p(0)" between
+    p, x and y, is not rosy, because the classes of these parametrized equivalence relations are imaginary elements; and
+    the theory of infinite sets without structure is simple, so the hypothesis of the fourth theorem can be satisfied.
+    The second agent also compared the account of the proof with the explanations in the Lean files, and it made small
+    corrections in this file, in the README and in one explanation in the statement file; the definitions and the
+    theorems were not changed. Neither of the two agents checked the proof. The third theorem and the definitions of
+    quantifier elimination, of weak elimination of imaginaries, of monster models and of Kim-forking were added on 1
+    January 2027, and the explanations were changed accordingly. Then a third agent, which had written nothing of this
+    entry, compared the statement file, this file and the README with the paper, and the account of the proof with the
+    explanations in the Lean files. It changed two sentences of this file, and it did not check the proof. No person has
+    checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by the program
+    "lake comparator", which compares the statement file with the solution, and by the independent kernels con-ron and
+    nanoda.
+
+alignment:
+  namespace: "P0059"
+  statements:
+    - source: "Theorem 1.2 of the paper, parts (ii), (iii) and (iv); Question 1.1 of A. Miguel-Gómez, arXiv:2503.23936v1"
+      lean: "P0059.exists_nsop1_rosy_not_simple"
+      module: "P0059.Challenge"
+      status: proved
+      note: "The theory in the proof is a variant of that of the paper. The statement is an existence theorem."
+    - source: "Question 1.1 of the paper"
+      lean: "P0059.not_forall_nsop1_rosy_simple"
+      module: "P0059.Challenge"
+      status: proved
+      note: "The same answer in other words."
+    - source: "Theorem 1.2 of the paper, all parts, Corollary 1.3 and the last statement of Proposition 7.3"
+      lean: "P0059.exists_nsop1_rosy_not_hasStableKimForking"
+      module: "P0059.Challenge"
+      status: proved
+      note: >-
+        The theory in the proof is a variant of that of the paper. The statement is an existence theorem. Corollary 1.3
+        is stated for the theory T and not for T^eq. The theorem also says that T has monster models.
+    - source: "Introduction of the paper; Claim 2.5 of M. Džamonja and S. Shelah and Section 5.1 of A. Onshuus"
+      lean: "P0059.nsop1_and_rosy_of_simple"
+      module: "P0059.Challenge"
+      status: proved
+      note: "The direction that was known."
+    - source: "The tree property, TP₂ and SOP₁ (Section 1 of the paper)"
+      lean: "Formula.HasTreePropertyIn, Formula.HasTreePropertyTwoIn, Formula.HasSOPOneIn"
+      module: "P0059.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Simple, NTP₂ and NSOP₁ theories (Section 1 of the paper)"
+      lean: "Theory.IsSimple, Theory.IsNTP2, Theory.IsNSOP1"
+      module: "P0059.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Quantifier elimination (Theorem 1.2 (i) of the paper)"
+      lean: "Theory.IsQFEquivalent, Theory.HasQuantifierElimination"
+      module: "P0059.Challenge"
+      status: definition
+      note: "The definitions of TauCeti. The full names begin with FirstOrder.Language."
+    - source: "Weak elimination of imaginaries (Definition 2.1 of the paper; Definition 2.1 of G. Conant, arXiv:1511.02379v2)"
+      lean: "Theory.HasWeakEliminationOfImaginaries"
+      module: "P0059.Challenge"
+      status: definition
+      note: "The full name begins with FirstOrder.Language. The statement file explains why this is the usual definition."
+    - source: "Monster models (Section 2 of the paper; R. Mennuni, Definition 4.4.3, Proposition 4.4.5 and Section 4.6)"
+      lean: "Language.IsSaturated, Language.IsMonster"
+      module: "P0059.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder. Types in one variable are enough for saturated structures."
+    - source: "Global types, invariant types and Morley sequences (I. Kaplan and N. Ramsey, Definitions 3.1 and 3.3)"
+      lean: "Language.SameType, Language.SameTypeOver, Language.GlobalType, GlobalType.Contains, GlobalType.Realizes, GlobalType.IsInvariant, GlobalType.IsMorleySequence"
+      module: "P0059.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder and with FirstOrder.Language."
+    - source: "Kim-forking (Section 7 of the paper; I. Kaplan and N. Ramsey, Definitions 3.11 and 3.13; A. Miguel-Gómez, Definition 2.4)"
+      lean: "Formula.KimDivides, Formula.KimForks, Language.TypeKimForks"
+      module: "P0059.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language and with FirstOrder."
+    - source: "Stable Kim-forking over models (Section 1 of the paper; A. Miguel-Gómez, Definition 3.1; Y. Bossut, Definition 3.2)"
+      lean: "Formula.IsStableAt, Language.HasStableKimForkingIn"
+      module: "P0059.Challenge"
+      status: definition
+      note: "The property of a monster model. The full names begin with FirstOrder.Language and with FirstOrder."
+    - source: "Imaginary elements, local thorn-ranks and rosy theories (Definition 3.1 and Section 4 of A. Onshuus, arXiv:math/0205004v2)"
+      lean: "Formula.ImaginarySort, Formula.RealizeAt, ThornRankGE, Theory.IsEquivalence, Theory.IsRosy"
+      module: "P0059.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+
+acknowledgements: >-
+  The formalization is based on Mathlib, TauCeti and PaperLib, and it uses constructions from the project compact-lascar
+  by A. Chernikov.
