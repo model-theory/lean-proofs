@@ -127,8 +127,8 @@ def IsBound (X : Set (Fin n → M)) (f : (Fin n → M) → Extended M) : Prop :=
 
 /-- **Cells.** The condition `IsCell L d C` says that the set `C ⊆ M ^ n` is a cell of dimension
 `d`. In the notation of Macpherson, Definition 2.1.1, it is an `(i₁, …, iₙ)`-cell with
-`i₁ + ⋯ + iₙ = d`. He begins with the points and the intervals in `M`. The induction here begins
-with `M ^ 0`, and this gives the same cells in `M`. -/
+`i₁ + ⋯ + iₙ = d`. Macpherson begins with the points and the intervals in `M`. The induction here
+begins with `M ^ 0`, and this gives the same cells in `M`. -/
 inductive IsCell : {n : ℕ} → ℕ → Set (Fin n → M) → Prop
   /-- The set `M ^ 0`, whose only element is the empty tuple, is a cell of dimension `0`. -/
   | point : IsCell 0 (univ : Set (Fin 0 → M))
