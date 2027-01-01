@@ -1,0 +1,242 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Simple homogeneous structures are supersimple of finite rank"
+  description: >-
+    Let T be the complete theory of an infinite structure in a finite relational language, and suppose that T has
+    quantifier elimination. This is so if and only if the countable models of T are homogeneous: every isomorphism
+    between finite substructures extends to an automorphism. V. Koponen asked in 2015 whether T has to be supersimple of
+    finite SU-rank if it is simple, and proved it for languages with unary and binary relation symbols. A. Aranda López
+    had conjectured in 2013 that T is supersimple. The answer is yes. This is a part of a theorem of J. Baldwin, J.
+    Freitag and S. Mutchnik, who prove moreover that T is one-based.
+
+
+    The first theorem here is the answer. The second one adds that there is one bound for the SU-ranks of all elements,
+    over all sets and in all models of T, and with it a bound for the tuples of every length. The third one is the
+    answer for homogeneous structures. The fourth one is about countably categorical simple theories in general: if such
+    a theory is not supersimple of finite SU-rank, then some element is the first term of infinitely many indiscernible
+    sequences with pairwise different types. That T is one-based is not formalized.
+
+
+    The statements are those of the paper of Baldwin, Freitag and Mutchnik that is named under sources. The proof uses
+    the same main fact, that there are only finitely many types of indiscernible sequences if T has quantifier
+    elimination, but otherwise it is a different one: it compares the SU-rank with a local rank. The theorem is due to
+    Baldwin, Freitag and Mutchnik. Only the formal proof was made in the project Open problems in model theory,
+    https://model-theory.github.io/. It was written by AI agents and is checked by Lean. No human expert has checked it
+    or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Simple homogeneous structures and indiscernible sequence invariants"
+    authors: ["J. Baldwin", "J. Freitag", "S. Mutchnik"]
+    id: "arXiv:2405.08211v3"
+    type: paper
+    location: "Theorems 6.2 and 6.3, Lemmas 6.4 and 6.6 and footnote 15; Section 1.2; Definition 3.2.14, Proposition 3.2.16 and Corollary 3.2.20; Theorem A.1"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The theorems, and the idea that there are only finitely many types of indiscernible sequences (Lemma 6.6). The
+      first theorem in Lean is Theorem 6.2 without the part that T is one-based. The fourth one contains Theorem 6.3.
+      The proof in Lean is different from the one in the paper; see fidelity.divergences and the README. Theorem A.1,
+      which is Theorem 6.3 without countable categoricity, is not formalized.
+  - title: "Binary simple homogeneous structures are supersimple with finite rank"
+    authors: ["V. Koponen"]
+    id: "doi:10.1090/proc/12828, arXiv:1406.7615v2"
+    type: paper
+    location: "Theorem 1; page 1 on homogeneous structures and quantifier elimination; page 2 on the SU-rank of a theory; page 3 on the question"
+    relationship: background
+    note: >-
+      The source of the question. Theorem 1 is the theorem for languages with unary and binary relation symbols only,
+      with the number of the types of pairs as a bound for the rank. It is not formalized with this bound.
+  - title: "Omega-categorical simple theories"
+    authors: ["A. Aranda López"]
+    id: "https://etheses.whiterose.ac.uk/id/eprint/7838/"
+    type: paper
+    location: "Thesis, University of Leeds, 2013, Conjecture 2.0.9"
+    relationship: background
+    note: "The conjecture that the theories of the question are supersimple."
+  - title: "Stable finitely homogeneous structures"
+    authors: ["G. Cherlin", "A. H. Lachlan"]
+    id: "doi:10.1090/s0002-9947-1986-0846608-8"
+    type: paper
+    location: "Cited after V. Koponen, arXiv:1406.7615v2, page 3"
+    relationship: background
+    note: "The theorem for stable theories."
+  - title: "Stable and simple theories"
+    authors: ["E. Casanovas"]
+    id: "https://www.ub.edu/modeltheory/documentos/stability.pdf"
+    type: paper
+    location: "Lecture notes of 5 September 2007, Definitions 3.6, 4.3, 13.1 and 13.5, Remark 4.4"
+    relationship: background
+    note: "The definitions of dividing, forking, supersimple theories and the SU-rank."
+  - title: "A course in model theory"
+    authors: ["K. Tent", "M. Ziegler"]
+    id: "doi:10.1017/CBO9781139015417"
+    type: book
+    location: "Definition 7.2.1"
+    relationship: background
+    note: "The definitions of the tree property and of simple theories."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency of the proof (version v4.37.0). Some lemmas from a later version are copied to
+      Formalized/Vendor/TauCeti. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses, among them the theorem of Ryll-Nardzewski, are copied without
+      changes to the folder PaperLib. Parts of another one, on the definable and the algebraic closure, are copied to
+      Formalized/Vendor/PaperLib. The statement file does not use PaperLib.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C15", "03C10"]
+
+status:
+  scope: >-
+    The question of Koponen: a complete simple theory with quantifier elimination in a finite relational language is
+    supersimple of finite SU-rank, with one bound for the ranks of all elements; the same for the theories of
+    homogeneous structures; and Theorem 6.3 of Baldwin, Freitag and Mutchnik, for elements in the place of finite tuples
+    and also for supersimple theories without finite SU-rank. Not formalized are the other part of their Theorem 6.2,
+    that the theory is one-based, and the other results of their paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0120.supersimple_of_finite_rank"
+      file: "P0120/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0120/comparator.json"
+    - declaration: "P0120.exists_bound_suRank"
+      file: "P0120/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0120/comparator.json"
+    - declaration: "P0120.supersimple_of_homogeneous"
+      file: "P0120/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0120/comparator.json"
+    - declaration: "P0120.exists_indiscernible_sequences"
+      file: "P0120/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0120/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent designed the formalization and wrote the Lean files in Formalized/P0120, the statement file, this
+        file and the README. Other AI agents had written the files of Formalized/Common that are used, on monster models,
+        on forking, on simple theories and on the SU-rank. They worked with the Lean compiler, with Lake, and with a
+        full-text search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agent. The rules ask that the main
+    theorem of the formalization answers the question and is stated with the usual definitions, and that facts which the
+    paper cites are proved as well. People chose the problem, set the goals and decide what is published. They did not
+    write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The question is about the theories of infinite structures. In Lean there is no such condition; a
+    complete theory with a finite model is supersimple, and all types have SU-rank zero. (2) The sources define dividing,
+    forking and the SU-rank in a monster model. In Lean the tuples and the sets of parameters lie in some model of the
+    theory, and further tuples and sets may be taken from elementary extensions. This is the same, because a monster
+    model realizes every situation that occurs in an elementary extension. In the definition of the tree property the
+    condition that infinitely many formulas are consistent is replaced by the condition that any finitely many of them
+    have a common solution. By compactness this gives the same simple theories. (3) Koponen defines the SU-rank of a
+    theory as the supremum of the ranks of the types of elements over the empty set. That it is finite is a part of the
+    second theorem, the case of tuples of length one. (4) Homogeneous structures are countable in the sources. The third
+    theorem does not require this. (5) In the fourth theorem, countable categoricity means that the theory has an
+    infinite model and that any two of its models with exactly ℵ₀ elements are isomorphic. Theorem 6.3 in the paper has
+    the hypothesis that the theory is not supersimple. In Lean it is enough that it is not supersimple of finite SU-rank,
+    and the sequences consist of elements and not of finite tuples. (6) Lean has bounds for the size of the models in the
+    definitions. By the theorem of Löwenheim and Skolem this is no restriction.
+
+
+    The proof. The paper shows first that T is supersimple (Theorem 6.3 with Lemma 6.6) and then that its rank is finite.
+    If T is not supersimple, it takes a type over a set B that has an ordinal rank although its restrictions to the
+    finite subsets of B do not have a rank (Lemma 6.4). By the notion of an n-resolvable type and by compactness there
+    would be one finite tuple c that can replace all finite subsets of B if there were only finitely many types of
+    sequences, and this is a contradiction. The proof in Lean needs no ordinal numbers. From the finitely many types of
+    sequences it gets a number m such that for every element a and every nonempty finite set B there is an m-tuple c over
+    which a is independent from B, and which is independent from a over B. This corresponds to the resolvable types of the
+    paper. Since there are only finitely many types of triples (a, e, c) with m-tuples e and c, finitely many formulas
+    and one number K are enough to show that a depends on c over e. An induction on n shows that a type of SU-rank at
+    least n has at least the rank n with respect to these formulas and K, and this local rank is finite in a simple
+    theory. So both statements follow at the same time. The theorem of Ryll-Nardzewski, which is needed for the fourth
+    theorem only, is taken from PaperLib.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file, this file and the
+    README. It compared the theorems with the question of Koponen, with Conjecture 2.0.9 of Aranda López, and with
+    Theorems 6.2, 6.3 and A.1, Lemmas 6.4 and 6.6 and footnote 15 of Baldwin, Freitag and Mutchnik. The definitions of
+    forking, of simple and supersimple theories and of the SU-rank are, word for word, those of the entry P0110 of this
+    repository; they had been compared with the sources when that entry was read. With the statement file and Mathlib
+    only the agent proved the following. In a finite structure no type forks, and so all types have SU-rank zero. In an
+    infinite set without structure the type of a tuple with n different entries outside of a finite set C has SU-rank at
+    least n over C, so a bound for the rank of m-tuples has to depend on m. A countable infinite set without structure
+    is homogeneous. In an infinite set without structure there are not infinitely many indiscernible sequences of
+    elements with the same first term and pairwise different types, so the conclusion of the fourth theorem is a real
+    condition. The second theorem implies that the SU-rank is finite in the sense of the first one.
+
+
+    The agent compared the account of the proof with the explanations in the Lean files and with the paper, but it did
+    not check the proof. On its advice some explanations in the statement file and one in the README were changed; the
+    definitions and the theorems were not. No person has checked that the statements say what the sources say. The proof
+    has been checked by Lean's kernel, by the program "lake comparator", which compares the statement file with the
+    solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0120"
+  statements:
+    - source: "The question of V. Koponen, arXiv:1406.7615v2, page 3; Theorem 6.2 of J. Baldwin, J. Freitag and S. Mutchnik, arXiv:2405.08211v3, without the part that the theory is one-based"
+      lean: "P0120.supersimple_of_finite_rank"
+      module: "P0120.Challenge"
+      status: proved
+      note: "The models of the theory may also be finite."
+    - source: "The same, with the SU-rank of a theory as in V. Koponen, arXiv:1406.7615v2, page 2"
+      lean: "P0120.exists_bound_suRank"
+      module: "P0120.Challenge"
+      status: proved
+      note: "One number bounds the SU-ranks of all elements, and its m-fold bounds those of all m-tuples."
+    - source: "The same for homogeneous structures, as in the title of the paper of V. Koponen"
+      lean: "P0120.supersimple_of_homogeneous"
+      module: "P0120.Challenge"
+      status: proved
+      note: "The structure may also be uncountable. Mathlib calls homogeneous structures ultrahomogeneous."
+    - source: "Theorem 6.3 and footnote 15 of J. Baldwin, J. Freitag and S. Mutchnik"
+      lean: "P0120.exists_indiscernible_sequences"
+      module: "P0120.Challenge"
+      status: proved
+      note: "With elements in the place of finite tuples, and for all countably categorical simple theories that are not supersimple of finite SU-rank."
+    - source: "Dividing and forking (E. Casanovas, Definitions 3.6 and 4.3, Remark 4.4)"
+      lean: "SameType, SameTypeOver, Formula.Divides, Formula.Forks, TypeForks"
+      module: "P0120.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Simple theories (K. Tent and M. Ziegler, Definition 7.2.1)"
+      lean: "Formula.HasTreePropertyIn, Theory.HasTreeProperty, Theory.IsSimple"
+      module: "P0120.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Supersimple theories and the SU-rank (E. Casanovas, Definitions 13.1 and 13.5)"
+      lean: "SURankGE, Theory.HasFiniteSURank, Theory.IsSupersimple"
+      module: "P0120.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language. The SU-rank is defined for natural numbers only."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."

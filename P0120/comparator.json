@@ -1,0 +1,11 @@
+{
+  "challenge_module": "P0120.Challenge",
+  "solution_module": "P0120.Solution",
+  "theorem_names": [
+    "P0120.supersimple_of_finite_rank",
+    "P0120.exists_bound_suRank",
+    "P0120.supersimple_of_homogeneous",
+    "P0120.exists_indiscernible_sequences"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
