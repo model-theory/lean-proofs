@@ -23,7 +23,7 @@ is due to K. Khanaki [K, Definition 3.1]. G. Conant, K. Gannon and J. E. Hanson 
 Here a Borel-definable measure is called *generically stable* if it has one of three equivalent
 properties [GS, Theorem 1.1 and Definition 1.2]. The first one is fim. The second one, which Khanaki
 calls irgs, says that `μ` is definable and that its *canonical* extension is generically stable over
-`M^Ω`. In his words the question is: "Does there exist an rgs measure which is not irgs?" [K,
+`M^Ω`. In Khanaki's words the question is: "Does there exist an rgs measure which is not irgs?" [K,
 Question 3.9]. It was known that rgs measures are finitely approximable, and that rgs types are
 generically stable [K, Corollary 3.7 and Proposition 3.5]. Conant, Gannon and Hanson mention a
 proposed proof of a positive answer, which they had not fully checked and do not present [GS,
