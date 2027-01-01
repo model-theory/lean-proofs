@@ -37,7 +37,7 @@ sources:
         role: "the project from which the paper comes"
     id: "https://model-theory.github.io/papers/P0158/"
     type: paper
-    location: "Version 1 of 1 January 2027, Theorems 1.2 and 1.3, with the definitions and the remarks in Sections 1.1 and 1.2"
+    location: "Version 2 of 1 January 2027, Theorems 1.2 and 1.3, with the definitions and the remarks in Sections 1.1 and 1.2"
     relationship: formalizes
     license: "CC-BY-4.0"
     author_endorsement: other
@@ -76,7 +76,7 @@ sources:
         role: "the project from which the paper comes"
     id: "https://model-theory.github.io/papers/P0050/"
     type: paper
-    location: "Version 3 of 1 January 2027, Theorem 1.3 and Corollary 5.1"
+    location: "Version 4 of 1 January 2027, Theorem 1.3 and Corollary 5.1"
     relationship: background
     license: "CC-BY-4.0"
     author_endorsement: other
@@ -131,7 +131,7 @@ sources:
         role: "the project from which the paper comes"
     id: "https://model-theory.github.io/papers/P0052/"
     type: paper
-    location: "Version 3 of 1 January 2027, Theorem 1.4"
+    location: "Version 4 of 1 January 2027, Theorem 1.4"
     relationship: background
     license: "CC-BY-4.0"
     author_endorsement: other
@@ -144,7 +144,7 @@ sources:
         role: "the project from which the paper comes"
     id: "https://model-theory.github.io/papers/P0153/"
     type: paper
-    location: "Version 4 of 1 January 2027, Corollary 1.3"
+    location: "Version 5 of 1 January 2027, Corollary 1.3"
     relationship: background
     license: "CC-BY-4.0"
     author_endorsement: other
@@ -241,17 +241,16 @@ status:
   scope: >-
     Theorems 1.2 and 1.3 of the paper, with the remarks in its Section 1.2 that the bound holds for finitely many
     formulas together and that 1 is the best bound. Theorem 1.2 answers Question 5.6 of Kaplan, Onshuus and Usvyatsov.
-    Theorem 1.3 answers a case of problem P0158, which is Question 1.4 of the paper: does dp-rank at most n imply
-    VC-density at most n, for all partial types in all complete theories? The case is n = 1 in theories without the
-    independence property. The answer is yes for every n and in every complete theory, by the theorem of A. Chernikov
-    that is named under related_formalizations. Theorem 1.2 and the first sentence of Theorem 1.3 are special cases of
-    it. Version 1 of the paper does not name this theorem, and its Section 1.3 calls the other cases open. Nothing is
-    proved about the other cases here. Not formalized: the converses of the two theorems, which are known, with the
-    infimum in their hypotheses, and so the equivalence of the three properties of a theory in Section 1.2 of the paper;
-    and the remark in Section 1.3 that the VC-density is finite if the dp-rank is finite. In addition, Solution.lean
-    proves that the definitions of the possible exponents and of dp-rank at most 1 agree with those in a monster model,
-    and the library proves the facts from the literature that the proof uses, among them that dp-minimal theories do not
-    have the independence property. Cases of the theorems for special theories were also proved by others (see sources).
+    Theorem 1.3 answers a case of problem P0158: does dp-rank at most n imply VC-density at most n, for all partial
+    types in all complete theories? The case is n = 1 in theories without the independence property. The answer is yes
+    for every n and in every complete theory, by the theorem of A. Chernikov that is named under related_formalizations.
+    Theorem 1.2 and the first sentence of Theorem 1.3 are special cases of it. The paper says this in Section 1.2.
+    Nothing is proved about the other cases here. Not formalized: the converses of the two theorems, which are known,
+    with the infimum in their hypotheses, and so the equivalence of the three properties of a theory in Section 1.2 of
+    the paper. In addition, Solution.lean proves that the definitions of the possible exponents and of dp-rank at most 1
+    agree with those in a monster model, and the library proves the facts from the literature that the proof uses, among
+    them that dp-minimal theories do not have the independence property. Cases of the theorems for special theories were
+    also proved by others (see sources).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -384,7 +383,7 @@ alignment:
       module: "P0158.Challenge"
       status: proved
       note: "The bound is written with ε and a constant C."
-    - source: "Section 1.2 of the paper, after Theorem 1.2: 1 is the best bound"
+    - source: "Section 1.2 of the paper, after Theorem 1.3: 1 is the best bound"
       lean: "P0158.iSup_vcDensity_eq_one_of_dpMinimal"
       module: "P0158.Challenge"
       status: proved
@@ -396,9 +395,8 @@ alignment:
       module: "P0158.Challenge"
       status: proved
       note: >-
-        This is the case n = 1 of problem P0158, which is Question 1.4 of the paper, for theories without the
-        independence property. The answer is yes in all cases, by the theorem VC.main of A. Chernikov (see
-        related_formalizations).
+        This is the case n = 1 of problem P0158 for theories without the independence property. The answer is yes in all
+        cases, by the theorem VC.main of A. Chernikov (see related_formalizations).
     - source: "Theorem 1.3 of the paper, second sentence"
       lean: "P0158.exists_finite_part_of_dpRank_le_one"
       module: "P0158.Challenge"
