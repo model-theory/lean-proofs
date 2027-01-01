@@ -1,0 +1,11 @@
+{
+  "challenge_module": "P0112.Challenge",
+  "solution_module": "P0112.Solution",
+  "theorem_names": [
+    "P0112.fMb_eq_one_or_eq_top",
+    "P0112.fMb_eq_one_or_eq_top_of_isRegular",
+    "P0112.hasAlgebraicForking_iff",
+    "P0112.exists_isRegular_not_hasAlgebraicForking"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

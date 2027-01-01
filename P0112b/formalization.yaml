@@ -1,0 +1,279 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Kim's pseudolinearity conjecture for simple theories"
+  description: >-
+    Let D be the set of realizations of a Lascar strong type of SU-rank 1 over ∅ in a simple theory. If a and b belong
+    to D and the type of (a, b) over a set B has SU-rank 1, then (a, b) can be regarded as a generic point of a plane
+    curve that is defined over B. The canonical base of the strong type of (a, b) over B takes the place of the
+    coefficients of the curve, and its SU-rank is the dimension of the family of all conjugates of the curve. B. Kim
+    calls D k-linear if these ranks are at most k, and linear if they are at most 1. His pseudolinearity conjecture
+    (2007) says that D is linear if it is k-linear for some k. It was known for stable theories, for ω-categorical
+    simple theories (I. Tomašić and F. O. Wagner), and for k ≤ 3 in all simple theories (D. Arras), with proofs that use
+    groups. The main theorem says that the conjecture is true for all simple theories, if the members of D are tuples of
+    elements, finite or infinite. Kim also allows hyperimaginaries; this case is not covered. A second theorem is more
+    general: let a and b be independent over a set A, with types of SU-rank 1 over A; if the SU-ranks over A of the
+    canonical bases of all curves on the type of (a, b) over A have a finite upper bound, then all of them are equal to
+    1. The third theorem says that canonical bases exist (B. Hart, B. Kim and A. Pillay). The proof does not use groups.
+    A curve is regarded as a function in a family with k degrees of freedom, and for k ≥ 2 a composition of such
+    functions belongs to a family with more degrees of freedom.
+
+
+    The statements are those of the paper named under sources, for tuples of elements. The proof differs in part from
+    the one in the paper: the composed function belongs to the same type, and the ranks of canonical bases are computed
+    without the usual facts on canonical bases. The proof was written by AI agents and is checked by Lean. No human
+    expert has checked it or the statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A dichotomy for Morley sequences in supersimple theories and Kim's pseudolinearity conjecture"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0112/"
+    type: paper
+    location: "Version 1 of 30 December 2026, Theorem 1.5 and Conjecture 1.4"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper, for tuples of elements. In the paper the elements may be
+      hyperimaginaries. The proof in Lean differs in part from the one in the paper; the places are listed under
+      fidelity.divergences and in the README. The paper says of itself that AI agents found its results and proofs and
+      wrote most of the text, and that no human expert has checked the proofs. The paper and the formalization come from
+      the same project, Open problems in model theory, and the author of the formalization takes part in it.
+  - title: "The group configuration theorem and its applications"
+    authors: ["B. Kim"]
+    id: "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1555-10.pdf"
+    type: paper
+    location: "RIMS Kôkyûroku 1555 (2007), 61–69, pages 62, 67 and 68, Definition 3.2 and Conjecture 3.4"
+    relationship: background
+    note: "The source of the conjecture and of the definition of k-linear types. By a convention on page 62, the elements may be hyperimaginaries."
+  - title: "Simple homogeneous structures and indiscernible sequence invariants"
+    authors: ["J. Baldwin", "J. Freitag", "S. Mutchnik"]
+    id: "arXiv:2405.08211v3"
+    type: paper
+    location: "Conjecture 4.1 and Theorem 4.2"
+    relationship: background
+    note: >-
+      The conjecture again, and its equivalence, for supersimple theories of finite rank, with a statement on
+      indiscernible sequences.
+  - title: "On pseudolinearity and generic pairs"
+    authors: ["E. Vassiliev"]
+    id: "doi:10.1002/malq.200810033"
+    type: paper
+    location: "Pages 2 and 10 of the author's version of 24 February 2009"
+    relationship: background
+    note: >-
+      Math. Log. Q. 56 (2010), 35–41. The history: the theorem of S. Buechler (J. Symb. Log. 56 (1991), 1184–1194) for
+      strongly minimal sets, and the remark that the conjecture is open in general.
+  - title: "The group configuration in simple theories and its applications"
+    authors: ["I. Ben-Yaacov", "I. Tomašić", "F. O. Wagner"]
+    id: "doi:10.2178/bsl/1182353874"
+    type: paper
+    location: "Sections 1 and 3.1, Theorem 18"
+    relationship: background
+    note: >-
+      Bull. Symb. Log. 8 (2002), 283–298. The case of stable theories, and that of ω-categorical simple theories, which
+      is due to I. Tomašić and F. O. Wagner (J. Math. Log. 3 (2003), 239–255).
+  - title: "Étude de la linéarité dans les théories simples"
+    authors: ["D. Arras"]
+    id: "https://theses.hal.science/tel-01391685"
+    type: other
+    location: "Ph.D. thesis, Université Claude Bernard Lyon 1, 2016, Theorem 3.3.7"
+    relationship: background
+    note: "The case k ≤ 3, for regular types in simple theories."
+  - title: "Stable and simple theories (Lecture notes)"
+    authors: ["E. Casanovas"]
+    id: "https://www.ub.edu/modeltheory/documentos/stability.pdf"
+    type: other
+    location: "Version of 5 September 2007, Definitions 9.5, 13.5, 15.1, 16.1, 16.5, 17.1, 17.8 and 17.13, Proposition 9.11, Remark 16.7, Theorem 17.9"
+    relationship: background
+    note: >-
+      The definitions of Lascar strong types, of the SU-rank, of hyperimaginaries, of independence and of canonical
+      bases. The existence of canonical bases is due to B. Hart, B. Kim and A. Pillay (Coordinatisation and canonical
+      bases in simple theories, J. Symb. Log. 65 (2000), 293–309).
+  - title: "A course in model theory"
+    authors: ["K. Tent", "M. Ziegler"]
+    id: "doi:10.1017/CBO9781139015417"
+    type: book
+    location: "Definition 7.2.1"
+    relationship: background
+    note: "The definition of the tree property and of simple theories. It is quoted in arXiv:2010.08791v1, page 55."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency of the proof (version v4.37.0). Some lemmas from a later version are copied to
+      Formalized/Vendor/TauCeti. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. A part of another
+      one, on the definable and the algebraic closure, is copied to Formalized/Vendor/PaperLib. The statement file does
+      not use PaperLib.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45"]
+
+status:
+  scope: >-
+    Theorem 1.5 of the paper, and with it Kim's conjecture, in the case that the members of D, and the tuples a and b in
+    the more general statement, consist of elements. They may be infinite, and A and B are sets of elements. In Kim's
+    paper and in the paper named under sources all of them may be hyperimaginaries. For the members of D, and for a and
+    b, this more general case is not formalized. That B is a set of elements, and not of hyperimaginaries, is no
+    restriction; this is explained in the statement file and not formalized. The same argument applies to A. The
+    conjecture was known for stable theories, for ω-categorical simple theories and, if k ≤ 3, for all simple theories,
+    and the existence of canonical bases is a theorem of B. Hart, B. Kim and A. Pillay (see sources). Whether the other
+    results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0112b.pseudolinearity_conjecture"
+      file: "P0112b/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0112b/comparator.json"
+    - declaration: "P0112b.suRank_canonicalBase_eq_one"
+      file: "P0112b/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0112b/comparator.json"
+    - declaration: "P0112b.exists_isCanonicalBase"
+      file: "P0112b/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0112b/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The members of D are small tuples of elements, and A and B are small sets of elements; see
+    status.scope. Tuples of imaginary elements are covered, if one applies the theorems to T^eq, regarded as a theory
+    with one sort. This remark is not formalized. (2) The monster models lie in Type (l + 1), and "small" means "in
+    bijection with a set in Type l", for an arbitrary universe level l of Lean. In the usual terms, the monster model is
+    saturated and strongly homogeneous for a strongly inaccessible cardinal κ, and small sets have fewer than κ
+    elements. Every theory with an infinite model has an infinite monster model of this kind (P0112b.exists_isMonster in
+    P0112b/Solution.lean). The theory does not have to be complete. (3) Independence of sets of hyperimaginaries is
+    defined by automorphisms and indiscernible sequences: the type of A over S and B does not fork over S if, for every
+    small set that contains B, it can be extended to a type over this set and S that does not divide over S. In simple
+    theories this agrees with the definition of Casanovas, because there a type forks if and only if it divides. For
+    small sets of elements it is the usual nonforking by formulas; this is proved in the library. (4) The SU-rank is
+    defined for sets of hyperimaginaries, and in the notes of Casanovas for types of finite tuples of elements. It has
+    the value ∞ if it is not finite. For the theorems this makes no difference. It is defined by a chain of small sets
+    over which the type of the given set forks again and again; by automorphisms this is the same as a chain of forking
+    extensions of the type. (5) Two tuples have the same Lascar strong type over B if they are connected by a chain of
+    tuples whose neighbours have the same type over an elementary substructure that contains B; this is the usual
+    definition by Proposition 9.11 of the notes of Casanovas. (6) Two strong types are parallel if they are connected by
+    a chain of strong types over small sets of elements such that neighbours have a common nonforking extension. In the
+    notes of Casanovas the chain may also contain types over hyperimaginaries; this gives the same relation, because one
+    can pass to nonforking extensions over models. This remark is not formalized. (7) A canonical base is a
+    hyperimaginary e such that an automorphism fixes e if and only if it maps the strong type to a parallel one. It is
+    unique up to interdefinability, and the third theorem says that it exists and that its SU-rank does not depend on
+    the choice. (8) Kim defines k-linear sets for k ≥ 1. Here k = 0 is allowed, but a set D as in the conjecture is
+    never 0-linear: if a and b are independent members of D, and B is the set of the entries of a, then the canonical
+    base of the strong type of (a, b) over B has SU-rank 1.
+
+
+    The proof. It follows the paper, with these changes. (a) The paper compares the ranks of the canonical bases with
+    the values of an invariant of indiscernible sequences for several types, and assumes that there is a largest finite
+    value. In Lean the composed function belongs to the same type, and one gets from an indiscernible sequence whose
+    first m terms are independent one whose first m + 1 terms are independent, for m ≥ 2. (b) The bounds for the ranks
+    of canonical bases are proved without the facts that the tuple is independent from B over the canonical base e and
+    that e is bounded over B, and without the Lascar inequalities for hyperimaginaries. Instead it is used that parallel
+    types fork over the same subsets of their domains. (c) The facts on simple theories that the paper cites (Kim's
+    lemma, symmetry and transitivity of nonforking, the independence theorem for Lascar strong types, the existence of
+    canonical bases) are proved. They are derived from the theory of Kim-independence in NSOP₁ theories, because in
+    simple theories this is nonforking.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the conjecture as B. Kim states it and with the paper, and
+    tested them with small proofs in Lean. It computed the notions of the file in a large set X without structure, from
+    the definitions alone: X is a monster model; different elements are independent over ∅, and an element is not
+    independent from itself over a set that does not contain it; an element has SU-rank 1 over such a set; if a belongs
+    to B and b does not, then a is a canonical base of the strong type of (a, b) over B; and X is 1-linear, but not
+    0-linear. So the hypotheses of the theorems can be satisfied. Kim's conjecture also follows in the form in which
+    "for all canonical bases" is replaced by "for some canonical base". With the library the agent repeated two tests of
+    the writer of the statement file: the strong type of a transcendental element in an algebraically closed field has
+    rank 1 and is not k-linear for any k, and the strong type of a nonzero vector in the generic vector space over a
+    finite field with two or more alternating forms has rank 1 and is 1-linear, but not 0-linear. The agent compared the
+    account of the proof with the explanations in the Lean files, but it did not check the proof. According to a
+    program, the theorems use 60 of the 61 files in Formalized/ that the solution imports. A second agent, which had not
+    written them either, then read the statement file, this file and the README with the notes of the first one. It made
+    small corrections in this file, in the README and in some explanations in the statement file, and it did not repeat
+    the tests. The definitions and the theorems were not changed. No person has checked that the statements say what the
+    paper says. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares the
+    statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0112b"
+  statements:
+    - source: "Conjecture 3.4 of B. Kim; Conjecture 1.4 and Theorem 1.5 of the paper"
+      lean: "P0112b.pseudolinearity_conjecture"
+      module: "P0112b.Challenge"
+      status: proved
+      note: "For tuples of elements, not for hyperimaginaries."
+    - source: "Theorem 1.5 of the paper, the general statement"
+      lean: "P0112b.suRank_canonicalBase_eq_one"
+      module: "P0112b.Challenge"
+      status: proved
+      note: "For tuples of elements, not for hyperimaginaries."
+    - source: "B. Hart, B. Kim and A. Pillay; E. Casanovas, Theorem 17.9"
+      lean: "P0112b.exists_isCanonicalBase"
+      module: "P0112b.Challenge"
+      status: proved
+      note: "For strong types of small tuples of elements over small sets of elements."
+    - source: "k-linear types (B. Kim, Definition 3.2)"
+      lean: "P0112b.IsLinear, P0112b.IsCurve"
+      module: "P0112b.Challenge"
+      status: definition
+    - source: "Canonical bases (E. Casanovas, Definitions 17.1, 17.8 and 17.13)"
+      lean: "P0112b.IsCanonicalBase, with P0112b.SameTypeOver, P0112b.SameLascarType, P0112b.HaveCommonExtension and P0112b.Parallel"
+      module: "P0112b.Challenge"
+      status: definition
+    - source: "The SU-rank (E. Casanovas, Definition 13.5)"
+      lean: "P0112b.suRank, with P0112b.SURankGE"
+      module: "P0112b.Challenge"
+      status: definition
+    - source: "Independence of sets of hyperimaginaries (E. Casanovas, Definitions 16.1 and 16.5)"
+      lean: "P0112b.Independent, with P0112b.image, P0112b.FixesAll, P0112b.IndiscernibleOver, P0112b.NotDivides, P0112b.elements and P0112b.elementSort"
+      module: "P0112b.Challenge"
+      status: definition
+    - source: "Hyperimaginaries (E. Casanovas, Definition 15.1) and monster models"
+      lean: "P0112b.Hyp, P0112b.IsMonster, HyperSort, Hyperimaginary, Hyperimaginary.of and Set.TypeDefinable"
+      module: "P0112b.Challenge"
+      status: definition
+      note: "The full names of HyperSort, Hyperimaginary and Hyperimaginary.of begin with FirstOrder.Language."
+    - source: "Simple theories (K. Tent and M. Ziegler, Definition 7.2.1)"
+      lean: "Theory.IsSimple, with Formula.HasTreePropertyIn and Theory.HasTreeProperty"
+      module: "P0112b.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."

@@ -1,0 +1,324 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A dichotomy for Morley sequences in supersimple theories"
+  description: >-
+    Let p be a complete type over a set A in a simple theory. J. Baldwin, J. Freitag and S. Mutchnik define F_Mb(p) as
+    the least number n such that, for every sequence a_0, a_1, … of realizations of p that is indiscernible over A and
+    is not a Morley sequence over A, the type of a_n over A and the terms before it forks over A. If there is no such n,
+    then F_Mb(p) = ∞. They ask: "Let T be supersimple, and p a complete type. Is F_Mb(p) either 1 or ∞?" In stable
+    theories every finite value n ≥ 1 occurs. In supersimple theories the answer was known in special cases, for example
+    for superstable theories of finite rank and for theories in which forking is geometrically trivial, but it was open
+    even for ω-stable theories. The first theorem says that the answer is yes: if T is supersimple, then F_Mb(p) is 1 or
+    ∞ for every complete type p over a set, in finitely or infinitely many variables. The second theorem is the main
+    step of the proof, and it holds in all simple theories: F_Mb(p) is 1 or ∞ if p is the type of finitely many tuples
+    that are independent over A and have regular types over A. In the proof, an indiscernible sequence that is not a
+    Morley sequence is regarded as a sequence of points on the graph of a function in a family with k degrees of
+    freedom. For k ≥ 2, a composition of such functions belongs to a family with more degrees of freedom. The last two
+    theorems are on types with F_Mb(p) = 1. A type p over A has algebraic forking if, for every realization a of p that
+    is not independent from a set B over A, some imaginary element is algebraic over Aa and over AB, but not over A.
+    This implies F_Mb(p) = 1. Baldwin, Freitag and Mutchnik ask whether the converse is true in supersimple theories of
+    finite rank, and whether a regular type p with F_Mb(p) = 1 in a supersimple theory must have algebraic forking or a
+    trivial pregeometry. The third theorem says that the first answer is yes if some number bounds the SU-rank of all
+    elements, and the fourth one is an example in an ω-stable theory that shows that the second answer is no.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper: the
+    composed function belongs to the same type, so an induction replaces the comparison of the values of F_Mb for
+    different types, and SU-ranks are not needed for the first two theorems. For the third one, the proof constructs an
+    imaginary element directly and does not use the theorem that supersimple theories eliminate hyperimaginaries. The
+    proof was written by AI agents and is checked by Lean. No human expert has checked it or the statements. The
+    formalization is part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A dichotomy for Morley sequences in supersimple theories and Kim's pseudolinearity conjecture"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0112/"
+    type: paper
+    location: "Version 1 of 30 December 2026, Theorems 1.3, 1.6 and 1.7, Question 1.2, Definitions 1.1 and 3.1, Section 1.2"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "Simple homogeneous structures and indiscernible sequence invariants"
+    authors: ["J. Baldwin", "J. Freitag", "S. Mutchnik"]
+    id: "arXiv:2405.08211v3"
+    type: paper
+    location: "Definition 2.1.6 and Question 4.14; Definitions 2.1.7 and 4.12, Questions 4.10 and 4.15, Proposition 2.1.10; Theorems 4.2 and 4.19, Corollary 4.9, Proposition 4.13, page 25, Sections 6 and 7, Example 7.30"
+    relationship: background
+    note: >-
+      The source of the invariant, of algebraic forking and of the three questions. Proposition 2.1.10 is one direction
+      of the third theorem. The preprint has the known cases of the first question (Corollary 4.9, Proposition 4.13),
+      the examples with other values in stable theories (Theorem 4.19), the equivalence of the question with Kim's
+      pseudolinearity conjecture for supersimple theories of finite rank (Theorem 4.2), and the applications (Sections 6
+      and 7). Page 25 explains how the question can be reduced to independent realizations of regular types; the proof
+      here has the same first step.
+  - title: "Stable and simple theories (Lecture notes)"
+    authors: ["E. Casanovas"]
+    id: "https://www.ub.edu/modeltheory/documentos/stability.pdf"
+    type: other
+    location: "Version of 5 September 2007, Definitions 2.18, 2.21, 3.6, 4.3, 5.8, 13.1, 13.5 and 16.1, Remark 4.4"
+    relationship: background
+    note: "The definitions of dividing, forking, simple and supersimple theories, the SU-rank, indiscernible sequences and Morley sequences."
+  - title: "Forking in simple theories and CM-triviality"
+    authors: ["D. Palacín"]
+    id: "https://hdl.handle.net/2445/42080"
+    type: other
+    location: "Ph.D. thesis, University of Barcelona, 2012, Section 1.3, Definition 1.3.7"
+    relationship: background
+    note: "The definition of regular types, by means of foreign types."
+  - title: "A course in model theory"
+    authors: ["K. Tent", "M. Ziegler"]
+    id: "doi:10.1017/CBO9781139015417"
+    type: book
+    location: "Definition 7.2.1"
+    relationship: background
+    note: "The definition of the tree property and of simple theories. It is quoted in arXiv:2010.08791v1, page 55."
+  - title: "Simple theories"
+    authors: ["F. O. Wagner"]
+    id: "doi:10.1007/978-94-017-3002-0"
+    type: book
+    location: "Corollary 5.2.19"
+    relationship: background
+    note: >-
+      That every type in a supersimple theory can be decomposed into regular types is cited after Baldwin, Freitag and
+      Mutchnik, page 25. The paper and the Lean proof prove what they need of it.
+  - title: "Supersimple theories"
+    authors: ["S. Buechler", "A. Pillay", "F. O. Wagner"]
+    id: "doi:10.1090/S0894-0347-00-00350-7"
+    type: paper
+    location: "J. Amer. Math. Soc. 14 (2001), 109–124"
+    relationship: background
+    note: >-
+      The paper cites from it that supersimple theories eliminate hyperimaginaries, and uses this for Theorem 1.7. The
+      Lean proof of the third theorem does not use it.
+  - title: "The group configuration theorem and its applications"
+    authors: ["B. Kim"]
+    id: "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1555-10.pdf"
+    type: paper
+    location: "RIMS Kôkyûroku 1555 (2007), 61–69, Definition 3.2 and Conjecture 3.4"
+    relationship: background
+    note: "The source of the pseudolinearity conjecture, which the statement file mentions as a reason for the interest in the question."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency of the proof (version v4.37.0). Some lemmas from a later version are copied to
+      Formalized/Vendor/TauCeti. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. Parts of two
+      others, on the definable and the algebraic closure and on Neumann's separation lemma, are copied to
+      Formalized/Vendor/PaperLib. The statement file does not use PaperLib.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45"]
+
+status:
+  scope: >-
+    Theorems 1.3, 1.6 and 1.7 of the paper. Theorem 1.3 answers Question 4.14 of Baldwin, Freitag and Mutchnik
+    completely. Theorem 1.7 answers their Questions 4.10 and 4.15; in the first part of it, a supersimple theory has
+    finite rank if some number bounds the SU-rank of all elements. Under the weaker condition that every type of a
+    finite tuple has finite SU-rank, Formalized/P0112/ValueOne.lean has the same equivalence with the additional
+    hypothesis that the theory eliminates hyperimaginaries. By a theorem of Buechler, Pillay and Wagner this is true for
+    all supersimple theories, but their theorem is not formalized, so this version is not among the theorems of the
+    statement file. Theorem 1.5 of the paper, Kim's pseudolinearity conjecture for all simple theories, is the entry
+    P0112b, in the case that the points of the curves are pairs of tuples of elements and not of hyperimaginaries. The
+    theorems here do not use it. Not formalized: the remark that Theorem 1.3 also holds for types of hyperimaginaries.
+    Cases of Theorem 1.3 and one direction of the first part of Theorem 1.7 are in the article of Baldwin, Freitag and
+    Mutchnik (see sources). Whether the other results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0112.fMb_eq_one_or_eq_top"
+      file: "P0112/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0112/comparator.json"
+    - declaration: "P0112.fMb_eq_one_or_eq_top_of_isRegular"
+      file: "P0112/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0112/comparator.json"
+    - declaration: "P0112.hasAlgebraicForking_iff"
+      file: "P0112/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0112/comparator.json"
+    - declaration: "P0112.exists_isRegular_not_hasAlgebraicForking"
+      file: "P0112/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0112/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The sources work in a monster model of a complete theory T. Here T does not have to be complete, the
+    set A lies in an arbitrary model M of T, new elements are taken from elementary extensions of M, and the condition
+    that infinitely many formulas are consistent is replaced by the condition that any finitely many of them have a
+    common solution. By compactness this gives the same notions. (2) Baldwin, Freitag and Mutchnik define F_Mb(p) only
+    if T is simple and p is not algebraic, as the least natural number with the property. Here it is the least such n ≥
+    1, as in the paper, and it is defined for all p. If p is algebraic, then the value is 1. If p is not algebraic, then
+    0 does not have the property in a simple theory, so the condition n ≥ 1 changes nothing. (3) The type p may have
+    infinitely many variables, as in the paper. (4) A supersimple theory is defined as a simple theory with the
+    finiteness condition in the definition of Casanovas; by his notes this condition alone implies that the theory is
+    simple. (5) That a type forks is expressed by one formula of the type that forks, and not by the whole type; by
+    compactness this is the same. In the definitions of dividing and of the tree property Casanovas has k ≥ 2; here k is
+    arbitrary, which makes no difference. (6) Regular types are defined as in the paper. Palacín's definition is for
+    hyperimaginaries, with "not bounded" for "not algebraic", and it uses a tuple of realizations of forking extensions
+    where the paper uses one realization; this is the same by induction. (7) In the second theorem the tuples lie in the
+    model M that contains A, and their index sets are not larger than M in the sense of the type hierarchy of Lean.
+    Neither is a restriction: M is an arbitrary model, and a tuple of elements of M has no more different entries than M
+    has elements. (8) In the third theorem a theory has finite SU-rank if some natural number bounds the SU-rank of all
+    elements of its models over the empty set. The paper and the preprint do not define the term. The proof in the paper
+    needs only the weaker condition that every type of a finite tuple has finite SU-rank; this case is treated under
+    status.scope. The SU-rank is defined only as far as natural numbers need it: that the rank is at least n. (9)
+    Algebraic forking is defined by imaginary elements, that is, classes of finite tuples modulo equivalence relations
+    that are definable without parameters. Such a class is algebraic over a set if it belongs to a finite set of classes
+    that is definable over this set. That the two algebraic closures have a larger intersection than the algebraic
+    closure of A is expressed by one imaginary element. (10) Question 4.15 is whether the theory must have one of two
+    properties that are defined for types. As in the paper, the fourth theorem is about the type p itself. (11) In the
+    definition of a trivial pregeometry, a is one realization of p and not a set of realizations as in the definition of
+    Baldwin, Freitag and Mutchnik. So the fourth theorem is a little stronger; for regular types both definitions agree.
+    (12) The fourth theorem also says that the theory is complete and supersimple.
+
+
+    The proof. It follows the paper, with these changes. (a) In the paper the composed function may belong to another
+    type of pairs, so the paper compares the values of F_Mb for many types and assumes that there is a largest finite
+    value. In Lean the sequence is chosen such that it becomes a Morley sequence if any of its coordinates is left out.
+    Then the composed function belongs to the same type, and one gets from a sequence with m independent terms one with
+    m + 1 independent terms, for m ≥ 2. (b) The decomposition into regular types uses in the paper that SU-ranks are
+    ordinals, and in Lean that there is no infinite sequence of forking extensions. (c) Regularity is a property of a
+    set of elements and of the automorphisms over the base, and it is proved directly from it that regular types have
+    weight one. (d) The facts on simple theories that the paper cites (Kim's lemma, symmetry and transitivity of
+    nonforking, the independence theorem, facts on Morley sequences) are proved. They are derived from the theory of
+    Kim-independence in NSOP₁ theories, because in simple theories this is nonforking. (e) The library has the second
+    theorem over a small model in a monster model; P0112/Solution.lean derives from it the statement over a set in an
+    arbitrary model. (f) In the third theorem, the paper replaces a by independent elements of SU-rank 1 over a larger
+    set, and it uses the theorem of Buechler, Pillay and Wagner that supersimple theories eliminate hyperimaginaries. In
+    Lean there is no decomposition into elements of rank 1: a chain of conjugates, along which the SU-rank of a grows,
+    gives a conjugate u of a over A that depends on a over A, but is independent from b over Aa and from a over Ab. And
+    the theorem of Buechler, Pillay and Wagner is not used: the imaginary element is constructed from a definable
+    relation that separates the strong types, by means of the bound for the rank. (g) Proposition 2.1.10 of Baldwin,
+    Freitag and Mutchnik, and that ω-stable theories are supersimple, are proved as well.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Three AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean: the theory of infinite sets without structure is supersimple, and in such a set a finite tuple is
+    independent from a set B over the elements that it has in common with B; the theory of infinitely many equivalence
+    relations, each of which divides every class of the one before into infinitely many classes, is not supersimple; and
+    the first theorem gives the answer to the question in a form without the invariant, which speaks only of sequences.
+    The agent compared the account of the proof with the explanations in the Lean files, but it did not check the proof.
+    According to a program, the first two theorems use all files in Formalized/ that the solution imported at that time.
+    A second agent, which had not written them either, then read the statement file, this file and the README with the
+    notes of the first one. It made small corrections in this file and in the README, and it did not repeat the tests.
+    The statement file was not changed. The third and the fourth theorem and their definitions were added after these
+    two readings. A third agent, which had written nothing of this entry, compared them and the new parts of this file
+    and of the README with the paper and with the preprint of Baldwin, Freitag and Mutchnik, and tested them with small
+    proofs in Lean: for the equality of elements an algebraic class is an algebraic element; Question 4.15, as a
+    statement on all theories and types, has the answer no; in a supersimple theory with a bound for the SU-rank of its
+    elements every complete type has algebraic forking or F_Mb(p) = ∞, and not both; and the theory of the example has
+    no such bound. It did not check the proof. No person has checked that the statements say what the paper says. The
+    proof has been checked by Lean's kernel, by the program "lake comparator", which compares the statement file with
+    the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0112"
+  statements:
+    - source: "Theorem 1.3 of the paper; Question 4.14 of J. Baldwin, J. Freitag and S. Mutchnik, arXiv:2405.08211v3"
+      lean: "P0112.fMb_eq_one_or_eq_top"
+      module: "P0112.Challenge"
+      status: proved
+      note: "Both values occur, for example in algebraically closed fields: 1 for the generic type of the line and ∞ for that of the plane."
+    - source: "Theorem 1.6 of the paper"
+      lean: "P0112.fMb_eq_one_or_eq_top_of_isRegular"
+      module: "P0112.Challenge"
+      status: proved
+      note: >-
+        The theory only has to be simple. For arbitrary types in simple theories the statement is false, by Theorem 4.19
+        of Baldwin, Freitag and Mutchnik.
+    - source: "Theorem 1.7 (i) of the paper; Question 4.10 of J. Baldwin, J. Freitag and S. Mutchnik"
+      lean: "P0112.hasAlgebraicForking_iff"
+      module: "P0112.Challenge"
+      status: proved
+      note: >-
+        Finite SU-rank means here that some number bounds the SU-rank of all elements. One direction is Proposition
+        2.1.10 of Baldwin, Freitag and Mutchnik.
+    - source: "Theorem 1.7 (ii) of the paper; Question 4.15 of J. Baldwin, J. Freitag and S. Mutchnik"
+      lean: "P0112.exists_isRegular_not_hasAlgebraicForking"
+      module: "P0112.Challenge"
+      status: proved
+    - source: "The invariant F_Mb(p) (Definition 1.1 of the paper; Baldwin, Freitag and Mutchnik, Definition 2.1.6)"
+      lean: "P0112.FMb, with P0112.IsEnough, P0112.CompleteType and P0112.CompleteType.Realizes"
+      module: "P0112.Challenge"
+      status: definition
+    - source: "Indiscernible sequences and Morley sequences (E. Casanovas, Definitions 16.1 and 5.8)"
+      lean: "P0112.IsIndiscernible, P0112.IsMorleySequence, with P0112.DependsAt"
+      module: "P0112.Challenge"
+      status: definition
+    - source: "Dividing and forking (E. Casanovas, Definitions 3.6 and 4.3)"
+      lean: "P0112.Divides, P0112.Forks, P0112.TypeForks, with P0112.SameTypeOver"
+      module: "P0112.Challenge"
+      status: definition
+    - source: "Simple theories (K. Tent and M. Ziegler, Definition 7.2.1) and supersimple theories (E. Casanovas, Definition 13.1)"
+      lean: "Theory.IsSimple, with Formula.HasTreePropertyIn and Theory.HasTreeProperty; P0112.IsSupersimple"
+      module: "P0112.Challenge"
+      status: definition
+      note: "The full names of the first three begin with FirstOrder.Language."
+    - source: "Regular types (Definition 3.1 of the paper)"
+      lean: "P0112.IsRegular"
+      module: "P0112.Challenge"
+      status: definition
+    - source: "Algebraic forking (Section 1.2 of the paper; Baldwin, Freitag and Mutchnik, Definition 2.1.7)"
+      lean: "P0112.HasAlgebraicForking, with P0112.IsAlgebraicClass"
+      module: "P0112.Challenge"
+      status: definition
+    - source: "Trivial pregeometries (Section 1.2 of the paper; Baldwin, Freitag and Mutchnik, Definition 4.12)"
+      lean: "P0112.HasTrivialPregeometry"
+      module: "P0112.Challenge"
+      status: definition
+    - source: "The SU-rank (E. Casanovas, Definition 13.5) and theories of finite SU-rank"
+      lean: "P0112.SURankGE, P0112.HasBoundedSURank"
+      module: "P0112.Challenge"
+      status: definition
+    - source: "ω-stable theories"
+      lean: "P0112.IsOmegaStable"
+      module: "P0112.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."

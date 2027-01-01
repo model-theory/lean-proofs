@@ -1,0 +1,10 @@
+{
+  "challenge_module": "P0112b.Challenge",
+  "solution_module": "P0112b.Solution",
+  "theorem_names": [
+    "P0112b.pseudolinearity_conjecture",
+    "P0112b.suRank_canonicalBase_eq_one",
+    "P0112b.exists_isCanonicalBase"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
