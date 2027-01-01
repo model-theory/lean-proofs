@@ -1,0 +1,9 @@
+{
+  "challenge_module": "P0068.Challenge",
+  "solution_module": "P0068.Solution",
+  "theorem_names": [
+    "P0068.exists_normal_generator_of_isPerfect",
+    "P0068.exists_normal_generator_of_no_commutative_quotient"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

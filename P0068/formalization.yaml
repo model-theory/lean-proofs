@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Normal generators of perfect groups definable in o-minimal structures"
+  description: >-
+    J. Wiegold asked whether every finitely generated perfect group is the normal closure of one element. A. Conversano
+    studied an analogue for groups that are definable in an o-minimal structure: let G be such a group, and suppose that
+    G is perfect, that is, equal to its commutator subgroup. Is there an element of G that lies in no proper definable
+    normal subgroup of G? The answer is yes. This is Theorem E of the paper of Conversano that is named under sources,
+    and it is the first theorem here. The second theorem is slightly more general: it is enough that no proper definable
+    normal subgroup of G has a commutative quotient.
+
+
+    The first statement is that of the paper, and the proof is a different one. It shows that every proper definable
+    normal subgroup is contained in a maximal one, that there are only finitely many maximal ones, and that some element
+    lies outside of all of them. It uses the dimension of definable sets and the descending chain condition for
+    definable subgroups. The proof in the paper finds an element explicitly, with the structure theory of definable
+    groups. The theorem is due to A. Conversano. Only the formal proof was made in the project Open problems in model
+    theory, https://model-theory.github.io/. It was written by AI agents and is checked by Lean. No human expert has
+    checked it or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Definable rank, o-minimal groups, and Wiegold's problem"
+    authors: ["A. Conversano"]
+    id: "arXiv:2307.12474v2"
+    type: paper
+    location: "Theorem E and its proof in Section 5; Question 1.1, Definition 1.2 and the conventions after Theorem E"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The source of the question and of the theorem. The paper is to appear in the Israel Journal of Mathematics. The
+      first theorem in Lean is Theorem E. The second one is not in the paper. The proof in Lean is different from the
+      one in the paper; see fidelity.divergences and the README. The other theorems of the paper, on the definable rank
+      of definable groups, are not formalized.
+  - title: "On groups and fields definable in o-minimal structures"
+    authors: ["A. Pillay"]
+    id: "doi:10.1016/0022-4049(88)90125-9"
+    type: paper
+    location: "J. Pure Appl. Algebra 53 (1988), 239–255, Proposition 2.12; cited after A. Conversano, arXiv:2307.12474v2, pages 2 and 3"
+    relationship: background
+    note: >-
+      The descending chain condition for definable subgroups and the smallest definable subgroup of finite index. The
+      proof in Lean uses facts of this kind. They are proved in Formalized/P0109/General/OMinimal/Components.lean.
+  - title: "The Wiegold problem and free products of left-orderable groups"
+    authors: ["L. Chen", "Y. Lodha"]
+    id: "arXiv:2510.26073v2"
+    type: paper
+    location: "Theorem A"
+    relationship: background
+    note: >-
+      The answer to the question of Wiegold itself: there is a finitely generated perfect group that is not the normal
+      closure of one element. This is not formalized.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). Files of a later version, on the decomposition of definable sets into cells and on
+      their dimension, are copied to Formalized/Vendor/TauCeti. The statement file does not use TauCeti.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The statement file
+      repeats its definition of o-minimal structures, with other explanations.
+
+classification:
+  arxiv: ["math.LO", "math.GR"]
+  msc2020: ["03C64", "20A15", "20F12"]
+
+status:
+  scope: >-
+    Theorem E of Conversano, and the same statement for definable groups without proper definable normal subgroups with a
+    commutative quotient. Theorem E answers the question completely. The other theorems of the paper are not formalized,
+    and neither is the explicit description of a normal generator in the proof of Theorem E.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0068.exists_normal_generator_of_isPerfect"
+      file: "P0068/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0068/comparator.json"
+    - declaration: "P0068.exists_normal_generator_of_no_commutative_quotient"
+      file: "P0068/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0068/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent found the proof, designed the formalization and wrote the Lean files in Formalized/P0068, the
+        statement file, this file and the README. Other AI agents had written the files of Formalized/Common and
+        Formalized/P0109 that are used, on definable sets and definable groups in o-minimal structures. They worked with
+        the Lean compiler, with Lake, and with a full-text search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agent. The rules ask that the main
+    theorem of the formalization answers the question and is stated with the usual definitions, and that facts which are
+    cited are proved as well. People chose the problem, set the goals and decide what is published. They did not write
+    Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The paper speaks of definable groups in an arbitrary o-minimal structure M. In Lean, M is a nonempty
+    set with a dense linear order without end points, as is usual, and the language has a symbol for the order. In
+    general the order is definable; a symbol for it can be added, and the definable sets remain the same. (2) Definable
+    means definable with parameters, as in the paper. (3) A definable group is a group whose elements form a definable
+    subset of a power of M such that the graph of the multiplication is definable. Groups on quotients of such sets are
+    not considered. (4) Perfect means that the group is equal to its commutator subgroup as an abstract group. The second
+    theorem has a weaker hypothesis, which only speaks of definable normal subgroups.
+
+
+    The proof. In the paper the normal generator is found explicitly. For a definably connected group without solvable
+    radical, the quotient by the centre is a direct product of definably simple groups, and the element is made of
+    elements of different prime orders in the factors. For definably connected groups in general the paper passes to the
+    quotient by the solvable radical. For the remaining groups it combines a normal generator of the finite quotient by
+    the smallest definable subgroup of finite index with one of a definably connected quotient. The proof in Lean treats
+    all groups at the same time and uses none of these facts. Let K be a proper definable normal subgroup of the largest
+    dimension that contains a given one. If its index is infinite, then every proper definable normal subgroup B that
+    contains K is finite modulo K, and by the choice of K it is central modulo K. So the preimage of the centre of G/K
+    is a maximal proper definable normal subgroup. If the index of K is finite, there is one of the least index. If A, B
+    and C are different maximal proper definable normal subgroups, then (A ∩ B)C = G, because otherwise G/C would be
+    commutative. By the descending chain condition there are only finitely many of them, and an element outside of all of
+    them is found as in the Chinese remainder theorem.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    The agent that wrote the proof and the statement file proved two tests in Lean, which are part of the library
+    (Formalized/P0068/Sanity.lean). Every finite group is isomorphic to a definable group, in every o-minimal structure.
+    In every o-minimal structure there is a definable group with four elements in which every element lies in a proper
+    definable normal subgroup, so the theorems need some hypothesis on the group.
+
+
+    Another AI agent, which had written neither the proof nor the statement file, then read the statement file, this
+    file and the README. It compared the theorems with Question 1.1, Definition 1.2, Theorem E and the conventions of
+    Conversano, and the account of the differences with the proof in Section 5 there. The definitions of o-minimal
+    structures and of definable groups are, up to explanations, those of the entry P0109 of this repository. With the
+    statement file and Mathlib only the agent proved the following. The second theorem implies the first one. A normal
+    subgroup contains all commutators if and only if its quotient is commutative. A commutative definable group
+    satisfies the hypothesis of the second theorem only if it is trivial. In a definable group the function that maps x
+    to its inverse is definable, too. In a finite definable group all subgroups are definable, so there a normal
+    generator is an element whose normal closure is the whole group. With the library it derived from the first theorem,
+    for the ordered set of the rational numbers, the known fact that every finite perfect group is the normal closure of
+    one element.
+
+
+    This agent compared the account of the proof with the explanations in the Lean files, but it did not check the
+    proof. On its advice some sentences of this file and of the README were changed; the statement file was not. No
+    person has checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by the
+    program "lake comparator", which compares the statement file with the solution, and by the independent kernels
+    con-ron and nanoda.
+
+alignment:
+  namespace: "P0068"
+  statements:
+    - source: "Theorem E with Definition 1.2 of A. Conversano, arXiv:2307.12474v2"
+      lean: "P0068.exists_normal_generator_of_isPerfect"
+      module: "P0068.Challenge"
+      status: proved
+      note: "The paper calls a group with such an element normally monogenic, and the element a normal generator."
+    - source: "Not in the paper: the same for definable groups without proper definable normal subgroups with a commutative quotient"
+      lean: "P0068.exists_normal_generator_of_no_commutative_quotient"
+      module: "P0068.Challenge"
+      status: proved
+      note: "That G/N is commutative is said by the condition that N contains all commutators."
+    - source: "O-minimal structures"
+      lean: "IsOMinimal, IsFiniteUnionOfPointsAndIntervals, IsOpenIntervalOrRay"
+      module: "P0068.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language and with Set. The definitions are those of PaperLib."
+    - source: "Definable groups and definable subgroups, with parameters"
+      lean: "P0068.DefinableGroup, P0068.DefinableSubgroup"
+      module: "P0068.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."
