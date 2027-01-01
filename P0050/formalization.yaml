@@ -40,7 +40,7 @@ sources:
         role: "the project from which the paper comes"
     id: "https://model-theory.github.io/papers/P0050/"
     type: paper
-    location: "Version 3 of 1 January 2027, Question 1.2 and Theorem 1.3, without the upper bound and without monadic
+    location: "Version 4 of 1 January 2027, Question 1.2 and Theorem 1.3, without the upper bound and without monadic
     stability"
     relationship: formalizes
     license: "CC-BY-4.0"
@@ -164,12 +164,12 @@ related_formalizations:
       every function h ≥ 1 that is smaller than every power with a positive exponent for large arguments, there is a
       countable graph with an ω-stable, dp-minimal theory in which the largest number of types over n elements in the
       formula E(x; y) grows faster than n h(n). This gives the first theorem here, and with it the second and the third
-      one. The theorem VC.main is about the VC-density as an infimum of exponents: in every complete theory, for every
-      partial type of finite dp-rank r, the supremum of the VC-densities of all formulas with respect to it is equal to
-      r. So with this definition the answer to the question of Guingona and Hill is yes; as an equivalence it is
-      VC.density_le_nat_iff in the library of that project. This also answers Question 6.1 of the paper. The theorems
-      are stated for languages and models in Type 0, a bound of Lean for their size. Nothing here is taken from that
-      project.
+      one. The graphs are similar to those in the proof here. The theorem VC.main is about the VC-density as an infimum
+      of exponents: in every complete theory, for every partial type of finite dp-rank r, the supremum of the
+      VC-densities of all formulas with respect to it is equal to r. So with this definition the answer to the question
+      of Guingona and Hill is yes; as an equivalence it is VC.density_le_nat_iff in the library of that project. This
+      also answers Question 6.1 of the paper. The theorems are stated for languages and models in Type 0, a bound of
+      Lean for their size. Nothing here is taken from that project.
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: builds-on
     note: >-
