@@ -1,0 +1,387 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Zilber's trichotomy for structures interpretable in algebraically closed valued fields"
+  description: >-
+    In the 1980s B. Zilber conjectured that every strongly minimal structure that is not locally modular interprets an
+    infinite field. E. Hrushovski refuted this, but it is true in several geometric settings. P. Kowalski and S.
+    Randriambololona conjectured it for the strongly minimal structures M that are interpretable in an algebraically
+    closed field K with a nontrivial valuation (J. Symb. Log. 81 (2016), Conjecture 1.1). The universe of such a
+    structure is the quotient of a definable set of tuples from K by a definable equivalence relation. B. Castle, A.
+    Hasson and J. Ye (arXiv:2405.02209v2) proved the conjecture if the universe is a definable set of tuples itself, and
+    for all quotients if the residue field has characteristic zero or if the quotient of the additive group of K by the
+    valuation ring is locally linear. The answer is yes: the first theorem says that the conjecture is true, for all
+    characteristics of K and of its residue field. The second theorem says that the universe of M has a definable
+    embedding in a power of K or in a power of the residue field. The third theorem says which field is interpreted: it
+    is isomorphic to K or to the residue field by an isomorphism that is definable in the valued field, and M induces no
+    other structure on it than that of a field. The fourth theorem is about all structures that are interpretable in the
+    valued field and are not 1-based. They interpret an infinite field that is isomorphic to K or to the residue field
+    in the same way.
+
+
+    The statements are Theorem 1.2 and Corollary 1.3 of the paper named under sources. The proof differs from the one in
+    the paper: local linearity and the dp-rank are not used, and the two theorems of Castle, Hasson and Ye that the
+    paper quotes are not used either; what is needed of them has a proof of its own. The proof was written by AI agents
+    and is checked by Lean. No human expert has checked it or the statements. The formalization is part of the project
+    Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Zilber's trichotomy for structures interpretable in algebraically closed valued fields"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0021/"
+    type: paper
+    location: "Version 4 of 1 January 2027, Conjecture 1.1, Theorem 1.2 and Corollary 1.3, with the definitions in Sections 1.1 and 1.3"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are Theorem 1.2, in three parts, and Corollary 1.3; status.scope says what is not in Lean.
+      The proof in Lean differs from the one in the paper; the places are listed under fidelity.divergences and in the
+      README. The paper says of itself that AI agents found its results and proofs and wrote most of the text, and that
+      no human expert has checked the proofs. The paper and the formalization come from the same project, Open problems
+      in model theory, and the author of the formalization takes part in it.
+  - title: "Strongly minimal reducts of valued fields"
+    authors: ["P. Kowalski", "S. Randriambololona"]
+    id: "doi:10.1017/jsl.2015.61, arXiv:1408.3298v2"
+    type: paper
+    location: "Conjecture 1.1 and Section 1 of the arXiv version"
+    relationship: background
+    note: >-
+      The source of the question. Section 1 fixes the language, which is that of rings with a unary relation symbol for
+      the valuation ring, and says that the valuation is not trivial. The authors call the conjecture the direct
+      translation of a question of Y. Peterzil on o-minimal structures. Their Theorem 1.3 treats the strongly minimal
+      reducts that contain the addition of the field, in characteristic zero.
+  - title: "Zilber's trichotomy in Hausdorff geometric structures"
+    authors: ["B. Castle", "A. Hasson", "J. Ye"]
+    id: "arXiv:2405.02209v2"
+    type: paper
+    location: "Section 1, Theorem 11.5, Corollary 11.6, Definition 12.21, Theorems 12.26 and 12.27"
+    relationship: background
+    note: >-
+      Theorem 11.5 is the conjecture for structures whose universe is a definable subset of a power of K, and Theorem
+      12.27 for all structures, if the residue field has characteristic zero or if the quotient K/O of the additive
+      group by the valuation ring is locally linear (Definition 12.21). Theorem 12.26 is the embedding of the universe
+      under the same hypothesis. Corollary 11.6 is the trichotomy for structures that are interpretable in algebraically
+      closed fields. By these two theorems the interpreted field is isomorphic to K, or to the algebraically closed
+      field in question, by a definable isomorphism, and by Theorem 11.5 the structure induces only the structure of a
+      field on it. The paper named above quotes Theorem 11.5 and Corollary 11.6; the proof in Lean does not. The
+      definition of relics that is used here is in Section 1.
+  - title: "Zilber's restricted trichotomy in characteristic zero"
+    authors: ["B. Castle"]
+    id: "doi:10.1090/jams/1037, arXiv:2209.00730v1"
+    type: paper
+    location: "Definition 2.28, Remark 2.29, Fact 2.30, Definition 2.31 and Theorem 9.9 of the arXiv version"
+    relationship: background
+    note: >-
+      The definition of local modularity by families of plane curves, and that of 1-based structures of finite Morley
+      rank. Theorem 9.9 is the trichotomy for structures that are interpretable in algebraically closed fields of
+      characteristic zero.
+  - title: "Geometric stability theory"
+    authors: ["M. Bays"]
+    id: "doi:10.4171/184-1/2"
+    type: other
+    location: "Theorem 3.12 in the version of the lecture notes on the page of the author"
+    relationship: background
+    note: >-
+      Local modularity by the modular law and by the absence of two-dimensional families of plane curves are the same.
+  - title: "Strongly minimal group relics of algebraically closed valued fields"
+    authors: ["A. Hasson", "A. Onshuus", "S. Pinzon"]
+    id: "doi:10.1142/S0219061325500084, arXiv:2401.14618v1"
+    type: paper
+    location: "Theorem 1 of the arXiv version"
+    relationship: background
+    note: >-
+      The conjecture for expansions of groups that are locally equivalent to the additive or to the multiplicative group
+      of K, in all characteristics.
+  - title: "Incidence systems on Cartesian powers of algebraic curves"
+    authors: ["A. Hasson", "D. Sustretov"]
+    id: "doi:10.4171/JEMS/1472, arXiv:1702.05554v2"
+    type: paper
+    location: "Theorem 4.33 of the arXiv version"
+    relationship: background
+    note: "The trichotomy for structures on algebraic curves over algebraically closed fields."
+  - title: "Topologically 1-based t-minimal structures"
+    authors: ["B. Castle", "A. Hasson", "W. Johnson"]
+    id: "doi:10.1017/S1474748026102035, arXiv:2508.18558v1"
+    type: paper
+    location: "Definition 5.13 of the arXiv version and the examples after it"
+    relationship: background
+    note: >-
+      Another definition of local linearity, which allows homomorphisms on small subgroups. Section 7 of the paper named
+      above shows that this weaker property of the quotient K/O is sufficient for the conjecture. The article lists K/O
+      as an example, for all algebraically closed valued fields. Section 1.4 of the paper named above has the details.
+      The proof in Lean does not use local linearity.
+  - title: "Strongly minimal relics of T-convex fields"
+    authors: ["B. Castle", "A. Hasson"]
+    id: "doi:10.2140/mt.2026.5.179"
+    type: paper
+    location: "Page 184, at the end of Section 1.2"
+    relationship: background
+    note: >-
+      The authors announce a proof of Peterzil's conjecture on the strongly minimal structures that are interpretable in
+      o-minimal structures. The conjecture that is proved here is its analogue for valued fields.
+  - title: "Zilber's trichotomy holds for strongly minimal structures interpreted in o-minimal structures"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0010/"
+    type: paper
+    location: "Version 5 of 1 January 2027, Section 1"
+    relationship: background
+    note: >-
+      In the second step, the plan of the proof in Lean is that of this paper. The paper gives another proof of
+      Peterzil's conjecture, which we regard as a theorem of Castle and Hasson. This paper, too, was found and for the
+      most part written by AI agents, and no human expert has checked it.
+  - title: "Stable domination and independence in algebraically closed valued fields"
+    authors: ["D. Haskell", "E. Hrushovski", "D. Macpherson"]
+    id: "doi:10.1017/CBO9780511546471, arXiv:math/0511310v2"
+    type: book
+    location: "Theorem 7.1 of the arXiv version"
+    relationship: background
+    note: >-
+      Quantifier elimination for algebraically closed valued fields. It is proved in Lean as well
+      (Formalized/Common/ValuedFieldQE.lean), for the language with a symbol for the divisibility.
+  - title: "Complete intersections and connectedness"
+    authors: ["R. Hartshorne"]
+    type: paper
+    location: "Amer. J. Math. 84 (1962), 497-508"
+    relationship: background
+    note: >-
+      The theorem that complete intersections are connected in codimension one. The form that is needed is proved in
+      Lean (Formalized/Common/CompleteIntersection.lean) from theorems of TauCeti.
+  - title: "A new strongly minimal set"
+    authors: ["E. Hrushovski"]
+    id: "doi:10.1016/0168-0072(93)90171-9"
+    type: paper
+    location: "Section 1"
+    relationship: background
+    note: >-
+      The counterexamples to the conjecture of Zilber for arbitrary structures. The definition of strongly minimal sets
+      there has the form that is used here, with a bound for all parameters.
+  - title: "The structure of models of uncountably categorical theories"
+    authors: ["B. Zilber"]
+    type: paper
+    location: "Proceedings of the International Congress of Mathematicians, Warsaw 1983"
+    relationship: background
+    note: "The conjecture of Zilber, cited after P. Kowalski and S. Randriambololona, Section 1."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The definition of
+      strongly minimal structures is taken from it, and the statement file repeats it word for word.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency of the proof (version v4.37.0): valued fields as structures, quantifier elimination, saturated
+      models, Cohen-Macaulay rings and punctured spectra. Some lemmas from a later version are copied to
+      Formalized/Vendor/TauCeti. The statement file does not use it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "12L12", "12J10"]
+
+status:
+  scope: >-
+    Conjecture 1.1, both parts of Theorem 1.2, and Corollary 1.3 of the paper, for all algebraically closed fields with
+    a nontrivial valuation. The corollary is proved without the hypothesis that the Morley rank is finite. Not
+    formalized: Theorems 1.4, 1.5 and 5.3, on the local linearity of the quotient of K by the valuation ring, and Remark
+    7.5, on C-minimal fields. The library contains two more theorems on this quotient, which the compared theorems do
+    not state: a strongly minimal structure on a definable subset of one of its powers is locally modular
+    (P0021.isLocallyModular_of_quotient), and no infinite field is definable in one of its powers
+    (P0021.finite_of_field). For structures whose universe is a definable set of tuples from K, and for all structures
+    if the residue field has characteristic zero or if the quotient of K by the valuation ring is locally linear, the
+    conjecture is a theorem of B. Castle, A. Hasson and J. Ye; see the notes on the sources. Whether the other results
+    of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0021.interprets_infinite_field"
+      file: "P0021/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0021/comparator.json"
+    - declaration: "P0021.exists_embedding_field_or_residueField"
+      file: "P0021/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0021/comparator.json"
+    - declaration: "P0021.interprets_field_or_residueField"
+      file: "P0021/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0021/comparator.json"
+    - declaration: "P0021.interprets_field_or_residueField_of_not_isOneBased"
+      file: "P0021/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0021/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) In the paper a structure is strongly minimal if, in every elementarily equivalent structure, all
+    definable sets of elements are finite or cofinite. In Lean this is the condition that for every formula φ(x; y) the
+    finite sets among the sets φ(a; y) and their complements have a bounded size. By compactness this is the same. (2)
+    Local modularity is defined by families of plane curves, as in the paper and by Castle. That this is equivalent to
+    the definition by the modular law is not proved. (3) The definition uses the rank of definable sets, which is the
+    Morley rank in the paper and in Castle. In Lean it is defined by counting: the rank of a set is at least m if for
+    some m coordinates there are infinitely many values of the first one for which there are infinitely many values of
+    the second one, and so on. For definable sets in a strongly minimal structure this is the Morley rank. (4) An
+    interpreted structure or ring is given by a set of tuples and a map of this set onto the structure or the ring. For
+    the structure M the paper asks that the universe, the relations and the functions of M are definable in the valued
+    field. In Lean this is asked for all relations that are definable in M, as by Castle, Hasson and Ye. This is the
+    same, because definable sets are given by formulas. (5) The conjecture says "interprets a field", and the theorem
+    says that the field is infinite, as the paper explains. Lean orders all sets by their size in collections, and the
+    field belongs to the same collection as M. This is no restriction, because it is a quotient of a set of tuples from
+    M. (6) That a map to the residue field or to one of its powers is definable is expressed by elements of the
+    valuation ring that represent its values. (7) An element of the interpreted field F is represented by a tuple of
+    elements of M, and each of these by a tuple of elements of K. So in the third and in the fourth theorem a map from F
+    to K is definable if the set of all pairs of such a tuple of tuples and of the value of the map is definable. (8)
+    The paper defines 1-based structures only for finite Morley rank, and Corollary 1.3 is stated for these structures.
+    The definition in Lean is for all structures, and the theorem has no hypothesis on the rank. A strongly minimal set
+    of an elementary extension is given there by a structure whose definable relations are exactly those that are
+    induced by the extension, and the condition of strong minimality refers to this structure. Every strongly minimal
+    set in the usual sense satisfies it. So a structure of finite Morley rank that is not 1-based in the sense of the
+    paper is not 1-based in the sense of Lean, and the fourth theorem contains Corollary 1.3. For structures of finite
+    Morley rank the two notions are the same, because definable sets in stable structures are stably embedded; this is
+    not proved in Lean.
+
+
+    The proof has two steps, as in the paper: the embedding of the universe, and the conjecture for structures whose
+    universe is a definable subset of a power of K or of the residue field k.
+
+
+    The first step follows the plan of Section 7 of the paper. (a) The paper works in a saturated extension of K, with
+    generic points and the dp-rank. In Lean K is arbitrary, and the statements are about definable families, with
+    explicit bounds for finite sets; only M is replaced by a saturated extension, for the combinatorics of its curves.
+    (b) The paper excludes the case that M is related to the quotient K/O by a theorem on local linearity (Theorem 5.3).
+    In Lean this follows from the statement on germs in Section 4 of the paper (Proposition 4.1), for families of sets.
+    (c) The facts on algebraically closed valued fields that the paper quotes (Facts 2.1 and 7.2) are proved in the form
+    in which they are needed.
+
+
+    The second step. The paper quotes Theorem 11.5 and Corollary 11.6 of Castle, Hasson and Ye, also for part (ii) of
+    Theorem 1.2. In Lean there is another proof. (a) The plan of the part that gives an infinite field is that of the
+    proof for structures in o-minimal fields in another paper of the same project,
+    https://model-theory.github.io/papers/P0010/ (see sources). The tools for K are different, and they work in every
+    characteristic. (b) In a saturated extension the interpreted field is K itself, by a map that is definable in the
+    valued field. This is a property of the parameters that is definable, and so it is transferred to the given
+    structures. If the universe is a subset of a power of the residue field, then it has to be shown in addition that
+    the isomorphism is definable without the valuation. (c) That M induces no other structure on the field is proved by
+    counting the zeros of polynomials on plane curves.
+
+
+    The proof of Corollary 1.3 follows that of the paper.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the conjecture and with the paper, and tested them with small
+    proofs in Lean, for which it also used lemmas from the tests of the writer: the residue field of an algebraically
+    closed valued field, with its structure as a field, satisfies all hypotheses on M, and its elements are given as
+    classes of elements of the valuation ring; the conjecture follows from the first theorem in a form in which M is the
+    quotient of a definable set by a definable equivalence relation, with definable functions and relations, in which
+    strongly minimal is a condition on all structures that are elementarily equivalent to M, and in which the
+    interpreted field is a quotient of the same kind, with definable operations; and every finite ring is interpretable
+    in every infinite structure, so the field in the conclusion has to be infinite. It also ran the tests of the writer
+    again: a structure is strongly minimal in the sense of the file if and only if it is infinite and, in every
+    elementarily equivalent structure, all definable sets of elements are finite or cofinite; algebraically closed
+    fields are strongly minimal and, because of the family of the lines, not locally modular; so the field K satisfies
+    all hypotheses on M, for example the field of the p-adic complex numbers; and the set K without structure is
+    strongly minimal, locally modular and interpreted in the valued field, but no infinite field is interpretable in it.
+    The agent compared the account of the proof with the explanations in the Lean files, but it did not check the proof.
+    This file and the README were corrected in some places during the reading; the statement file was not changed. The
+    third and the fourth theorem and their definitions were added after this reading. The agent that wrote them compared
+    them with the paper and tested them with small proofs in Lean: the two cases in the second theorem are the two
+    hypotheses in the third one; the first theorem follows from the third one; a strongly minimal structure that is
+    1-based is locally modular, so the structures M in the first theorem are not 1-based; and every finite structure is
+    1-based. Then a third agent, which had written nothing of this entry, compared the new theorems and definitions,
+    this file and the README with the paper, and the account of the proof with the explanations in the Lean files.
+    Nothing had to be changed, and the agent did not check the proof. No person has checked that the statements say what
+    the paper says. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares the
+    statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0021"
+  statements:
+    - source: "Conjecture 1.1 and the last statement of Theorem 1.2 of the paper; Conjecture 1.1 of P. Kowalski and S. Randriambololona, arXiv:1408.3298v2"
+      lean: "P0021.interprets_infinite_field"
+      module: "P0021.Challenge"
+      status: proved
+    - source: "Theorem 1.2(i) of the paper"
+      lean: "P0021.exists_embedding_field_or_residueField"
+      module: "P0021.Challenge"
+      status: proved
+    - source: "Theorem 1.2(ii) of the paper"
+      lean: "P0021.interprets_field_or_residueField"
+      module: "P0021.Challenge"
+      status: proved
+    - source: "Corollary 1.3 of the paper"
+      lean: "P0021.interprets_field_or_residueField_of_not_isOneBased"
+      module: "P0021.Challenge"
+      status: proved
+      note: "Without the hypothesis that the Morley rank is finite. See (8) under fidelity.divergences."
+    - source: "Algebraically closed valued fields as structures (Section 1.1 of the paper; P. Kowalski and S. Randriambololona, Section 1)"
+      lean: "P0021.valuedFieldLang, P0021.valuedField, P0021.DefinableIn, with P0021.ValuationRingRel"
+      module: "P0021.Challenge"
+      status: definition
+      note: >-
+        In the library the additional relation symbol, from TauCeti, says that y = a x for an element a of the valuation
+        ring. P0021/Solution.lean proves that the same sets are definable.
+    - source: "Structures and fields that are interpretable in a structure (Section 1.1 of the paper; B. Castle, A. Hasson and J. Ye, Section 1)"
+      lean: "P0021.InterpretedIn, P0021.InterpRing"
+      module: "P0021.Challenge"
+      status: definition
+      note: "See (4) and (5) under fidelity.divergences."
+    - source: "Strongly minimal structures (Section 1.1 of the paper)"
+      lean: "FirstOrder.Language.IsStronglyMinimal"
+      module: "P0021.Challenge"
+      status: definition
+      note: "See (1) under fidelity.divergences."
+    - source: "Local modularity (Section 1.1 of the paper; B. Castle, arXiv:2209.00730v1, Definition 2.28 and Remark 2.29) and the rank of a definable set"
+      lean: "P0021.IsLocallyModular, with P0021.IteratedInfinite, P0021.RankGE and P0021.HasRank"
+      module: "P0021.Challenge"
+      status: definition
+      note: "See (2) and (3) under fidelity.divergences."
+    - source: "Embeddings of the universe in a power of K or of the residue field, and isomorphisms of the interpreted field with K or with the residue field, that are definable in the valued field (Theorem 1.2 of the paper)"
+      lean: "P0021.InterpretedIn.EmbedsInField, P0021.InterpretedIn.EmbedsInResidueField, P0021.InterpretedIn.IsDefinableToField, P0021.InterpretedIn.IsDefinableToResidueField, with P0021.InterpretedIn.Represents"
+      module: "P0021.Challenge"
+      status: definition
+      note: "See (6) and (7) under fidelity.divergences."
+    - source: "Subsets of powers of the interpreted field that are definable in M, or in the field (Theorem 1.2(ii) of the paper)"
+      lean: "P0021.InterpRing.IsDefinable, P0021.DefinableInField"
+      module: "P0021.Challenge"
+      status: definition
+    - source: "1-based structures (Section 1.3 of the paper; B. Castle, arXiv:2209.00730v1, Fact 2.30 and Definition 2.31)"
+      lean: "P0021.IsOneBased, with P0021.InducedStructure"
+      module: "P0021.Challenge"
+      status: definition
+      note: "See (8) under fidelity.divergences."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."

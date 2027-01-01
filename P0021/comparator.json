@@ -1,0 +1,15 @@
+{
+  "challenge_module": "P0021.Challenge",
+  "solution_module": "P0021.Solution",
+  "theorem_names": [
+    "P0021.interprets_infinite_field",
+    "P0021.exists_embedding_field_or_residueField",
+    "P0021.interprets_field_or_residueField",
+    "P0021.interprets_field_or_residueField_of_not_isOneBased"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
