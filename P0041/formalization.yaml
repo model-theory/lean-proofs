@@ -1,0 +1,292 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A simple 1-based theory that does not eliminate hyperimaginaries"
+  description: >-
+    A hyperimaginary is the class of a possibly infinite tuple modulo an equivalence relation that is type-definable
+    without parameters. D. Palacín and F. O. Wagner write that it has been asked, and even been conjectured: "Do all
+    simple theories eliminate hyperimaginaries?" That is, is every hyperimaginary interdefinable with a sequence of
+    ordinary imaginaries? The answer was known to be yes for stable and for supersimple theories, and the question was
+    open even for 1-based simple theories. The answer to both questions is no. A. Chernikov has also proved this
+    (arXiv:2612.21280v1, 2026). The first theorem says that there is a complete theory in a countable language that is
+    simple and 1-based and has quantifier elimination, and that in its monster models there is an equivalence relation
+    on single elements, type-definable without parameters, that has as many classes as there are real numbers and none
+    of whose classes is eliminable. The other two theorems are the negative answers to the two questions. In the proof,
+    the elements of a model have positions on a circle, and the language sees only finite approximations to the
+    differences of these positions.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper: the
+    theory is the same, but its properties are derived directly from the definitions, without the general theory of
+    simple theories. The proof was written by AI agents, except for parts of one file that are taken from a project of
+    A. Chernikov (see related_formalizations), and it is checked by Lean. No human expert has checked it or the
+    statements. The formalization is part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A simple 1-based theory that does not eliminate hyperimaginaries"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0041/"
+    type: paper
+    location: "Version 5 of 31 December 2026, Theorem 1.2 and Question 1.1"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. It says that A.
+      Chernikov has also proved the answer, and that the two constructions were found independently of each other and
+      are close to each other. The paper and the formalization come from the same project, Open problems in model
+      theory, and the author of the formalization takes part in it.
+  - title: "A simple theory without elimination of hyperimaginaries"
+    authors: ["A. Chernikov"]
+    id: "arXiv:2612.21280v1"
+    type: paper
+    location: "Theorem 1"
+    relationship: independently-proves
+    note: >-
+      The same answer to both questions, by a similar construction. The introduction of the paper that is formalized
+      here compares the two constructions and proofs.
+  - title: "Elimination of hyperimaginaries and stable independence in simple CM-trivial theories"
+    authors: ["D. Palacín", "F. O. Wagner"]
+    id: "doi:10.1215/00294527-2143970, arXiv:1006.5526v5"
+    type: paper
+    location: "Section 1 (page 2 of the arXiv version), Definition 2.2"
+    relationship: background
+    note: >-
+      The source of both questions. It also says what was known: the answer is yes for stable theories (A. Pillay and B.
+      Poizat) and for supersimple theories (S. Buechler, A. Pillay and F. O. Wagner). Definition 2.2 is that of
+      eliminable hyperimaginaries.
+  - title: "The free roots of the complete graph"
+    authors: ["E. Casanovas", "F. O. Wagner"]
+    id: "doi:10.1090/S0002-9939-03-07193-4"
+    type: paper
+    location: "Page 1544"
+    relationship: background
+    note: >-
+      That it mentions the first question as open is cited after the introduction of the paper that is formalized here.
+      By Palacín and Wagner, Section 1, it has a theory without the strict order property that does not eliminate
+      hyperimaginaries; this theory is not simple.
+  - title: "Simplicity and the Lascar group"
+    authors: ["E. Hrushovski"]
+    id: "https://people.maths.ox.ac.uk/hrushovski/Some%20older%20texts/simplicity_and_the_lascar_group.pdf"
+    type: other
+    location: "Notes, version of 27 April 1998, Proposition 4.1"
+    relationship: background
+    note: >-
+      Every compact group is the Lascar group of a simple Robinson theory. Robinson theories are slightly more general
+      than first-order theories. If the group is connected and not trivial, then strong types and Lascar strong types
+      differ in such a theory, and it does not eliminate hyperimaginaries. The use of approximate positions, in the
+      paper that is formalized here and in the preprint of A. Chernikov, goes back to these notes.
+  - title: "A simple positive Robinson theory with LSTP ≠ STP"
+    authors: ["M. Pourmahdian", "F. O. Wagner"]
+    id: "doi:10.1017/9781316755747.018"
+    type: paper
+    location: "Logic in Tehran, Lect. Notes Log. 26 (2006), 270–283; cited after A. Chernikov, arXiv:2612.21280v1, page 1"
+    relationship: background
+    note: "Another simple Robinson theory in which strong types and Lascar strong types differ."
+  - title: "Stable and simple theories (Lecture notes)"
+    authors: ["E. Casanovas"]
+    id: "https://www.ub.edu/modeltheory/documentos/stability.pdf"
+    type: other
+    location: "Version of 5 September 2007, Definitions 15.1, 15.2, 15.8, 16.1 and 16.5, Remark 16.7"
+    relationship: background
+    note: "The definitions of hyperimaginaries, of the bounded closure, and of indiscernible sequences, dividing and forking for them."
+  - title: "Some remarks on one-basedness"
+    authors: ["F. O. Wagner"]
+    id: "doi:10.2178/jsl/1080938823, arXiv:1904.06054v1"
+    type: paper
+    location: "Section 1 and Remark 4"
+    relationship: background
+    note: "The definition of 1-based types in simple theories by independence over the intersection of the bounded closures."
+  - title: "A course in model theory"
+    authors: ["K. Tent", "M. Ziegler"]
+    id: "doi:10.1017/CBO9781139015417"
+    type: book
+    location: "Definition 7.2.1"
+    relationship: background
+    note: "The definition of the tree property and of simple theories. It is quoted in arXiv:2010.08791v1, page 55."
+  - title: "(Yet) a(nother) course in model theory"
+    authors: ["R. Mennuni"]
+    id: "https://poisson.phc.dm.unipi.it/~mennuni/MT_course_notes.pdf"
+    type: other
+    location: "Definition 4.4.3, Proposition 4.4.5 and Section 4.6, in the version of August 2026"
+    relationship: background
+    note: "The definitions of saturated structures and of monster models."
+
+related_formalizations:
+  - id: "https://github.com/archernikov/compact-lascar"
+    relationship: adapts
+    note: >-
+      This project by A. Chernikov (Apache License 2.0; the registry has it as PALOMAR-2026-12-19-000021) proves that
+      every compact Hausdorff group is the Lascar group of a complete simple 1-based theory with quantifier elimination.
+      For the group of the circle, the negative answers to both questions follow from this theorem by standard facts; by
+      its own account, this consequence is not among its statements. Simplicity and 1-basedness are expressed there by
+      conditions that imply the usual definitions, and here by the usual definitions. From this project we have taken
+      the definition of the axioms of a model completion and the construction of their models as unions of chains, in
+      Formalized/Common/ModelCompanion.lean. The characterization of universal classes by ultraproducts in
+      Formalized/Common/UniversalClass.lean is proved there too, and the proof here has the same structure.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). The definition of a saturated structure is taken from it, and the statement file
+      repeats it word for word. Some lemmas from a later version are copied to Formalized/Vendor/TauCeti.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. Neumann's
+      separation lemma, from another one of its files, is copied to Formalized/Vendor/PaperLib. The statement file does
+      not use it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C10"]
+
+status:
+  scope: >-
+    Theorem 1.2 of the paper, which answers both parts of its Question 1.1. Not formalized in this entry: the
+    consequences for Lascar strong types and for canonical bases (Section 5 of the paper), and Section 6, on a similar
+    theory with positions on lines, which has no weak elimination of hyperimaginaries, no stable forking, and in which
+    forking and thorn-forking are different. (Section 6.4 also shows that the two agree over finite sets in small simple
+    theories.) That they are different in this theory, Theorem 6.10, is the entry P0041b of the same repository. The
+    library also contains the theorem that the independence relation in the definition of 1-based theories is the usual
+    nonforking if the set on the left consists of elements. A. Chernikov has also answered both questions
+    (arXiv:2612.21280v1, 2026).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0041.exists_simple_oneBased_not_eliminable"
+      file: "P0041/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0041/comparator.json"
+    - declaration: "P0041.not_all_simple_eliminate"
+      file: "P0041/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0041/comparator.json"
+    - declaration: "P0041.not_all_oneBased_eliminate"
+      file: "P0041/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0041/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, except for the parts
+        of Formalized/Common/ModelCompanion.lean that are taken from compact-lascar (see related_formalizations). They
+        also wrote the statement file, this file and the README. They worked with the Lean compiler, with Lake, and with
+        a full-text search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. The paper works in a monster model for a sufficiently large strong limit cardinal κ, and "small" means
+    fewer than κ elements. In Lean, small sets are those that are in bijection with a set in Type, and κ is the number
+    of the cardinals of such sets, a strongly inaccessible cardinal. The theorems speak of all monster models for this
+    κ. A theory is simple if no formula has the tree property; the tuples lie in some model of the theory, and the
+    condition that infinitely many formulas are consistent is replaced by the condition that any finitely many of them
+    have a common solution. By compactness this is the usual definition. The paper has one relation E, defined by the
+    same formulas in all models. The theorem in Lean says that there is such a relation in every monster model.
+
+
+    Independence. For sets of hyperimaginaries it is defined by automorphisms and indiscernible sequences. The type of A
+    over S and B does not fork over S if, for every small set B' that contains B, it can be extended to a type over S
+    and B' that does not divide over S. If A consists of elements, then this is the usual definition by formulas; this
+    is proved (P0041.independent_iff_not_forksOver in P0041/Solution.lean). If A consists of hyperimaginaries, then it
+    agrees with the definition of Casanovas in simple theories, because there a type forks if and only if it divides;
+    this is not proved. The library defines the image of a hyperimaginary under an automorphism as a map on the classes,
+    and the statement file by means of a representative. Solution.lean proves that all definitions agree.
+
+
+    The proof. The theory is that of the paper. (a) The paper determines which types divide, and derives from this that
+    the theory is simple. In Lean it is proved directly that no formula has the tree property. (b) For the proof that
+    the theory is 1-based, the paper uses the general theory of nonforking for hyperimaginaries in simple theories. In
+    Lean this is derived from the definition: small sets A and B of hyperimaginaries have supports, which are small sets
+    of elements closed under the functions; the intersection of the bounded closures of A and B is interdefinable with
+    the intersection of the supports together with the position of one element; and a copy of the support of A is glued
+    to all members of an indiscernible sequence at the same time. (c) The paper derives from quantifier elimination that
+    the classes of E are not eliminable. In Lean the argument is that an imaginary that is fixed by all automorphisms
+    that preserve the positions has only finitely many conjugates, and that a divisible group like the circle has no
+    proper subgroup of finite index. The preprint of Chernikov also uses that the group of the circle is divisible.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the questions and with the paper, and tested them with small
+    proofs in Lean: the image of a hyperimaginary under an automorphism does not depend on the representative, and the
+    automorphisms act on the hyperimaginaries; imaginaries, and infinite tuples modulo equality, are eliminable; the
+    theory of the order of the rational numbers is not simple; in a tree in which the number of neighbours of every
+    vertex is not small, two neighbouring vertices a and b are not independent over bdd(a) ∩ bdd(b), so the condition in
+    the definition of 1-based theories does not always hold; and the answer to the first question follows from the first
+    theorem in a form without the word hyperimaginary, which speaks of an equivalence relation that is given by a set of
+    formulas, of finite tuples modulo definable equivalence relations, and of the automorphisms that fix their classes.
+    The agent compared the account of the proof with the explanations in the Lean files, and it found with a program
+    that the three theorems use all files in Formalized/ that Solution.lean imports, except for the three that the
+    README names, but it did not check the proof. This file and the README were revised during the reading; the
+    statement file was not changed. No person has checked that the statements say what the paper says. The proof has
+    been checked by Lean's kernel, by the program "lake comparator", which compares the statement file with the
+    solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0041"
+  statements:
+    - source: "Theorem 1.2 of the paper"
+      lean: "P0041.exists_simple_oneBased_not_eliminable"
+      module: "P0041.Challenge"
+      status: proved
+      note: >-
+        The set E.Index has one element, so E is a relation between single elements. The statement that there are
+        infinite monster models shows that the last statement is not empty. The clause on quantifier elimination is that
+        of the paper. For the existence of such a theory alone it is no additional information, because every theory
+        gets quantifier elimination when a relation symbol is added for each formula.
+    - source: "Question 1.1 of the paper, first part; the Question in Section 1 of D. Palacín and F. O. Wagner, arXiv:1006.5526v5"
+      lean: "P0041.not_all_simple_eliminate"
+      module: "P0041.Challenge"
+      status: proved
+    - source: "Question 1.1 of the paper, second part; D. Palacín and F. O. Wagner, arXiv:1006.5526v5, page 2"
+      lean: "P0041.not_all_oneBased_eliminate"
+      module: "P0041.Challenge"
+      status: proved
+      note: "This theorem implies the previous one."
+    - source: "Hyperimaginaries, their images under automorphisms, eliminable hyperimaginaries, and theories that eliminate hyperimaginaries (Section 1 of the paper)"
+      lean: "Set.TypeDefinable, Hyperimaginary, Hyperimaginary.IsImaginary, P0041.image, P0041.IsEliminable, P0041.EliminatesHyperimaginaries"
+      module: "P0041.Challenge"
+      status: definition
+      note: "The full names of the second and of the third one begin with FirstOrder.Language."
+    - source: "1-based theories, with the bounded closure and independence (Section 1 of the paper)"
+      lean: "P0041.IsOneBased, with P0041.bdd, P0041.IndiscernibleOver, P0041.NotDivides and P0041.Independent"
+      module: "P0041.Challenge"
+      status: definition
+    - source: "Simple theories (K. Tent and M. Ziegler, Definition 7.2.1)"
+      lean: "Theory.IsSimple, with Formula.HasTreePropertyIn and Theory.HasTreeProperty"
+      module: "P0041.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Monster models (Section 1 of the paper; R. Mennuni, Definition 4.4.3 and Section 4.6)"
+      lean: "IsMonster, with IsSaturated"
+      module: "P0041.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+
+acknowledgements: >-
+  The formalization is based on Mathlib, TauCeti and PaperLib, and it uses constructions from the project compact-lascar
+  by A. Chernikov.

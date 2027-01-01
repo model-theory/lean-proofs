@@ -1,0 +1,10 @@
+{
+  "challenge_module": "P0041b.Challenge",
+  "solution_module": "P0041b.Solution",
+  "theorem_names": [
+    "P0041b.not_all_simple_forks_iff_thornForks",
+    "P0041b.exists_simple_divides_not_thornForks",
+    "P0041b.forks_of_thornForks"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

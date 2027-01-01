@@ -1,0 +1,10 @@
+{
+  "challenge_module": "P0041.Challenge",
+  "solution_module": "P0041.Solution",
+  "theorem_names": [
+    "P0041.exists_simple_oneBased_not_eliminable",
+    "P0041.not_all_simple_eliminate",
+    "P0041.not_all_oneBased_eliminate"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
