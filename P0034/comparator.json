@@ -1,0 +1,11 @@
+{
+  "challenge_module": "P0034.Challenge",
+  "solution_module": "P0034.Solution",
+  "theorem_names": [
+    "P0034.exists_fixedPoints_equiv",
+    "P0034.exists_range_eq_fixedPoints",
+    "P0034.fixedPoints_isElementary",
+    "P0034.exists_countable_isStrongCut"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

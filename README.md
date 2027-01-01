@@ -66,6 +66,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | Problem | Result | Authors of the theorem | Statements |
 |---|---|---|---|
 | [P0009](P0009) | NSOP₃ theories are NSOP₂ | A. Chernikov | [Challenge.lean](P0009/Challenge.lean) |
+| [P0034](P0034) | Fixed points of automorphisms of arithmetically saturated models of Peano arithmetic | A. Enayat | [Challenge.lean](P0034/Challenge.lean) |
 | [P0054](P0054) | Morley products of generically stable types are generically stable | G. Conant, K. Gannon and J. E. Hanson | [Challenge.lean](P0054/Challenge.lean) |
 | [P0056](P0056) | Ramsey numbers and the Erdős–Hajnal property in NIP structures | S. Hanneke and A. Shaeiri; T. Nguyen, A. Scott and P. Seymour | [Challenge.lean](P0056/Challenge.lean) |
 
@@ -101,7 +102,7 @@ This program belongs to Lean. It builds both files in a sandbox, compares the st
 
 On some systems, for example Ubuntu 24.04, the command stops with `bwrap: setting up uid map: Permission denied`, because programs of ordinary users may not set up such a sandbox there. The option `--inadvisably-no-sandbox` leaves the sandbox out; the result then assumes that the files of this repository and its libraries do not try to deceive the program. `lake comparator --help` lists what the check assumes. For the strictest form use a fresh copy and leave out `lake build`.
 
-The libraries and the compiled files of Mathlib need at least 10 GB of disk space. After that, with 4 processors, most of the proofs are built in less than 5 minutes each. The longest ones are those of P0066 (half an hour), P0117 (17 minutes) and P0069 (12 minutes), and for the entries on Peano arithmetic (P0027, P0028, P0031 and P0032) the library [Foundation](https://github.com/FormalizedFormalLogic/Foundation) is compiled as well. The comparison, with the other kernels, takes at most about 15 minutes more. It needs up to 8 GB of memory, and for the entries on Peano arithmetic up to 18 GB, because of one of the other kernels.
+The libraries and the compiled files of Mathlib need at least 10 GB of disk space. After that, with 4 processors, most of the proofs are built in less than 5 minutes each. The longest ones are those of P0066 (half an hour), P0117 (17 minutes) and P0069 (12 minutes), and for the entries on Peano arithmetic (P0027, P0028, P0031, P0032 and P0034) the library [Foundation](https://github.com/FormalizedFormalLogic/Foundation) is compiled as well. The comparison, with the other kernels, takes at most about 15 minutes more. It needs up to 8 GB of memory, and for the entries on Peano arithmetic up to 18 GB, because of one of the other kernels.
 
 ## How the proofs were made
 

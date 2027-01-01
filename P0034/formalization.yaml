@@ -1,0 +1,239 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Fixed points of automorphisms of arithmetically saturated models of Peano arithmetic"
+  description: >-
+    Let M be a countable recursively saturated model of Peano arithmetic in which the set of the standard numbers is a
+    strong cut. Such models are usually called arithmetically saturated. The fixed points of an automorphism of M form
+    an elementary submodel. R. Kossak (1997) asked which models occur in this way, and the question stands also in the
+    book of R. Kossak and J. H. Schmerl (2006). Schmerl conjectured that every elementary submodel of M is isomorphic to
+    the set of the fixed points of some automorphism of M. This is true. It is a theorem of A. Enayat (2007).
+
+
+    The first theorem is that of Enayat. The second one is a slightly more precise form: some elementary embedding of
+    the given submodel into M maps it onto the set of all fixed points of an automorphism. The third theorem is the
+    converse: the fixed points of every automorphism of a model of Peano arithmetic form an elementary submodel. The
+    fourth one is a check of the hypotheses: every completion of Peano arithmetic has a model that satisfies them.
+
+
+    The statement is that of the paper of Enayat that is named under sources. The proof uses the idea of an iterated
+    ultrapower, as the paper does, and was written for this formalization. The theorem is due to A. Enayat. Only the
+    formal proof was made in the project Open problems in model theory, https://model-theory.github.io/. It was written
+    by AI agents and is checked by Lean. No human expert has checked it or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Automorphisms of models of arithmetic: a unified view"
+    authors: ["A. Enayat"]
+    id: "doi:10.1016/j.apal.2006.05.013"
+    type: paper
+    location: "Theorem 4.2.1; Ann. Pure Appl. Logic 145 (2007), 16-36"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The theorem. Only this theorem of the paper is formalized. The proof in Lean was written for this formalization
+      and is described in the README.
+  - title: "Fixed sets of automorphisms of countable, arithmetically saturated structures"
+    authors: ["J. H. Schmerl"]
+    id: "arXiv:2605.20522v1"
+    type: paper
+    location: "Pages 1 and 2"
+    relationship: background
+    note: >-
+      The introduction describes the history of the question and quotes the theorem of Enayat. The paper states a more
+      general theorem, for all countable arithmetically saturated structures in a finite language. It is not formalized.
+  - title: "Automorphisms of recursively saturated models of Peano arithmetic: fixed point sets"
+    authors: ["R. Kossak"]
+    id: "doi:10.1093/jigpal/5.6.787"
+    type: paper
+    location: "Question 2.7"
+    relationship: background
+    note: "A source of the question which models occur as sets of fixed points."
+  - title: "The Structure of Models of Peano Arithmetic"
+    authors: ["R. Kossak", "J. H. Schmerl"]
+    id: "doi:10.1093/acprof:oso/9780198568278.001.0001"
+    type: book
+    location: "Question 9"
+    relationship: background
+    note: "The question stands there, too."
+  - title: "The complexity of classification problems for models of arithmetic"
+    authors: ["S. Coskey", "R. Kossak"]
+    id: "doi:10.2178/bsl/1286284557, arXiv:0908.1718v2"
+    type: paper
+    location: "Section 6"
+    relationship: background
+    note: >-
+      The definition of a strong cut. It is stated there for functions that are coded in the model, and here for
+      functions that are definable with parameters. This gives the same notion.
+  - title: "Order types of models of fragments of Peano arithmetic"
+    authors: ["L. Galeotti", "B. Löwe"]
+    id: "doi:10.1017/bsl.2021.48"
+    type: paper
+    location: "Section 2.1"
+    relationship: background
+    note: "A list of the axioms of Peano arithmetic, with which the definition of its models was compared."
+  - title: "Automorphisms of countable recursively saturated models of PA: a survey"
+    authors: ["H. Kotlarski"]
+    id: "doi:10.1305/ndjfl/1040136912"
+    type: paper
+    location: "Definition 2, page 505"
+    relationship: background
+    note: "The definition of recursively saturated models by formulas in one variable with finitely many parameters."
+
+related_formalizations:
+  - id: "https://github.com/FormalizedFormalLogic/Foundation"
+    relationship: builds-on
+    note: >-
+      A dependency. In the library the models of Peano arithmetic are the models of the axioms of Foundation, and the
+      proof uses its theorems on these models, for example on the coding of finite sequences. The statement file uses
+      Mathlib only. The files in Formalized/Common/PeanoMathlib prove that the notions agree.
+  - id: "https://github.com/FormalizedFormalLogic/AlphaCentauri"
+    relationship: builds-on
+    note: "Some files on recursive saturation, elementary maps and formulas are copied to Formalized/Vendor/AlphaCentauri."
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). The fourth theorem uses its theorem on saturated ultraproducts. A file on the
+      topology of permutation groups is loaded, too; the theorems do not use it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C62", "03C50", "03H15"]
+
+status:
+  scope: >-
+    Theorem 4.2.1 of the paper of Enayat. It answers the question of Schmerl for all countable recursively saturated
+    models of Peano arithmetic in which the set of the standard numbers is a strong cut. The third theorem shows that no
+    other isomorphism types occur. The fourth one shows that the hypotheses can be satisfied in every completion of
+    Peano arithmetic. Not formalized: the other theorems of the paper, and the theorem for countable arithmetically
+    saturated structures in any finite language that J. H. Schmerl states in arXiv:2605.20522.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0034.exists_fixedPoints_equiv"
+      file: "P0034/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0034/comparator.json"
+    - declaration: "P0034.exists_range_eq_fixedPoints"
+      file: "P0034/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0034/comparator.json"
+    - declaration: "P0034.fixedPoints_isElementary"
+      file: "P0034/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0034/comparator.json"
+    - declaration: "P0034.exists_countable_isStrongCut"
+      file: "P0034/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0034/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent designed the formalization and wrote the Lean files in Formalized/P0034, the statement file, this
+        file and the README. It used the files on Peano arithmetic in Formalized/Common, which AI agents had written for
+        other entries. It worked with the Lean compiler, with Lake, and with a full-text search in Mathlib and
+        Foundation.
+  notes: >-
+    The question, the reference to the theorem and the rules for the statements were given to the agent. The rules ask
+    that the main theorem of the formalization answers the question and is stated with the usual definitions. People
+    chose the problem, set the goals and decide what is published. They did not write Lean code for this project, and
+    they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) A model of Peano arithmetic is an ordered commutative semiring in which x ≤ y holds if and only if y
+    = x + z for some z, with induction for all sets that are definable with parameters. These are the models of the
+    usual axioms. The library uses the axioms of Foundation, and Formalized/Common/PeanoMathlib/Model.lean proves that
+    the models are the same, with the same operations. (2) Mathlib has no definition of recursive saturation. In the
+    statement file the types have one variable and finitely many parameters, and they are recursive if the set of the
+    Gödel numbers of their formulas is computable. The library proves that this is the notion of Foundation, where the
+    types may have any finite number of variables. (3) In the definition of a strong cut the functions are definable
+    with parameters. Coskey and Kossak take functions that are coded in the model. For a cut that is not the whole model
+    this gives the same notion, because every definable function is coded on every bounded set. (4) The hypotheses of
+    the theorem are recursive saturation and that the standard numbers form a strong cut. Such models are usually called
+    arithmetically saturated. Arithmetic saturation is often defined by another property, which is equivalent: every
+    type with finitely many parameters that is arithmetical in the type of some finite tuple is satisfied. The
+    equivalence is a known theorem. It is not used here, and it is not formalized. (5) The automorphisms are the
+    bijections that preserve + and ·. They preserve the order, because it can be defined by the addition.
+
+
+    The proof was written for this formalization. Its idea is an iterated ultrapower along the integers, whose shift
+    gives the automorphism. Instead of constructing this model, the files compare the coded functions that are the names
+    of its elements with the elements of the given model. The README describes the steps.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    The agent that wrote the proof and the statement file tested the definitions with small proofs in Lean: a model in
+    which the standard numbers form a strong cut is nonstandard, so the standard model does not have this property; for
+    the standard numbers, the condition on functions is equivalent to the same condition for functions that are coded by
+    an element of the model; and the fixed-point set of the identity is the whole model. The definitions of the models
+    of Peano arithmetic and of recursive saturation are those of the entry P0032 of this repository.
+
+
+    Another agent, which had written nothing of this entry, read the statement file, this file, the README and the Lean
+    files in Formalized/P0034. It compared the first theorem with the theorem of Enayat as the paper of Schmerl quotes
+    it (arXiv:2605.20522v1, page 2), and the definition of strong cuts with that of Coskey and Kossak. It proved in Lean
+    that the condition on functions can be stated as they state it: f(i) lies above the cut if and only if it is larger
+    than c; that the elements of RingAut M are the automorphisms of M as a structure for the language of arithmetic;
+    that the isomorphism types of the sets of fixed points are exactly those of the elementary submodels; and that some
+    automorphism fixes the elements of the given submodel and no others, if all of them are definable without
+    parameters. This is a theorem of R. Kaye, R. Kossak and H. Kotlarski. The agent compared the account of the proof in
+    the README with the Lean files, but it did not check the proof. On its advice one sentence in the explanations of
+    the statement file was changed, on the universe to which the models belong; the definitions and the theorems were
+    not changed. No person has checked that the statements say what the sources say. The proof has been checked by
+    Lean's kernel, by the program "lake comparator", which compares the statement file with the solution, and by the
+    independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0034"
+  statements:
+    - source: "Theorem 4.2.1 of A. Enayat, Ann. Pure Appl. Logic 145 (2007); Question 9 in the book of R. Kossak and J. H. Schmerl"
+      lean: "P0034.exists_fixedPoints_equiv"
+      module: "P0034.Challenge"
+      status: proved
+    - source: "Theorem 4.2.1 of A. Enayat, with an elementary embedding"
+      lean: "P0034.exists_range_eq_fixedPoints"
+      module: "P0034.Challenge"
+      status: proved
+      note: "The submodel is mapped onto the set of all fixed points by an elementary embedding into the whole model."
+    - source: "The fixed points of an automorphism form an elementary submodel (well known)"
+      lean: "P0034.fixedPoints_isElementary"
+      module: "P0034.Challenge"
+      status: proved
+    - source: "Existence of countable arithmetically saturated models (well known)"
+      lean: "P0034.exists_countable_isStrongCut"
+      module: "P0034.Challenge"
+      status: proved
+    - source: "The language of arithmetic and the models of Peano arithmetic (L. Galeotti and B. Löwe, Section 2.1)"
+      lean: "PA.lang, PA.instStructure, PA.Model"
+      module: "P0034.Challenge"
+      status: definition
+    - source: "Recursively saturated models (H. Kotlarski, Definition 2)"
+      lean: "PA.termCode, PA.code, PA.IsRecursivelySaturated"
+      module: "P0034.Challenge"
+      status: definition
+    - source: "Strong cuts (S. Coskey and R. Kossak, Section 6)"
+      lean: "PA.IsStrongCut"
+      module: "P0034.Challenge"
+      status: definition
+    - source: "The set of the fixed points of an automorphism, as a substructure"
+      lean: "PA.fixedPoints"
+      module: "P0034.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib, Foundation, AlphaCentauri and TauCeti."
