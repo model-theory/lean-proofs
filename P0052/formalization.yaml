@@ -13,9 +13,10 @@ project:
     VC-minimal theories; the sources name them. The answer is yes for all complete VC-minimal theories, with one
     constant K for all models of the theory. The first theorem is this statement, and the second one is the same in the
     terms of Guingona and Laskowski: every complete VC-minimal theory has low VC-density. By the third theorem this is
-    also true for every complete theory that is the reduct of a VC-minimal theory. The proof eliminates the parameter
-    variables one after the other. It proves a more general bound, for families in which boundedly many sets belong to
-    every value of the parameters.
+    also true for every complete theory that is the reduct of a VC-minimal theory. If the VC-density is defined as an
+    infimum of exponents, then the same bounds also follow from a theorem of A. Chernikov on dp-minimal theories (see
+    related_formalizations). The proof eliminates the parameter variables one after the other. It proves a more general
+    bound, for families in which boundedly many sets belong to every value of the parameters.
 
 
     The statements are those of the paper named under sources. The proof differs in part from the one in the paper:
@@ -132,6 +133,18 @@ sources:
       without Hilbert spaces.
 
 related_formalizations:
+  - id: "https://github.com/archernikov/vc-density-dp-rank/tree/104fdf8c45ddc68061bb06145d59516e007522cd"
+    relationship: independent
+    note: >-
+      A. Chernikov, Bounding VC density by dp-rank (2026), a proof in Lean (Apache License 2.0). By its theorem VC.home,
+      in every complete dp-minimal theory with infinite models the supremum of the VC-densities of all formulas with n
+      parameter variables is n, for every n ≥ 1, if the VC-density is defined as an infimum of exponents. VC-minimal
+      theories are dp-minimal (Aschenbrenner, Dolich, Haskell, Macpherson and Starchenko, arXiv:1109.5438v1, page 41 and
+      Corollary 5.13). So this gives the first two theorems here with |A|^(|y| + ε) in the place of |A|^|y|, for every ε
+      > 0 and a constant K that depends on ε. The same is true for the third theorem, because reducts of dp-minimal
+      theories are dp-minimal. The theorem VC.home also answers Question 1.7(ii) of the paper. The exponent |y| itself
+      is not possible in all dp-minimal theories, by the theorem VC.Endpoint.sharp there and by the folder P0050 of this
+      repository. Nothing here is taken from that project.
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: builds-on
     note: >-
@@ -155,7 +168,9 @@ status:
     parameters that are algebraic over |y| elements (Corollary 1.6), both in Formalized/P0052/Algebraic.lean, and a
     proof that the exponent |y| cannot be replaced by a smaller real number in general (Formalized/P0052/Sharp.lean).
     These results are not compared, and the compared theorems do not use them. Theorem 5.5 of the paper, for a larger
-    class of theories, is not formalized. Whether the results of this entry are new is not known.
+    class of theories, is not formalized. If the VC-density is defined as an infimum of exponents, then the bounds also
+    follow from a theorem of A. Chernikov (see related_formalizations). Whether the results of this entry are new is not
+    known.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
