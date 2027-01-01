@@ -79,7 +79,7 @@ sources:
     type: paper
     location: "Page 2"
     relationship: background
-    note: "Schmerl quotes Question 2 of Chapter 12 as the question if every uncountable model has a minimal cofinal extension, and he treats it as open."
+    note: "Schmerl quotes Question 2 of Chapter 12 as the question if every uncountable model has a minimal cofinal extension, and treats it as open."
   - title: "The lattice problem for models of PA"
     authors: ["A. Abdul-Quader", "R. Kossak"]
     id: "arXiv:2406.06338v3"
