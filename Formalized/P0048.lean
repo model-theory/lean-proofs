@@ -3,11 +3,14 @@ module
 public import Formalized.Common.Forking
 public import Formalized.P0048.Defs
 public import Mathlib.ModelTheory.Algebra.Ring.Basic
+import Formalized.P0048.BoundedCharP
 import Formalized.P0048.BoundedNTP2
+import Formalized.P0048.Burden
 import Formalized.P0048.KeyProposition
 import Formalized.P0048.Sanity
 import Formalized.P0048.ShiftEmbeddings
 import Formalized.P0048.Unbounded
+import Formalized.P0048.UnboundedCharP
 
 /-!
 # P0048: pseudo real closed fields with an NTP₂ theory
@@ -18,9 +21,16 @@ A. Chernikov, I. Kaplan and P. Simon, *Groups and fields with NTP₂*, Proc. Ame
 *The theory of a pseudo real closed field is NTP₂ if and only if the field is bounded.*
 
 They remark that one half follows from a theorem of Z. Chatzidakis: the theory of an unbounded
-pseudo real closed field is not NTP₂. The conjecture is true for the fields of characteristic zero.
-This is a theorem of S. Montenegro, *Pseudo real closed fields, pseudo p-adically closed fields and
+pseudo real closed field is not NTP₂. The conjecture is true. For fields of characteristic zero this
+is a theorem of S. Montenegro, *Pseudo real closed fields, pseudo p-adically closed fields and
 NTP₂*, Ann. Pure Appl. Logic 168 (2017), 191–232 (https://arxiv.org/abs/1411.7654), Theorem 4.23.
+
+A field of positive characteristic has no orders, so it is pseudo real closed if and only if it is
+pseudo-algebraically closed (PAC). For these fields both halves were known before. The theory of a
+bounded PAC field is simple, and so it is NTP₂: Z. Chatzidakis and A. Pillay, *Generic structures
+and simple theories*, Ann. Pure Appl. Logic 95 (1998), 71–92. The theory of an unbounded PAC field
+is not NTP₂: Z. Chatzidakis, *Independence in (unbounded) PAC fields, and imaginaries*, notes
+(2008), Section 3.5 (cited after the paper of Chernikov, Kaplan and Simon).
 
 ## The notions in Lean
 
@@ -41,12 +51,16 @@ The definitions are in `Formalized.P0048.Defs` and `Formalized.Common.Forking`.
 
 ## Main result
 
-* `P0048.answer`: the theory of a pseudo real closed field of characteristic zero is NTP₂ if and
-  only if the field is bounded.
+* `P0048.answer`: the theory of a pseudo real closed field is NTP₂ if and only if the field is
+  bounded.
+* `P0048.isBurden_of_isBounded` (in `Formalized.P0048.Burden`): if a bounded pseudo real closed
+  field of characteristic zero has exactly `n ≥ 1` orders, then the burden of its theory in one
+  variable is `n`. This is the statement on the burden in Theorem 4.22 of the paper of Montenegro,
+  which also says that the theory is strong.
 
 The conjecture has a second part on pseudo `p`-adically closed fields, which we do not consider.
 
-## The proof that bounded fields are NTP₂
+## The proof that bounded fields of characteristic zero are NTP₂
 
 Let `K` be a bounded pseudo real closed field of characteristic zero.
 
@@ -75,18 +89,46 @@ Let `K` be a bounded pseudo real closed field of characteristic zero.
 5. *Points.* Every finitely generated subalgebra of `M` has a homomorphism to `N`, because `N` has
    points on hypersurfaces. So `k` of the formulas have a common solution in `N`, a contradiction.
 
-The source proceeds differently. For a bounded field with exactly `n ≥ 1` orders it shows more: the
-theory is strong, and the formula `x = x` has burden `n` (Theorem 4.22). It uses a description of
-the definable sets in one variable by intervals for the orders (Theorem 3.13) and an amalgamation
+The source proceeds differently. For a bounded field with exactly `n ≥ 1` orders it computes the
+burden (Theorem 4.22) and concludes from this that the theory is NTP₂. It uses a description of the
+definable sets in one variable by intervals for the orders (Theorem 3.13) and an amalgamation
 theorem for types (Theorem 3.21). For fields without orders it uses that the theories of bounded
 pseudo-algebraically closed fields are simple, a theorem of Z. Chatzidakis and A. Pillay. The proof
-here treats all cases together. It gives no bound for the burden. Step 3 has a counterpart in the
-source: as in the proof of Proposition 3.20 there, a regular extension is constructed as the fixed
-field of a group of automorphisms, and its orders by means of conjugate involutions.
+here treats all cases together. Step 3 has a counterpart in the source: as in the proof of
+Proposition 3.20 there, a regular extension is constructed as the fixed field of a group of
+automorphisms, and its orders by means of conjugate involutions.
+
+The upper bound for the burden has nearly the same proof. In a pattern with more than `n` rows two
+rows would give formulas for the same order, and such formulas in one variable are not independent
+of each other. So one of the rows has a shift as in step 2. For the lower bound the rows consist of
+the formulas `2 j ≤ x ≤ 2 j + 1`, one row for each order.
+
+## The proof that bounded fields of characteristic `p` are NTP₂
+
+The proof is the same in its main lines, but without orders. Let `K` be a bounded PAC field of
+characteristic `p`. If `K` is not perfect, then the theory of `K` with constants is not model
+complete in general, and `N(a)` has to be replaced by a larger field. We say that an extension of
+fields is *separable* if linear independence over the subfields of the `p`-th powers is preserved.
+
+1. *Models.* The elementary extensions of `K` are separable over `K`. Every separable embedding of
+   one elementary extension of `K` into another one over `K` is elementary. The proof uses
+   ultrapowers and points in regular extensions. These points can be chosen such that given
+   independent elements stay independent over the `p`-th powers, if the degree of `K` over its
+   subfield of `p`-th powers is infinite. If the degree is finite, this is not needed.
+2. *The shift.* Let `N ⊆ U` be as above, now with uncountably many rows of parameters. There is a
+   countable set `C` in `U` that contains `a` such that `U` is separable over `B = N(C)`. The shift
+   of almost every row fixes the coefficients of all polynomial relations over `N` between elements
+   of `C`. So it extends to an automorphism of `B` that fixes `C`.
+3. *The fixed field.* Step 3 above is applied to the perfect closures of the fields. The elements
+   of the fixed field that are separable over `B` form a regular extension `L` of `N`.
+4. *Amalgamation and points.* These steps are as above. The homomorphisms from finitely generated
+   subalgebras of `U` to `N` give `k` separable embeddings of `U` into an ultrapower of `N`. By step
+   1 they are elementary, and so `k` of the formulas have a common solution.
 
 ## The proof that NTP₂ fields are bounded
 
-See the head of `Formalized.P0048.Unbounded`.
+See the heads of `Formalized.P0048.Unbounded` for characteristic zero and of
+`Formalized.P0048.UnboundedCharP` for characteristic `p`.
 
 ## The files
 
@@ -97,8 +139,18 @@ See the head of `Formalized.P0048.Unbounded`.
 * `SignPatterns`, `OrderFormula`: the formulas for the orders.
 * `DeltaSystem`, `Shift`, `RealInvolution`, `FixedField`: the group and its fixed field.
 * `ExtendAut`, `ShiftAut`, `ShiftSetting`, `ShiftEmbeddings`: the automorphism.
-* `OrderedAmalgam`, `KeyProposition`, `BoundedNTP2`: amalgamation and the conclusion.
+* `OrderedAmalgam`, `KeyProposition`, `ShiftContradiction`, `BoundedNTP2`: amalgamation and the
+  conclusion.
 * `UnboundedAut`, `UnboundedTwist`, `UnboundedReal`, `UnboundedPoint`, `Unbounded`: the other half.
+* `SignRows`, `BurdenUpper`, `Approximation`, `BurdenLower`, `Burden`: the burden.
+* `PositiveCones`: the orders as positive cones, and the theorem on the burden in these terms.
+* `Separable`, `SeparableBounded`, `FieldUltrapower`, `PointsPow`, `SeparableElementary`: models in
+  characteristic `p`.
+* `LambdaClosure`, `SeparableRow`: the row and its shift in characteristic `p`.
+* `SeparableShift`, `SeparableEmbeddings`: the fixed field in characteristic `p`.
+* `AmalgamPow`, `KeyPropositionCharP`, `BoundedCharP`: amalgamation and the conclusion in
+  characteristic `p`.
+* `PerfectClosure`, `UnboundedCharP`: the other half in characteristic `p`.
 * `Sanity`: tests of the definitions by examples.
 -/
 
@@ -112,10 +164,18 @@ namespace P0048
 
 /-- **Theorem (S. Montenegro).** The theory of a pseudo real closed field of characteristic zero is
 NTP₂ if and only if the field is bounded. -/
-theorem answer {K : Type u} [Field K] [CharZero K] [CompatibleRing K] (hK : IsPRC K) :
+theorem answer_of_charZero {K : Type u} [Field K] [CharZero K] [CompatibleRing K] (hK : IsPRC K) :
     (Language.ring.completeTheory K).IsNTP2 ↔ IsBounded K :=
   ⟨isBounded_of_isNTP2 hK, fun hb => isNTP2_of_hasShifts hK hb fun hN hU σ _ ha hσ S k =>
     exists_algHom_shift_of_embeddings hK.hasHypersurfacePoints hb hN hU σ
       (fun E _ k => exists_shift_embeddings hb hN hU σ ha hσ E k) S k⟩
+
+/-- **The conjecture of Chernikov, Kaplan and Simon for pseudo real closed fields.** The theory of a
+pseudo real closed field is NTP₂ if and only if the field is bounded. -/
+theorem answer {K : Type u} [Field K] [CompatibleRing K] (hK : IsPRC K) :
+    (Language.ring.completeTheory K).IsNTP2 ↔ IsBounded K := by
+  obtain h | ⟨p, hp, h⟩ := CharP.exists' K
+  · exact answer_of_charZero hK
+  · exact ⟨isBounded_of_isNTP2_of_charP p hK, isNTP2_of_isBounded_of_charP p hK⟩
 
 end P0048
