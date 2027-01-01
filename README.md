@@ -20,6 +20,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0045](P0045) | Invariant types with the same Morley sequences need not be compatible in NTP₂ theories | [Challenge.lean](P0045/Challenge.lean) |
 | [P0046](P0046) | A characterization of NTP₂ theories by singular local character | [Challenge.lean](P0046/Challenge.lean) |
 | [P0047](P0047) | The chain condition for uniformly definable subgroups in NTP₂ theories does not need normality | [Challenge.lean](P0047/Challenge.lean) |
+| [P0050](P0050) | A dp-minimal theory without a linear bound on the number of types | [Challenge.lean](P0050/Challenge.lean) |
 | [P0052](P0052) | VC-minimal theories have low VC-density | [Challenge.lean](P0052/Challenge.lean) |
 | [P0055](P0055) | A definably amenable NIP group that is not an extension of an fsg group by a dfg group | [Challenge.lean](P0055/Challenge.lean) |
 | [P0058](P0058) | A simple theory without stable Kim-forking over models | [Challenge.lean](P0058/Challenge.lean) |

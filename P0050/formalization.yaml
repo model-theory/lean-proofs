@@ -1,0 +1,325 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A dp-minimal theory without a linear bound on the number of types"
+  description: >-
+    Let p(x) be a partial type in a complete theory. A formula φ(x; y) has VC-density at most n with respect to p if
+    there is a constant K such that, for every finite nonempty set B of tuples, at most K |B|^n types over B in the
+    formula φ are consistent with p. V. Guingona and C. D. Hill asked whether p has dp-rank at most n if and only if
+    every formula φ(x; y) has VC-density at most n with respect to p. In particular, is a theory dp-minimal if and only
+    if every formula φ(x; y) has VC-density at most the length of x? It was known that the condition on the VC-density
+    implies the condition on the dp-rank, and that both are equivalent if one counts only types over finite
+    indiscernible sequences. The answer is no, already for n = 1 and for dp-minimal theories. The first theorem says
+    that there is a complete dp-minimal theory of graphs in which the formula "x and y are adjacent", for single
+    variables x and y, does not have VC-density at most 1. The second and the third theorem are the negative answers to
+    the two questions. The fourth one is the known implication, for all n. The question is understood as it is stated,
+    with the exponent n itself and an arbitrary constant K. If the VC-density is defined as an infimum of exponents, as
+    other authors do, then the question asks for less, and it is not answered here. The same answer to the question as
+    it is stated can also be derived from published theorems of M. Pilipczuk, S. Siebertz and S. Toruńczyk, of H. Adler
+    and I. Adler, and of S. Braunfeld and M. C. Laskowski (see sources).
+
+
+    The statements are parts of those of the paper named under sources. The proof is not the one in the paper: the
+    example is another disjoint union of finite graphs of growing degree without short cycles, and dp-minimality is
+    proved by counting types, without the theorems from the literature that the paper cites. The proof was written by AI
+    agents and is checked by Lean. No human expert has checked it or the statements. The formalization is part of the
+    project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A dp-minimal theory without a linear bound on the number of types"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0050/"
+    type: paper
+    location: "Version 3 of 1 January 2027, Question 1.2 and Theorem 1.3, without the upper bound and without monadic
+    stability"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are parts of those of the paper. The proof in Lean is another one; the differences are
+      listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its results and
+      proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "On Vapnik–Chervonenkis density over indiscernible sequences"
+    authors: ["V. Guingona", "C. D. Hill"]
+    id: "doi:10.1002/malq.201300040, arXiv:1108.2554v4"
+    type: paper
+    location: "Open Question 1.3; Definitions 1.1 and 2.1, Proposition 1.4, Theorem 1.7 (numbers of the arXiv version)"
+    relationship: background
+    note: >-
+      The source of the question and of the definition of VC-density with respect to a partial type. Proposition 1.4 is
+      the implication that is true, the fourth theorem here. Theorem 1.7 is the equivalence for types over finite
+      indiscernible sequences.
+  - title: "Dp-minimality: basic facts and examples"
+    authors: ["A. Dolich", "J. Goodrick", "D. Lippel"]
+    id: "doi:10.1215/00294527-1435456, arXiv:0910.3189v2"
+    type: paper
+    location: "Definitions 2.1, 2.2 and 3.1, Proposition 3.2 and the end of Section 3 (arXiv version)"
+    relationship: background
+    note: >-
+      The definition of dp-minimal theories by patterns of two formulas. Proposition 3.2 is the implication that is
+      true, for the partial type x = x in a single variable. At the end of Section 3 the authors write that they do not
+      have an example of a dp-minimal theory without VC-density one.
+  - title: "Additivity of the dp-rank"
+    authors: ["I. Kaplan", "A. Onshuus", "A. Usvyatsov"]
+    id: "doi:10.1090/S0002-9947-2013-05782-0, arXiv:1109.1601v2"
+    type: paper
+    location: "Section 5, Question 5.6"
+    relationship: background
+    note: >-
+      Here the VC-density (called VC*-density) is an infimum of exponents. Question 5.6 asks whether every dp-minimal
+      theory has VC*-density 1. The theorems here do not answer it. In the example of the paper the formula E(x; y) has
+      at most (7 + ln |B|) |B| types over B.
+  - title: "On VC-density in VC-minimal theories"
+    authors: ["V. Guingona"]
+    id: "doi:10.1215/00294527-2022-0019, arXiv:1409.8060v1"
+    type: paper
+    location: "Open Questions 1.1 and 1.2"
+    relationship: background
+    note: "It repeats the two questions, with the roles of the two tuples of variables exchanged."
+  - title: "Combinatorics in one-based and related structures"
+    authors: ["A. Chernikov", "S. Starchenko"]
+    id: "arXiv:2606.08740v1"
+    type: paper
+    location: "Proposition 6.10"
+    relationship: background
+    note: >-
+      A preprint of 2026. It uses a disjoint union of finite regular graphs of growing degree and girth, like the one in
+      the Lean proof, for another purpose: the edge relation of its theory, which is stable, satisfies an almost linear,
+      but not a linear, bound in the problem of Zarankiewicz on the number of edges.
+  - title: "On the number of types in sparse graphs"
+    authors: ["M. Pilipczuk", "S. Siebertz", "S. Toruńczyk"]
+    id: "doi:10.1145/3209108.3209178, arXiv:1705.09336v2"
+    type: paper
+    location: "Theorem 5(2)"
+    relationship: background
+    note: >-
+      In every class of finite graphs that is closed under subgraphs and has unbounded expansion, some formula in two
+      single variables has no linear bound on the number of types. There are nowhere dense classes of this kind.
+      Together with the next two works this gives the same answer to the question as here; the introduction of the paper
+      explains how.
+  - title: "Interpreting nowhere dense graph classes as a classical notion of model theory"
+    authors: ["H. Adler", "I. Adler"]
+    id: "doi:10.1016/j.ejc.2013.06.048, arXiv:1011.4016v1"
+    type: paper
+    location: "Theorem 7 (arXiv version, with the title Nowhere dense graph classes, stability, and the independence property)"
+    relationship: background
+    note: >-
+      Superflat graphs are stable, also with additional unary predicates. The disjoint union of the graphs in a nowhere
+      dense class is superflat. The paper uses this; the proof in Lean does not.
+  - title: "Characterizations of monadic NIP"
+    authors: ["S. Braunfeld", "M. C. Laskowski"]
+    id: "doi:10.1090/btran/94, arXiv:2104.12989v3"
+    type: paper
+    location: "Theorem 1.1"
+    relationship: background
+    note: >-
+      A theory is dp-minimal if all its expansions by unary predicates are NIP. The paper uses this; the proof in Lean
+      does not.
+  - title: "Neighborhood complexity and radius-1 merge-width in monadically dependent graph classes"
+    authors: ["J. Dreier", "N. Mählmann", "R. McCarty", "M. Pilipczuk", "S. Toruńczyk"]
+    id: "arXiv:2607.10941v1"
+    type: paper
+    location: "Footnote 1"
+    relationship: background
+    note: >-
+      A preprint of 2026. The combinatorial idea: if every edge of the finite graphs whose maximum degree is at most
+      their girth is subdivided once, then the number of types of the edge relation has no linear bound, although the
+      class is nowhere dense. With the two works before it, this also gives the first theorem here; the example of the
+      paper is of this kind.
+  - title: "Computations of Vapnik–Chervonenkis density in various model-theoretic structures"
+    authors: ["A. Bobkov"]
+    id: "doi:10.1017/bsl.2018.45"
+    type: other
+    relationship: background
+    note: >-
+      Ph.D. thesis, University of California, Los Angeles, 2017; the identifier is that of the abstract in Bull. Symb.
+      Log. 24 (2018). It proves that the theory of every superflat graph is dp-minimal. The paper cites it for this.
+  - title: "First-order model checking on monadically dependent graph classes"
+    authors: ["J. Dreier", "N. Mählmann", "S. Toruńczyk"]
+    id: "arXiv:2611.08143v2"
+    type: paper
+    location: "Lemma 6.3 and the remark after Conjecture 6.10"
+    relationship: background
+    note: >-
+      A preprint of 2026. Both parts of the argument for classes of finite graphs: monadically dependent classes are
+      dp-minimal, and even nowhere dense classes need not have a linear bound on the number of types.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). The theorems use its notion of the quantifier rank of a formula. The comparison of
+      the definitions with those of Guingona and Hill, in Formalized/P0050/Source.lean, uses its facts on compactness
+      and on saturated models, and four lemmas from a later version, which are copied to Formalized/Vendor/TauCeti. The
+      statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that are needed are copied without changes to the folder PaperLib. Only the comparison
+      of the definitions with those of Guingona and Hill uses them, for the definition of indiscernible sequences and
+      for Ramsey's theorem. The four theorems and the statement file do not use them.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "05C75"]
+
+status:
+  scope: >-
+    The negative answer to Question 1.2 of the paper for n = 1 and for dp-minimal theories, with the parts of Theorem
+    1.3 on which it rests: the theory is dp-minimal, and the formula E(x; y) does not have VC-density at most 1. Not
+    formalized: the theory in the paper is monadically stable (Theorem 1.3 (i)); there are at most (7 + ln |B|) |B|
+    types over B in the formula E(x; y) (Theorem 1.3 (iii)); the equivalence is false for every n ≥ 1 (Corollary 5.1);
+    and Section 6 on the VC-density as an infimum. The fourth theorem, on the implication that is true, was known (see
+    sources); the paper cites it. In addition the library contains the definitions of Guingona and Hill in a monster
+    model, a proof that they agree with those of the statement file, and the answers in these terms
+    (Formalized/P0050/Source.lean). There it is also proved that both conditions are equivalent for n = 0. The same
+    answer can also be derived from published results (see the last six sources). Whether the other results of this
+    entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0050.exists_dpMinimal_not_vcDensityLE_one"
+      file: "P0050/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0050/comparator.json"
+    - declaration: "P0050.not_forall_dpRankLE_one_iff"
+      file: "P0050/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0050/comparator.json"
+    - declaration: "P0050.not_forall_dpMinimal_iff"
+      file: "P0050/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0050/comparator.json"
+    - declaration: "P0050.dpRankLE_of_forall_vcDensityLE"
+      file: "P0050/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0050/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) Guingona and Hill define VC-density and dp-rank in a monster model of a complete theory. In Lean the
+    conditions are required in all models of the theory, up to a bound of Lean for their size. For complete theories
+    this is the same; the library proves it (P0050.Source.hasVCDensityLEOn_iff and P0050.Source.dpRankLE_iff in
+    Formalized/P0050/Source.lean). (2) They define the dp-rank with indiscernible sequences (Definition 2.1). The paper
+    and Lean use patterns of formulas, as they are usual for the dp-rank and for dp-minimal theories; the library proves
+    that this is the same. (3) They require the bound K |B|^n for all finite sets B; the paper and Lean leave out the
+    empty set, because there is one type over it if p is consistent. The constant K is a real number there and a natural
+    number in Lean, which makes no difference. The exponent is a real number there and a natural number in Lean, because
+    the question is about natural numbers n. (4) They do not say whether partial types may have parameters. In Lean they
+    have none; parameters can be added to the language as new constants, and the question is about all complete
+    theories. (5) A type over B in the formula φ(x; y) is given in Lean by the set of all b in B for which it contains
+    φ(x; b). (6) Dp-minimal means in Lean that the partial type x = x in a single variable has dp-rank at most 1. (7)
+    The paper refutes the equivalence for every n ≥ 1, Lean for n = 1.
+
+
+    The example. The paper takes, for every d ≥ 3, a finite d-regular graph without cycles of length less than d, whose
+    existence is a theorem of H. Sachs and of P. Erdős and H. Sachs, subdivides every edge once, and forms the disjoint
+    union. In Lean the graphs are written down explicitly, with permutations of a set of words, and no edge is
+    subdivided. So the theory is not that of the paper.
+
+
+    The proof. In the paper dp-minimality follows from theorems of K.-P. Podewski and M. Ziegler, of H. Adler and I.
+    Adler, and of S. Braunfeld and M. C. Laskowski. In Lean it is proved by counting types. Let A be a suitable finite
+    set that consists of all vertices of the first graphs, up to some number, and of a further vertices. Then the
+    vertices of all other graphs have at most C (a + 1) types over A in the formulas of a given quantifier rank, where C
+    does not depend on A. But a pattern of two formulas with n rows and n columns needs n² types over a set A for which
+    a is linear in n. So the size of the patterns is bounded. The lower bound for the number of types uses the vertices
+    of three sheets of an explicit graph; in the paper it uses the vertices of the graphs before the subdivision.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean: the first theorem gives a complete theory of graphs that is dp-minimal in the words of Dolich,
+    Goodrick and Lippel (Definitions 2.1 and 2.2, with patterns of which every finite part has a solution), and for
+    every real number c a graph with this theory and a finite nonempty set B of vertices with more than c |B| different
+    sets of the form "neighbours of a in B"; both definitions of dp-minimal theories agree; in the theory of the graph
+    in which the natural numbers are adjacent to the finite sets that contain them, no number n is a bound for the
+    dp-rank of x = x or for the VC-density of E(x; y); and for every ordered field K, every formula φ(x; y) with a
+    single variable x has VC-density at most 1 in the theory of the ordered group (K, ≤, +), so by the fourth theorem
+    this theory is dp-minimal, as is known for o-minimal theories. The agent compared the account of the proof with the
+    explanations in the Lean files, but it did not check the proof. It made small corrections in this file, in the
+    README and in the explanations in the statement file; the definitions and the theorems were not changed. A second
+    agent, which had not written them either, then read the statement file, this file and the README with the notes of
+    the first one. It did not repeat the tests. No person has checked that the statements say what the paper says. The
+    proof has been checked by Lean's kernel, by the program "lake comparator", which compares the statement file with
+    the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0050"
+  statements:
+    - source: "Theorem 1.3 of the paper, part (ii) and the last sentence of part (i)"
+      lean: "P0050.exists_dpMinimal_not_vcDensityLE_one"
+      module: "P0050.Challenge"
+      status: proved
+      note: "The theory in the proof is not that of the paper; the statement is an existence theorem."
+    - source: "Question 1.2 of the paper; Open Question 1.3 of V. Guingona and C. D. Hill, arXiv:1108.2554v4"
+      lean: "P0050.not_forall_dpRankLE_one_iff"
+      module: "P0050.Challenge"
+      status: proved
+      note: "The negative answer, for n = 1."
+    - source: "Question 1.2 of the paper, last sentence; Open Question 1.3 of V. Guingona and C. D. Hill, last sentence"
+      lean: "P0050.not_forall_dpMinimal_iff"
+      module: "P0050.Challenge"
+      status: proved
+      note: "The negative answer to the question on dp-minimal theories."
+    - source: "Proposition 1.4 of V. Guingona and C. D. Hill; cited after Question 1.2 of the paper"
+      lean: "P0050.dpRankLE_of_forall_vcDensityLE"
+      module: "P0050.Challenge"
+      status: proved
+      note: "The implication that was known to be true."
+    - source: "Types over a finite set in one formula, and S_φ(B) ∩ [p] (Section 1 of the paper; Section 1.1 of V. Guingona and C. D. Hill)"
+      lean: "Formula.typeOver, Formula.typesOver"
+      module: "P0050.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Definition 1.1 of the paper and of V. Guingona and C. D. Hill (VC-density with respect to a partial type)"
+      lean: "Theory.HasVCDensityLEOn"
+      module: "P0050.Challenge"
+      status: definition
+      note: "The full name begins with FirstOrder.Language."
+    - source: "dp-rank (Section 1 of the paper, by patterns; Definition 2.1 of V. Guingona and C. D. Hill, by indiscernible sequences)"
+      lean: "Theory.DpRankLE"
+      module: "P0050.Challenge"
+      status: definition
+      note: "The full name begins with FirstOrder.Language."
+    - source: "The formula E(x; y) of Theorem 1.3 of the paper"
+      lean: "P0050.edge"
+      module: "P0050.Challenge"
+      status: definition
+      note: "The variables x and y are single variables."
+
+acknowledgements: >-
+  The formalization is based on Mathlib and TauCeti. The comparison of the definitions with those of Guingona and Hill
+  also uses PaperLib.

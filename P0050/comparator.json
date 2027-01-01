@@ -1,0 +1,15 @@
+{
+  "challenge_module": "P0050.Challenge",
+  "solution_module": "P0050.Solution",
+  "theorem_names": [
+    "P0050.exists_dpMinimal_not_vcDensityLE_one",
+    "P0050.not_forall_dpRankLE_one_iff",
+    "P0050.not_forall_dpMinimal_iff",
+    "P0050.dpRankLE_of_forall_vcDensityLE"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
