@@ -15,9 +15,11 @@ project:
     variables x and y, does not have VC-density at most 1. The second and the third theorem are the negative answers to
     the two questions. The fourth one is the known implication, for all n. The question is understood as it is stated,
     with the exponent n itself and an arbitrary constant K. If the VC-density is defined as an infimum of exponents, as
-    other authors do, then the question asks for less, and it is not answered here. The same answer to the question as
-    it is stated can also be derived from published theorems of M. Pilipczuk, S. Siebertz and S. Toruńczyk, of H. Adler
-    and I. Adler, and of S. Braunfeld and M. C. Laskowski (see sources).
+    other authors do, then the question asks for less, and it is not answered here; the answer is then yes for every n,
+    by a theorem of A. Chernikov (see related_formalizations). The same answer to the question as it is stated can also
+    be derived from published theorems of M. Pilipczuk, S. Siebertz and S. Toruńczyk, of H. Adler and I. Adler, and of
+    S. Braunfeld and M. C. Laskowski (see sources). A. Chernikov has other examples, with a proof in Lean (see
+    related_formalizations).
 
 
     The statements are parts of those of the paper named under sources. The proof is not the one in the paper: the
@@ -77,8 +79,8 @@ sources:
     relationship: background
     note: >-
       Here the VC-density (called VC*-density) is an infimum of exponents. Question 5.6 asks whether every dp-minimal
-      theory has VC*-density 1. The theorems here do not answer it. In the example of the paper the formula E(x; y) has
-      at most (7 + ln |B|) |B| types over B.
+      theory has VC*-density 1. The theorems here do not answer it. The answer is yes (see related_formalizations). In
+      the example of the paper the formula E(x; y) has at most (7 + ln |B|) |B| types over B.
   - title: "On VC-density in VC-minimal theories"
     authors: ["V. Guingona"]
     id: "doi:10.1215/00294527-2022-0019, arXiv:1409.8060v1"
@@ -155,6 +157,19 @@ sources:
       dp-minimal, and even nowhere dense classes need not have a linear bound on the number of types.
 
 related_formalizations:
+  - id: "https://github.com/archernikov/vc-density-dp-rank/tree/104fdf8c45ddc68061bb06145d59516e007522cd"
+    relationship: independent
+    note: >-
+      A. Chernikov, Bounding VC density by dp-rank (2026), a proof in Lean (Apache License 2.0). VC.Endpoint.sharp: for
+      every function h ≥ 1 that is smaller than every power with a positive exponent for large arguments, there is a
+      countable graph with an ω-stable, dp-minimal theory in which the largest number of types over n elements in the
+      formula E(x; y) grows faster than n h(n). This gives the first theorem here, and with it the second and the third
+      one. The theorem VC.main is about the VC-density as an infimum of exponents: in every complete theory, for every
+      partial type of finite dp-rank r, the supremum of the VC-densities of all formulas with respect to it is equal to
+      r. So with this definition the answer to the question of Guingona and Hill is yes; as an equivalence it is
+      VC.density_le_nat_iff in the library of that project. This also answers Question 6.1 of the paper. The theorems
+      are stated for languages and models in Type 0, a bound of Lean for their size. Nothing here is taken from that
+      project.
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: builds-on
     note: >-
@@ -183,8 +198,9 @@ status:
     sources); the paper cites it. In addition the library contains the definitions of Guingona and Hill in a monster
     model, a proof that they agree with those of the statement file, and the answers in these terms
     (Formalized/P0050/Source.lean). There it is also proved that both conditions are equivalent for n = 0. The same
-    answer can also be derived from published results (see the last six sources). Whether the other results of this
-    entry are new is not known.
+    answer can also be derived from published results (see the last six sources), and it also follows from an example of
+    A. Chernikov (see related_formalizations). If the VC-density is defined as an infimum of exponents, then the answer
+    is yes for every n, by another theorem of A. Chernikov, which is named there, too.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
