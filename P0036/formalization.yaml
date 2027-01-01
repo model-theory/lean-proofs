@@ -86,12 +86,13 @@ related_formalizations:
     note: >-
       A dependency (version v4.37.0), for saturated structures, for the compactness theorem for formulas with free
       variables and for derivations. Some lemmas of a later version are copied to Formalized/Vendor/TauCeti. The
-      statement file does not use TauCeti.
+      statement file repeats the definition of saturated structures, so that it can be read without TauCeti.
   - id: "https://github.com/google-deepmind/formal-papers"
     relationship: builds-on
     note: >-
       Some files of PaperLib, in the folder PaperLib without changes, and parts of other files in
-      Formalized/Vendor/PaperLib, among them the order property of formulas. The statement file does not use PaperLib.
+      Formalized/Vendor/PaperLib, among them the order property of formulas. The statement file repeats the definitions
+      of the order property and of stable theories with small changes, so that it can be read without PaperLib.
 
 classification:
   arxiv: ["math.LO"]
