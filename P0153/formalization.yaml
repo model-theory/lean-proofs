@@ -195,6 +195,15 @@ sources:
       used, P0153.exists_linked. The article has appeared in Bull. London Math. Soc. 53 (2021), doi:10.1112/blms.12404.
 
 related_formalizations:
+  - id: "https://github.com/archernikov/vc-density-dp-rank/tree/104fdf8c45ddc68061bb06145d59516e007522cd"
+    relationship: independent
+    note: >-
+      A. Chernikov, Bounding VC density by dp-rank (2026), a proof in Lean (Apache License 2.0). By its theorem VC.home,
+      vc^T(n) = n for all n ≥ 1 in every complete dp-minimal theory T with infinite models; this answers a question in
+      Section 1.3 of the paper. Monadically NIP theories are dp-minimal (S. Braunfeld and M. C. Laskowski,
+      Characterizations of monadic NIP, arXiv:2104.12989v3, Theorem 1.1). So the fourth theorem here is a special case.
+      The other three theorems here are about classes of structures, which are not treated there. Nothing here is taken
+      from that project.
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: builds-on
     note: >-
@@ -230,7 +239,8 @@ status:
     and Corollary 1.2 become false if monadic dependence is replaced by dp-minimality (Section 1.3). Cases of the first,
     the second and the fourth theorem were proved by others, among them the first theorem for nowhere dense classes of
     graphs and, for classes of finite graphs, for k = q = 1. That ε cannot be omitted in general, which is the third
-    theorem, is said in the source of the conjecture (see sources). Whether the other results of this entry are new is
+    theorem, is said in the source of the conjecture (see sources). The fourth theorem also follows from a theorem of A.
+    Chernikov on dp-minimal theories (see related_formalizations). Whether the other results of this entry are new is
     not known.
   sorry_count: 0
   sorry_in_definitions: 0
