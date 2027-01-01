@@ -1,0 +1,9 @@
+{
+  "challenge_module": "P0071.Challenge",
+  "solution_module": "P0071.Solution",
+  "theorem_names": [
+    "P0071.exists_cMinimal_group",
+    "P0071.simonetta_example"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

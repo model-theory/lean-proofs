@@ -1,0 +1,189 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A C-minimal group that is not abelian-by-finite"
+  description: >-
+    A C-relation is a ternary relation C(x; y, z) which says, roughly, that y and z are closer to each other than to x,
+    for example v(x - y) < v(y - z) in a field with a nontrivial valuation v. A structure with a C-relation is C-minimal
+    if in all elementarily equivalent structures each definable set in one variable is a Boolean combination of sets
+    that are given by the C-relation and by the equality. In a C-minimal group the C-relation is invariant under
+    multiplication from both sides. D. Macpherson and C. Steinhorn proved that every C-minimal group has an abelian
+    normal subgroup with a quotient of finite exponent, and asked whether there is a C-minimal group without an abelian
+    subgroup of finite index. There is one. This is a theorem of P. Simonetta.
+
+
+    The first theorem is the answer to the question. The second theorem is about the example, as E. Hrushovski and S.
+    Rideau-Kikuchi describe it: the set V/t²V, where V is a valuation ring of an algebraically closed field of
+    characteristic p > 0 and t ≠ 0 is a non-unit of V, with the group law a + b + t a^p b and the C-relation that comes
+    from the valuation. This group is C-minimal, its commutators lie in the centre, and it has no abelian subgroup of
+    finite index.
+
+
+    That the group is C-minimal is derived from the theorem of A. Robinson on quantifier elimination for algebraically
+    closed valued fields, which is proved as well. The theorem is due to P. Simonetta. Only the formal proof was made in
+    the project Open problems in model theory, https://model-theory.github.io/. It was written by AI agents and is
+    checked by Lean. No human expert has checked it or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "An example of a C-minimal group which is not abelian-by-finite"
+    authors: ["P. Simonetta"]
+    id: "doi:10.1090/s0002-9939-03-06969-7"
+    type: paper
+    location: "the main result; Proc. Amer. Math. Soc. 131 (2003), 3913–3917"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The theorem, cited after the summary of the paper (zbMATH 1035.03020) and, for the group, after E. Hrushovski and
+      S. Rideau-Kikuchi. The proof in Lean was made for this entry, independently of the one in the paper.
+  - title: "Valued fields, metastable groups"
+    authors: ["E. Hrushovski", "S. Rideau-Kikuchi"]
+    id: "arXiv:1709.08801v4"
+    type: paper
+    location: "Example 6.25 (2)"
+    relationship: background
+    note: >-
+      The example of Simonetta is cited after this place: the group on V/t²V with the law a + b + t β(a, b), where β is a
+      bi-additive map that is not symmetric. In Lean β(a, b) = a^p b.
+  - title: "On variants of o-minimality"
+    authors: ["D. Macpherson", "C. Steinhorn"]
+    id: "doi:10.1016/0168-0072(95)00037-2"
+    type: paper
+    location: "Ann. Pure Appl. Logic 79 (1996), 165–209"
+    relationship: background
+    note: >-
+      The source of the question, cited after the summary of the paper of Simonetta, and of the notions of C-minimal
+      structures and C-minimal groups. Theorem 4.11, which says that algebraically closed valued fields are C-minimal, is
+      cited after W. Johnson, arXiv:2403.17478v2, Section 1.
+  - title: "Notes on o-minimality and variations"
+    authors: ["D. Macpherson"]
+    id: "MSRI Publications 39 (2000), 97–130"
+    type: paper
+    location: "Section 4.2"
+    relationship: background
+    note: >-
+      The axioms (C1) to (C5) of a C-relation, the definition of C-minimal structures and groups, and the theorem that a
+      C-minimal group has an abelian normal subgroup with a quotient of finite exponent are cited after this survey. The
+      survey attributes the axioms to S. A. Adeleke and P. M. Neumann.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0), for the language of valued fields, for general facts about quantifier elimination,
+      for the residue fields of algebraically closed valued fields, and for the language of groups. Some lemmas of a
+      later version are copied to Formalized/Vendor/TauCeti. The statement file repeats the definition of the symbols of
+      the language of groups, so that it can be read without TauCeti.
+
+classification:
+  arxiv: ["math.LO", "math.GR"]
+  msc2020: ["03C60", "03C64", "20A15", "12J10"]
+
+status:
+  scope: >-
+    The existence of a C-minimal group that is not abelian-by-finite, which answers the question of Macpherson and
+    Steinhorn, and the example. Other results on C-minimal groups are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0071.exists_cMinimal_group"
+      file: "P0071/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0071/comparator.json"
+    - declaration: "P0071.simonetta_example"
+      file: "P0071/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0071/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent designed the formalization and wrote the Lean files in Formalized/P0071, the files CMinimal and
+        ValuedFieldBalls in Formalized/Common, the statement file, this file and the README. It worked with the Lean
+        compiler, with Lake, and with a full-text search in Mathlib. Other files in Formalized/Common, among them the
+        quantifier elimination for algebraically closed valued fields, had been written by AI agents for other entries.
+  notes: >-
+    The question, the reference to the paper of Simonetta and the rules for the statements were given to the agent. The
+    rules ask that the main theorem of the formalization answers the question and is stated with the usual definitions,
+    and they allow another proof than that of the source. People chose the problem, set the goals and decide what is
+    published. They did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The axioms of a C-relation are (C1) to (C4) in Section 4.2 of Macpherson's survey. The fifth axiom
+    there, that there are at least two elements, holds for every group that is not abelian-by-finite. (2) The definition
+    of C-minimal structures is stated for a language with any symbols in which a formula defines the C-relation. In the
+    theorems this formula is the symbol for the C-relation, and the language has no other symbols than this one and
+    those of the language of groups. (3) Boolean combinations are taken of the sets that are given by C(x; a, b), C(a;
+    x, b) and x = a. The sets that are given by the other instances in one variable are among them, are empty, or are
+    complements of sets with one element. (4) The structures that are elementarily equivalent to the group may belong to
+    any universe of Lean. (5) In the example the map β(a, b) = a^p b is used; the group is given together with a
+    bijection onto the ring V/t²V.
+
+
+    The proof was made for this entry. The group is interpreted in the valued field with the parameter t. A. Robinson's
+    theorem on quantifier elimination shows that the truth of a formula in one variable depends only on the question in
+    which of finitely many balls the element lies, and the number of these balls does not depend on the parameters. The
+    balls are replaced by instances of the C-relation in the group. Since the number of the instances does not depend on
+    the parameters, the result passes to all elementarily equivalent structures.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    The agent that wrote the proof and the statement file tested the definition of C-minimal structures with two proofs
+    in Lean. Every algebraically closed field with a nontrivial valuation is C-minimal in the sense of this definition,
+    as it should be by Theorem 4.11 of Macpherson and Steinhorn. A field with a nontrivial valuation in which some
+    element is not a square is not C-minimal. So the definition is neither too strong for the main example nor true for
+    every structure with a C-relation.
+
+
+    Another agent, which had written nothing of this entry, read the statement file, this file, the README and the Lean
+    files in Formalized/P0071. It compared the axioms, the C-minimal structures and groups and the theorem on normal
+    subgroups with Section 4.2 of Macpherson's survey, the group with Example 6.25 (2) of Hrushovski and Rideau-Kikuchi,
+    and the first theorem with the theorem of Simonetta as the summary of the paper states it (zbMATH 1035.03020). It
+    proved in Lean that the other instances of a C-relation in one variable give sets that are among the chosen ones,
+    are empty, or are complements of sets with one element; that the fifth axiom holds for every group that is not
+    abelian-by-finite; and that the group of the first theorem has no normal abelian subgroup with a finite quotient.
+    The agent compared the account of the proof in the README with the Lean files, but it did not check the proof. On
+    its advice some explanations in the statement file and some sentences of this file and of the README were changed;
+    the definitions and the theorems were not changed. No person has checked that the statements say what the sources
+    say. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares the statement
+    file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0071"
+  statements:
+    - source: "The main result of P. Simonetta; the question of D. Macpherson and C. Steinhorn"
+      lean: "P0071.exists_cMinimal_group"
+      module: "P0071.Challenge"
+      status: proved
+    - source: "The example of P. Simonetta, cited after E. Hrushovski and S. Rideau-Kikuchi, Example 6.25 (2)"
+      lean: "P0071.simonetta_example"
+      module: "P0071.Challenge"
+      status: proved
+      note: "With the bi-additive map β(a, b) = a^p b."
+    - source: "C-relations: the axioms (C1) to (C4) of S. A. Adeleke and P. M. Neumann, cited after D. Macpherson, Section 4.2"
+      lean: "IsCRelation"
+      module: "P0071.Challenge"
+      status: definition
+    - source: "C-minimal structures (Macpherson and Steinhorn)"
+      lean: "FirstOrder.Language.IsCMinimal"
+      module: "P0071.Challenge"
+      status: definition
+    - source: "A group with a C-relation as a structure"
+      lean: "P0071.cGroupStructure"
+      module: "P0071.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib and on the library TauCeti."
