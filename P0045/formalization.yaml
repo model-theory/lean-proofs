@@ -1,0 +1,360 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Invariant types with the same Morley sequences need not be compatible in NTP₂ theories"
+  description: >-
+    Let M be a small model of an NTP₂ theory, and let p and q be global types that are invariant over M. They are
+    compatible over M if they can be amalgamated over independent sets of parameters: for all small sets B and C that
+    contain M and are independent over M, the restrictions of p to B and of q to C have a common realization that is
+    independent from B ∪ C over M. Here independence means nonforking. P. Simon asked whether p and q must be compatible
+    over M if their Morley sequences over M have the same type over M. This is true in simple theories and in NIP
+    theories. The answer is no in general, also for types in a single variable. A. Chernikov has also proved this, in
+    Lean and with an example that is similar to the first one here (2026). The proof that is formalized here was found
+    independently. There are two examples. The first one is the theory of a generic ultrametric space whose balls are
+    coloured with two colours. The second one is the theory, in the language of rings, of the field F((t^ℚ)) of
+    generalized power series with rational exponents and coefficients in a finite field F. Both theories are complete
+    and NTP₂, and every monster model of them has a countable elementary submodel M and two global types in a single
+    variable that are finitely satisfiable in M and have the same Morley sequences over M, but are not compatible over
+    M. Moreover, there are countable sets B and C that contain M such that B is independent from C over M, but the
+    restrictions of p to B' and of q to C cannot be amalgamated in this way for any set B' that has the same type as B
+    over M. So the answer does not depend on which of the usual versions of the definition of compatible types one
+    takes.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper. The
+    generic coloured space is written down explicitly and not obtained as a Fraïssé limit. For the field, a count of
+    ultrafilters and types takes the place of the theorem of Ramsey, and it is proved that the theory is NTP₂, which the
+    paper cites. The proof was written by AI agents and is checked by Lean. No human expert has checked it or the
+    statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Invariant types with the same Morley sequences need not be compatible in NTP₂ theories"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0045/"
+    type: paper
+    location: "Version 7 of 1 January 2027, Definition 1.1, Question 1.2, Theorem 1.3, and Sections 2, 3 and 4"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. It says that A.
+      Chernikov has also proved the answer, and that the two proofs were found independently of each other. The paper
+      and the formalization come from the same project, Open problems in model theory, and the author of the
+      formalization takes part in it.
+  - title: "On amalgamation in NTP₂ theories and generically simple generics"
+    authors: ["P. Simon"]
+    id: "doi:10.1215/00294527-2020-0003, arXiv:1708.00182v1"
+    type: paper
+    location: "Definition 2.5 and Question 2.6, with the remark after it"
+    relationship: background
+    note: >-
+      The source of the question and of the definition of compatible types. The remark says that the answer is yes for
+      simple theories and for NIP theories.
+  - title: "Properties of independence in NSOP₃ theories"
+    authors: ["S. Mutchnik"]
+    id: "doi:10.2140/mt.2026.5.35, arXiv:2305.09908v2"
+    type: paper
+    location: "Section 1; Question 5.2, Theorem 5.3 and Example 5.9"
+    relationship: background
+    note: >-
+      Question 5.2 is the question of Simon, in the form that is used in the statement file. Theorem 5.3 is a positive
+      answer to a similar question for another independence relation and another class of theories. Example 5.9 has two
+      types with the same Morley sequences in the generic triangle-free graph that cannot be amalgamated. This does not
+      answer the question, because the theory of this graph is not NTP₂ (Example 3.13 of the next source).
+  - title: "Theories without the tree property of the second kind"
+    authors: ["A. Chernikov"]
+    id: "doi:10.1016/j.apal.2013.10.002, arXiv:1204.0832v3"
+    type: paper
+    location: "Definition 3.1, Lemma 3.2 and Example 3.13"
+    relationship: background
+    note: "The definition of NTP₂ theories and basic facts. By Example 3.13 the theory of the generic triangle-free graph is not NTP₂."
+  - title: "A guide to NIP theories"
+    authors: ["P. Simon"]
+    id: "doi:10.1017/CBO9781107415133"
+    type: book
+    location: "Sections 1.1 and 2.2.1, Definition 2.15, Example 2.17 and Proposition 2.36, of the author's version of 16 October 2015"
+    relationship: background
+    note: >-
+      The definitions of monster models, invariant types and Morley sequences. By Example 2.17 a global type that is
+      finitely satisfiable in a model is invariant over it. By Proposition 2.36 an invariant type in an NIP theory is
+      determined by the type of its Morley sequences.
+  - title: "Stable and simple theories (Lecture notes)"
+    authors: ["E. Casanovas"]
+    id: "https://www.ub.edu/modeltheory/documentos/stability.pdf"
+    type: other
+    location: "Version of 5 September 2007, Definitions 3.6 and 4.3"
+    relationship: background
+    note: "The definitions of dividing and forking."
+  - title: "Elimination results for tame fields with finite residue fields"
+    authors: ["S. Anscombe", "B. Boissonneau"]
+    id: "arXiv:2604.26129v1"
+    type: paper
+    location: "Question 5.1 and Corollary 5.7"
+    relationship: background
+    note: >-
+      The question whether the theory of the field F((t^ℚ)) is NTP₂, for a finite field F. By Corollary 5.7 all formulas
+      of the additive fragment of the language of rings are NTP₂ in this theory. That the whole theory is NTP₂ is a part
+      of the fourth theorem here.
+  - title: "The algebra and model theory of tame valued fields"
+    authors: ["F.-V. Kuhlmann"]
+    id: "arXiv:1304.0194v2"
+    type: paper
+    location: "Theorem 7.7"
+    relationship: background
+    note: >-
+      Theorem 7.7(a) says that the theory of the valued field F((t^Γ)) is model complete, if F is a finite field and Γ
+      is a divisible ordered abelian group that is not zero. This is a step in the proof that the theory of the field
+      F((t^ℚ)) is NTP₂. The library contains a proof of it that does not use the theory of tame fields.
+
+related_formalizations:
+  - id: "https://github.com/archernikov/ntp2-incompatible-invariant-types/tree/c00f9d33710b8d781443d543d355988801054509"
+    relationship: independent
+    note: >-
+      This project by A. Chernikov (Apache License 2.0, 2026) also proves the answer. By its own account it proves
+      Theorem 1.1 of a draft, Incompatible invariant types with the same Morley sequence type, which is not in the
+      repository. Its theorem Simon.incompatible_invariant_types says more about its example than the theorems here say
+      about the first example: the theory is countably categorical, its language is finite and has only relations, and
+      for one countable model M there are 2^(2^ℵ₀) global types in a single variable that are finitely satisfiable in M
+      and have the same Morley sequences over M. For any two of them there are two formulas, one in each type, whose
+      conjunction implies a dividing formula for all positions of the parameters over M. The definition of compatible
+      types is not in the statement there, and here it is. That example and the first one here are similar. In both, the
+      points of a countable model are the finitely supported functions from the rational numbers to the natural numbers,
+      the balls have two colours, and the types are limits along ultrafilters. There the colourings are elements of the
+      structure, and the types are types of colourings; here every height has one colouring, and the types are types of
+      heights. The reasons why the types have the same Morley sequences and why they cannot be amalgamated are the same.
+      The proofs that the theory is NTP₂ are different. An example like the second one here, a theory of fields, is not
+      in that project. Nothing here is taken from that project.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0) of the proof, for saturated structures and complete types, for valued fields as
+      structures and for the valuation of the fields of Hahn series. A part of a later version of it is copied to
+      Formalized/Vendor/TauCeti. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files that are needed are copied to the folder PaperLib. The proof uses its theorem that the field
+      of Hahn series over an algebraically closed field is algebraically closed if the group of exponents is divisible,
+      its theorem on valuations of Galois extensions and its files on ultrapowers. The statement file does not use it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C60", "12J10", "12L12"]
+
+status:
+  scope: >-
+    The answer to Question 1.2 of the paper, and Theorem 1.3 for both theories: (a) the generic coloured ultrametric
+    space, and (b) the field of generalized power series with rational exponents over a finite field, in the language of
+    rings. For (a), the statement file says only that there is a theory with these properties; the theory itself is
+    defined in the library. The library also has, for every saturated model of the theory in (b), a set of 2^(2^ℵ₀)
+    types such that any two of them have the properties of the theorem over the same model M
+    (P0045.exists_set_isCounterexample). The remarks in the introduction of the paper are not formalized: that the
+    theory in (a) is countably categorical, that both theories have the strict order property, and that neither of them
+    is simple or NIP. A. Chernikov has also proved that the answer to the question is no, in the Lean project that is
+    named under related_formalizations. Whether the other results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0045.exists_not_compatible"
+      file: "P0045/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0045/comparator.json"
+    - declaration: "P0045.exists_forks_for_all_conjugates"
+      file: "P0045/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0045/comparator.json"
+    - declaration: "P0045.exists_counterexample_ultrametric"
+      file: "P0045/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0045/comparator.json"
+    - declaration: "P0045.exists_counterexample_hahnSeries"
+      file: "P0045/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0045/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) Simon defines compatible types over an arbitrary extension base A, for types over B and over C that
+    do not fork over A. There B is replaced by its image under an automorphism that fixes all Lascar strong types over
+    A; the image has to be independent from C, or C from the image; and the amalgam has to exist for one such
+    automorphism, or equivalently for all of them. The first theorem uses the form of the paper and of Mutchnik: the
+    base is a model M, the types are the restrictions of M-invariant global types, B' is any set with the same type as B
+    over M that is independent from C over M, and the amalgam has to exist for all such B'. Over a model the
+    automorphisms in question are all automorphisms over M. The other three theorems contradict all these versions,
+    because the amalgam does not exist for any B', whatever its position is. (2) A type over a set is given by a tuple
+    that realizes it. That a set B is independent from C over M means that the type of the tuple of all elements of B
+    over C does not fork over M. (3) That the partial type p|_{B'} ∪ q|_C forks over M is expressed as follows: the type
+    over B' ∪ C of every realization of this partial type forks over M. By compactness this is the same. That p|_B ∪
+    q|_C is inconsistent means here that it has no realization in the monster model; this is the same, because B and C
+    are small. (4) An invariant type is defined by the types of the parameters: whether φ(x; b) belongs to it depends
+    only on φ and on the type of b over M. In a monster model this is the same as being fixed by all automorphisms over
+    M. (5) The condition that the Morley sequences of p and of q have the same type over M is stated for all Morley
+    sequences, and it is added that there are some. (6) Dividing and forking are defined with elementary extensions, so
+    that the definitions make sense in every structure. In a monster model and over small sets these are the usual
+    notions. Casanovas demands k ≥ 2 in the definition of dividing; here k is arbitrary, which makes no difference. (7)
+    TP₂ is defined in some model of the theory, and consistent means that any finitely many of the formulas have a
+    common solution. In Definition 3.1 of Chernikov k = 2; by the proof of Lemma 3.2 there this gives the same NTP₂
+    theories. (8) The language, the models and the cardinal κ belong to the smallest size that Lean allows (Type). The
+    cardinal κ is any uncountable cardinal of this size. (9) The first three theorems say that there is a theory with
+    the stated properties, and the statement file does not describe it. In the paper Theorem 1.3 (a) names the theory.
+    In (b), a finite field F takes the place of the prime power q.
+
+
+    The first example is a space with a linear order of heights and a set of points. Any two different points separate at a
+    height, so for every height the points are divided into balls, and every ball has one of two colours. The paper uses
+    a language with two sorts, for heights and points, with a function for the height at which two points separate and
+    with constants for a point and for a greatest height. In Lean there is one sort and there are three relation
+    symbols: for the order of the heights, for the relation that two points lie in the same ball of a given height, and
+    for the colours. There is no greatest height.
+
+
+    The proof. It has the same main steps as in the paper, with the following differences. The criterion of the paper is
+    about definable colourings of the balls of an ultrametric space whose heights are linearly ordered. In Lean it is
+    stated for two formulas, and it assumes only what the proof uses. For the first example, the paper obtains the
+    generic space as a Fraïssé limit and uses quantifier elimination. In Lean the space is written down explicitly, and
+    finite partial isomorphisms between generic spaces are extended directly. The count that shows NTP₂ is done for a
+    tuple x of variables and with more rows; the paper first reduces to a single variable and then uses three rows. The
+    two types are limits along an ultrafilter, and not extensions of partial types that are finitely satisfiable in M.
+    For the second example, the paper chooses a sequence of powers of t with the theorem of Ramsey, and then the limits
+    along all nonprincipal ultrafilters have the same Morley sequences. In Lean the sequence consists of all powers
+    t^(-i), and two ultrafilters are found by counting: there are 2^(2^ℵ₀) ultrafilters on the natural numbers, but at
+    most 2^ℵ₀ types of sequences over the countable model M. The paper defines the valuation ring by a formula in the
+    language of rings. In Lean this is not needed, and a simpler formula takes the place of the comparison of two
+    values. The paper shows with the lemma of Hensel which elements are of the form w^q - w, as far as it is needed. In
+    Lean these are exactly the series without constant term. That the theory of the field is NTP₂ is cited in the paper.
+    In Lean it is proved, for all divisible ordered abelian groups in place of ℚ: the models of the theory are described
+    as subfields of algebraically closed valued fields with an automorphism that induces the map x ↦ x^q on the residue
+    field.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI agent that had not written the proof"
+    - "Three AI agents that had written neither the proof nor the statement file"
+  notes: >-
+    When the proof of the first two theorems was finished, another AI agent that had not written it checked that the
+    theorem of the library answers the question. The statement file has the same definitions, except
+    that monster models are defined in it by formulas with parameters, and in the library by complete types;
+    P0045/Solution.lean proves that both are the same. Two AI agents that had written neither the proof nor the
+    statement file then read the entry, one after the other. The first one read the statement file by itself and
+    compared the question and the definition of compatible types with the papers of Simon and of Mutchnik. The second
+    one read the statement file, this file and the README, compared the definitions with the sources and the theorems
+    with the question and with the paper, and tested them with small proofs in Lean. The first theorem refutes a
+    positive answer to the question. By the second theorem the answer is also no with the definition of Simon in terms
+    of automorphisms σ over M, if the amalgam has to exist for some σ or for every σ such that σ(B) is independent from
+    C or C is independent from σ(B). In an infinite set without structure, whose theory is simple and NIP, the answer is
+    yes, as it has to be by the remarks of Simon: any two types in one variable that are invariant over a small set M
+    and have the same Morley sequences over M are compatible over M. There the type of the new elements has Morley
+    sequences over M and is compatible with itself, but not with the type of an element of M, and an element outside of
+    M is not independent from itself over M. The theory of infinite sets is NTP₂; the theory of the group of all
+    functions from ℕ to ℤ with finite support, with a relation for disjoint supports, is not. The second agent also
+    compared the account of the proof with the explanations in the Lean files, but it did not check the proof. This
+    file, the README and some explanations in the statement file were revised during this reading; the definitions and
+    the theorems were not changed. The third and the fourth theorem were added on 1 January 2027, with the definitions
+    of finitely satisfiable types, of the properties in Theorem 1.3 and of the theory of a field. Then another AI agent,
+    which had written nothing of this entry, compared the statement file, this file and the README with the paper, and
+    the account of the proof with the explanations in the Lean files. It changed some sentences of this file and of the
+    README, and it did not check the proof. No person has checked that the statements say what the paper says. The proof
+    has been checked by Lean's kernel, by the program "lake comparator", which compares the statement file with the
+    solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0045"
+  statements:
+    - source: "Question 1.2 of the paper; Question 2.6 of P. Simon, arXiv:1708.00182v1"
+      lean: "P0045.exists_not_compatible"
+      module: "P0045.Challenge"
+      status: proved
+      note: >-
+        The negative answer. It is an existence theorem: the statement does not describe the theory. In every monster
+        model for an uncountable cardinal κ there are such types, and such monster models exist for every κ.
+    - source: "Question 1.2 of the paper, for all versions of the definition; Theorem 1.3 (a), property (iii)"
+      lean: "P0045.exists_forks_for_all_conjugates"
+      module: "P0045.Challenge"
+      status: proved
+      note: >-
+        The set B' is given by a map f on B. That the paper calls the types p₀ and p₁, and here p and q, is the only
+        change of names.
+    - source: "Theorem 1.3 of the paper, for the theory in (a)"
+      lean: "P0045.exists_counterexample_ultrametric"
+      module: "P0045.Challenge"
+      status: proved
+      note: >-
+        With all properties (i), (ii) and (iii), and with the last sentence of the theorem, that the types are not
+        compatible. It is an existence theorem: the statement does not describe the theory.
+    - source: "Theorem 1.3 of the paper, for the theory in (b)"
+      lean: "P0045.exists_counterexample_hahnSeries"
+      module: "P0045.Challenge"
+      status: proved
+      note: >-
+        For every finite field F, and so for every prime power q. That the theory is NTP₂ is a part of the statement.
+    - source: "Types over sets; dividing and forking (Section 2.1 of the paper; E. Casanovas, Definitions 3.6 and 4.3)"
+      lean: "SameType, SameTypeOver, Formula.Divides, Formula.Forks, TypeForks"
+      module: "P0045.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "TP₂ and NTP₂ theories (Section 2.1 of the paper; A. Chernikov, Definition 3.1)"
+      lean: "Formula.HasTreePropertyTwoIn, Theory.HasTreePropertyTwo, Theory.IsNTP2"
+      module: "P0045.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Global types, invariant types and Morley sequences (Section 1 of the paper; P. Simon, A guide to NIP theories, Definition 2.15 and Section 2.2.1)"
+      lean: "GlobalType, GlobalType.Contains, GlobalType.Realizes, GlobalType.IsInvariant, GlobalType.IsMorleySequence, P0045.SameMorleySequences"
+      module: "P0045.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language, except for the last one."
+    - source: "Types that are finitely satisfiable in a model (Section 2.1 of the paper)"
+      lean: "GlobalType.IsFinitelySatisfiableIn"
+      module: "P0045.Challenge"
+      status: definition
+      note: "The full name begins with FirstOrder.Language."
+    - source: "The properties (i), (ii) and (iii) in Theorem 1.3 of the paper"
+      lean: "P0045.IsCounterexample"
+      module: "P0045.Challenge"
+      status: definition
+    - source: "The theory of a field in the language of rings (Theorem 1.3 (b) of the paper)"
+      lean: "P0045.fieldTheory"
+      module: "P0045.Challenge"
+      status: definition
+    - source: "Compatible types (Definition 1.1 of the paper; P. Simon, Definition 2.5; S. Mutchnik, Question 5.2)"
+      lean: "GlobalType.Compatible"
+      module: "P0045.Challenge"
+      status: definition
+      note: "The full name begins with FirstOrder.Language."
+    - source: "Monster models (Section 2.1 of the paper)"
+      lean: "P0045.IsMonster"
+      module: "P0045.Challenge"
+      status: definition
+      note: "κ-saturated and strongly κ-homogeneous."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."

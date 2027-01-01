@@ -1,0 +1,11 @@
+{
+  "challenge_module": "P0045.Challenge",
+  "solution_module": "P0045.Solution",
+  "theorem_names": [
+    "P0045.exists_not_compatible",
+    "P0045.exists_forks_for_all_conjugates",
+    "P0045.exists_counterexample_ultrametric",
+    "P0045.exists_counterexample_hahnSeries"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -13,6 +13,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0038](P0038) | Noncommutative groups with a homogeneous pregeometry | [Challenge.lean](P0038/Challenge.lean) |
 | [P0041](P0041) | A simple 1-based theory that does not eliminate hyperimaginaries | [Challenge.lean](P0041/Challenge.lean) |
 | [P0041b](P0041b) | A simple theory in which forking and thorn-forking are different | [Challenge.lean](P0041b/Challenge.lean) |
+| [P0045](P0045) | Invariant types with the same Morley sequences need not be compatible in NTP₂ theories | [Challenge.lean](P0045/Challenge.lean) |
 | [P0046](P0046) | A characterization of NTP₂ theories by singular local character | [Challenge.lean](P0046/Challenge.lean) |
 | [P0047](P0047) | The chain condition for uniformly definable subgroups in NTP₂ theories does not need normality | [Challenge.lean](P0047/Challenge.lean) |
 | [P0052](P0052) | VC-minimal theories have low VC-density | [Challenge.lean](P0052/Challenge.lean) |
@@ -70,7 +71,7 @@ This program belongs to Lean. It builds both files in a sandbox, compares the st
 
 On some systems, for example Ubuntu 24.04, the command stops with `bwrap: setting up uid map: Permission denied`, because programs of ordinary users may not set up such a sandbox there. The option `--inadvisably-no-sandbox` leaves the sandbox out; the result then assumes that the files of this repository and its libraries do not try to deceive the program. `lake comparator --help` lists what the check assumes. For the strictest form use a fresh copy and leave out `lake build`.
 
-The libraries and the compiled files of Mathlib need at least 10 GB of disk space. After that, with 4 processors, the proof of P0102 was built in about 5 minutes, that of P0095 in about 4 minutes, and the others in less than 3 minutes each. The comparison, with the other kernels, took about 4 minutes for P0102, 3 minutes for P0095 and at most about 1 minute for each of the others, and up to 5 GB of memory.
+The libraries and the compiled files of Mathlib need at least 10 GB of disk space. After that, with 4 processors, the proof of P0102 was built in about 5 minutes, that of P0095 in about 4 minutes, that of P0045 in about 5 minutes, and the others in less than 3 minutes each. The comparison, with the other kernels, took about 4 minutes for P0102, 3 minutes for P0095 and at most about 1 minute for each of the others, and up to 5 GB of memory.
 
 ## How the proofs were made
 
