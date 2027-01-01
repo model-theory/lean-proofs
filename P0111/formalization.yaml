@@ -1,0 +1,414 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A countably categorical simple theory that is not low"
+  description: >-
+    Let T be a complete theory. A formula φ(x; y) is low in T if there is a number k such that, for every infinite
+    indiscernible sequence b_0, b_1, … in a model of T, any k of the formulas φ(x; b_i) are inconsistent if all of them
+    together are inconsistent. The theory is low if all its formulas are low. In a simple theory this means that the
+    relation "φ(x; b) divides over c" between b and c is type-definable, for infinite c too. E. Casanovas and F. O.
+    Wagner asked in 2002 whether every countably categorical simple theory is low. The answer was known to be yes for
+    supersimple theories (Casanovas and Wagner) and for CM-trivial theories (D. Palacín). Simple theories that are not
+    low were found by Casanovas and by Casanovas and B. Kim, but these are not countably categorical. The main theorem
+    gives a negative answer. There is a graph on the natural numbers whose complete theory is countably categorical and
+    simple, and in which the formula "x and y are adjacent" is not low: for arbitrarily large k there is an
+    indiscernible sequence of vertices such that any k of them have a common neighbour, but no k + 1 of them do. Simple
+    theories are NSOP₁ and NTP₂. So countably categorical NSOP₁ theories and countably categorical NTP₂ theories need
+    not be low either, which G. Day and S. Mutchnik had mentioned as open in 2026. The graph consists of the points of a
+    structure with points and lines, where the lines have infinitely many levels. This structure is built with
+    Hrushovski's method of amalgamation with a predimension. Two points can be adjacent and independent over an infinite
+    set of lines, although they are dependent over all its finite subsets. The last theorem contains further properties
+    of this graph. They answer a question of Palacín and Wagner on canonical bases Cb(a/B) in simple theories: is there,
+    for every finite tuple b in B, a hyperimaginary b' in bdd(B) that is bounded over a finite tuple, such that b is in
+    bdd(b') and Cb(a/b') is contained in bdd(Cb(a/B))? This holds in CM-trivial theories, and Palacín's proof that
+    countably categorical CM-trivial theories are low needs nothing else from CM-triviality. For the theory of the graph
+    the answer is no. Moreover, this theory is not 3-ample, and it eliminates hyperimaginaries. CM-trivial theories are
+    the simple theories that are not 2-ample.
+
+
+    The statements are those of the paper named under sources. The construction is that of the paper, with the same
+    numbers. The proof that the theory is simple has the same main idea as in the paper, but it takes place inside the
+    countable structure and shows directly that no formula has the tree property. The results on hyperimaginaries and
+    canonical bases are proved from the definitions, without the general theory of independence for hyperimaginaries
+    that the paper uses. The proof was written by AI agents and is checked by Lean. No human expert has checked it or
+    the statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A countably categorical simple theory that is not low"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0111/"
+    type: paper
+    location: "Version 3 of 31 December 2026, Question 1.1, Theorem 1.2 and the paragraphs after it, Corollary 1.3 and Theorem 1.4"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "On ω-categorical simple theories"
+    authors: ["D. Palacín"]
+    id: "arXiv:1102.3631v2"
+    type: paper
+    location: "Section 1 (the question, page 1), Facts 2.4 and 2.5, Proposition 2.10, Theorems 4.1 and 4.4, the question after Theorem 4.4"
+    relationship: background
+    note: >-
+      Arch. Math. Logic 51 (2012), 709–717, doi:10.1007/s00153-012-0294-7. The question is quoted from this paper, which
+      attributes it to Casanovas and Wagner. It also has the known cases: supersimple theories (after Casanovas and
+      Wagner), CM-trivial theories, theories with strong stable forking, and theories of bounded finite weight. The
+      question on canonical bases is at the end of Section 4.
+  - title: "Elimination of hyperimaginaries and stable independence in simple CM-trivial theories"
+    authors: ["D. Palacín", "F. O. Wagner"]
+    id: "doi:10.1215/00294527-2143970, arXiv:1006.5526v5"
+    type: paper
+    location: "Definition 2.2 and Section 3 (canonical bases; the question after Proposition 3.4)"
+    relationship: background
+    note: >-
+      The source of the question on canonical bases, in a slightly different form: there, b is definable over the
+      hyperimaginary b'. Definition 2.2 is that of eliminable hyperimaginaries, and the beginning of Section 3 has the
+      definition of canonical bases.
+  - title: "Ample thoughts"
+    authors: ["D. Palacín", "F. O. Wagner"]
+    id: "doi:10.2178/jsl.7802080, arXiv:1104.0179v5"
+    type: paper
+    location: "Definition 4.1 and Remark 4.2"
+    relationship: background
+    note: "The definition of n-ample theories in two variants. The one of A. Pillay (Remark 4.2) is used here."
+  - title: "Local supersimplicity and related concepts"
+    authors: ["E. Casanovas", "F. O. Wagner"]
+    id: "doi:10.2178/jsl/1190150108"
+    type: paper
+    location: "Question 2"
+    relationship: background
+    note: >-
+      J. Symb. Log. 67 (2002), 744–758. The source of the question; the number is cited after J. Baldwin, J. Freitag and
+      S. Mutchnik, arXiv:2405.08211v3, footnote 4.
+  - title: "The number of types in simple theories"
+    authors: ["E. Casanovas"]
+    id: "doi:10.1016/S0168-0072(98)00050-5"
+    type: paper
+    location: "Ann. Pure Appl. Logic 98 (1999), 69–86; cited after D. Palacín, arXiv:1102.3631v2, page 1"
+    relationship: background
+    note: "A simple theory that is not low. It is one-based and not countably categorical."
+  - title: "A supersimple nonlow theory"
+    authors: ["E. Casanovas", "B. Kim"]
+    id: "doi:10.1305/ndjfl/1039118865"
+    type: paper
+    location: "Notre Dame J. Form. Log. 39 (1998), 507–518; cited after D. Palacín, arXiv:1102.3631v2, page 1"
+    relationship: background
+    note: "A supersimple theory that is not low. It is one-based and not countably categorical."
+  - title: "Omega-categorical simple theories"
+    authors: ["A. Aranda López"]
+    id: "https://etheses.whiterose.ac.uk/id/eprint/7838/"
+    type: other
+    location: "PhD thesis, University of Leeds, 2013, Proposition 3.1.1"
+    relationship: background
+    note: "Countably categorical simple theories with quantifier elimination in a finite relational language are low."
+  - title: "Simple homogeneous structures and indiscernible sequence invariants"
+    authors: ["J. Baldwin", "J. Freitag", "S. Mutchnik"]
+    id: "arXiv:2405.08211v3"
+    type: paper
+    location: "Theorem 6.2"
+    relationship: background
+    note: >-
+      Simple theories with quantifier elimination in a finite relational language are one-based and supersimple of
+      finite rank. So they are low.
+  - title: "On the notion of a patterning property in model theory"
+    authors: ["G. Day", "S. Mutchnik"]
+    id: "arXiv:2606.18533v2"
+    type: paper
+    location: "Definition 24, Question 2 and footnote 19, page 25"
+    relationship: background
+    note: "The question again, and the same question for NSOP₁ theories and for NTP₂ theories."
+  - title: "Lovely pairs of models"
+    authors: ["I. Ben-Yaacov", "A. Pillay", "E. Vassiliev"]
+    id: "doi:10.1016/S0168-0072(03)00018-6"
+    type: paper
+    location: "Definition 2.1 and Lemma 2.3"
+    relationship: background
+    note: >-
+      Ann. Pure Appl. Logic 122 (2003), 235–261. The definition of low formulas and low theories, and the equivalence
+      with other definitions in simple theories. The numbering is that of the preprint of 25 June 2002.
+  - title: "A course in model theory"
+    authors: ["K. Tent", "M. Ziegler"]
+    id: "doi:10.1017/CBO9781139015417"
+    type: book
+    location: "Definition 7.2.1"
+    relationship: background
+    note: "The definition of the tree property and of simple theories. It is quoted in arXiv:2010.08791v1, page 55."
+  - title: "Stable and simple theories (Lecture notes)"
+    authors: ["E. Casanovas"]
+    id: "https://www.ub.edu/modeltheory/documentos/stability.pdf"
+    type: other
+    location: "Version of 5 September 2007, Definitions 15.1, 15.2, 15.8, 16.1 and 16.5, Remark 16.7"
+    relationship: background
+    note: "The definitions of hyperimaginaries, of the bounded closure, and of indiscernible sequences, dividing and forking for them."
+  - title: "(Yet) a(nother) course in model theory"
+    authors: ["R. Mennuni"]
+    id: "https://poisson.phc.dm.unipi.it/~mennuni/MT_course_notes.pdf"
+    type: other
+    location: "Definition 4.4.3, Proposition 4.4.5 and Section 4.6, in the version of August 2026"
+    relationship: background
+    note: "The definitions of saturated structures and of monster models."
+  - title: "Theories without the tree property of the second kind"
+    authors: ["A. Chernikov"]
+    id: "arXiv:1204.0832v3"
+    type: paper
+    location: "Definition 3.1, Lemma 3.2 and Proposition 3.9"
+    relationship: background
+    note: "The definition of NTP₂ theories, and the fact that simple theories are NTP₂."
+  - title: "On Kim-independence"
+    authors: ["I. Kaplan", "N. Ramsey"]
+    id: "arXiv:1702.03894v2"
+    type: paper
+    location: "Section 1 and Definition 2.1"
+    relationship: background
+    note: "The definition of SOP₁, after M. Džamonja and S. Shelah, and the fact that simple theories are NSOP₁."
+
+related_formalizations:
+  - id: "https://github.com/archernikov/compact-lascar"
+    relationship: other
+    note: >-
+      In this project by A. Chernikov (the registry has it as PALOMAR-2026-12-19-000021) one set is glued to all members
+      of an indiscernible sequence at the same time, for simple theories of another kind. The proof here uses this idea,
+      but no files of the project.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency of the proof (version v4.37.0). The definition of a saturated structure is taken from it, and the
+      statement file repeats it word for word. Some lemmas from a later version are copied to Formalized/Vendor/TauCeti.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. From other files
+      of it, the proofs of the theorem of Engeler, Ryll-Nardzewski and Svenonius and of Neumann's separation lemma, and
+      some lemmas on definable sets, are copied to Formalized/Vendor/PaperLib. The statement file does not use it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C15", "03C35"]
+
+status:
+  scope: >-
+    Theorem 1.2, Corollary 1.3 and Theorem 1.4 of the paper, for one graph, and the negative answers to Question 1.1 and
+    to the two questions of Day and Mutchnik. These are all theorems of the introduction. The last theorem also says
+    that canonical bases exist in the monster models of this theory. Not formalized: that the theory of the larger
+    structure with points and lines is simple, with the description of nonforking in this theory (Theorem 7.8), the
+    infinite dividing chain (Proposition 7.2), and the proposition that the theory of the graph does not have stable
+    forking (Proposition 8.7). By an argument of the paper that is not formalized, the graph in the proof is isomorphic
+    to the graph of the paper. Whether the results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0111.exists_graph"
+      file: "P0111/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0111/comparator.json"
+    - declaration: "P0111.not_all_simple_isLow"
+      file: "P0111/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0111/comparator.json"
+    - declaration: "P0111.not_all_nsop1_isLow"
+      file: "P0111/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0111/comparator.json"
+    - declaration: "P0111.not_all_ntp2_isLow"
+      file: "P0111/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0111/comparator.json"
+    - declaration: "P0111.exists_graph_all"
+      file: "P0111/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0111/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) A set of formulas φ(x; b_i) is called consistent if any finitely many of them have a common solution
+    in the model. By compactness this is the usual notion. Simple, NTP₂ and NSOP₁ theories are defined by means of
+    tuples in some model of the theory, and the condition that infinitely many formulas are consistent is again replaced
+    by the condition for finitely many of them. For complete theories this gives the usual notions, by compactness. In
+    the definition of NTP₂ theories A. Chernikov has k = 2, and here k is arbitrary; this gives the same theories, by
+    the proof of his Lemma 3.2. (2) Some texts call only simple theories low, for example the lecture notes of E.
+    Casanovas, Stable and simple theories (version of 5 September 2007, Definition 18.15). Here, as in the paper of
+    Ben-Yaacov, Pillay and Vassiliev, any theory can be low. For the answers this makes no difference. Day and Mutchnik
+    define low theories without indiscernible sequences (Definition 24): a theory is not low if there are a formula φ(x;
+    y), numbers k_0 < k_1 < … and, for every n, a sequence of tuples b_i such that any k_n of the formulas φ(x; b_i) are
+    consistent, but any k_n + 1 of them are inconsistent. By Ramsey's theorem and compactness this gives the same low
+    theories, and the theorem on the graph has such sequences. (3) "Countably categorical" means here that any two
+    models with ℵ₀ elements are isomorphic; the theories are complete, and the languages are countable. (4) The theorem
+    on the graph says that the sequences exist for arbitrarily large k and adds explicitly that the theory is not low.
+    In the paper this is the last sentence of the theorem. (5) The last theorem is about monster models in the sense of
+    Lean's hierarchy of universes: their elements form a set in Type 1, and they are saturated and strongly homogeneous
+    for the cardinal of all small cardinals, which is strongly inaccessible. A set is small if it is in bijection with a
+    set in Type. The paper speaks of a sufficiently saturated model. That monster models exist is a part of the theorem.
+    (6) Hyperimaginaries are classes of small tuples modulo equivalence relations that are type-definable without
+    parameters. Sets of them take the place of tuples. Their types are described by automorphisms: two sets have the
+    same type over S if an automorphism over S maps one to the other, and a hyperimaginary is in bdd(A) if the set of
+    its conjugates over A is small. "Does not divide" and "independent" are defined with indiscernible sequences of sets
+    and with automorphisms, where independent means that the type does not fork, in the form that it has nondividing
+    extensions over all small sets. (7) "n-ample" is the definition of Pillay, as in the paper. In the variant of
+    Definition 4.1 of Palacín and Wagner, Ample thoughts, one condition is stronger, so a theory that is not n-ample
+    here is not n-ample there. (8) The canonical base is a set of hyperimaginaries, with the definition of the paper.
+    That a type over C is a Lascar strong type is expressed by equivalence relations on tuples that are invariant under
+    the automorphisms over C and have only a small number of classes. (9) In the corollary on canonical bases the paper
+    has one element b and a countable set B, and so does the theorem in Lean. The sources ask the question for finite
+    tuples b; an element is a tuple of length 1.
+
+
+    The proof. The construction and the inequality of submodularity are those of the paper, with the same numbers and
+    the same control function, and so is the proof that the graph determines the lines (Theorem 8.1 of the paper). The
+    differences are: (a) Simplicity. The paper works in a monster model. It shows that types of independent sets do not
+    divide and that every finite tuple is independent from every set over a countable subset, and it uses that a theory
+    with this local character is simple. In Lean it is shown directly, inside the countable structure, that no relation
+    between tuples of points that is invariant under automorphisms has the tree property. The main idea is the same:
+    over an infinite set, one set is glued to all members of a sequence of conjugate sets at the same time. (b) Strong
+    sets have one definition for finite and infinite sets; for finite sets it is equivalent to the one in the paper. (c)
+    In the generation of closed sets every single step lowers a potential, and the paper estimates the total change. (d)
+    The paper gives axioms for the class of rich structures; in Lean there is one rich structure, on the natural
+    numbers, and the theory is that of its graph. (e) The lower bound for differences between values of the predimension
+    (Lemma 3.8 of the paper) is weaker by a factor of 2, which is enough. (f) For the sequences it is shown that any k
+    vertices have a common neighbour and that, for some larger n, no n vertices do; the exact number exists because the
+    sequence is indiscernible. The paper computes it. (g) In the paper the results on ampleness and hyperimaginaries are
+    first proved in a monster model of the theory of the structure with points and lines, and then transferred to the
+    graph. In Lean the monster model is always one of the theory of the graph, and its lines are certain definable sets.
+    (h) That hyperimaginaries are interbounded with sets of points and lines (Lemma 7.9 of the paper) is proved in the
+    paper with the calculus of independence for hyperimaginaries, and the elimination of hyperimaginaries is taken from
+    theorems of Kim and of Palacín and Wagner. In Lean the first statement is derived from the definition of dividing,
+    and for the second one the imaginaries are written down. (i) The paper uses that canonical bases exist in simple
+    theories. In Lean this is proved for the theory of the graph. (j) The example for canonical bases is nearly the
+    same: in Lean the element b is adjacent only to a, and not to the other elements of B. The paper follows an argument
+    of Palacín and derives a contradiction from a formula that is not low. In Lean it is seen directly that the
+    canonical base over a quasi-finitary hyperimaginary is interbounded with a finite set of points and lines, and that
+    an edge needs infinitely many lines to become free.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Three AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the questions and with the paper, and tested them with small
+    proofs in Lean: the theory of infinite sets without structure satisfies the hypotheses of all three questions, and
+    it is low; simple theories are NTP₂ and NSOP₁ with the definitions of the file; the theory of the graph in the first
+    theorem is not low in the sense of Day and Mutchnik either; and the answer to the question of Casanovas and Wagner
+    follows in other words: there are a theory as in the question and a formula φ(x; y) such that, for every k, there is
+    an indiscernible sequence for which any k of the formulas φ(x; b_i) have a common solution, but for some number l no
+    l of them have one. The agent compared the account of the proof with the explanations in the Lean files, but it did
+    not check the proof. A second agent, which had not written them either, then read the statement file, this file and
+    the README with the notes of the first one. It made small corrections in this file and in the README, and it did not
+    repeat the tests. The theorem P0111.exists_graph_all and the definitions of monster models, hyperimaginaries, ample
+    theories and canonical bases were added after these readings, and their author compared them with the paper. Then a
+    third agent, which had written nothing of this entry, compared this theorem and its definitions, this file and the
+    README with the paper, and the account of the proof with the explanations in the Lean files. Nothing had to be
+    changed in the statement file, and the agent did not check the proof. No person has checked that the statements say
+    what the paper says. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares
+    the statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0111"
+  statements:
+    - source: "Theorem 1.2 of the paper"
+      lean: "P0111.exists_graph"
+      module: "P0111.Challenge"
+      status: proved
+      note: "The graph is on the natural numbers. The vertices of the sequences are pairwise different."
+    - source: "Question 1.1 of the paper; Question 2 of E. Casanovas and F. O. Wagner; Question 2 of G. Day and S. Mutchnik, arXiv:2606.18533v2"
+      lean: "P0111.not_all_simple_isLow"
+      module: "P0111.Challenge"
+      status: proved
+      note: "The negation of the statement that all complete, countably categorical, simple theories in countable languages are low."
+    - source: "G. Day and S. Mutchnik, footnote 19, first question"
+      lean: "P0111.not_all_nsop1_isLow"
+      module: "P0111.Challenge"
+      status: proved
+    - source: "G. Day and S. Mutchnik, footnote 19, second question"
+      lean: "P0111.not_all_ntp2_isLow"
+      module: "P0111.Challenge"
+      status: proved
+    - source: "Theorem 1.2, Corollary 1.3 and Theorem 1.4 of the paper; for Corollary 1.3, the question at the end of Section 4 of D. Palacín, arXiv:1102.3631v2"
+      lean: "P0111.exists_graph_all"
+      module: "P0111.Challenge"
+      status: proved
+      note: "One graph with all properties. That monster models and canonical bases exist is a part of the theorem."
+    - source: "Low formulas and low theories (I. Ben-Yaacov, A. Pillay and E. Vassiliev, Definition 2.1)"
+      lean: "P0111.IsLow, with P0111.IsIndiscernible, P0111.IsConsistent and P0111.IsKInconsistent"
+      module: "P0111.Challenge"
+      status: definition
+    - source: "Simple theories (K. Tent and M. Ziegler, Definition 7.2.1)"
+      lean: "Theory.IsSimple, with Formula.HasTreePropertyIn and Theory.HasTreeProperty"
+      module: "P0111.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "NTP₂ theories (A. Chernikov, Definition 3.1)"
+      lean: "Theory.IsNTP2, with Formula.HasTreePropertyTwoIn and Theory.HasTreePropertyTwo"
+      module: "P0111.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "NSOP₁ theories (I. Kaplan and N. Ramsey, Definition 2.1)"
+      lean: "Theory.IsNSOP1, with Formula.HasSOPOneIn and Theory.HasSOPOne"
+      module: "P0111.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Monster models (R. Mennuni, Section 4.6)"
+      lean: "IsMonster, with IsSaturated"
+      module: "P0111.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language. The theorem uses them for the cardinal of all small cardinals."
+    - source: "Hyperimaginaries and imaginaries (E. Casanovas, Definitions 15.1 and 15.2)"
+      lean: "Hyperimaginary, with HyperSort, Hyperimaginary.of, Hyperimaginary.IsImaginary and Set.TypeDefinable"
+      module: "P0111.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language, except for the last one. P0111.Hyp consists of the hyperimaginaries that are given by small tuples."
+    - source: "Elimination of hyperimaginaries (D. Palacín and F. O. Wagner, arXiv:1006.5526v5, Definition 2.2)"
+      lean: "P0111.EliminatesHyperimaginaries, with P0111.IsEliminable and P0111.image"
+      module: "P0111.Challenge"
+      status: definition
+    - source: "The bounded closure, dividing and independence for hyperimaginaries (E. Casanovas, Definitions 15.8, 16.1 and 16.5, Remark 16.7)"
+      lean: "P0111.bdd and P0111.Independent, with P0111.FixesAll, P0111.IndiscernibleOver and P0111.NotDivides"
+      module: "P0111.Challenge"
+      status: definition
+    - source: "n-ample theories (D. Palacín and F. O. Wagner, arXiv:1104.0179v5, Definition 4.1 and Remark 4.2)"
+      lean: "P0111.IsAmple"
+      module: "P0111.Challenge"
+      status: definition
+      note: "The definition of A. Pillay, as in the paper."
+    - source: "Canonical bases (D. Palacín and F. O. Wagner, arXiv:1006.5526v5, Section 3)"
+      lean: "P0111.IsCanonicalBase, with P0111.IsBase, P0111.IsDefinablyClosed, P0111.SameLascarType, P0111.element and P0111.elementSort"
+      module: "P0111.Challenge"
+      status: definition
+    - source: "Quasi-finitary hyperimaginaries (D. Palacín, arXiv:1102.3631v2, Section 3)"
+      lean: "P0111.IsQuasiFinitary"
+      module: "P0111.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."

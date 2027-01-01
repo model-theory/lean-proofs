@@ -1,0 +1,12 @@
+{
+  "challenge_module": "P0111.Challenge",
+  "solution_module": "P0111.Solution",
+  "theorem_names": [
+    "P0111.exists_graph",
+    "P0111.not_all_simple_isLow",
+    "P0111.not_all_nsop1_isLow",
+    "P0111.not_all_ntp2_isLow",
+    "P0111.exists_graph_all"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
