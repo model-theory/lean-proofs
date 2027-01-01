@@ -304,7 +304,7 @@ fidelity:
     no restriction, because the value group remains the same. In the definition of the algebraically maximal fields, L
     belongs to the same universe as K. This is no restriction either, because an algebraic extension of K is not larger
     than K or ℕ. (5) Tame fields are defined as in the paper. The definition of Kuhlmann uses the finite extensions of
-    the field, and it is equivalent by Theorem 3.2 in his article. The library contains a proof of a similar
+    the field, and it is equivalent by Theorem 3.2 in Kuhlmann's article. The library contains a proof of a similar
     characterization (ValuationSubring.isTame_iff). (6) The Artin–Schreier extensions of a field of characteristic p are
     defined as the Galois extensions of degree p, in its algebraic closure. (7) An ordered abelian group is archimedean
     if for all γ and all δ > 0 in it there is a natural number n with γ ≤ nδ. The paper says that it is isomorphic to a
