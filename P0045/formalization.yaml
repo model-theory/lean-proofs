@@ -10,16 +10,15 @@ project:
     independent from B ∪ C over M. Here independence means nonforking. P. Simon asked whether p and q must be compatible
     over M if their Morley sequences over M have the same type over M. This is true in simple theories and in NIP
     theories. The answer is no in general, also for types in a single variable. A. Chernikov has also proved this, in
-    Lean and with an example that is similar to the first one here (2026). The proof that is formalized here was found
-    independently. There are two examples. The first one is the theory of a generic ultrametric space whose balls are
-    coloured with two colours. The second one is the theory, in the language of rings, of the field F((t^ℚ)) of
-    generalized power series with rational exponents and coefficients in a finite field F. Both theories are complete
-    and NTP₂, and every monster model of them has a countable elementary submodel M and two global types in a single
-    variable that are finitely satisfiable in M and have the same Morley sequences over M, but are not compatible over
-    M. Moreover, there are countable sets B and C that contain M such that B is independent from C over M, but the
-    restrictions of p to B' and of q to C cannot be amalgamated in this way for any set B' that has the same type as B
-    over M. So the answer does not depend on which of the usual versions of the definition of compatible types one
-    takes.
+    Lean and with an example that is similar to the first one here (2026). This entry has two examples. The first one is
+    the theory of a generic ultrametric space whose balls are coloured with two colours. The second one is the theory,
+    in the language of rings, of the field F((t^ℚ)) of generalized power series with rational exponents and coefficients
+    in a finite field F. Both theories are complete and NTP₂, and every monster model of them has a countable elementary
+    submodel M and two global types in a single variable that are finitely satisfiable in M and have the same Morley
+    sequences over M, but are not compatible over M. Moreover, there are countable sets B and C that contain M such that
+    B is independent from C over M, but the restrictions of p to B' and of q to C cannot be amalgamated in this way for
+    any set B' that has the same type as B over M. So the answer does not depend on which of the usual versions of the
+    definition of compatible types one takes.
 
 
     The statements are those of the paper named under sources. The proof differs in part from the one in the paper. The
@@ -41,7 +40,7 @@ sources:
         role: "the project from which the paper comes"
     id: "https://model-theory.github.io/papers/P0045/"
     type: paper
-    location: "Version 7 of 1 January 2027, Definition 1.1, Question 1.2, Theorem 1.3, and Sections 2, 3 and 4"
+    location: "Version 8 of 1 January 2027, Definition 1.1, Question 1.2, Theorem 1.3, and Sections 2, 3 and 4"
     relationship: formalizes
     license: "CC-BY-4.0"
     author_endorsement: other
@@ -49,9 +48,9 @@ sources:
       The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
       places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
       results and proofs and wrote most of the text, and that no human expert has checked the proofs. It says that A.
-      Chernikov has also proved the answer, and that the two proofs were found independently of each other. The paper
-      and the formalization come from the same project, Open problems in model theory, and the author of the
-      formalization takes part in it.
+      Chernikov has also proved the answer, with an example that is similar to its first one. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
   - title: "On amalgamation in NTP₂ theories and generically simple generics"
     authors: ["P. Simon"]
     id: "doi:10.1215/00294527-2020-0003, arXiv:1708.00182v1"
