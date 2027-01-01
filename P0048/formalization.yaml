@@ -1,0 +1,218 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Pseudo real closed fields of characteristic zero: the theory is NTP₂ if and only if the field is bounded"
+  description: >-
+    A field K is pseudo real closed if every absolutely irreducible variety over K that has a nonsingular rational point
+    in every real closure of K has a K-rational point. It is bounded if it has only finitely many Galois extensions of
+    degree m, for every m. A. Chernikov, I. Kaplan and P. Simon conjecture that the theory of a pseudo real closed field
+    is NTP₂, that is, that no formula has the tree property of the second kind, if and only if the field is bounded. This
+    is true for the fields of characteristic zero. It is a theorem of S. Montenegro. The case of positive
+    characteristic is not formalized yet.
+
+
+    Chernikov, Kaplan and Simon remark after their conjecture that one half, that the theory of an unbounded pseudo real
+    closed field is not NTP₂, follows from a theorem of Z. Chatzidakis on pseudo-algebraically closed fields.
+
+
+    The proof in Lean is not that of the paper. For bounded fields the paper describes the definable sets in one variable
+    and proves an amalgamation theorem for types. In Lean there is one automorphism of an elementary submodel in place of
+    this, and a free amalgam of finitely many conjugates of one field. For unbounded fields the proof in Lean works in the
+    field itself, with polynomials whose coefficients are variables.
+
+
+    The theorem is due to S. Montenegro. Only the formal proof was made in the project Open problems in model theory,
+    https://model-theory.github.io/. It was written by AI agents and is checked by Lean. No human expert has checked it
+    or the statement.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Pseudo real closed fields, pseudo $p$-adically closed fields and NTP₂"
+    authors: ["S. Montenegro"]
+    id: "doi:10.1016/j.apal.2016.09.004, arXiv:1411.7654v2"
+    type: paper
+    location: "Theorem 4.23; Fact 2.3 and Definition 2.4; Ann. Pure Appl. Logic 168 (2017), 191–232"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The theorem. The proof in Lean is a different one; see fidelity.divergences and the README. The stronger theorem on
+      the burden (Theorem 4.22) and the theorems on pseudo p-adically closed fields are not formalized.
+  - title: "Groups and fields with NTP₂"
+    authors: ["A. Chernikov", "I. Kaplan", "P. Simon"]
+    id: "doi:10.1090/S0002-9939-2014-12229-5, arXiv:1212.6213v2"
+    type: paper
+    location: "Conjecture 5.1 and the remark after it, and the definition of bounded fields, pages 8 and 9; Proc. Amer. Math. Soc. 143 (2015), 395–406"
+    relationship: background
+    note: >-
+      The conjecture. The remark after it derives from a theorem of Z. Chatzidakis that the theory of an
+      unbounded pseudo real closed field is not NTP₂.
+  - title: "Independence in (unbounded) PAC fields, and imaginaries"
+    authors: ["Z. Chatzidakis"]
+    id: "http://www.logique.jussieu.fr/~zoe/papiers/Leeds08.pdf"
+    type: other
+    location: "Section 3.5; notes, 2008"
+    relationship: background
+    note: >-
+      The theory of an unbounded pseudo-algebraically closed field is not NTP₂. Cited after Chernikov, Kaplan and Simon,
+      page 9. Theorem 4.19 in the paper of Montenegro has a proof.
+  - title: "Simplicity and independence for pseudo-algebraically closed fields"
+    authors: ["Z. Chatzidakis"]
+    id: "doi:10.1017/CBO9780511565670.004"
+    type: paper
+    location: "in: Models and computability, London Math. Soc. Lecture Note Ser. 259 (1999), 41–61"
+    relationship: background
+    note: >-
+      The theory of a pseudo-algebraically closed field is simple if and only if the field is bounded. Cited after
+      Chernikov, Kaplan and Simon, page 8. Montenegro attributes one half to Z. Chatzidakis and A. Pillay.
+  - title: "Pseudo real closed fields"
+    authors: ["A. Prestel"]
+    id: "doi:10.1007/BFb0098621"
+    type: paper
+    location: "Theorem 1.2; in: Set theory and model theory, Lecture Notes in Math. 872 (1981), 127–156"
+    relationship: background
+    note: >-
+      The notion of pseudo real closed fields, and the characterization by points in regular extensions to which all
+      orders extend. One half of it is proved in Formalized/P0048/RegularPoint. Cited after Fact 2.3 of Montenegro.
+  - title: "Theories without the tree property of the second kind"
+    authors: ["A. Chernikov"]
+    id: "doi:10.1016/j.apal.2013.10.002, arXiv:1204.0832v3"
+    type: paper
+    location: "Definition 3.1, Lemma 3.2 and Corollary 2.9"
+    relationship: background
+    note: "The definition of NTP₂ theories, and the reduction to formulas in one variable, which is proved in Formalized/Common."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0), for the orders of a field and real closures, and for regular extensions. Some files
+      are copied to Formalized/Vendor/TauCeti.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      Some files of PaperLib, in the folder PaperLib without changes, among them those on real closed fields and their
+      ultraproducts, and parts of other files in Formalized/Vendor/PaperLib.
+
+classification:
+  arxiv: ["math.LO", "math.AC"]
+  msc2020: ["03C45", "03C60", "12J15", "12L12"]
+
+status:
+  scope: >-
+    Theorem 4.23 of Montenegro, for all pseudo real closed fields of characteristic zero. This is the first part of
+    Conjecture 5.1 of Chernikov, Kaplan and Simon for these fields. In positive characteristic the pseudo real closed
+    fields are the pseudo-algebraically closed fields; the equivalence for them is not formalized. The theorem that the
+    theory of a bounded pseudo real closed field is strong and the computation of the burden (Theorem 4.22), and the
+    theorems on pseudo p-adically closed fields are not formalized either.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0048.isNTP2_iff_isBounded"
+      file: "P0048/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0048/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        Two AI agents designed the formalization and wrote the Lean files in Formalized/P0048, the statement file, this
+        file and the README. They used the files on NTP₂ theories and on indiscernible arrays in Formalized/Common, which
+        AI agents had written for other entries. The agents worked with the Lean compiler, with Lake, and with a full-text
+        search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main theorem
+    of the formalization answers the question and is stated with the usual definitions, and they allow another proof than
+    that of the source. The agents worked out the proof. People chose the problem, set the goals and decide what is
+    published. They did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statement. (1) Pseudo real closed fields are defined by points on varieties, condition (2) of Fact 2.3 of
+    Montenegro. Prestel's definition is condition (1) there: the field is existentially closed in every regular
+    extension to which all its orders extend. The two are equivalent by Theorem 1.2 of Prestel. (2) Varieties are affine
+    and given by ideals of polynomial rings: a variety over K is absolutely
+    irreducible if its ideal generates a prime ideal over the algebraic closure of K. This is enough, because every
+    absolutely irreducible variety contains a nonempty affine open subvariety, which has a nonsingular rational point in
+    a real closed field if the variety has one. (3) The real closures of K with respect to its orders are the real closed
+    fields that are algebraic over K. (4) A point is nonsingular if the rank of the Jacobian matrix is n - d, where n is
+    the number of variables and d is the dimension of the variety. Chernikov, Kaplan and Simon write only "a rational
+    point in every real closure"; Montenegro (Fact 2.3) asks for a simple, that is, nonsingular point, and so does this
+    file. (5) A field is bounded if it has only finitely many
+    Galois extensions of degree m in its algebraic closure, for every m, as in the paper of Chernikov, Kaplan and Simon.
+    Montenegro considers all extensions of degree m. In characteristic zero this gives the same bounded fields. (6) NTP₂
+    is defined with tuples in models of the theory and with finitely many formulas at a time in place of a monster model.
+
+
+    The proof. (1) For bounded fields the paper describes the definable sets in one variable up to finitely many points
+    (Theorem 3.13), proves an amalgamation theorem for types (Theorem 3.21), and computes the burden. In Lean the
+    definable sets are not described. From a formula with the tree property of the second kind one obtains an elementary
+    submodel N with an automorphism σ and an element a whose orders over N are respected by σ. Then finitely many
+    conjugates of the field that a solution generates are amalgamated over N(a). The construction of a regular extension
+    as the fixed field of a group of automorphisms, with conjugate involutions for the orders, is that of Proposition 3.20
+    of the paper. (2) Fields without orders are not a separate case. (3) For unbounded fields the paper passes to the
+    field K(√-1), which is pseudo-algebraically closed, and uses Galois extensions with one simple group and extensions of
+    fields of rational functions with alternating groups (Theorem 4.19). In Lean the proof works in K, with Galois
+    extensions of one degree that contain √-1, and with the symmetric groups of polynomials whose coefficients are
+    variables.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    The agents that wrote the proof and the statement file tested the definitions with small proofs in Lean
+    (Formalized/P0048/Sanity.lean): a field without orders is pseudo real closed if and only if it is pseudo-algebraically
+    closed in the sense of the entry P0089 of this repository; algebraically closed fields and real closed fields are
+    pseudo real closed; the field of the rational numbers is not, because the curve x² + y² = 3 has real points but no
+    rational points.
+
+
+    Another AI agent, which had written nothing of this entry, read the statement file, this file, the README and the
+    explanations in the Lean files. It compared the theorem with Theorem 4.23 of Montenegro and with Conjecture 5.1 of
+    Chernikov, Kaplan and Simon, the definitions with Fact 2.3 and Definition 2.4 of Montenegro, with pages 8 and 9 of
+    Chernikov, Kaplan and Simon and with Definition 3.1 of Chernikov, and the account of the other proof with
+    Proposition 3.20 and Theorems 3.13, 3.21, 4.15, 4.19 and 4.22 of Montenegro. With the statement file and Mathlib
+    only it proved in Lean: a perfect field has only finitely many Galois extensions of every degree if and only if it
+    has only finitely many extensions of every degree, so that the theorem is also true with the definition of bounded
+    fields in the paper of Montenegro; every point of the affine space is nonsingular; and a zero of a polynomial f ≠ 0
+    at which all partial derivatives of f are zero is singular. It did not check the proof. On its advice some sentences
+    of this file, of the README and of the statement file were changed; the definitions and the theorem were not
+    changed. No person has checked that the statement says what the sources say. The proof has been checked by Lean's
+    kernel, by the program "lake comparator", which compares the statement file with the solution, and by the
+    independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0048"
+  statements:
+    - source: "S. Montenegro, arXiv:1411.7654v2, Theorem 4.23; the first part of Conjecture 5.1 of A. Chernikov, I. Kaplan and P. Simon"
+      lean: "P0048.isNTP2_iff_isBounded"
+      module: "P0048.Challenge"
+      status: proved
+      note: "For fields of characteristic zero, as in the paper."
+    - source: "Pseudo real closed fields (Montenegro, Fact 2.3 and Definition 2.4)"
+      lean: "P0048.IsNonsingularZero, P0048.IsPRC"
+      module: "P0048.Challenge"
+      status: definition
+    - source: "Bounded fields (Chernikov, Kaplan and Simon, pages 8 and 9)"
+      lean: "P0048.IsBounded"
+      module: "P0048.Challenge"
+      status: definition
+    - source: "NTP₂ theories (A. Chernikov, Theories without the tree property of the second kind, Definition 3.1)"
+      lean: "FirstOrder.Language.Formula.HasTreePropertyTwoIn, FirstOrder.Language.Theory.IsNTP2"
+      module: "P0048.Challenge"
+      status: definition
+      note: "The definition of the entries P0045, P0086 and P0103."
+    - source: "The theory of a field in the language of rings"
+      lean: "P0048.fieldTheory"
+      module: "P0048.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."

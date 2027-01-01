@@ -1,0 +1,6 @@
+{
+  "challenge_module": "P0048.Challenge",
+  "solution_module": "P0048.Solution",
+  "theorem_names": ["P0048.isNTP2_iff_isBounded"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

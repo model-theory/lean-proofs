@@ -71,6 +71,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0029](P0029) | Recursively saturated models of Peano arithmetic without full satisfaction classes | S. T. Smith | [Challenge.lean](P0029/Challenge.lean) |
 | [P0034](P0034) | Fixed points of automorphisms of arithmetically saturated models of Peano arithmetic | A. Enayat | [Challenge.lean](P0034/Challenge.lean) |
 | [P0036](P0036) | A stable theory of finite rank without the canonical base property | M. Loesch and D. Palacín; E. Hrushovski, D. Palacín and A. Pillay | [Challenge.lean](P0036/Challenge.lean) |
+| [P0048](P0048) | Pseudo real closed fields of characteristic zero: the theory is NTP₂ if and only if the field is bounded | S. Montenegro | [Challenge.lean](P0048/Challenge.lean) |
 | [P0054](P0054) | Morley products of generically stable types are generically stable | G. Conant, K. Gannon and J. E. Hanson | [Challenge.lean](P0054/Challenge.lean) |
 | [P0056](P0056) | Ramsey numbers and the Erdős–Hajnal property in NIP structures | S. Hanneke and A. Shaeiri; T. Nguyen, A. Scott and P. Seymour | [Challenge.lean](P0056/Challenge.lean) |
 | [P0057](P0057) | The Ellis group of a definably amenable NIP group | A. Chernikov and P. Simon | [Challenge.lean](P0057/Challenge.lean) |
