@@ -1,0 +1,373 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Short limit models can be isomorphic without tameness"
+  description: >-
+    Limit models take the place of saturated models in abstract elementary classes. A (λ, δ)-limit model is the union of
+    a continuous chain of length δ of models of cardinality λ in which every model is universal over the one before it.
+    J. Beard and M. Mazari-Armida studied limit models for classes that have, on the models of cardinality λ, an
+    independence relation similar to non-forking in stable theories. They proved for ℵ₀-tame classes that a limit model
+    is not isomorphic to a limit model of another cofinality if the cofinality of its length is less than the local
+    character cardinal κ_* of the relation. They asked whether this is true without the assumption of tameness. The
+    answer is no. Let μ be a regular cardinal, and let λ be an infinite cardinal with λ^μ = λ. By the first theorem there
+    is an abstract elementary class with an independence relation that satisfies all the other hypotheses, such that
+    κ_* = μ⁺ and all limit models of cardinality λ are isomorphic. By the second theorem the statement of Beard and
+    Mazari-Armida without tameness is false. It fails for λ = 2^ℵ₀ and the lengths ω and ω₁. The third theorem says that
+    the condition on λ is necessary, and the fourth one says for which λ and which lengths there is such a class. The
+    last two theorems answer a question of W. Boney and S. Vasey: the classes have uniqueness of limit models in λ, but
+    they are not superstable in λ. In the example a new element can select μ elements of a smaller model. The selection
+    can be seen from the smaller model, but not from the larger one alone, and so the limit models do not depend on the
+    lengths of the chains.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper: the
+    class is defined for all cardinalities at once, its models are given by combinatorial data, and one lemma on
+    embeddings takes the place of a description of all Galois types. The proof was written by AI agents and is checked
+    by Lean. No human expert has checked it or the statements. The formalization is part of the project Open problems in
+    model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Short limit models can be isomorphic without tameness"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0083/"
+    type: paper
+    location: "Version 2 of 1 January 2027, Theorems 1.5 and 1.6, Corollaries 1.7 and 1.8, the last statement of Proposition 4.4, and the answer to Question 1.4"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "On the spectrum of limit models"
+    authors: ["J. Beard", "M. Mazari-Armida"]
+    id: "doi:10.1016/j.apal.2025.103647, arXiv:2503.11605v3"
+    type: paper
+    location: "Problem 4.15; Theorem 4.1 and Hypothesis 4.2; Definitions 2.1, 2.2, 2.4, 2.11 to 2.15, 2.22 and 2.36; Remark 2.14; Facts 2.6 and 2.7; Theorem 3.1; Corollary 5.4; Lemma 6.11"
+    relationship: background
+    note: >-
+      The source of the question. By Theorem 4.1 the statement is true for ℵ₀-tame classes. By Theorem 3.1 the limit
+      models whose cofinality is at least the local character cardinal are isomorphic, also without tameness, if the
+      relation has non-forking amalgamation. Corollary 5.4 proves the conjecture of Boney and VanDieren that is named
+      below for ℵ₀-tame classes and regular λ, if the relation has non-forking amalgamation. Lemma 6.11 says which limit
+      models of a complete first-order theory are isomorphic: two of them with different cofinalities are isomorphic if
+      and only if the smaller cofinality is at least the local character cardinal. The definitions of universal chains,
+      limit models, independence relations, the local character cardinal, splitting and tameness in the statement file
+      are those of this article.
+  - title: "Classification theory for abstract elementary classes, volume 1"
+    authors: ["S. Shelah"]
+    id: "arXiv:0705.4137v1 (Chapter I), arXiv:math/0011215v2 (Chapter II)"
+    type: book
+    location: "College Publications, London, 2009: Definitions I.1.2 and I.1.3; Definitions II.1.4 and II.1.9; Observation II.1.11"
+    relationship: background
+    note: >-
+      The axioms of abstract elementary classes, the Löwenheim-Skolem number, strong embeddings, amalgamation and joint
+      embedding, Galois types, and stability. The arXiv versions of the two chapters have the same numbers.
+  - title: "Classification of non elementary classes II. Abstract elementary classes"
+    authors: ["S. Shelah"]
+    id: "doi:10.1007/BFb0082243"
+    type: paper
+    location: "Definition 1.2"
+    relationship: background
+    note: "Introduces abstract elementary classes."
+  - title: "A survey on tame abstract elementary classes"
+    authors: ["W. Boney", "S. Vasey"]
+    id: "doi:10.1201/9781315368078-13, arXiv:1512.00060v4"
+    type: paper
+    location: "Question 2.3.4; Definitions 2.3.1 and 2.3.3"
+    relationship: background
+    note: >-
+      Asks whether uniqueness of limit models in a cardinal is equivalent to superstability in this cardinal. The sixth
+      theorem says that the answer is no. The definitions of these two properties in the statement file are those of this
+      article.
+  - title: "Limit models in strictly stable abstract elementary classes"
+    authors: ["W. Boney", "M. M. VanDieren"]
+    id: "doi:10.1002/malq.202200075, arXiv:1508.04717v6"
+    type: paper
+    location: "Definition 2.1; Conjecture 1.1"
+    relationship: background
+    note: >-
+      Defines the cardinal κ*_λ(K) and conjectures that it is the least regular α such that the (λ, α)-limit models are
+      isomorphic to the (λ, λ)-limit models. By the fifth theorem this is not true for the classes constructed here.
+  - title: "Equivalent definitions of superstability in tame abstract elementary classes"
+    authors: ["R. Grossberg", "S. Vasey"]
+    id: "doi:10.1017/jsl.2017.21, arXiv:1507.04223v5"
+    type: paper
+    location: "Corollary 1.3 and Remark 1.6"
+    relationship: background
+    note: >-
+      For tame classes that have a monster model and are stable in some cardinal, uniqueness of limit models and
+      superstability are equivalent if both are required for all sufficiently large cardinals. The sixth theorem is
+      about a single cardinal and about classes that are not tame.
+  - title: "Toward a stability theory of tame abstract elementary classes"
+    authors: ["S. Vasey"]
+    id: "doi:10.1142/S0219061318500095, arXiv:1609.03252v6"
+    type: paper
+    location: "Theorem 10.8"
+    relationship: background
+    note: >-
+      A theorem related to the third theorem, for tame classes that have a monster model: if such a class is stable in
+      λ, then λ^(<χ) = λ, where χ is a weak form of the local character cardinal of splitting, taken for models of a
+      sufficiently large cardinality in which the class is stable. For complete first-order theories there is a theorem
+      of S. Shelah of this kind; see the proof of Lemma 6.11 in the article of Beard and Mazari-Armida.
+  - title: "Examples of non-tame abstract elementary classes of abelian groups"
+    authors: ["D. Herden", "M. Mazari-Armida", "M. D. Walton"]
+    id: "arXiv:2605.07893v1"
+    type: paper
+    location: "Section 1"
+    relationship: background
+    note: >-
+      Section 1 names other classes that are not tame: those of B. Hart and S. Shelah, of J. T. Baldwin and S. Shelah,
+      and of W. Boney, S. Unger and S. Shelah. The article adds classes of abelian groups.
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C48", "03C45"]
+
+status:
+  scope: >-
+    All theorems and corollaries of the introduction of the paper: Theorems 1.5 and 1.6 and Corollaries 1.7 and 1.8,
+    with the answer to Question 1.4 and the answer to the question of W. Boney and S. Vasey. The last statement of
+    Proposition 4.4, that the classes are not θ-tame for any θ < λ, is a clause of the first theorem; the library
+    contains the whole proposition (P0083.exists_types_ne in Formalized/P0083/Tame.lean). Proposition 4.2 of the paper,
+    the description of all Galois types over a model, is not formalized; the proof in Lean does not need it. The library
+    also contains the definitions for Galois types, as they stand in the articles, and proofs that the statements of the
+    second and of the sixth theorem do not change if they are used (P0083.Source.statement_iff in
+    Formalized/P0083/Source.lean and P0083.Source.isSuperstable_iff in Formalized/P0083/SourceSplitting.lean). They are
+    not compared. No additional hypothesis of set theory, such as the continuum hypothesis, is used. Whether the results
+    of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0083.exists_limitModels_all_isomorphic"
+      file: "P0083/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0083/comparator.json"
+    - declaration: "P0083.not_forall_short_limitModels_not_isomorphic"
+      file: "P0083/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0083/comparator.json"
+    - declaration: "P0083.power_eq_self_of_lt_localCharacterCardinal"
+      file: "P0083/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0083/comparator.json"
+    - declaration: "P0083.exists_isomorphic_short_limitModels_iff"
+      file: "P0083/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0083/comparator.json"
+    - declaration: "P0083.exists_uniqueLimitModels_not_isSuperstable"
+      file: "P0083/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0083/comparator.json"
+    - declaration: "P0083.not_forall_uniqueLimitModels_iff_isSuperstable"
+      file: "P0083/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0083/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files, the statement file, this file and the README.
+        They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. The cardinal λ of the sources is called κ in Lean. (1) The article states the properties of an
+    independence relation for Galois types over a model M. Here they are stated for elements of strong extensions of M.
+    By invariance and monotonicity this is the same (Remark 2.14 of the article). (2) Universal continuity and local
+    character are required for chains of regular length at most κ, and in the article for all regular lengths. A model
+    of cardinality κ contains no longer universal chain of regular length, because there are no maximal models. (3) In a
+    universal chain, every model is universal over the one before it. In Definitions 2.15 and 2.36 the article requires
+    this for any two models of the chain, which is equivalent. (4) An independence relation in Lean may also hold
+    between substructures that are not models of cardinality κ. This has no influence on the other notions. The library
+    proves that (1) to (4) do not change the statement (P0083.Source.statement_iff, P0083.Source.isUniversalChain_iff
+    and P0083.Source.isIndependenceRelation_iff in Formalized/P0083/Source.lean). (5) The axioms on unions of chains are
+    stated for all well-ordered chains, and by Shelah for continuous chains of regular length. The axioms here follow
+    from those of Shelah by induction on the length. The Löwenheim-Skolem axiom is stated for subsets Z of any size,
+    with the bound |Z| + LS(K), as in the paper, and by Shelah only for subsets with at most LS(K) elements. By Claim
+    II.1.8 (3) in Shelah's book this gives the same number LS(K). (6) The members of all chains are substructures of one
+    structure. (7) Galois types are compared in common extensions of cardinality κ, as by Shelah. For κ ≥ LS(K) it is
+    the same if they may have any cardinality (P0083.Source.sameType_iff). (8) If there is no cardinal as in the
+    definition of the local character cardinal, then the article sets this cardinal to infinity, and in Lean it is 0.
+    Under the hypotheses of the theorems there is such a cardinal. (9) The article speaks of the limit model of a given
+    length, because it is unique up to isomorphism. The theorems here are about any limit models of the given lengths.
+    (10) An abstract elementary class is a proper class. In Lean it consists of structures on the sets of a certain
+    bound, which is arbitrary. (11) Splitting is stated for an element c of a strong extension of M, and in the articles
+    for Galois types over M. This is the same (P0083.Source.splits_gtp_iff in Formalized/P0083/SourceSplitting.lean).
+    (12) The definition of the cardinal κ*_κ(K) speaks of chains of regular length at most κ, and Boney and VanDieren
+    admit all regular lengths. There are no longer chains, because there are no maximal models
+    (P0083.Source.isSplittingCardinal_iff). If there is no cardinal as in the definition, then they set κ*_κ(K) to
+    infinity, and in Lean it is 0. In the fifth theorem there is such a cardinal. (13) In the definition of tameness only
+    models of cardinality at least LS(K) are considered, and in the article all models. So the last clause of the first
+    theorem says a little more than in the paper. (14) In the third theorem the condition LS(K) ≤ κ, which belongs to
+    Hypothesis (H) in the sources, is not assumed. (15) The paper assumes in Corollary 1.7 that the cofinalities of the
+    two lengths are different. The fourth theorem does not need this.
+
+
+    The example. It is the class of the paper. The paper defines the models of cardinality at most λ and extends this
+    class to larger cardinalities by a lemma of Shelah. In Lean the class is defined for all cardinalities at once. For
+    structures of cardinality at most λ the definitions agree (P0083.mem_iff_exists_finitary). The relation of strong
+    extension is defined by the condition on the new rows only, (S2) in the paper; it implies the condition (S1) on
+    pairs of columns.
+
+
+    The proof. Models are described by combinatorial data, and not by coordinates and codes that are chosen for each
+    model. Amalgamation, joint embedding, stability and the extension property follow from one lemma on embeddings into
+    an explicit universal extension. The paper constructs free amalgams and derives stability from a description of all
+    Galois types. In Lean free amalgams are used only for non-forking amalgamation. The existence of limit models of all
+    lengths over a given model, which the paper cites, is proved in Formalized/Common/AECChains.lean. The uniqueness
+    property of the independence relation is proved with embeddings of the universal extension into itself, and not with
+    the description of all Galois types. In the proof of Theorem 1.6, the universal extensions of all models come from
+    two steps of the chain in which the type forks, by joint embedding, and not from stability. The embeddings that
+    belong to the sequences go into one chain that is chosen first, and in the paper this chain is constructed at the
+    same time. It is not used that the least cardinal χ with λ^χ > λ is regular.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean: the models of any first-order theory, with elementary substructures, are an abstract elementary
+    class in the sense of the file; the class of all sets satisfies Hypothesis (H) with the relation "c does not lie in
+    M, or it lies in B", and there the local character cardinal is ℵ₀; uniqueness fails for the relation that holds
+    always; in this class two elements have the same Galois type over a set if and only if they are the same element of
+    this set or both lie outside of it; and the second theorem follows from the first one. The agent also compared the
+    definitions with Galois types in Formalized/P0083/Source.lean with those of the article, and it read the theorems
+    there which say that both forms are equivalent. It compared the account of the proof with the explanations in the
+    Lean files, but it did not check the proofs. This file, the README and some explanations in the statement file were
+    revised during the reading; the definitions and the theorems were not changed. On 1 January 2027 the first theorem
+    was extended from μ = ℵ₀ to all regular cardinals μ, with non-forking amalgamation, the isomorphisms over M and the
+    clause on tameness. The last four theorems and the definitions that they need were added, and the texts were changed
+    accordingly. Then a second agent, which had written nothing of this entry, compared the statement file, this file
+    and the README with the paper, the new definitions with the articles from which they come, and the account of the
+    proof with the explanations in the Lean files. It changed two explanations in the statement file and what this file
+    and the README say about Proposition 4.4, and it did not check the proof. No person has checked that the statements
+    say what the paper says. The proof has been checked by Lean's kernel, by the program "lake comparator", which
+    compares the statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0083"
+  statements:
+    - source: "Theorem 1.5 and the last statement of Proposition 4.4 of the paper"
+      lean: "P0083.exists_limitModels_all_isomorphic"
+      module: "P0083.Challenge"
+      status: proved
+      note: >-
+        The cardinal κ is the λ of the paper. That there are models of cardinality κ and limit models of all lengths are
+        clauses of their own, because otherwise other clauses could be true for the reason that there are none.
+    - source: "Question 1.4 of the paper; Problem 4.15 of J. Beard and M. Mazari-Armida, arXiv:2503.11605v3"
+      lean: "P0083.not_forall_short_limitModels_not_isomorphic"
+      module: "P0083.Challenge"
+      status: proved
+      note: "The negation of Theorem 4.1 of Beard and Mazari-Armida without the assumption of tameness."
+    - source: "Theorem 1.6 of the paper"
+      lean: "P0083.power_eq_self_of_lt_localCharacterCardinal"
+      module: "P0083.Challenge"
+      status: proved
+      note: "Without the assumption LS(K) ≤ κ."
+    - source: "Corollary 1.7 of the paper"
+      lean: "P0083.exists_isomorphic_short_limitModels_iff"
+      module: "P0083.Challenge"
+      status: proved
+      note: "Without the assumption that the cofinalities of the two lengths are different."
+    - source: "Corollary 1.8 of the paper"
+      lean: "P0083.exists_uniqueLimitModels_not_isSuperstable"
+      module: "P0083.Challenge"
+      status: proved
+      note: "That there are limit models of all lengths over every model is a clause of its own."
+    - source: "The answer to the question of Boney and Vasey in Section 1.2 of the paper; W. Boney and S. Vasey, arXiv:1512.00060v4, Question 2.3.4"
+      lean: "P0083.not_forall_uniqueLimitModels_iff_isSuperstable"
+      module: "P0083.Challenge"
+      status: proved
+      note: "The negation of the statement that the two properties are equivalent."
+    - source: "Abstract elementary classes and their Löwenheim-Skolem numbers (S. Shelah, Definitions I.1.2, I.1.3 and II.1.4)"
+      lean: "AEC, AEC.LS, AEC.IsStrong, AEC.Model"
+      module: "P0083.Challenge"
+      status: definition
+      note: "The full names of this and the following definitions begin with FirstOrder.Language."
+    - source: "Amalgamation, joint embedding, Galois types and stability (S. Shelah, Definition II.1.9); no maximal models (J. Beard and M. Mazari-Armida, Section 2.1)"
+      lean: "AEC.Amalgamation, AEC.JointEmbedding, AEC.NoMaximalModels, AEC.SameType, AEC.PointedExt, AEC.GaloisType, AEC.Stable"
+      module: "P0083.Challenge"
+      status: definition
+    - source: "Universal chains and limit models (J. Beard and M. Mazari-Armida, Definitions 2.2 and 2.4)"
+      lean: "AEC.UniversalOver, AEC.IsUniversalChain, AEC.IsContinuousChain, AEC.IsLimitModel, AEC.IsLimitModelOver"
+      module: "P0083.Challenge"
+      status: definition
+    - source: "Uniqueness of limit models (W. Boney and S. Vasey, Definition 2.3.3 (2))"
+      lean: "AEC.UniqueLimitModels"
+      module: "P0083.Challenge"
+      status: definition
+    - source: "Tameness (J. Beard and M. Mazari-Armida, Definition 2.1)"
+      lean: "AEC.TypeOver, AEC.GaloisType.restrict, AEC.IsTame"
+      module: "P0083.Challenge"
+      status: definition
+      note: "For models of cardinality at least LS(K)."
+    - source: "Splitting (J. Beard and M. Mazari-Armida, Definition 2.22)"
+      lean: "AEC.Splits"
+      module: "P0083.Challenge"
+      status: definition
+      note: "Stated for elements of strong extensions and not for Galois types."
+    - source: "Superstability (W. Boney and S. Vasey, Definition 2.3.1)"
+      lean: "AEC.IsSuperstable"
+      module: "P0083.Challenge"
+      status: definition
+    - source: "The cardinal κ*_κ(K) (W. Boney and M. M. VanDieren, Definition 2.1)"
+      lean: "AEC.splittingCardinal"
+      module: "P0083.Challenge"
+      status: definition
+    - source: "Independence relations (J. Beard and M. Mazari-Armida, Definitions 2.11 and 2.12)"
+      lean: "AEC.IsTriple, AEC.IndependenceRelation"
+      module: "P0083.Challenge"
+      status: definition
+    - source: "Uniqueness and extension (J. Beard and M. Mazari-Armida, Definition 2.15 (1) and (2))"
+      lean: "AEC.IndependenceRelation.Uniqueness, AEC.IndependenceRelation.Extension"
+      module: "P0083.Challenge"
+      status: definition
+      note: "Stated for elements of strong extensions and not for Galois types."
+    - source: "Universal continuity and local character (J. Beard and M. Mazari-Armida, Definition 2.15 (5) and (9) to (11))"
+      lean: "AEC.IndependenceRelation.UniversalContinuity, AEC.IndependenceRelation.LocalCharacter"
+      module: "P0083.Challenge"
+      status: definition
+      note: "Stated for elements of strong extensions and not for Galois types, and for regular lengths at most κ."
+    - source: "Non-forking amalgamation (J. Beard and M. Mazari-Armida, Definition 2.15 (12))"
+      lean: "AEC.IndependenceRelation.NonforkingAmalgamation"
+      module: "P0083.Challenge"
+      status: definition
+    - source: "Hypothesis 4.2 of J. Beard and M. Mazari-Armida"
+      lean: "AEC.IndependenceRelation.SatisfiesH"
+      module: "P0083.Challenge"
+      status: definition
+      note: "Without the condition LS(K) ≤ κ, which is a clause of its own in the theorems."
+    - source: "The local character cardinal (J. Beard and M. Mazari-Armida, Definition 2.36 (3))"
+      lean: "AEC.IndependenceRelation.localCharacterCardinal"
+      module: "P0083.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib."

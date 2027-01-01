@@ -1,0 +1,17 @@
+{
+  "challenge_module": "P0083.Challenge",
+  "solution_module": "P0083.Solution",
+  "theorem_names": [
+    "P0083.exists_limitModels_all_isomorphic",
+    "P0083.not_forall_short_limitModels_not_isomorphic",
+    "P0083.power_eq_self_of_lt_localCharacterCardinal",
+    "P0083.exists_isomorphic_short_limitModels_iff",
+    "P0083.exists_uniqueLimitModels_not_isSuperstable",
+    "P0083.not_forall_uniqueLimitModels_iff_isSuperstable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
