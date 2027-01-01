@@ -1,0 +1,15 @@
+{
+  "challenge_module": "P0028.Challenge",
+  "solution_module": "P0028.Solution",
+  "theorem_names": [
+    "P0028.exists_omegaOneLike",
+    "P0028.exists_isLofty_forall_not_isRecursivelySaturated",
+    "P0028.exists_isOmegaOneLike_isLofty_not_isRecursivelySaturated",
+    "P0028.exists_isNonstandard_forall_not_isLofty"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
