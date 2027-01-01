@@ -1,0 +1,20 @@
+{
+  "challenge_module": "P0117.Challenge",
+  "solution_module": "P0117.Solution",
+  "theorem_names": [
+    "P0117.exists_isGeneratedBy_complex",
+    "P0117.exists_isGeneratedBy",
+    "P0117.not_isStronglyMinimalVectorField",
+    "P0117.genericTypeIsMinimal_of_vanishesAlongCurve",
+    "P0117.exists_vanishesAlongCurve",
+    "P0117.exists_genericTypeIsMinimal_iff",
+    "P0117.exists_not_isAlgebraicallyIntegrable",
+    "P0117.exists_isDifferentiallyClosedField",
+    "P0117.exists_genericSolution"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
