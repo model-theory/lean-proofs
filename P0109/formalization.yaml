@@ -1,0 +1,322 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Finite central extensions of o-minimal groups are definable"
+  description: >-
+    Let M be an o-minimal structure, for example the field of real numbers, and let G be a group that is definable in M.
+    Let 1 → Γ → E → G → 1 be a central extension of G by a finite group Γ, where E is only an abstract group. A.
+    Berarducci, Y. Peterzil and A. Pillay (2010) asked, for definably connected groups G, when such an extension is
+    equivalent to one that is definable in M. The answer was known to be "always" for commutative groups (Berarducci,
+    Peterzil and Pillay), for definably connected solvable groups (E. Baro and D. Palacín), and for many groups that are
+    definable in o-minimal expansions of the field of real numbers, from the work on a conjecture of J. Milnor on Lie
+    groups. A preprint of I. Amrani (arXiv:1511.06101v4, 2021) states this conjecture as a theorem for all Lie groups.
+    From it the answer follows for all definably connected groups in such expansions. The first theorem says that the
+    answer is always yes, for every o-minimal expansion of a dense linear order without end points and every definable
+    group. By the second theorem the kernel need not be central: if an abstract group E has a homomorphism with a finite
+    kernel onto a definable group G, then, up to isomorphism, E and the homomorphism are definable in M. The proof is an
+    induction on the dimension. It has two main ideas. For groups that are not compact, the definable structure of the
+    extension is put together on double cosets of smaller subgroups. For compact groups, moves on products of conjugates
+    give a section near 1 that is a local homomorphism.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper: what
+    the paper takes from the literature on definable groups is proved, including the construction of a real closed field
+    from the group, and some steps of the induction are different. The proof was written by AI agents and is checked by
+    Lean. No human expert has checked it or the statements. The formalization is part of the project Open problems in
+    model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Finite central extensions of o-minimal groups are definable"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0109/"
+    type: paper
+    location: "Version 2 of 30 December 2026, Question 1.1, Theorem 1.2 and Corollary 1.4"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "Group covers, o-minimality, and categoricity"
+    authors: ["A. Berarducci", "Y. Peterzil", "A. Pillay"]
+    id: "doi:10.1142/S1793744210000259, arXiv:1009.5097v1"
+    type: paper
+    location: "arXiv version: Section 1 (definitions), Section 2 with Problem 2.1, Proposition 2.2 and Theorem 2.9"
+    relationship: background
+    note: >-
+      The source of the question. Theorem 2.9 is the answer for commutative groups. Proposition 2.2 says, for o-minimal
+      expansions of the field of real numbers, that the extension is definable if and only if it is a covering of
+      topological groups. After it the authors write that they do not know the answer even for the group SO(3) over the
+      real numbers and a kernel with two elements.
+  - title: "Finite central extensions of o-minimal groups"
+    authors: ["E. Baro", "D. Palacín"]
+    id: "doi:10.1007/s00209-025-03796-6, arXiv:2407.16440v2"
+    type: paper
+    location: "Section 1, Theorem 3.4, Proposition 3.1 and Corollary 5.4 of the arXiv version"
+    relationship: background
+    note: >-
+      The answer for definably connected solvable groups (Theorem 3.4), without new parameters. For o-minimal expansions
+      of real closed fields the question is reduced to definably simple groups (Corollary 5.4). Section 1 attributes the
+      conjecture that the answer is always positive to Berarducci, Peterzil and Pillay, and describes the conjecture of
+      Milnor as open in general. The paper named first uses Proposition 3.1, on groups without elements of finite order.
+  - title: "On the homology of Lie groups made discrete"
+    authors: ["J. Milnor"]
+    id: "doi:10.1007/BF02564625"
+    type: paper
+    location: "Introduction, Lemma 3 and page 78"
+    relationship: background
+    note: >-
+      The conjecture of Milnor: a Lie group and the same group with the discrete topology have classifying spaces with
+      the same homology with finite coefficients. It is proved there for groups whose identity component is solvable
+      (Lemma 3). Page 78 has a theorem of J. Mather from which the answer for SO(3) over the real numbers follows.
+  - title: "Homology of classical Lie groups made discrete, I. Stability theorems and Schur multipliers"
+    authors: ["C.-H. Sah"]
+    id: "doi:10.1007/BF02621918"
+    type: paper
+    location: "Page 309, the corollary"
+    relationship: background
+    note: >-
+      The conjecture of Milnor in degrees at most 2, with coefficients in the integers modulo a prime number, for all
+      Lie groups whose Levi components do not involve one of ten exceptional simple groups. If such a group is connected
+      and definable in an o-minimal expansion of the field of real numbers, this gives the answer to the question;
+      Section 1.1 of the paper named first explains how.
+  - title: "Generators and relations in compact Lie groups"
+    authors: ["M. V. Borovoi"]
+    id: "doi:10.1007/BF01077826"
+    type: paper
+    location: "Funct. Anal. Appl. 18 (1984), 133–135; cited after R. Gramlich, arXiv:0708.1560v1, Theorem 3.1"
+    relationship: background
+    note: >-
+      As an abstract group, a simply connected compact semisimple Lie group is the amalgam of certain subgroups of rank
+      one and two. With this theorem and the results of Mather and Sah the answer also follows for the three compact
+      groups among the ten simple groups that Sah leaves out; Section 1.1 of the paper named first explains how.
+  - title: "The Friedlander-Milnor conjectures"
+    authors: ["I. Amrani"]
+    id: "arXiv:1511.06101v4"
+    type: paper
+    location: "Theorem 1.7 (the same as Theorem 8.1)"
+    relationship: background
+    note: >-
+      This preprint states the conjecture of Milnor as a theorem for all Lie groups. From it the answer to the question
+      follows for all definably connected groups in o-minimal expansions of the field of real numbers, in the same way
+      as from the corollary of Sah. Neither the paper named first nor the proof in Lean uses
+      the preprint.
+  - title: "On central extensions and definably compact groups in o-minimal structures"
+    authors: ["E. Hrushovski", "Y. Peterzil", "A. Pillay"]
+    id: "doi:10.1016/j.jalgebra.2010.11.001, arXiv:0811.0089v1"
+    type: paper
+    location: "Fact 1.1, Claim 3.1 and Lemma 8.1 of the arXiv version"
+    relationship: background
+    note: >-
+      The paper takes from here the structure of definably simple and of semisimple groups, and the fact that every
+      element of a definably connected group is a product of a bounded number of n-th powers. The proof in Lean does not
+      use these theorems.
+  - title: "Definably simple groups in o-minimal structures"
+    authors: ["Y. Peterzil", "A. Pillay", "S. Starchenko"]
+    id: "doi:10.1090/S0002-9947-00-02593-9"
+    type: paper
+    location: "Theorem 4.1 and Section 3.2.1"
+    relationship: background
+    note: >-
+      Theorem 4.1 describes the definable groups without nontrivial commutative normal subgroups by semialgebraic groups
+      over definable real closed fields. The paper uses this for definably simple groups. The proof in Lean constructs a
+      real closed field from the group by itself; an observation on curves in a group is taken from Section 3.2.1.
+  - title: "A trichotomy theorem for o-minimal structures"
+    authors: ["Y. Peterzil", "S. Starchenko"]
+    id: "doi:10.1112/S0024611598000549"
+    type: paper
+    location: "Theorems 1.1 and 1.2"
+    relationship: background
+    note: >-
+      The theorem describes an arbitrary o-minimal structure near a point. Many ideas for the construction of the field
+      in Lean are taken from its proof; the heads of the files in Formalized/P0109/General/Field say where. The theorem
+      itself is not used.
+  - title: "A Jordan-Chevalley decomposition beyond algebraic groups"
+    authors: ["A. Conversano"]
+    id: "doi:10.1112/jlms.70197, arXiv:2203.02637v4"
+    type: paper
+    location: "Facts 2.5 and 2.6 of the arXiv version"
+    relationship: background
+    note: >-
+      Facts on definable groups without elements of finite order, with references. The paper cites them from here; in
+      Lean what is needed of them is proved.
+  - title: "Solvable groups definable in o-minimal structures"
+    authors: ["M. J. Edmundo"]
+    id: "doi:10.1016/S0022-4049(03)00085-9, arXiv:math/0012041v2"
+    type: paper
+    location: "Theorem 7.1 of the arXiv version"
+    relationship: background
+    note: "Definable choice for families of subsets of a definable group. The paper uses this theorem, and the proof in Lean does not."
+  - title: "Lie groups beyond an introduction"
+    authors: ["A. W. Knapp"]
+    id: "doi:10.3792/euclid/9798989504206"
+    type: book
+    location: "Digital second edition, 2023, Chapters IV, VI and VII"
+    relationship: background
+    note: >-
+      The facts on maximal tori and on the Bruhat decomposition of semisimple Lie groups that the paper uses. The proof
+      in Lean uses neither of them. It takes facts on semisimple Lie algebras from TauCeti.
+  - title: "Invariant functions on Lie groups and Hamiltonian flows of surface group representations"
+    authors: ["W. M. Goldman"]
+    id: "doi:10.1007/BF01389091"
+    type: paper
+    location: "Section 4"
+    relationship: background
+    note: "The twist flows on spaces of representations. The moves on products of conjugates, which the paper and the proof in Lean use for compact groups, are algebraic versions of them."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). The proof uses its theorems on semisimple Lie algebras, on polynomials over real
+      closed fields and on group extensions. Files of a later version, on the decomposition of definable sets into cells
+      and on their dimension, are copied to Formalized/Vendor/TauCeti. The statement file does not use TauCeti.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The proof uses
+      its monotonicity theorem for definable functions in o-minimal structures and its results on real closed fields. A
+      part of another file, on signs of polynomials, is copied to Formalized/Vendor/PaperLib. The statement file repeats
+      its definition of o-minimal structures, with other explanations.
+
+classification:
+  arxiv: ["math.LO", "math.GR"]
+  msc2020: ["03C64", "20J06", "22E15"]
+
+status:
+  scope: >-
+    The main theorem of the paper, Theorem 1.2, and Corollary 1.4. The other results of its introduction are not
+    formalized: that no other parameters than those of G are needed, if G is definably connected (Theorem 1.3); that a
+    group with a homomorphism with a finite kernel onto a Lie group is itself a Lie group and a covering of it, in
+    exactly one way (Corollary 1.5); and Theorem 1.6, on central extensions of compact connected semisimple Lie groups
+    with arbitrary kernels. The library contains a theorem that is related to the first part of Theorem 1.6 and that the
+    compared theorems do not use: every central extension of the group of automorphisms of a compact semisimple Lie
+    algebra over the real numbers by a finite group, as abstract groups, has a section near 1 that is a local
+    homomorphism (P0109.Twist.exists_local_section in Formalized/P0109/General/Twist/Covering.lean; the Lie algebra is
+    given by a bracket on a Euclidean space). Cases of the first theorem were proved by others (see sources): for
+    definably connected groups that are commutative or solvable, and for many groups that are definable in o-minimal
+    expansions of the field of real numbers. For all definably connected groups in such expansions the answer follows
+    from the theorem in the preprint of I. Amrani. Whether the other results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0109.exists_equiv_definable_extension"
+      file: "P0109/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0109/comparator.json"
+    - declaration: "P0109.exists_definable_group_of_finite_kernel"
+      file: "P0109/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0109/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) Problem 2.1 asks when the structure that consists of M, the group E and the homomorphism from E to G
+    is naturally interpretable in M. The theorems say what this means by the definition in the source, with parameters:
+    there are a definable group X and a definable homomorphism from X to G, and an isomorphism from E to X that respects
+    the homomorphisms to G. In the first theorem it also respects the homomorphisms from Γ, as in the article of Baro
+    and Palacín and in the paper. (2) Definable means definable with parameters. If G is definable without parameters,
+    the theorems do not say that X is, too; see status.scope. (3) The source speaks of o-minimal structures and names no
+    condition on the order. In Lean, as in the article of Baro and Palacín and in the paper, the order is dense and has
+    no end points. (4) In Lean the language has a symbol for the order. In the source the order is definable without
+    parameters; a symbol for it can be added, and the definable sets remain the same. (5) In the question the group G is
+    definably connected. This is not assumed. (6) A definable group is a group whose elements form a definable subset of
+    a power of M, as in the source. Groups on quotients of such sets are not considered. (7) The paper regards Γ as a
+    subgroup of E. In Lean there is an injective homomorphism from Γ to E.
+
+
+    The proof. The paper takes facts on definable groups from the literature: the structure of definably simple groups,
+    facts on groups without elements of finite order, the theorem on commutative groups, definable choice, and the fact
+    on products of n-th powers. In Lean everything that is needed of them is proved. In particular, if M is not an
+    expansion of a field, then a real closed field is constructed from the group. The paper divides the group by its
+    centre and treats the definably simple factors one by one. In Lean the quotient is a group of automorphisms of a
+    semisimple Lie algebra, or the group is generated by two smaller groups that commute with each other. The induction
+    in Lean is about quotients of definable groups by definable normal subgroups without elements of finite order, and
+    it shows at the same time that every subgroup of finite index of a definable extension by a finite group is
+    definable; this gives the uniqueness of the definable structure, which the paper derives from the fact on n-th
+    powers. If the Killing form is not negative definite, then the paper uses three subgroups for which finitely many
+    double cosets cover the group, and finds them with the Bruhat decomposition; in Lean it is enough that finitely many
+    double cosets contain almost all elements, and there can be more than three subgroups. If the Killing form is
+    negative definite, then the paper proves the properties of the moves for one compact Lie group and transfers them
+    from the real numbers to other real closed fields; in Lean they are proved for all compact Lie algebras of a given
+    dimension at once and then transferred. The paper uses that the preimage of a maximal torus is commutative; in Lean
+    maximal tori do not occur, and the moves use m-th powers, for a number m such that x ^ m and y commute if the images
+    of x and y in the quotient commute.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean. With the theorem of Tarski, which was taken from TauCeti, the ordered field of the real numbers is
+    o-minimal in the sense of the statement file, and the group of the rotations of the three-dimensional space, with
+    the nine entries of the matrix as coordinates, is a definable group in it. So the first theorem applies to the
+    central extensions of this group by a group with two elements, the case for which Berarducci, Peterzil and Pillay
+    had written that they did not know the answer. The kernel has to be finite: in every o-minimal structure on the
+    ordered set of the real numbers, the conclusion of the second theorem is false for all kernels that are infinite and
+    countable. The agent that wrote the statement file, which had not written the proof either, had tested it before:
+    the second theorem implies the first one; the question in other words, with homomorphisms in place of the notion of
+    an extension, follows from the first theorem; the ordered set of the real numbers is o-minimal; with the trivial
+    group for G the second theorem says that every finite group is isomorphic to a definable one; and without the
+    hypothesis that the structure is o-minimal the first theorem is false. A third AI agent, which had not written the
+    proof, had compared the theorems of the library from which the two theorems are derived with the question and with
+    version 1 of the paper. The reader compared the account of the proof with the explanations in the Lean files, but it
+    did not check the proof. During the reading a passage on the preprint of I. Amrani was added to the introduction of
+    the statement file, to this file and to the README; the definitions and the theorems were not changed. No person has
+    checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by the program
+    "lake comparator", which compares the statement file with the solution, and by the independent kernels con-ron and
+    nanoda.
+
+alignment:
+  namespace: "P0109"
+  statements:
+    - source: "Question 1.1 and Theorem 1.2 of the paper; Problem 2.1 of A. Berarducci, Y. Peterzil and A. Pillay, arXiv:1009.5097v1"
+      lean: "P0109.exists_equiv_definable_extension"
+      module: "P0109.Challenge"
+      status: proved
+      note: "The question assumes that G is definably connected. The theorem and the paper do not."
+    - source: "Corollary 1.4 of the paper"
+      lean: "P0109.exists_definable_group_of_finite_kernel"
+      module: "P0109.Challenge"
+      status: proved
+    - source: "O-minimal structures (Section 1 of the paper; A. Berarducci, Y. Peterzil and A. Pillay, Section 1)"
+      lean: "IsOMinimal, IsFiniteUnionOfPointsAndIntervals, IsOpenIntervalOrRay"
+      module: "P0109.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language and with Set. The definitions are those of PaperLib."
+    - source: "Definable groups and definable homomorphisms (Section 2.1 of the paper; A. Berarducci, Y. Peterzil and A. Pillay, Section 1)"
+      lean: "P0109.DefinableGroup, P0109.DefinableMap"
+      module: "P0109.Challenge"
+      status: definition
+
+acknowledgements: >-
+  The formalization is based on Mathlib, TauCeti and PaperLib.

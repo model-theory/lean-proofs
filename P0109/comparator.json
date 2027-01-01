@@ -1,0 +1,9 @@
+{
+  "challenge_module": "P0109.Challenge",
+  "solution_module": "P0109.Solution",
+  "theorem_names": [
+    "P0109.exists_equiv_definable_extension",
+    "P0109.exists_definable_group_of_finite_kernel"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
