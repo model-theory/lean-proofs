@@ -8,7 +8,7 @@ project:
     to D and the type of (a, b) over a set B has SU-rank 1, then (a, b) can be regarded as a generic point of a plane
     curve that is defined over B. The canonical base of the strong type of (a, b) over B takes the place of the
     coefficients of the curve, and its SU-rank is the dimension of the family of all conjugates of the curve. B. Kim
-    calls D k-linear if these ranks are at most k, and linear if they are at most 1. His pseudolinearity conjecture
+    calls D k-linear if these ranks are at most k, and linear if they are at most 1. Kim's pseudolinearity conjecture
     (2007) says that D is linear if it is k-linear for some k. It was known for stable theories, for ω-categorical
     simple theories (I. Tomašić and F. O. Wagner), and for k ≤ 3 in all simple theories (D. Arras), with proofs that use
     groups. The main theorem says that the conjecture is true for all simple theories, if the members of D are tuples of
