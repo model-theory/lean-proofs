@@ -13,6 +13,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0038](P0038) | Noncommutative groups with a homogeneous pregeometry | [Challenge.lean](P0038/Challenge.lean) |
 | [P0041](P0041) | A simple 1-based theory that does not eliminate hyperimaginaries | [Challenge.lean](P0041/Challenge.lean) |
 | [P0041b](P0041b) | A simple theory in which forking and thorn-forking are different | [Challenge.lean](P0041b/Challenge.lean) |
+| [P0046](P0046) | A characterization of NTP₂ theories by singular local character | [Challenge.lean](P0046/Challenge.lean) |
 | [P0079](P0079) | An unstable theory whose generic automorphisms are axiomatizable | [Challenge.lean](P0079/Challenge.lean) |
 | [P0091](P0091) | Simplicity and order properties in NTP₂ theories | [Challenge.lean](P0091/Challenge.lean) |
 | [P0092](P0092) | The order types of nonstandard models of Peano arithmetic depend on the theory | [Challenge.lean](P0092/Challenge.lean) |

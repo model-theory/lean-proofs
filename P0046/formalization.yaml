@@ -1,0 +1,329 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A characterization of NTP₂ theories by singular local character"
+  description: >-
+    Let T be a complete theory, let |T| be the number of formulas of its language, and let μ be a singular cardinal with
+    |T| < cf(μ). I. Kaplan and P. Simon proved that types in NIP theories have a weak form of local character at such
+    cardinals, and they asked whether NTP₂ theories have it, too. One of their questions is about global types, that is,
+    complete types over the monster model. Let T be NTP₂, and let p be a global type that does not fork over a model M
+    of size μ. Is there a model of size less than μ over which p does not fork? The answer was known to be yes for
+    simple theories. For NIP theories it was known only if p is finitely satisfiable in M. The answers to all questions
+    are yes. (1) If T is NTP₂ and p does not fork over M, then p does not fork over some elementary submodel N of M of
+    size less than μ. (2) In an NTP₂ theory, every type over a model M of size μ does not fork over some elementary
+    submodel of M of size less than μ, and every type over a set A of size μ does not divide over some subset of A of
+    size less than μ. (3) If T is NIP and p is invariant over M, then p is invariant over some elementary submodel of M
+    of size less than μ. (4) Conversely, if one of the statements in (1) and (2) is true for one such cardinal μ and for
+    all types in a single variable, then T is NTP₂. The same holds for the weaker version of (1) in which p is finitely
+    satisfiable in M and N need not be contained in M. (5) If T is not NTP₂, then for every cardinal μ > |T|, regular or
+    singular, there is a global type in a single variable that is finitely satisfiable in a model of size μ, but divides
+    over all sets of size less than μ.
+
+
+    The statements are those of the paper named under sources, except that the paper has (1) also for arbitrary sets in
+    the place of models. The proof differs in part from the one in the paper: facts on NTP₂ theories that the paper
+    cites are proved, and the construction for (5) and the proof of the main lemma on patterns of formulas are
+    different. The theorem of A. Chernikov that NTP₂ theories are resilient is used in the paper and here. For it the
+    proof here has a copy of Chernikov's own formal proof. The other parts of the proof were written by AI agents. All
+    of it is checked by Lean. No human expert has checked the statements or the parts that were written here. The
+    formalization is part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A characterization of NTP₂ theories by singular local character"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0046/"
+    type: paper
+    location: "Version 4 of 31 December 2026, Questions 1.1 and 1.2, Theorem 1.3 for models, Theorems 1.4 and 1.5, and
+    Corollary 1.6"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper, where Theorem 1.3 is stated for models only. The proof in Lean
+      differs in part from the one in the paper; the places are listed under fidelity.divergences and in the README. The
+      paper says of itself that AI agents found its results and proofs and wrote most of the text, and that no human
+      expert has checked the proofs. The paper and the formalization come from the same project, Open problems in model
+      theory, and the author of the formalization takes part in it.
+  - title: "Some NIP-like phenomena in NTP₂"
+    authors: ["I. Kaplan", "P. Simon"]
+    id: "doi:10.4171/MLM/5/7, arXiv:1707.05087v2"
+    type: paper
+    location: "Definitions 2.1 and 2.2; Theorem 5.1, Question 5.2, Corollary 5.4, Example 5.5, Questions 5.7 and 5.8; Theorem 4.4 and Corollary 4.7"
+    relationship: background
+    note: >-
+      The source of the questions and of the definitions of NIP and NTP₂. The numbers are those of the second version on
+      arXiv, of 2025; the printed text is in the volume Model Theory and Groups (Münster Lectures in Mathematics 5,
+      2026). Of these questions, the first version, of 2017, has only Question 5.2. Theorem 5.1 and Corollary 5.4 are
+      the results for NIP theories. By Example 5.5 one cannot replace nonforking by finite satisfiability in the theory
+      of the random graph. Theorem 4.4 and Corollary 4.7 are about patterns of formulas; a finite form of the corollary
+      is a step of the proof here.
+  - title: "An independence theorem for NTP₂ theories"
+    authors: ["I. Ben Yaacov", "A. Chernikov"]
+    id: "doi:10.1017/jsl.2013.22, arXiv:1207.0289v2"
+    type: paper
+    location: "Definition 4.8, Proposition 4.11 and Question 4.14(i); Proposition 2.8"
+    relationship: background
+    note: >-
+      The definition of resilient theories, the proof that simple theories and NIP theories are resilient, and the
+      question whether all NTP₂ theories are resilient. The positive answer is the theorem of A. Chernikov that the
+      proof uses; see related_formalizations. Proposition 2.8 is the chain condition for nonforking over models.
+  - title: "Forking and dividing in NTP₂ theories"
+    authors: ["A. Chernikov", "I. Kaplan"]
+    id: "doi:10.2178/jsl/1327068688, arXiv:0906.2806v2"
+    type: paper
+    location: "Theorem 1.1"
+    relationship: background
+    note: "In NTP₂ theories forking over a model is the same as dividing over it. The paper cites this theorem, and the proof here includes it."
+  - title: "On amalgamation in NTP₂ theories and generically simple generics"
+    authors: ["P. Simon"]
+    id: "doi:10.1215/00294527-2020-0003, arXiv:1708.00182v1"
+    type: paper
+    location: "Corollary 2.3"
+    relationship: background
+    note: "The amalgamation theorem for nonforking types. The paper cites it, and the proof here includes it for models."
+  - title: "Theories without the tree property of the second kind"
+    authors: ["A. Chernikov"]
+    id: "doi:10.1016/j.apal.2013.10.002, arXiv:1204.0832v3"
+    type: paper
+    location: "Corollary 2.9 and Lemma 3.2; Fact 4.1, Definition 4.8 and Theorem 4.9"
+    relationship: background
+    note: >-
+      A theory that is not NTP₂ has a formula φ(x; y) with the tree property of the second kind such that x is a single
+      variable. The paper cites this, and the proof here includes it. By Fact 4.1 a theory is simple if and only if
+      dividing has local character. Theorem 4.9 characterizes the NTP₂ theories by another weak form of local character,
+      which is called generic local character.
+  - title: "Fractional Helly property and combinatorics of forking in NTP₂ theories"
+    authors: ["A. Chernikov", "C. Jiang"]
+    id: "arXiv:2605.18123v1"
+    type: paper
+    location: "Proposition 9.15 and Conjecture 9.17"
+    relationship: background
+    note: "About a uniform form of local character for types over finite sets, which implies NTP₂. It is not used here."
+  - title: "A guide to NIP theories"
+    authors: ["P. Simon"]
+    id: "doi:10.1017/CBO9781107415133"
+    type: book
+    location: "Section 1.1, Definition 2.15 and Corollary 5.22, of the author's version of 16 October 2015"
+    relationship: background
+    note: >-
+      The definitions of monster models and of invariant types. By Corollary 5.22 a global type in an NIP theory is
+      invariant over a model if and only if it does not fork over the model.
+  - title: "Stable and simple theories (Lecture notes)"
+    authors: ["E. Casanovas"]
+    id: "https://www.ub.edu/modeltheory/documentos/stability.pdf"
+    type: other
+    location: "Version of 5 September 2007, Definitions 3.6 and 4.3 and Remark 4.4"
+    relationship: background
+    note: "The definitions of dividing and forking."
+
+related_formalizations:
+  - id: "https://github.com/archernikov/ntp2-resilience"
+    relationship: builds-on
+    note: >-
+      The formal proof by A. Chernikov that NTP₂ theories are resilient (Apache License 2.0; the registry has it as
+      PALOMAR-2026-12-24-000151). The files of it for this implication are copied to Formalized/Vendor/NTP2Resilience,
+      from the commit 7b32e4c2c37f3692162cf235b9260c688c733550, with small changes that are listed in the head of each
+      file, and with its licence and its notice. It is stated for languages and models of the smallest size that Lean
+      allows. Formalized/Common/ResilienceTransfer.lean extends it to all sizes.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0) of the proof, for saturated structures and complete types. Four lemmas of a later
+      version of it are copied to Formalized/Vendor/TauCeti. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib, for the definition of indiscernible sequences and for Ramsey's theorem. The files of it that the proof
+      uses are copied without changes to the folder PaperLib. A part of another one, on definable and algebraic closure,
+      is copied to Formalized/Vendor/PaperLib. The statement file does not use PaperLib.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C55"]
+
+status:
+  scope: >-
+    Theorems 1.4 and 1.5 and Corollary 1.6 of the paper, and Theorem 1.3 if the set A in it is a model. The paper proves
+    Theorem 1.3 for global types that do not fork over an arbitrary set A of size μ, and then the smaller set is a
+    subset of A. This is not formalized. Neither are the examples in Section 7 of the paper. They show that the
+    conditions on μ cannot be omitted, and that the corresponding statements on finite satisfiability and on invariant
+    types are not true in the theory of the random graph. The theorems of others on NTP₂ theories that the proof uses
+    are proved as well. Whether the results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0046.exists_smaller_model_nonforking"
+      file: "P0046/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0046/comparator.json"
+    - declaration: "P0046.localCharacter_over_models_and_sets"
+      file: "P0046/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0046/comparator.json"
+    - declaration: "P0046.exists_smaller_model_invariant"
+      file: "P0046/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0046/comparator.json"
+    - declaration: "P0046.isNTP2_tfae"
+      file: "P0046/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0046/comparator.json"
+    - declaration: "P0046.exists_type_that_divides"
+      file: "P0046/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0046/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+    - method: agent
+      models: ["OpenAI GPT-6 (Codex)"]
+      tool_setup: >-
+        The files in Formalized/Vendor/NTP2Resilience, with the proof that NTP₂ theories are resilient, are copies from
+        the project of A. Chernikov. According to the metadata of that project, an agent with this model wrote them.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The first theorem is Theorem 1.3 of the paper for a model M in the place of the set A. This is what
+    Question 5.7 of Kaplan and Simon asks for. (2) The paper fixes a monster model for a cardinal that is larger than
+    all others that occur. In Lean the statements are about every model U of T that is κ-saturated and strongly
+    κ-homogeneous for some cardinal κ > μ, and the models M and N are elementary substructures of U. (3) Kaplan and
+    Simon do not repeat the bounds for the sizes of the smaller model and the smaller set in Question 5.2; here they are
+    those of their Theorem 5.1, as in the paper. (4) A type over a set A with fewer than κ elements is given by a tuple
+    a in U that realizes it. That this type does not fork over N means that a satisfies no formula with parameters from
+    A that forks over N. (5) A formula with parameters is given by a formula φ(x; y) and a tuple b. Dividing and forking
+    are defined in U, as in the books. Casanovas demands k ≥ 2 in the definition of dividing; here k is arbitrary, which
+    makes no difference. (6) TP₂ is defined in some model of the theory, and consistent means that any finitely many of
+    the formulas have a common solution. The independence property is defined with r tuples for every number r; Kaplan
+    and Simon use an infinite sequence. By compactness both are the same. (7) |T| is written as the maximum of ℵ₀ and
+    the number of the symbols of the language. (8) Invariant types are defined by the types of the parameters: whether
+    φ(x; b) belongs to p depends only on φ and on the type of b over M. In a monster model this is the same as being
+    fixed by all automorphisms over M. (9) The characterization is a list of nine equivalent statements: that T is NTP₂,
+    the four statements (ii) to (v) of Theorem 1.4 for types in any finite number of variables, and the same four for
+    types in a single variable. (10) The first three theorems do not assume that T is complete. (11) The language and
+    the models have the same bound of Lean for their size. This is no restriction, because the bound is arbitrary.
+
+
+    The proof. It has the same main steps as in the paper, with the following differences. The paper cites the theorems
+    on NTP₂ theories that it needs. Here the following are proved: forking over a model is the same as dividing over it,
+    by a combinatorial lemma that is not the broom lemma of Chernikov and Kaplan; the chain condition for nonforking
+    over models; the amalgamation theorem of Simon for models; and the theorem of Chernikov on formulas in a single
+    variable. That NTP₂ theories are resilient is proved by a copy of Chernikov's formal proof. For tuples a_0, …,
+    a_{r-1} and, for every set K of indices, a formula φ(x; b_K) that is true for the tuples a_j with j ∈ K and that
+    k-divides over the others, the paper derives a contradiction from Theorem 4.4 of Kaplan and Simon if there are such
+    patterns for all r. Here a bound for r is proved from resilience, for one formula φ and one number k; the proof
+    follows that of their Theorem 4.4. For theories that are not NTP₂, the paper starts with an array in which any two
+    formulas in a row are inconsistent, and it adds new function symbols for solutions of finitely many formulas. In
+    Lean there is a number k such that no k formulas in a row have a common solution, the rows are mutually
+    indiscernible from the beginning, only the Skolem functions of the language are added, and the tuples whose types
+    converge to p are limits of values of these functions.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI agent that had not written the proof (28 December 2026)"
+    - "Two AI agents that had written neither the proof nor the statement file"
+  notes: >-
+    When the proof was finished, on 28 December 2026, another AI agent checked the theorems and the definitions of the
+    library. It found no mistake in them, and some explanations were corrected. The statement file has definitions of
+    its own; P0046/Solution.lean proves that they agree with those of the library in a monster model. An AI agent that
+    had written neither the proof nor the statement file read the statement file by itself, compared its definitions
+    with the sources and its theorems with the questions and with the paper, and tested them with small proofs in Lean:
+    the theory of infinite sets is NTP₂ and NIP, every set of infinite cardinality κ is a monster model of it for κ, and
+    ℵ_{ω₁} satisfies the conditions on μ, so the hypotheses of the first four theorems can be satisfied together; in
+    this theory types in one variable over sets have local character, and the type of an element b over the monster
+    model does not fork over a small set C if and only if b belongs to C; in the order of the rational numbers, local
+    character over sets is false at the regular cardinal ℵ₀; the theory of the group of all functions from ℕ to ℤ with
+    finite support, with a relation for disjoint supports, is not NTP₂; a global type that is finitely satisfiable in a
+    set is invariant over it, and a type that is invariant over a set does not fork over it; in a monster model,
+    invariant over a small set means fixed by all automorphisms over it; Questions 5.7 and 5.8, and Question 5.2 for
+    types in one variable that are given as sets of formulas, are answered by the theorems in the words of the source;
+    and by the last theorem the statements for global types fail in theories that are not NTP₂, also for regular
+    cardinals. The agent compared the account of the proof with the explanations in the Lean files, but it did not check
+    the proof. This file, the README and some explanations in the statement file were revised during this reading; the
+    definitions and the theorems were not changed. A second agent, which had not written them either, then read the
+    statement file, this file and the README with the notes of the first one, and compared the theorems with the paper
+    once more. It corrected one explanation in P0046/Solution.lean, and it did not repeat the tests. No person has
+    checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by the program
+    "lake comparator", which compares the statement file with the solution, and by the independent kernels con-ron and
+    nanoda.
+
+alignment:
+  namespace: "P0046"
+  statements:
+    - source: "Theorem 1.3 of the paper, for models; Question 5.7 of I. Kaplan and P. Simon, arXiv:1707.05087v2"
+      lean: "P0046.exists_smaller_model_nonforking"
+      module: "P0046.Challenge"
+      status: proved
+      note: "The positive answer, in the strongest version of the question: the smaller model is a submodel of M."
+    - source: "Question 1.1 of the paper; Question 5.2 of I. Kaplan and P. Simon"
+      lean: "P0046.localCharacter_over_models_and_sets"
+      module: "P0046.Challenge"
+      status: proved
+      note: "The positive answers to both parts, for types over models and forking and for types over sets and dividing. They are the implications from (i) to (iv) and (v) in Theorem 1.4 of the paper."
+    - source: "Corollary 1.6 of the paper; Question 5.8 of I. Kaplan and P. Simon"
+      lean: "P0046.exists_smaller_model_invariant"
+      module: "P0046.Challenge"
+      status: proved
+      note: "The positive answer, again with a submodel of M."
+    - source: "Theorem 1.4 of the paper"
+      lean: "P0046.isNTP2_tfae"
+      module: "P0046.Challenge"
+      status: proved
+      note: "The last sentence of Theorem 1.4, on types in one variable, is contained in the list of equivalent statements."
+    - source: "Theorem 1.5 of the paper"
+      lean: "P0046.exists_type_that_divides"
+      module: "P0046.Challenge"
+      status: proved
+      note: "The formula φ(x; y) depends only on the theory. The two parts (a) and (b) of the theorem are in the reverse order."
+    - source: "Statements (ii) to (v) of Theorem 1.4 of the paper"
+      lean: "P0046.LocalCharacterForGlobalTypes, P0046.LocalCharacterForCoheirs, P0046.LocalCharacterOverModels, P0046.LocalCharacterOverSets"
+      module: "P0046.Challenge"
+      status: definition
+      note: "For a monster model U, a cardinal μ and a number n of variables."
+    - source: "TP₂, NTP₂ and NIP theories (Section 2.4 of the paper; I. Kaplan and P. Simon, Definitions 2.1 and 2.2)"
+      lean: "P0046.IsNTP2, P0046.IsNIP"
+      module: "P0046.Challenge"
+      status: definition
+      note: "For finite tuples x and y."
+    - source: "Dividing and forking (Section 2.3 of the paper; E. Casanovas, Definitions 3.6 and 4.3)"
+      lean: "P0046.SameTypeOver, P0046.Divides, P0046.Forks"
+      module: "P0046.Challenge"
+      status: definition
+      note: "In a monster model."
+    - source: "Global types (Sections 1, 2.1 and 2.3 of the paper; P. Simon, A guide to NIP theories, Definition 2.15)"
+      lean: "P0046.GlobalType, P0046.GlobalType.Contains, P0046.GlobalType.DoesNotForkOver, P0046.GlobalType.IsFinitelySatisfiableIn, P0046.GlobalType.IsInvariantOver"
+      module: "P0046.Challenge"
+      status: definition
+      note: "Complete types over U in n variables."
+    - source: "Monster models (Section 2.1 of the paper)"
+      lean: "P0046.IsMonster"
+      module: "P0046.Challenge"
+      status: definition
+      note: "κ-saturated and strongly κ-homogeneous."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib, and it contains the formal proof by A. Chernikov that NTP₂ theories are resilient."

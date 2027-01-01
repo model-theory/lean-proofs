@@ -1,0 +1,12 @@
+{
+  "challenge_module": "P0046.Challenge",
+  "solution_module": "P0046.Solution",
+  "theorem_names": [
+    "P0046.exists_smaller_model_nonforking",
+    "P0046.localCharacter_over_models_and_sets",
+    "P0046.exists_smaller_model_invariant",
+    "P0046.isNTP2_tfae",
+    "P0046.exists_type_that_divides"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
