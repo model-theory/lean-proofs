@@ -1,0 +1,237 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A stable theory of finite rank without the canonical base property"
+  description: >-
+    Let T be a complete stable theory of finite U-rank, and let a and b be finite tuples of imaginaries in a monster
+    model of T. Suppose that the type of a over b is stationary and that b is its canonical base. The theory T has the
+    canonical base property if the type of b over a is then always almost internal to the family of all types of U-rank
+    1, and if this is also true over all sets of parameters. The property goes back to results of F. Campana on compact
+    complex spaces. A. Pillay and M. Ziegler proved it for types of finite rank in differentially closed fields of
+    characteristic zero. R. Moosa and A. Pillay report the conjecture that every stable theory of finite rank has it.
+    The answer is no. This is a theorem of E. Hrushovski, D. Palacín and A. Pillay. M. Loesch and D. Palacín proved that
+    the theory of the ring C[x]/(x²), the ring of dual numbers over the complex numbers, does not have the property.
+    That this theory is categorical in all uncountable cardinals is a theorem of K.-P. Podewski and J. Reineke.
+
+
+    The first theorem in Lean is about this ring. Its theory in the language of rings is complete, stable, ω-stable and
+    categorical in all uncountable cardinals, some number bounds the U-rank of all elements of its models, and it does
+    not have the canonical base property. The second theorem says that not every complete stable theory of finite U-rank
+    has the canonical base property.
+
+
+    The proof uses the automorphisms of the ring that are given by derivations of the field, as the two papers do, but
+    otherwise it is a different one. Its main step says that every imaginary whose type over a ring of dual numbers over
+    an algebraically closed subfield k has U-rank at most 1 is fixed by all automorphisms that are given by derivations
+    over k. The theorem is due to the authors of the two papers, and its part on categoricity to Podewski and Reineke.
+    Only the formal proof was made in the project Open problems in model theory, https://model-theory.github.io/. It was
+    written by AI agents and is checked by Lean. No human expert has checked it or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Rings of finite Morley rank without the canonical base property"
+    authors: ["M. Loesch", "D. Palacín"]
+    id: "doi:10.1142/s0219061324500168, arXiv:2306.09167v2"
+    type: paper
+    location: "Corollary 4.3 and the remark after it, for the ring C[x]/(x²); Lemma 3.4 and the proof of Theorem 4.2; J. Math. Log. 25 (2025), 2450016"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The theorem for the ring C[x]/(x²), and the idea that derivations of the field give automorphisms of the ring that
+      fix the elements of rank one but not the others. In the paper the theorem is a special case of results on many
+      rings. The proof in Lean is different in the other parts; see fidelity.divergences and the README.
+  - title: "On the canonical base property"
+    authors: ["E. Hrushovski", "D. Palacín", "A. Pillay"]
+    id: "doi:10.1007/s00029-013-0129-3, arXiv:1205.5981"
+    type: paper
+    location: "Definition 1.1, Remark 1.5, Lemma 3.2, Section 3.2 and Theorem 3.6; Selecta Math. 19 (2013), 865–877"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The definitions, and the theorem that not every stable theory of finite rank has the canonical base property. The
+      example of this paper is another structure, with two sorts; it is not formalized. The points and lines of the
+      proof in Lean are similar to the configuration in Section 3.2.
+  - title: "An ω₁-categorical ring which is not almost strongly minimal"
+    authors: ["K.-P. Podewski", "J. Reineke"]
+    id: "doi:10.2307/2272851"
+    type: paper
+    location: "J. Symb. Logic 39 (1974), 665–668"
+    relationship: background
+    note: >-
+      The theory of the ring C[x]/(x²) is categorical in all uncountable cardinals. This is a part of the first theorem
+      in Lean. Cited after the introduction of the paper of Loesch and Palacín.
+  - title: "On canonical bases and internality criteria"
+    authors: ["R. Moosa", "A. Pillay"]
+    id: "doi:10.1215/ijm/1254403721, arXiv:0705.4078"
+    type: paper
+    location: "the abstract; Illinois J. Math. 52 (2008), 901–917"
+    relationship: background
+    note: "The source of the name of the property and of the question."
+  - title: "Jet spaces of varieties over differential and difference fields"
+    authors: ["A. Pillay", "M. Ziegler"]
+    id: "doi:10.1007/s00029-003-0339-1"
+    type: paper
+    location: "Selecta Math. 9 (2003), 579–599"
+    relationship: background
+    note: "The property for types of finite rank in differentially closed fields of characteristic zero."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0), for saturated structures, for the compactness theorem for formulas with free
+      variables and for derivations. Some lemmas of a later version are copied to Formalized/Vendor/TauCeti. The
+      statement file does not use TauCeti.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      Some files of PaperLib, in the folder PaperLib without changes, and parts of other files in
+      Formalized/Vendor/PaperLib, among them the order property of formulas. The statement file does not use PaperLib.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C60"]
+
+status:
+  scope: >-
+    The failure of the canonical base property for the ring C[x]/(x²) (Loesch and Palacín, the remark after Corollary
+    4.3), and the negative answer to the question whether every stable theory of finite U-rank has the property
+    (Hrushovski, Palacín and Pillay, Theorem 3.6). The example with two sorts of Hrushovski, Palacín and Pillay, the
+    other rings and groups of Loesch and Palacín, their positive results on rings, and the theorem that the property
+    holds if all definable Galois groups are rigid are not formalized. That the Morley rank of the theory is finite is
+    not formalized either; the theorem says that the theory is ω-stable and of finite U-rank.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0036.theory_not_hasCanonicalBaseProperty"
+      file: "P0036/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0036/comparator.json"
+    - declaration: "P0036.not_all_stable_hasCanonicalBaseProperty"
+      file: "P0036/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0036/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent designed the formalization and wrote the Lean files in Formalized/P0036, three files on general
+        facts in Formalized/Common, the statement file, this file and the README. It worked with the Lean compiler, with
+        Lake, and with a full-text search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the two papers and the rules for the statements were given to the agent, and also a sketch of a proof
+    by automorphisms that another AI agent had written. The rules ask that the main theorem of the formalization answers
+    the question and is stated with the usual definitions, and they allow another proof than that of the source. People
+    chose the problem, set the goals and decide what is published. They did not write Lean code for this project, and
+    they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The ring is the ring of dual numbers of Mathlib, which consists of the pairs of complex numbers with
+    the multiplication of C[x]/(x²). (2) Monster models are saturated and strongly homogeneous for a strongly
+    inaccessible cardinal, and small means smaller than this cardinal. (3) The notions for imaginaries are defined by
+    means of the automorphisms of the monster model. In a monster model two small families have the same type over a
+    small set if and only if an automorphism over this set maps one to the other. (4) A finite tuple of imaginaries is
+    given as the finite set of its entries. (5) Hrushovski, Palacín and Pillay say that b is the canonical base of the
+    type of a over b. In Lean the condition is that the type of a over A and b is stationary and that b belongs to the
+    definable closure of every set C between A and the definable closure of A and b such that the type does not fork
+    over C and its restriction to C is stationary; here A is the set of parameters. (6) In the definition of almost
+    internal types the auxiliary imaginaries have types of U-rank at most 1 over the larger set of parameters; those of
+    rank 0 are algebraic and can be left out. This is the family of Definition 1.1 of Hrushovski, Palacín and Pillay.
+    Loesch and Palacín take the smaller family of the nonmodular strongly minimal sets (Definition 2.5), so the negative
+    statement in Lean contains theirs; by a theorem of Z. Chatzidakis both give the same property (Hrushovski, Palacín and
+    Pillay, Remark 1.2). (7) The papers consider
+    theories of finite Morley rank. In Lean the theory is ω-stable, and some number bounds the U-rank of all elements.
+
+
+    The proof. (1) It does not use definable sets of Morley rank 1, analysable types, or theorems on groups and rings of
+    finite Morley rank. In place of this there is one lemma on all imaginaries whose types over the dual numbers over an
+    algebraically closed subfield k have U-rank at most 1: the automorphisms that are given by derivations over k fix
+    them. (2) The failure of the property is shown for two explicit tuples, a point and the coefficients of a line
+    through it. Loesch and Palacín use that the property has a consequence for the quotient of a ring by its
+    annihilator. Hrushovski, Palacín and Pillay use the variety xw + yz = 1 and its tangent bundle. (3) That the
+    coefficients of the line are the canonical base is proved directly from the definition. (4) The models of the theory
+    are determined: they are the rings of dual numbers over algebraically closed fields of characteristic zero. From
+    this it follows by counting orbits that the theory is ω-stable, and with the inequality of Lascar that the U-ranks
+    of the elements are at most 3.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    The agent that wrote the proof and the statement file compared the definitions with Section 1 of the paper of
+    Hrushovski, Palacín and Pillay and with Section 2 of the paper of Loesch and Palacín. It tested them with small
+    proofs in Lean: the type of an imaginary over itself is stationary; and in a monster model of the theory of the
+    example, the type of ε over the empty set is almost internal to the family of all types of U-rank 1, although ε is
+    not algebraic over the empty set.
+
+
+    Another agent, which had written nothing of this entry, read the statement file, this file, the README, the
+    explanations, definitions and statements in the Lean files in Formalized/P0036, and the proofs in two of them
+    (RankOne and Failure). It compared the definitions and the theorems with Sections 1 and 3 of the paper of
+    Hrushovski, Palacín and Pillay, with Sections 1 to 4.1 and 6.1 of the paper of Loesch and Palacín, and with the
+    conjecture in the abstract of Moosa and Pillay. It proved three facts in Lean about the definitions. The condition
+    on canonical bases in the statement file says the same as the definition of Hrushovski, Palacín and Pillay: the
+    definable closure of A and b is the smallest definably closed set C that contains A, such that the type does not
+    fork over C and its restriction to C is stationary. (This is proved for types that do not fork over their own set of
+    parameters, which is always true in stable theories.) In the definition of almost internal types one may ask for
+    types of U-rank exactly 1. And the theory of an infinite set has the canonical base property in the sense of the
+    statement file, so this property does not fail for all infinite structures. The agent compared the account of the
+    proof in the README, and the places where it leaves the papers, with the Lean files and the papers. The other proofs
+    it did not check. On its advice six places in the README and in this file were changed; the definitions and the
+    theorems were not changed. No person has checked that the statements say what the sources say. The proof has been
+    checked by Lean's kernel, by the program "lake comparator", which compares the statement file with the solution, and
+    by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0036"
+  statements:
+    - source: "M. Loesch and D. Palacín, arXiv:2306.09167v2, the remark after Corollary 4.3 on the ring C[x]/(x²)"
+      lean: "P0036.theory_not_hasCanonicalBaseProperty"
+      module: "P0036.Challenge"
+      status: proved
+      note: >-
+        With the statements that the theory is complete, stable, ω-stable, of finite U-rank, and categorical in all
+        uncountable cardinals (Podewski and Reineke).
+    - source: "E. Hrushovski, D. Palacín and A. Pillay, arXiv:1205.5981, Theorem 3.6; the question of R. Moosa and A. Pillay"
+      lean: "P0036.not_all_stable_hasCanonicalBaseProperty"
+      module: "P0036.Challenge"
+      status: proved
+      note: "The example is the ring of the first theorem and not the structure with two sorts of the paper."
+    - source: "The theory of the ring C[x]/(x²) in the language of rings"
+      lean: "P0036.theory"
+      module: "P0036.Challenge"
+      status: definition
+    - source: "The canonical base property (Hrushovski, Palacín and Pillay, Definition 1.1)"
+      lean: "P0036.HasCanonicalBaseProperty"
+      module: "P0036.Challenge"
+      status: definition
+    - source: "Stationary types and canonical bases (Hrushovski, Palacín and Pillay, Section 1)"
+      lean: "P0036.IsStationary, P0036.IsStationaryWithBase"
+      module: "P0036.Challenge"
+      status: definition
+    - source: "Almost internal types (Hrushovski, Palacín and Pillay, Remark 1.5)"
+      lean: "P0036.IsAlmostInternal"
+      module: "P0036.Challenge"
+      status: definition
+    - source: "Independence and the U-rank for imaginaries in a monster model"
+      lean: "P0036.Independent, P0036.URankGE"
+      module: "P0036.Challenge"
+      status: definition
+      note: "The definition of independence is the one of the entry P0111, with imaginaries in the place of hyperimaginaries."
+    - source: "Stable and ω-stable theories, and theories of finite U-rank"
+      lean: "P0036.IsStable, P0036.IsOmegaStable, P0036.SURankGE, P0036.HasBoundedSURank"
+      module: "P0036.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."

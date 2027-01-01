@@ -1,0 +1,9 @@
+{
+  "challenge_module": "P0036.Challenge",
+  "solution_module": "P0036.Solution",
+  "theorem_names": [
+    "P0036.theory_not_hasCanonicalBaseProperty",
+    "P0036.not_all_stable_hasCanonicalBaseProperty"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
