@@ -1,0 +1,293 @@
+module
+
+public import Formalized.Common.ValuedFieldAut
+public import Formalized.Common.HahnField.RelClosed
+import Formalized.Common.HahnField.Counting
+import Mathlib.Algebra.Pointwise.Stabilizer
+
+/-!
+# The shift argument
+
+Let `(A, V)` be an algebraically closed valued field of characteristic `p` with a `q`-Frobenius lift
+`σ`, where `q` is a power of `p`. Let `K` be a field that is relatively algebraically closed in the
+fixed field of `σ` (`HahnField.IsRelClosed`). Let `a` be a finite tuple of fixed points of `σ`, and
+let `g` be a permutation of `K` such that the quantifier-free type of `a` over `K` is invariant
+under `g`. For `j ∈ ℤ` let `c j` be a tuple in `K` with `g (c j) = c (j + 1)`. Finally, let
+`θ(x, y, w)` be a quantifier-free formula such that `θ(a, c 0, w)` has a solution `w` in the fixed
+field of `σ`.
+
+We show in `HahnField.IsRelClosed.exists_forall_realize`: for every `k` there are `k` indices `j`
+such that the formulas `∃ w, θ(x, c j, w)` have a common solution `x` in `K`.
+
+## The proof
+
+* Let `Ω` be the algebraic closure of `K(a)` in `A`, and let `s` be the restriction of `σ` to `Ω`.
+  The fixed field of `s` is relatively algebraically closed in the fixed field of `σ`. So it is
+  existentially closed in this field, and `θ(a, c 0, w)` has a solution `b` in the fixed field
+  of `s`.
+* By homogeneity, `g` extends to an automorphism `g'` of the valued field `Ω` that fixes `a`. Hence
+  `θ(a, c j, g' ^ j b)` holds for all `j`.
+* In general, `s` does not fix the tuples `g' ^ j b`. They are fixed by the automorphisms
+  `g' ^ j s g' ^ (-j)`. These automorphisms lie in the coset `s Z`, where `Z` is the group of all
+  automorphisms of the valued field `Ω` that fix `K(a)` and act trivially on the residue field. All
+  elements of `s Z` are `q`-Frobenius lifts of `Ω` that fix `K(a)`. The orbits of finite tuples
+  under `Z` are finite, because `Ω` is algebraic over `K(a)`. So the counting lemma
+  `HahnField.exists_mul_smul_eq` yields one element `τ` of `s Z` that fixes `g' ^ j b` for `k`
+  different indices `j` (`HahnField.IsFrobeniusLift.exists_forall_apply_eq`).
+* The field `K` is also relatively algebraically closed in the fixed field of `τ`, by
+  `HahnField.IsRelClosed.of_isFrobeniusLift`, and so it is existentially closed in this field. The
+  formulas `∃ w, θ(x, c j, w)` for the `k` indices `j` have the common solution `a` in the fixed
+  field of `τ`. Hence they have a common solution in `K`.
+-/
+
+@[expose] public section
+
+open FirstOrder FirstOrder.Language TauCeti ValuationSubring
+
+universe u
+
+namespace HahnField
+
+/-! ### Frobenius lifts with many fixed points -/
+
+section FixedPoints
+
+variable {Ω : Type u} [Field Ω] {V : ValuationSubring Ω} {q : ℕ} {s : RingAut Ω} {S : Set Ω}
+
+/-- Let `s` be a `q`-Frobenius lift that fixes the elements of `S`, and let `g` be an automorphism
+of the valued field that maps `S` to itself. Then `s` and its conjugate `g s g⁻¹` differ by an
+automorphism that fixes the elements of `S` and acts trivially on the residue field. -/
+theorem IsFrobeniusLift.inv_mul_conj_mem_inertiaFixing (hs : IsFrobeniusLift q V s)
+    (hsS : ∀ x ∈ S, s x = x) {g : RingAut Ω} (hg : g ∈ V.valuedAut) (hgS : ∀ x ∈ S, g⁻¹ x ∈ S) :
+    s⁻¹ * (g * s * g⁻¹) ∈ V.inertiaFixing S := by
+  have hgg (x : Ω) : g (g⁻¹ x) = x := g.apply_symm_apply x
+  have hss (x : Ω) : s (s⁻¹ x) = x := s.apply_symm_apply x
+  have hsV : s ∈ V.valuedAut := hs.mem_iff
+  refine ⟨mul_mem (inv_mem hsV) (mul_mem (mul_mem hg hsV) (inv_mem hg)), fun x hx => ?_,
+    fun x hx => ?_⟩
+  · refine s.injective ?_
+    rw [RingAut.mul_apply, RingAut.mul_apply, RingAut.mul_apply, hss, hsS _ (hgS x hx), hgg,
+      hsS x hx]
+  · have hy : g⁻¹ x ∈ V := (inv_mem hg x).2 hx
+    have h : s ((s⁻¹ * (g * s * g⁻¹)) x - x) =
+        g (s (g⁻¹ x) - (g⁻¹ x) ^ q) - (s x - x ^ q) := by
+      rw [RingAut.mul_apply, RingAut.mul_apply, RingAut.mul_apply, map_sub, hss, map_sub, map_pow,
+        hgg]
+      ring
+    rw [← valuation_apply_lt_one_iff hsV, h]
+    exact V.valuation.map_sub_lt ((valuation_apply_lt_one_iff hg _).2 (hs.lt_one _ hy))
+      (hs.lt_one x hx)
+
+/-- The product of a `q`-Frobenius lift and an automorphism that acts trivially on the residue field
+is a `q`-Frobenius lift. -/
+theorem IsFrobeniusLift.mul_of_mem_inertiaFixing (hs : IsFrobeniusLift q V s) {z : RingAut Ω}
+    (hz : z ∈ V.inertiaFixing S) : IsFrobeniusLift q V (s * z) where
+  mem_iff x := (hs.mem_iff _).trans (hz.1 x)
+  lt_one x hx := by
+    have hzx : z x ∈ V := (hz.1 x).2 hx
+    obtain ⟨c, hc⟩ := sub_dvd_pow_sub_pow (⟨z x, hzx⟩ : V) ⟨x, hx⟩ q
+    have hc' : z x ^ q - x ^ q = (z x - x) * c := congrArg Subtype.val hc
+    have h : (s * z) x - x ^ q = (s (z x) - z x ^ q) + (z x - x) * c := by
+      rw [RingAut.mul_apply, ← hc']; ring
+    rw [h]
+    refine V.valuation.map_add_lt (hs.lt_one _ hzx) ?_
+    rw [map_mul]
+    exact mul_lt_one_of_lt_of_le (hz.2.2 x hx) (V.valuation_le_one c)
+
+open scoped Pointwise in
+/-- Let `Ω` be algebraic over the subfield that is generated by `S`, and let `s` be a `q`-Frobenius
+lift of `(Ω, V)` that fixes the elements of `S` and the entries of the finite tuple `b`. Let `g` be
+an automorphism of the valued field `(Ω, V)` that maps `S` onto itself. Then for every `k` there is
+a `q`-Frobenius lift `τ` of `(Ω, V)` that fixes the elements of `S` and the entries of `g ^ j b` for
+`k` different indices `j ∈ ℤ`. -/
+theorem IsFrobeniusLift.exists_forall_apply_eq [Algebra.IsAlgebraic (Subfield.closure S) Ω]
+    (hs : IsFrobeniusLift q V s) (hsS : ∀ x ∈ S, s x = x) {g : RingAut Ω} (hg : g ∈ V.valuedAut)
+    (hgS : ∀ x, g x ∈ S ↔ x ∈ S) {δ : Type*} [Finite δ] {b : δ → Ω} (hb : ∀ i, s (b i) = b i)
+    (k : ℕ) :
+    ∃ (τ : RingAut Ω) (J : Finset ℤ), IsFrobeniusLift q V τ ∧ (∀ x ∈ S, τ x = x) ∧ J.card = k ∧
+      ∀ j ∈ J, ∀ i, τ ((g ^ j) (b i)) = (g ^ j) (b i) := by
+  have hgS' : g ∈ MulAction.stabilizer (RingAut Ω) S := MulAction.mem_stabilizer_set.2 hgS
+  have hgj (j : ℤ) (x : Ω) (hx : x ∈ S) : (g ^ j)⁻¹ x ∈ S :=
+    (MulAction.mem_stabilizer_set.1 (inv_mem (zpow_mem hgS' j)) x).2 hx
+  obtain ⟨z, hz, J, hJ, h⟩ := exists_mul_smul_eq (G := RingAut Ω) (V.inertiaFixing S) (s := s)
+    (g := g) (b := b) (funext hb) (fun j => by
+      rw [zpow_neg]
+      exact hs.inv_mul_conj_mem_inertiaFixing hsS (zpow_mem hg j) (hgj j))
+    (fun z => ⟨fun h => by
+      have h₁ := conj_mem_inertiaFixing (inv_mem hg)
+        (by simpa using fun x hx => (hgS x).2 hx) h
+      simpa [mul_assoc] using h₁, conj_mem_inertiaFixing hg (by simpa using hgj 1)⟩)
+    (finite_orbit_inertiaFixing b) k
+  exact ⟨s * z, J, hs.mul_of_mem_inertiaFixing hz, fun x hx => by
+    rw [RingAut.mul_apply, hz.2.1 x hx, hsS x hx], hJ, fun j hj i => congrFun (h j hj) i⟩
+
+end FixedPoints
+
+/-! ### The shift argument -/
+
+/-- The shift argument in the case that the algebraically closed field `Ω` is algebraic over `K(a)`
+and that the solution `b` of `θ(a, c 0, w)` lies in `Ω`. -/
+theorem IsRelClosed.exists_forall_realize_of_isAlgebraic {Ω : Type u} [Field Ω] [IsAlgClosed Ω]
+    {p f : ℕ} [Fact p.Prime] [CharP Ω p] {V : ValuationSubring Ω} {s : RingAut Ω} {K : Type*}
+    [Field K] [Algebra K Ω] (hK : IsRelClosed K V s) (hf : 0 < f) (hs : IsFrobeniusLift (p ^ f) V s)
+    {α β δ : Type*} [Finite α] [Finite δ] {a : α → Ω} (ha : ∀ i, s (a i) = a i)
+    [Algebra.IsAlgebraic (Subfield.closure (Set.range (Sum.elim a (algebraMap K Ω)))) Ω]
+    (g : K ≃ K) (hg : ∀ ψ : valLang.Formula (α ⊕ K), ψ.IsQF →
+      (V.Realize ψ (Sum.elim a (algebraMap K Ω)) ↔ V.Realize ψ (Sum.elim a (algebraMap K Ω ∘ g))))
+    {c : ℤ → β → K} (hc : ∀ j y, g (c j y) = c (j + 1) y) {θ : valLang.Formula ((α ⊕ β) ⊕ δ)}
+    (hθ : θ.IsQF) {b : δ → Ω} (hb : ∀ i, s (b i) = b i)
+    (h : V.Realize θ (Sum.elim (Sum.elim a (algebraMap K Ω ∘ c 0)) b)) (k : ℕ) :
+    ∃ (J : Finset ℤ) (a' : α → K) (b' : ℤ → δ → K), J.card = k ∧ ∀ j ∈ J,
+      (V.comap (algebraMap K Ω)).Realize θ (Sum.elim (Sum.elim a' (c j)) (b' j)) := by
+  classical
+  set z : α ⊕ K → Ω := Sum.elim a (algebraMap K Ω) with hz
+  -- the permutation `g` extends to an automorphism `g'` of the valued field `Ω` that fixes `a`
+  obtain ⟨g', hg'V, hg'⟩ := exists_ringAut_apply_eq (V := V) (z := z)
+    ((Equiv.refl α).sumCongr g) fun ψ hψ => by
+      rw [hg ψ hψ, show z ∘ (Equiv.refl α).sumCongr g = Sum.elim a (algebraMap K Ω ∘ g) by
+        ext (i | x) <;> rfl]
+  have hg'a (i : α) : g' (a i) = a i := hg' (.inl i)
+  have hg'K (x : K) : g' (algebraMap K Ω x) = algebraMap K Ω (g x) := hg' (.inr x)
+  -- we replace `s` by a Frobenius lift `τ` that fixes `g' ^ j b` for `k` indices `j`
+  obtain ⟨τ, J, hτ, hτz, hJ, hτb⟩ := hs.exists_forall_apply_eq (S := Set.range z) (g := g')
+    (by rintro _ ⟨i | x, rfl⟩; exacts [ha i, hK.apply_algebraMap x]) hg'V
+    (fun x => by
+      constructor
+      · rintro ⟨i, hi⟩
+        refine ⟨((Equiv.refl α).sumCongr g).symm i, g'.injective ?_⟩
+        rw [hg', Equiv.apply_symm_apply, hi]
+      · rintro ⟨i, rfl⟩
+        exact ⟨_, (hg' i).symm⟩) hb k
+  have hKτ : IsRelClosed K V τ := hK.of_isFrobeniusLift hf hs hτ fun x => hτz _ ⟨.inr x, rfl⟩
+  -- the formula `θ(a, c j, g' ^ j b)` holds for all `j`
+  have hpowa (j : ℤ) (i : α) : (g' ^ j) (a i) = a i :=
+    zpow_mem (show g' ∈ MulAction.stabilizer (RingAut Ω) (a i) from hg'a i) j
+  have hpowc (j : ℤ) (y : β) : (g' ^ j) (algebraMap K Ω (c 0 y)) = algebraMap K Ω (c j y) := by
+    have hstep (j : ℤ) : (g' ^ (j + 1)) (algebraMap K Ω (c 0 y)) = algebraMap K Ω (c (j + 1) y) ↔
+        (g' ^ j) (algebraMap K Ω (c 0 y)) = algebraMap K Ω (c j y) := by
+      rw [add_comm j, zpow_one_add, RingAut.mul_apply, add_comm 1 j, ← hc, ← hg'K,
+        g'.injective.eq_iff]
+    induction j using Int.induction_on with
+    | zero => rfl
+    | succ n ih => exact (hstep _).2 ih
+    | pred n ih => exact (hstep _).1 (by rwa [sub_add_cancel])
+  have hθj (j : ℤ) : V.Realize θ (Sum.elim (Sum.elim a (algebraMap K Ω ∘ c j)) ((g' ^ j) ∘ b)) := by
+    have hV : V.comap ((g' ^ j : RingAut Ω) : Ω →+* Ω) = V := by
+      ext x
+      exact zpow_mem hg'V j x
+    rw [← hV, V.realize_comap_iff _ hθ] at h
+    convert h using 1
+    ext ((i | y) | i)
+    exacts [(hpowa j i).symm, (hpowc j y).symm, rfl]
+  -- `K` is existentially closed in the fixed field of `τ`
+  obtain ⟨e', he'⟩ := hKτ.exists_realize hf hτ (ε := α ⊕ J × δ)
+    (e := Sum.elim a fun x => (g' ^ (x.1 : ℤ)) (b x.2)) (by
+      rintro (i | ⟨j, i⟩)
+      exacts [hτz _ ⟨.inl i, rfl⟩, hτb j j.2 i]) (J := J) (θ := fun _ => θ) (fun _ => hθ)
+    (fun j => Sum.elim (Sum.elim (fun i => .inr (.inl i)) fun y => .inl (c j y))
+      fun i => .inr (.inr (j, i))) fun j => by
+        convert hθj j using 1
+        ext ((i | y) | i) <;> rfl
+  refine ⟨J, fun i => e' (.inl i), fun j i => if hj : j ∈ J then e' (.inr (⟨j, hj⟩, i)) else 0, hJ,
+    fun j hj => ?_⟩
+  convert he' ⟨j, hj⟩ using 1
+  ext ((i | y) | i)
+  · rfl
+  · rfl
+  · simp [hj]
+
+/-- **The shift argument.** Let `K` be relatively algebraically closed in the fixed field of the
+`q`-Frobenius lift `σ` of the algebraically closed valued field `(A, V)`, and let `a` be a finite
+tuple of fixed points of `σ`. Let `g` be a permutation of `K` such that the quantifier-free type of
+`a` over `K` is invariant under `g`, and let `g (c j) = c (j + 1)` for all `j ∈ ℤ`. Let `θ(x, y, w)`
+be a quantifier-free formula such that `θ(a, c 0, w)` has a solution `w` in the fixed field of `σ`.
+Then for every `k` there are a set `J` of `k` indices and a tuple `a'` in `K` such that
+`θ(a', c j, w)` has a solution `w` in `K` for every `j ∈ J`. -/
+theorem IsRelClosed.exists_forall_realize {A : Type u} [Field A] [IsAlgClosed A] {p f : ℕ}
+    [Fact p.Prime] [CharP A p] {V : ValuationSubring A} {σ : A ≃+* A} {K : Type*} [Field K]
+    [Algebra K A] (hK : IsRelClosed K V σ) (hf : 0 < f) (hσ : IsFrobeniusLift (p ^ f) V σ)
+    {α β δ : Type*} [Finite α] [Finite δ] {a : α → A} (ha : ∀ i, σ (a i) = a i) (g : K ≃ K)
+    (hg : ∀ ψ : valLang.Formula (α ⊕ K), ψ.IsQF →
+      (V.Realize ψ (Sum.elim a (algebraMap K A)) ↔ V.Realize ψ (Sum.elim a (algebraMap K A ∘ g))))
+    {c : ℤ → β → K} (hc : ∀ j y, g (c j y) = c (j + 1) y) {θ : valLang.Formula ((α ⊕ β) ⊕ δ)}
+    (hθ : θ.IsQF) {w : δ → A} (hw : ∀ i, σ (w i) = w i)
+    (h : V.Realize θ (Sum.elim (Sum.elim a (algebraMap K A ∘ c 0)) w)) (k : ℕ) :
+    ∃ (J : Finset ℤ) (a' : α → K) (b' : ℤ → δ → K), J.card = k ∧ ∀ j ∈ J,
+      (V.comap (algebraMap K A)).Realize θ (Sum.elim (Sum.elim a' (c j)) (b' j)) := by
+  -- the field `T = K(a)`, whose elements are fixed by `σ`
+  let T : Subfield A := Subfield.closure (Set.range (Sum.elim a (algebraMap K A)))
+  have haT (i : α) : a i ∈ T := Subfield.subset_closure ⟨.inl i, rfl⟩
+  have hKT (x : K) : algebraMap K A x ∈ T := Subfield.subset_closure ⟨.inr x, rfl⟩
+  have hσT (x : T) : σ (algebraMap T A x) = algebraMap T A x := by
+    have h : Set.EqOn (σ : A →+* A) (RingHom.id A) T := RingHom.eqOn_field_closure (by
+      rintro _ ⟨i | x, rfl⟩
+      exacts [ha i, hK.apply_algebraMap x])
+    exact h x.2
+  -- the algebraic closure `Ω` of `T` in `A`, and the restriction `s` of `σ` to `Ω`
+  let Ω : IntermediateField T A := algebraicClosure T A
+  have hTΩ (x : A) (hx : x ∈ T) : x ∈ Ω := Ω.algebraMap_mem ⟨x, hx⟩
+  have : IsAlgClosed Ω := IsAlgClosure.isAlgClosed T
+  have : CharP Ω p := (algebraMap Ω A).charP (algebraMap Ω A).injective p
+  let s : RingAut Ω := ((AlgEquiv.ofCommutes σ hσT).restrictNormal Ω : Ω ≃+* Ω)
+  have hs (y : Ω) : (s y : A) = σ y := AlgEquiv.restrictNormal_commutes _ Ω y
+  have hsV : IsFrobeniusLift (p ^ f) (V.comap (algebraMap Ω A)) s :=
+    hσ.comap (algebraMap Ω A) s hs
+  let : Algebra K Ω := ((algebraMap K A).codRestrict Ω fun x => hTΩ _ (hKT x)).toAlgebra
+  have : IsScalarTower K Ω A := .of_algebraMap_eq fun x => rfl
+  let a₀ (i : α) : Ω := ⟨a i, hTΩ _ (haT i)⟩
+  have hK₀ : IsRelClosed K (V.comap (algebraMap Ω A)) s := by
+    refine ⟨fun x => Subtype.ext ((hs _).trans (hK.apply_algebraMap x)), fun x hx hsx => ?_,
+      hK.exists_notMem⟩
+    obtain ⟨y, hy⟩ := hK.mem_range (algebraMap Ω A x)
+      ((isAlgebraic_algebraMap_iff (algebraMap Ω A).injective).2 hx)
+      ((hs x).symm.trans (congrArg Subtype.val hsx))
+    exact ⟨y, Subtype.ext hy⟩
+  -- the formula `θ(a, c 0, w)` has a solution `b` in the fixed field of `s`
+  obtain ⟨b, hb, hbθ⟩ : ∃ b : δ → Ω, (∀ i, s (b i) = b i) ∧ (V.comap (algebraMap Ω A)).Realize θ
+      (Sum.elim (Sum.elim a₀ (algebraMap K Ω ∘ c 0)) b) := by
+    let L : Subfield A := Ω.toSubfield ⊓ (σ : A →+* A).eqLocusField (RingHom.id A)
+    have hLΩ (x : L) : (x : A) ∈ Ω := x.2.1
+    have hLσ (x : L) : σ x = x := x.2.2
+    have hL : IsRelClosed L V σ := by
+      refine ⟨hLσ, fun x hx hσx => ⟨⟨x, ?_, hσx⟩, rfl⟩, ?_⟩
+      · have h₁ : IsAlgebraic Ω x := hx.ringHom_of_comp_eq
+          ((algebraMap L A).codRestrict Ω hLΩ) (RingHom.id A) (RingHom.injective _) rfl
+        exact mem_algebraicClosure_iff.2 (h₁.restrictScalars T)
+      · obtain ⟨x, hx⟩ := hK.exists_notMem
+        exact ⟨⟨algebraMap K A x, hTΩ _ (hKT x), hK.apply_algebraMap x⟩, hx⟩
+    obtain ⟨e', he'⟩ := hL.exists_realize hf hσ (e := w) hw (J := Unit) (θ := fun _ => θ)
+      (fun _ => hθ) (fun _ => Sum.map (Sum.elim (fun i => ⟨a i, hTΩ _ (haT i), ha i⟩)
+        fun y => ⟨algebraMap K A (c 0 y), hTΩ _ (hKT _), hK.apply_algebraMap _⟩) id) fun _ => by
+          convert h using 1
+          ext ((i | y) | i) <;> rfl
+    refine ⟨fun i => ⟨e' i, hLΩ _⟩, fun i => Subtype.ext ((hs _).trans (hLσ _)), ?_⟩
+    have h₁ := he' ()
+    rw [V.realize_comap_iff _ hθ] at h₁ ⊢
+    convert h₁ using 1
+    ext ((i | y) | i) <;> rfl
+  -- `Ω` is algebraic over the subfield of `Ω` that is generated by `K` and the entries of `a`
+  have halg : Algebra.IsAlgebraic
+      (Subfield.closure (Set.range (Sum.elim a₀ (algebraMap K Ω)))) Ω := by
+    have hT₀ (t : T) : algebraMap T Ω t ∈
+        Subfield.closure (Set.range (Sum.elim a₀ (algebraMap K Ω))) := by
+      have hle : T ≤ (Subfield.closure (Set.range (Sum.elim a₀ (algebraMap K Ω)))).map
+          (algebraMap Ω A) := by
+        rw [Subfield.closure_le]
+        rintro _ ⟨i, rfl⟩
+        exact ⟨Sum.elim a₀ (algebraMap K Ω) i, Subfield.subset_closure ⟨i, rfl⟩,
+          by rcases i with i | x <;> rfl⟩
+      obtain ⟨y, hy, hyt⟩ := hle t.2
+      rwa [show algebraMap T Ω t = y from Subtype.ext hyt.symm]
+    exact ⟨fun x => (Algebra.IsAlgebraic.isAlgebraic (R := T) x).ringHom_of_comp_eq
+      ((algebraMap T Ω).codRestrict _ hT₀) (RingHom.id Ω) (RingHom.injective _) rfl⟩
+  have hcomp (g : K → K) : algebraMap Ω A ∘ Sum.elim a₀ (algebraMap K Ω ∘ g) =
+      Sum.elim a (algebraMap K A ∘ g) := by
+    ext (i | x) <;> rfl
+  exact hK₀.exists_forall_realize_of_isAlgebraic hf hsV (a := a₀)
+    (fun i => Subtype.ext ((hs _).trans (ha i))) g (fun ψ hψ => by
+      have h₁ := hcomp id
+      rw [Function.comp_id, Function.comp_id] at h₁
+      rw [V.realize_comap_iff _ hψ, V.realize_comap_iff _ hψ, hcomp, h₁]
+      exact hg ψ hψ) hc hθ hb hbθ k
+
+end HahnField

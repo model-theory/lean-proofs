@@ -24,6 +24,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0079](P0079) | An unstable theory whose generic automorphisms are axiomatizable | [Challenge.lean](P0079/Challenge.lean) |
 | [P0081](P0081) | The Kₖ-free EPPA numbers of graphs are superexponential but not doubly exponential | [Challenge.lean](P0081/Challenge.lean) |
 | [P0083](P0083) | Short limit models can be isomorphic without tameness | [Challenge.lean](P0083/Challenge.lean) |
+| [P0087](P0087) | Elimination down to additive formulas in Hahn fields over finite fields | [Challenge.lean](P0087/Challenge.lean) |
 | [P0088](P0088) | One rational function defines all henselian valuation rings with a given finite residue field | [Challenge.lean](P0088/Challenge.lean) |
 | [P0091](P0091) | Simplicity and order properties in NTP₂ theories | [Challenge.lean](P0091/Challenge.lean) |
 | [P0092](P0092) | The order types of nonstandard models of Peano arithmetic depend on the theory | [Challenge.lean](P0092/Challenge.lean) |

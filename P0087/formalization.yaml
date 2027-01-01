@@ -1,0 +1,365 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Elimination down to additive formulas in Hahn fields over finite fields"
+  description: >-
+    Let q be a power of a prime number p, and let K = F_q((t^ℚ)) be the field of Hahn series with rational exponents and
+    coefficients in the field with q elements. S. Anscombe and B. Boissonneau proved that every formula of the language
+    of valued fields whose free variables stand for elements of the field is equivalent in K to a formula "f(x, w) = 0
+    for some w" with a polynomial f. They asked whether one can go further, down to the additive fragment. This is the
+    set of all formulas that one obtains from the formulas "P(x, w) = y for some w", where the polynomial P over the
+    prime field is additive in w, by conjunction, disjunction and substitution of variables for variables. (1) The
+    answer is no, for every q. (2) The reason: in every field of characteristic p, a formula of the additive fragment
+    that is true for some tuple is true for the tuple (0, ..., 0). So "x ≠ 0" is not equivalent to such a formula. (3)
+    If terms may be substituted for variables as well, then the answer is yes for q = 2 and no for q > 2. (4) The reason
+    for q > 2: if a ≠ 0 is an element of the field with q elements, then t and at satisfy the same additive conditions
+    "P(x, w) = g(x) for some w", where P and g are polynomials over this field, and P is additive in w. (5) If ℓ is a
+    prime divisor of q - 1, then the formula "x is an ℓ-th power" is not equivalent in K to a Boolean combination of
+    additive conditions. (6) For q = 2, every formula is equivalent in K to a finite disjunction of finite conjunctions
+    of additive conditions. (7) Every formula is equivalent in K to a Boolean combination of formulas in the additive
+    fragment if and only if q = 2. (8) For every q there is an elimination as in (6) if one may also substitute the
+    values of a certain function r on K, which gives (q - 1)-th roots. (9) So K has quantifier elimination in the
+    language of rings with constants for the elements of the field with q elements, a symbol for r and, for every n ≥ 1,
+    a symbol for the relation "w^(p^n) + x_(n-1) w^(p^(n-1)) + ... + x_0 w = y for some w". For q = 2, the constants and
+    r are not needed.
+
+
+    The statements are those of the paper named under sources. The proof of (6) and (8) follows the idea of the paper,
+    but it replaces the theorems that are cited there by other arguments. The proof was written by AI agents and is
+    checked by Lean. No human expert has checked it or the statements. The formalization is part of the project Open
+    problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Elimination down to additive formulas in Hahn fields over finite fields"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0087/"
+    type: paper
+    location: "Version 2 of 1 January 2027, Question 1.2, Theorems 1.3, 1.5, 1.6 and 4.2, Corollaries 1.7 and 4.7"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The places where the proof differs are listed under
+      fidelity.divergences. The paper says of itself that AI agents found its results and proofs and wrote most of the
+      text, and that no human expert has checked the proofs. The paper and the formalization come from the same project,
+      Open problems in model theory, and the author of the formalization takes part in it.
+  - title: "Elimination results for tame fields with finite residue fields"
+    authors: ["S. Anscombe", "B. Boissonneau"]
+    id: "arXiv:2604.26129v1"
+    type: paper
+    location: "Question 5.8; Definition 5.5; Theorem 4.8 and Question 5.1"
+    relationship: background
+    note: >-
+      The source of the question and of the additive fragment. By Theorem 4.8, every formula of the language of valued
+      fields whose free variables stand for elements of the field is equivalent in K to a formula with one existential
+      quantifier and one polynomial equation. The paper uses this theorem, and the proof in Lean does not. Question 5.1
+      is whether the theory of K is NTP₂.
+  - title: "Universal-existential theories of fields"
+    authors: ["S. Anscombe", "A. Fehm"]
+    id: "doi:10.1017/S0013091525100771, arXiv:2405.12771v4"
+    type: paper
+    location: "Section 2 of the arXiv version"
+    relationship: background
+    note: >-
+      The definition of a fragment, to which Anscombe and Boissonneau refer. Substitution means there that arbitrary
+      variables, which need not be distinct, are substituted for the free variables of a formula.
+  - title: "Combinatorial complexity in henselian valued fields: pushing Anscombe–Jahnke up the ladder"
+    authors: ["B. Boissonneau"]
+    id: "doi:10.17879/82039669398"
+    type: other
+    location: "Thesis, University of Münster, 2022, Section 2.5.8"
+    relationship: background
+    note: >-
+      The source of the relations "w^(p^n) + x_(n-1) w^(p^(n-1)) + ... + x_0 w = y for some w". For q = p, the thesis
+      aims at quantifier elimination in the language of valued fields with these relations.
+  - title: "The algebra and model theory of tame valued fields"
+    authors: ["F.-V. Kuhlmann"]
+    id: "doi:10.1515/crelle-2014-0029, arXiv:1304.0194v2"
+    type: paper
+    location: "Theorem 7.7(a) of the arXiv version"
+    relationship: background
+    note: >-
+      The theory of the valued field K is model complete. The proof in Lean uses this theorem, which is proved for K in
+      the library (HahnField.isModelComplete_hahnTheory in Formalized/Common/HahnField/ModelComplete.lean).
+  - title: "Model theory of tame valued fields and beyond: recent developments and open questions"
+    authors: ["F.-V. Kuhlmann"]
+    id: "arXiv:2512.06386v1"
+    type: paper
+    location: "Open problem 1"
+    relationship: background
+    note: >-
+      The problem is: "Do tame fields admit quantifier elimination in a suitable language?" The field K is tame, and the
+      tenth and the eleventh theorem are results of this kind for K.
+  - title: "Roots of polynomials in algebraic extensions of fields"
+    authors: ["I. M. Isaacs"]
+    id: "doi:10.1080/00029890.1980.11995085"
+    type: paper
+    location: "Amer. Math. Monthly 87 (1980), 543-544"
+    relationship: background
+    note: >-
+      Let E and E' be algebraic extensions of a field F such that every element of E has a conjugate over F in E'. Then
+      E has an embedding into E' over F. The proof in Lean uses this theorem, which is in Mathlib.
+  - title: "Maximally complete fields"
+    authors: ["B. Poonen"]
+    id: "doi:10.5169/seals-60414"
+    type: paper
+    location: "Proof of Corollary 7"
+    relationship: background
+    note: >-
+      Uses automorphisms of Hahn fields that multiply the coefficient of t^γ by a root of unity that depends on γ. The
+      proof here uses a map of the same kind. The numbering is that of the author's version,
+      https://math.mit.edu/~poonen/papers/amsval.pdf.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency of the proof (version v4.37.0): among other things additive polynomials in prime characteristic,
+      powers and the valuation of Hahn series, valued fields as structures, and model completeness. Some files of a
+      later version, among them the one on model completeness, are copied to Formalized/Vendor/TauCeti. The statement
+      file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib: saturated ultrapowers, henselian fields and henselizations, for the proof that the theory of K is model
+      complete, and definable closures. The files that the proof needs are copied to the folder PaperLib. The statement
+      file does not use them.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C60", "03C10", "12L12", "12J10"]
+
+status:
+  scope: >-
+    All theorems and corollaries of the paper, which are Theorems 1.3, 1.5, 1.6 and 4.2 and Corollaries 1.7 and 4.7, and
+    so its answer to the question of Anscombe and Boissonneau. Not formalized: Remark 3.6 of the paper, on formulas that
+    contain the valuation or a constant for t, Remark 3.7, on the limits of the method, Example 4.8, on a cubic
+    equation, and Remark 4.9, which shows that for q > 2 the function r cannot be replaced by the formulas "g(x) is a (q
+    - 1)-th power". The library also has the third theorem for the set of formulas that is closed under negation as well
+    (P0087.answer in Formalized/P0087/Elimination.lean), and the negative answers for the theory of K in every language
+    that expands the language of rings (P0087.question_5_8 in Formalized/P0087.lean). These statements are not compared.
+    Whether the results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0087.not_admitsElimination_additiveFragment"
+      file: "P0087/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0087/comparator.json"
+    - declaration: "P0087.zero_mem_definedSet"
+      file: "P0087/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0087/comparator.json"
+    - declaration: "P0087.admitsElimination_terms_iff"
+      file: "P0087/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0087/comparator.json"
+    - declaration: "P0087.holds_single_iff"
+      file: "P0087/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0087/comparator.json"
+    - declaration: "P0087.powers_not_booleanCombination"
+      file: "P0087/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0087/comparator.json"
+    - declaration: "P0087.definedSet_eq_additiveConditions"
+      file: "P0087/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0087/comparator.json"
+    - declaration: "P0087.admitsElimination_additiveFragmentBool_iff"
+      file: "P0087/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0087/comparator.json"
+    - declaration: "P0087.eq_root_iff"
+      file: "P0087/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0087/comparator.json"
+    - declaration: "P0087.definedSet_eq_rConditions"
+      file: "P0087/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0087/comparator.json"
+    - declaration: "P0087.hasQuantifierElimination_root"
+      file: "P0087/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0087/comparator.json"
+    - declaration: "P0087.hasQuantifierElimination_two"
+      file: "P0087/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0087/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor and PaperLib, the
+        statement file, this file and the README. They worked with the Lean compiler, with Lake, and with a full-text
+        search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The language of valued fields has one sort here: it is the language of rings with a symbol for the
+    relation v(x) ≤ v(y). If a language has further sorts for the value group and the residue field, then every formula
+    whose free variables stand for elements of the field can be translated into this language, because the elements of
+    these two structures are given by classes of elements of the field. (2) Two formulas are called equivalent in K if
+    they define the same set in K. For formulas without parameters this is the same as equivalence modulo the theory of
+    K. The formula in the smaller set has to have the same free variables as the given one. This is no restriction,
+    because further variables could be replaced by one of these, and a formula without free variables is equivalent in K
+    to a true or a false formula. (3) A polynomial over the prime field is given by a term of the language of rings,
+    that is, by a polynomial with integer coefficients, and the condition that it is additive in w is about its
+    reduction modulo p. This is the convention of the paper. (4) In the formulas "P(x, w) = y for some w" the variable y
+    may be one of the variables x. In the additive fragment this makes no difference, because variables may be
+    identified. (5) In the third theorem, terms are substituted for variables, that is, polynomials over the prime
+    field. The fourth, fifth and sixth theorem are about additive conditions with coefficients in the field with q
+    elements, as Theorems 1.5 and 1.6 of the paper. (6) The second theorem is stated for one formula with an arbitrary
+    set of free variables, and it is also true in characteristic 0. (7) Additive conditions and additive r-conditions
+    are not formulas of a language here. They are given by a pair of polynomials, or by r-terms for the coefficients and
+    for the right-hand side, and it is defined when they are true in K for a tuple. (8) The paper constructs r(a) with
+    Hensel's lemma and shows that two properties determine this element. Here it is defined by these two properties, and
+    the eighth theorem says that exactly one element has them.
+
+
+    The proof. (a) Theorem 1.5: the paper compares K with the subfield of all series whose exponents have a power of p
+    as denominator. It uses a projection of K onto this subfield and an automorphism of this subfield that maps t to at.
+    Here the composition of the two maps is defined directly, as an additive operator on K that multiplies the
+    coefficient of every power of t by a constant. (b) That every additive polynomial is a sum of terms c(x)w^(p^i) is
+    proved in the paper (Lemma 3.4). Here it is taken from TauCeti. (c) Theorems 1.6 and 4.2: the paper uses the theorem
+    of Anscombe and Boissonneau on one existential quantifier, the normal basis theorem, ramification theory and the
+    theorem of Schur and Zassenhaus. In Lean, the proof starts from the model completeness of the theory of K and
+    compares two ultrapowers of K. Instead of elements of profinite groups and their p-parts it uses the orbits of
+    single elements under two automorphisms, means over orbits whose length is prime to p, and the theorem of Isaacs on
+    conjugate elements in algebraic extensions.
+
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An earlier form of this entry, for version 1 of the paper, had only the negative answers. An AI agent that had
+    written neither the proof nor the statement file read the statement file of that form by itself, compared its
+    definitions with the sources and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean: every polynomial over the prime field is given by a term, and the formulas that generate the
+    additive fragment say what they should; the set of all elements different from 0 belongs to the sets that one
+    obtains by substitution of terms; and for q = 3 the elements t and -t satisfy the same additive conditions, but only
+    t is a square. Another agent, which had written nothing of this entry, read the statement file, this file and the
+    README in the present form, with the theorems of version 2. It compared the theorems with the paper, the question
+    and the definitions with the sources from which they come, and the account of the proof with the explanations in the
+    Lean files. It tested the definitions and the theorems with small proofs in Lean: the sets that are defined by
+    Boolean combinations of formulas of the additive fragment are the Boolean combinations of the sets that are defined
+    by its formulas; for every q, the formulas that arise by substitution of terms define only finite unions of finite
+    intersections of sets that are given by additive conditions; if ℓ divides q - 1, then the formula "x is an ℓ-th
+    power" is equivalent to a finite disjunction of additive r-conditions, and for q = 3 the squares are the elements x
+    with x = r(x)^2; the sixth theorem follows from the eighth and the ninth; and for q > 2 the field does not have
+    quantifier elimination in the language of the last theorem, so the function r is needed in the tenth. On its advice,
+    two explanations in the statement file and some sentences of this file and of the README were changed; the
+    definitions and the theorems were not. The agent did not check the proof. No person has checked that the statements
+    say what the paper says. The proof has been checked by Lean's kernel, by the program "lake comparator", which
+    compares the statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+
+alignment:
+  namespace: "P0087"
+  statements:
+    - source: "Question 1.2 of the paper, which is Question 5.8 of S. Anscombe and B. Boissonneau; the answer"
+      lean: "P0087.not_admitsElimination_additiveFragment"
+      module: "P0087.Challenge"
+      status: proved
+      note: "See (1) and (2) under fidelity.divergences."
+    - source: "Theorem 1.3 of the paper"
+      lean: "P0087.zero_mem_definedSet"
+      module: "P0087.Challenge"
+      status: proved
+    - source: "Theorems 1.5 and 1.6 of the paper, for formulas without parameters; the answer to the question if terms may be substituted"
+      lean: "P0087.admitsElimination_terms_iff"
+      module: "P0087.Challenge"
+      status: proved
+      note: "See (5) under fidelity.divergences."
+    - source: "Theorem 1.5 of the paper, the statement on t and at"
+      lean: "P0087.holds_single_iff"
+      module: "P0087.Challenge"
+      status: proved
+      note: "The paper states this for q > 2. For q = 2 it says nothing, because then a = 1."
+    - source: "Theorem 1.5 of the paper, the statements on powers"
+      lean: "P0087.powers_not_booleanCombination"
+      module: "P0087.Challenge"
+      status: proved
+    - source: "Theorem 1.6 of the paper"
+      lean: "P0087.definedSet_eq_additiveConditions"
+      module: "P0087.Challenge"
+      status: proved
+    - source: "Corollary 1.7 of the paper"
+      lean: "P0087.admitsElimination_additiveFragmentBool_iff"
+      module: "P0087.Challenge"
+      status: proved
+    - source: "The function r (Section 4 of the paper, before Definition 4.1)"
+      lean: "P0087.eq_root_iff"
+      module: "P0087.Challenge"
+      status: proved
+    - source: "Theorem 4.2 of the paper"
+      lean: "P0087.definedSet_eq_rConditions"
+      module: "P0087.Challenge"
+      status: proved
+    - source: "Corollary 4.7 of the paper, the first statement"
+      lean: "P0087.hasQuantifierElimination_root"
+      module: "P0087.Challenge"
+      status: proved
+    - source: "Corollary 4.7 of the paper, the second statement"
+      lean: "P0087.hasQuantifierElimination_two"
+      module: "P0087.Challenge"
+      status: proved
+    - source: "The additive fragment (Definition 1.1 of the paper; S. Anscombe and B. Boissonneau, Definition 5.5)"
+      lean: "P0087.IsAdditive, P0087.toPoly, P0087.genFormula, P0087.AdditiveFragment"
+      module: "P0087.Challenge"
+      status: definition
+      note: "See (3) and (4) under fidelity.divergences."
+    - source: "The formulas that arise by substitution of terms (the text before Theorem 1.5 of the paper), and the Boolean combinations of formulas in the additive fragment (Corollary 1.7)"
+      lean: "P0087.PositiveFragmentTerms, P0087.AdditiveFragmentBool"
+      module: "P0087.Challenge"
+      status: definition
+    - source: "The field and the valued field K as structures, and elimination down to a set of formulas (Question 1.2 of the paper)"
+      lean: "P0087.definedSet, P0087.fieldStructure, P0087.ValRel, P0087.valuedFieldLang, P0087.hahnStructure, P0087.AdmitsElimination"
+      module: "P0087.Challenge"
+      status: definition
+      note: "See (1) and (2) under fidelity.divergences."
+    - source: "Additive conditions (Definition 1.4 of the paper)"
+      lean: "P0087.AdditiveCondition, P0087.polyEval, P0087.AdditiveCondition.Holds"
+      module: "P0087.Challenge"
+      status: definition
+      note: "See (7) under fidelity.divergences."
+    - source: "The function r, r-terms and additive r-conditions (Section 4 and Definition 4.1 of the paper)"
+      lean: "P0087.root, P0087.RTerm, P0087.RTerm.eval, P0087.RCondition, P0087.RCondition.Holds"
+      module: "P0087.Challenge"
+      status: definition
+      note: "See (7) and (8) under fidelity.divergences."
+    - source: "The languages of Corollary 4.7 of the paper, and quantifier elimination"
+      lean: "P0087.SolvRel, P0087.solvLang, P0087.solvStructure, P0087.RootFunc, P0087.rootFuncMap, P0087.noFuncMap, P0087.HasQuantifierElimination"
+      module: "P0087.Challenge"
+      status: definition
+
+acknowledgements: >-
+  The formalization is based on Mathlib, TauCeti and PaperLib.

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "P0087.Challenge",
+  "solution_module": "P0087.Solution",
+  "theorem_names": [
+    "P0087.not_admitsElimination_additiveFragment",
+    "P0087.zero_mem_definedSet",
+    "P0087.admitsElimination_terms_iff",
+    "P0087.holds_single_iff",
+    "P0087.powers_not_booleanCombination",
+    "P0087.definedSet_eq_additiveConditions",
+    "P0087.admitsElimination_additiveFragmentBool_iff",
+    "P0087.eq_root_iff",
+    "P0087.definedSet_eq_rConditions",
+    "P0087.hasQuantifierElimination_root",
+    "P0087.hasQuantifierElimination_two"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
