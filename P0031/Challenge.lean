@@ -27,7 +27,7 @@ of countable arithmetically saturated models of Peano arithmetic*, J. Symb. Log.
 *Are there countable, recursively saturated models `M`, `N` of PA such that `M ≇ N` and
 `Aut(M) ≅ Aut(N)`?*
 
-He says that the analogous question for countable arithmetically saturated models is also open;
+Schmerl says that the analogous question for countable arithmetically saturated models is also open;
 these models are recursively saturated by definition. For two arithmetically saturated models with
 the same theory the answer was known: R. Kossak and J. H. Schmerl showed in 1995 that they are
 isomorphic if their automorphism groups are.
@@ -158,8 +158,8 @@ and let `p` be a recursive set of formulas `φ(v, x)`; this means that the set o
 of the formulas in `p` is computable. If for every finite subset `s` of `p` some element `x` of `M`
 satisfies `φ(a, x)` for all `φ` in `s`, then some element `x` of `M` satisfies `φ(a, x)` for all `φ`
 in `p`. (H. Kotlarski, *Automorphisms of countable recursively saturated models of PA: a survey*,
-Notre Dame J. Formal Logic 36 (1995), 505–518, Definition 2. He has a recursive sequence of formulas
-in the place of a recursive set. This gives the same notion.) -/
+Notre Dame J. Formal Logic 36 (1995), 505–518, Definition 2. Kotlarski has a recursive sequence of
+formulas in the place of a recursive set. This gives the same notion.) -/
 def IsRecursivelySaturated (M : Type*) [lang.Structure M] : Prop :=
   ∀ (m : ℕ) (a : Fin m → M) (p : Set (lang.BoundedFormula (Fin m) 1)),
     ComputablePred (fun c : ℕ => ∃ φ ∈ p, code φ = c) →
