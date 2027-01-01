@@ -1,0 +1,9 @@
+{
+  "challenge_module": "P0033.Challenge",
+  "solution_module": "P0033.Solution",
+  "theorem_names": [
+    "P0033.exists_arithmeticallyClosed_forall_not_isConservative",
+    "P0033.exists_forall_not_isConservative_of_le"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -70,6 +70,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 |---|---|---|---|
 | [P0009](P0009) | NSOP₃ theories are NSOP₂ | A. Chernikov | [Challenge.lean](P0009/Challenge.lean) |
 | [P0029](P0029) | Recursively saturated models of Peano arithmetic without full satisfaction classes | S. T. Smith | [Challenge.lean](P0029/Challenge.lean) |
+| [P0033](P0033) | An expansion of the standard model of arithmetic without conservative extensions | A. Enayat; S. Shelah | [Challenge.lean](P0033/Challenge.lean) |
 | [P0034](P0034) | Fixed points of automorphisms of arithmetically saturated models of Peano arithmetic | A. Enayat | [Challenge.lean](P0034/Challenge.lean) |
 | [P0036](P0036) | A stable theory of finite rank without the canonical base property | M. Loesch and D. Palacín; E. Hrushovski, D. Palacín and A. Pillay | [Challenge.lean](P0036/Challenge.lean) |
 | [P0048](P0048) | Pseudo real closed fields of characteristic zero: the theory is NTP₂ if and only if the field is bounded | S. Montenegro | [Challenge.lean](P0048/Challenge.lean) |

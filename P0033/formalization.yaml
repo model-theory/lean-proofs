@@ -1,0 +1,210 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An expansion of the standard model of arithmetic without conservative extensions"
+  description: >-
+    Let S be a family of sets of natural numbers, and expand the standard model of Peano arithmetic by predicates for
+    all members of S. A proper elementary extension N of this structure is conservative if the trace on the natural
+    numbers of every set that is definable in N with parameters is already definable in the expansion. If S is
+    countable, there is a conservative extension, by the theorem of R. MacDowell and E. Specker in the form of H.
+    Gaifman and of R. G. Phillips. A. Blass asked whether there is a family S for which there is none.
+
+
+    A. Enayat proved that there is such a family, of cardinality ℵ₁, and that it can be taken arithmetically closed. The
+    first theorem here is this one. The second one gives such a family in every cardinality from ℵ₁ to 2^ℵ₀. It also
+    follows from a theorem of S. Shelah, together with a lemma in the article of Enayat.
+
+
+    The statements are those of these articles. The proof is a different one: the family is constructed with the theorem
+    of Kuratowski and Ulam and with Mycielski's theorem on meagre sets. The theorems are due to A. Enayat and S. Shelah.
+    Only the formal proof was made in the project Open problems in model theory, https://model-theory.github.io/. It was
+    written by AI agents and is checked by Lean. No human expert has checked it or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A standard model of Peano arithmetic with no conservative elementary extension"
+    authors: ["A. Enayat"]
+    id: "doi:10.1016/j.apal.2008.07.005"
+    type: paper
+    location: "Theorem A in Section 2; Question 1.2 and the definition of conservative extensions in Section 1; Lemma 2.1 (numbers as in the author's preprint of 2006)"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: >-
+      The theorem and the definitions. The first theorem in Lean is Theorem A, together with the statement of the
+      abstract that the family is arithmetically closed. The proof in Lean is not the one of this article.
+  - title: "Models of expansions of ℕ with no end extensions"
+    authors: ["S. Shelah"]
+    id: "doi:10.1002/malq.200910129, arXiv:0808.2960v2"
+    type: paper
+    location: "Theorem 3.6 and Proposition 5.6, with Definitions 2.3 (5) and 3.4. In the arXiv version these are Theorem 1.6, Proposition 3.7 and Definitions 0.7 (5) and 1.4"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: >-
+      There is a perfect set of sets of natural numbers such that, for every uncountable subset A of it, the arithmetic
+      closure of A carries no weakly definably closed nonprincipal ultrafilter. By Lemma 2.1 of the article of Enayat,
+      the expansion by this closure has no conservative elementary extension. So the second theorem in Lean follows from
+      this article. The proof in Lean is not the one of this article. Its main theorem, on models without elementary end
+      extensions, is not formalized.
+  - title: "Two counterexamples to Scott's problem"
+    authors: ["E. Glazer"]
+    id: "https://github.com/elliotglazer/astra-6-3-math/blob/986e34cf799f20af2a1f197e60cf91301cff6f3d/scotts-problem/paper/scott.pdf"
+    type: paper
+    location: "Section 3"
+    relationship: background
+    note: >-
+      The arrays of zeros and ones from which the family is constructed, and the idea to compare two changes of them,
+      come from Section 3, where the points are generic in the sense of forcing. The theorems here are not in this
+      manuscript.
+  - title: "A Scott set consisting of all the reals of L(X)"
+    authors: ["E. Glazer"]
+    id: "https://github.com/elliotglazer/astra-6-3-math/blob/7d8dc05908c163d22ff80a19d69dae0a183529e0/research/scotts-problem/notes/scott_inner_reals_v1.tex"
+    type: other
+    location: "Research note, version 1 (2026), Lemma 4"
+    relationship: background
+    note: >-
+      A proof by Baire category of the lemma that corresponds to the main lemma on the arrays in Lean. The two ideas for
+      the use of Baire category in the place of forcing are in this note and in the next one.
+  - title: "PA standard systems from finite Cohen coordinates"
+    authors: ["E. Glazer"]
+    id: "https://github.com/elliotglazer/astra-6-3-math/blob/7d8dc05908c163d22ff80a19d69dae0a183529e0/research/scotts-problem/notes/scott-cohen-coordinate-functor.md"
+    type: other
+    location: "Research note (2026)"
+    relationship: background
+    note: "Mycielski's theorem in the place of a large generic extension, for other sets of natural numbers."
+  - title: "Realized Scott sets without an amenable ultrafilter at prescribed cardinalities"
+    authors: ["E. Glazer"]
+    id: "https://github.com/elliotglazer/astra-6-3-math/blob/b0e534772053d3766b22128ce2c1ddbe370377fd/research/scotts-problem/notes/scott-correlated-forest-cardinalities.md"
+    type: other
+    location: "Research note (2026)"
+    relationship: background
+    note: >-
+      In forcing extensions of the universe, families of any uncountable cardinality on which there is no amenable
+      ultrafilter. By Section 2 of the article of Enayat the expansions by them have no conservative elementary
+      extensions. They are constructed from arrays that are similar to those here.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). The construction of the family uses its theorem of Kuratowski and Ulam and its
+      theorem of Mycielski on meagre sets. Its rules for definable sets are used to compare two definitions of
+      arithmetically closed families. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The files on
+      arithmetically closed families use its language of arithmetic, its coding of finite sequences and its definable
+      closure. The statement file does not use PaperLib.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C62", "03H15", "03E15"]
+
+status:
+  scope: >-
+    Theorem A of Enayat, with an arithmetically closed family, and the same statement for all cardinalities from ℵ₁ to
+    2^ℵ₀. Not formalized are the other results of these articles: Theorem B of Enayat on strong cuts, Theorem C on a
+    model of cardinality ℵ₁ without elementary end extensions, the results on forcing with the family modulo finite
+    sets, and the theorem of Shelah on models without elementary end extensions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0033.exists_arithmeticallyClosed_forall_not_isConservative"
+      file: "P0033/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0033/comparator.json"
+    - declaration: "P0033.exists_forall_not_isConservative_of_le"
+      file: "P0033/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0033/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent found the proof and wrote it down. Another AI agent designed the formalization and wrote the Lean
+        files in Formalized/Common/CorrelatedArrays and Formalized/P0033, the statement file, this file and the README.
+        The files of Formalized/P0027 on arithmetically closed families, which are used, had been written before by AI
+        agents. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib.
+  notes: >-
+    The question, the article and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization answers the question and is stated with the usual definitions. People chose the
+    problem, set the goals and decide what is published. They did not write Lean code for this project, and they have
+    not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) In the article of Enayat the expansion has the symbols + and · and the predicates. In Lean it also
+    has the symbols 0, 1 and <. They can be defined from + and ·, so the definable sets and the elementary extensions
+    are the same. (2) In the article an elementary extension is understood to be proper. In Lean an extension is an
+    elementary embedding, and it is proper if it is not surjective. (3) Theorem A speaks about a family of cardinality
+    ℵ₁; that it can be taken arithmetically closed is said in the abstract of the article. In Lean both are in one
+    theorem. (4) Shelah speaks about ultrafilters on the arithmetic closure of an uncountable subset of a perfect set.
+    The second theorem in Lean states what follows from this for conservative extensions, for every cardinality.
+
+
+    The proof. It is not one of those in the articles. Enayat constructs the family from a countable ω-model of second
+    order arithmetic in which no nonprincipal ultrafilter is definable, with the principle ◇ for ℵ₁ and an omitting
+    types argument, and removes the principle by an absoluteness theorem. Shelah constructs a perfect set of trees on ℕ
+    that are generic over a countable model. In Lean the family is the closure of arrays of zeros and ones
+    under arithmetical definability, and the arrays are chosen outside of countably many meagre relations.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file, this file, the README
+    and the explanations in the Lean files. It compared the definitions and the first theorem with Section 1 and Theorem
+    A of Enayat, and the second theorem with Theorem 3.6 and Proposition 5.6 of Shelah and with Lemma 2.1 of Enayat. It
+    tested the definitions with small proofs in Lean. For an arithmetically closed family S an extension N is
+    conservative if and only if D ∩ ℕ belongs to S for every definable subset D of N; these are the words of the
+    abstract of Enayat. The identity is a conservative extension of every structure, so the extensions in the theorems
+    have to be proper. Every family S has proper elementary extensions. If S consists of all sets of natural numbers,
+    then every elementary extension is conservative.
+
+
+    The agent compared the account of the proof in the README with the explanations and the statements in the Lean
+    files, but it did not check the proof. On its advice the article of Shelah was added to the sources, and some
+    explanations were changed; the definitions and the theorems were not. No person has checked that the statements say
+    what the sources say. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares
+    the statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0033"
+  statements:
+    - source: "Theorem A of A. Enayat, with the abstract (the family is arithmetically closed)"
+      lean: "P0033.exists_arithmeticallyClosed_forall_not_isConservative"
+      module: "P0033.Challenge"
+      status: proved
+      note: "No proper elementary extension is conservative, for extensions of any size."
+    - source: "The same statement for the cardinalities from ℵ₁ to 2^ℵ₀. From Theorem 3.6 and Proposition 5.6 of S. Shelah (Theorem 1.6 and Proposition 3.7 in arXiv:0808.2960v2), with Lemma 2.1 of Enayat"
+      lean: "P0033.exists_forall_not_isConservative_of_le"
+      module: "P0033.Challenge"
+      status: proved
+      note: "For ℵ₁ this is the first theorem."
+    - source: "The expansion of the standard model by a family of sets (Enayat, Section 1)"
+      lean: "PA.lang, PA.setLang, PA.instStructure, PA.instStructureSetLang"
+      module: "P0033.Challenge"
+      status: definition
+      note: "The language is the sum of PA.lang and PA.setLang S. In ℕ the symbols have their usual meaning."
+    - source: "Arithmetically closed families (Enayat, abstract and Section 2)"
+      lean: "PA.DefinableFrom, PA.ArithmeticallyClosed"
+      module: "P0033.Challenge"
+      status: definition
+      note: "The family contains every set that is definable in the expansion."
+    - source: "Conservative elementary extensions (Enayat, Section 1)"
+      lean: "PA.IsConservative"
+      module: "P0033.Challenge"
+      status: definition
+      note: "Stated for an elementary embedding of structures for an arbitrary language."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."
