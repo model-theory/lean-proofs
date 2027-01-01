@@ -1,0 +1,14 @@
+{
+  "challenge_module": "P0032.Challenge",
+  "solution_module": "P0032.Solution",
+  "theorem_names": [
+    "P0032.exists_finset_forall_mem",
+    "P0032.smallIndexProperty",
+    "P0032.exists_countable_model"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "P0031.Challenge",
+  "solution_module": "P0031.Solution",
+  "theorem_names": [
+    "P0031.existsUnique_conj",
+    "P0031.nonempty_ringEquiv",
+    "P0031.exists_countable_model"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

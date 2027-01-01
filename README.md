@@ -12,6 +12,8 @@ Every entry has a folder, whose name is the number of the problem in this projec
 |---|---|---|
 | [P0021](P0021) | Zilber's trichotomy for structures interpretable in algebraically closed valued fields | [Challenge.lean](P0021/Challenge.lean) |
 | [P0028](P0028) | Lofty models of Peano arithmetic without recursively saturated simple extensions | [Challenge.lean](P0028/Challenge.lean) |
+| [P0031](P0031) | Countable recursively saturated models of Peano arithmetic are determined by their automorphism groups | [Challenge.lean](P0031/Challenge.lean) |
+| [P0032](P0032) | The small index property for recursively saturated models of Peano arithmetic | [Challenge.lean](P0032/Challenge.lean) |
 | [P0038](P0038) | Noncommutative groups with a homogeneous pregeometry | [Challenge.lean](P0038/Challenge.lean) |
 | [P0041](P0041) | A simple 1-based theory that does not eliminate hyperimaginaries | [Challenge.lean](P0041/Challenge.lean) |
 | [P0041b](P0041b) | A simple theory in which forking and thorn-forking are different | [Challenge.lean](P0041b/Challenge.lean) |

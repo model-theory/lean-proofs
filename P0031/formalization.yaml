@@ -1,0 +1,320 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Countable recursively saturated models of Peano arithmetic are determined by their automorphism groups"
+  description: >-
+    H. Kotlarski (1984) asked whether the automorphism group of a countable recursively saturated model of Peano
+    arithmetic depends on the model. J. H. Schmerl (2015, Question 7) asked whether there are two such models that are
+    not isomorphic although their automorphism groups are isomorphic as abstract groups. For two arithmetically
+    saturated models with the same theory the answer was known to be no, by a theorem of R. Kossak and J. H. Schmerl
+    (1995). The answer is no for all countable recursively saturated models: the group determines the model. The first
+    theorem says more: every isomorphism α of abstract groups from Aut(M) to Aut(N) is conjugation with exactly one
+    isomorphism r from M to N, that is, α(g) = r g r⁻¹ for all g. Nothing is assumed about the theories of M and N. The
+    second theorem is the answer to Schmerl's question. The third one is a check of the hypotheses: every completion of
+    Peano arithmetic has a countable recursively saturated model, and its automorphism group is infinite. The first step
+    of the proof is the small index property of these models: every subgroup of Aut(M) whose index is less than the
+    continuum is open in the topology of pointwise convergence. This is another theorem, with an entry of its own
+    (P0032), and its proof is a part of the library. It shows only that the isomorphisms of the groups are
+    homeomorphisms. That they come from isomorphisms of the models is what is proved here.
+
+
+    The statements are those of the paper named under sources, and so is the proof, but some of its steps have another
+    form. The proof was written by AI agents and is checked by Lean. No human expert has checked it or the statements.
+    The formalization is part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Countable recursively saturated models of Peano arithmetic are determined by their automorphism groups"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0031/"
+    type: paper
+    location: "Version 3 of 1 January 2027, Question 1.1 and Theorem 1.2"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean is the one of the paper, but some steps have
+      another form; they are listed under fidelity.divergences and in the README. The paper says of itself that AI
+      agents found its results and proofs and wrote most of the text, and that no human expert has checked the proofs.
+      The paper and the formalization come from the same project, Open problems in model theory, and the author of the
+      formalization takes part in it.
+  - title: "The small index property for recursively saturated models of Peano arithmetic"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0032/"
+    type: paper
+    location: "Version 5 of 1 January 2027, Theorem 1.2"
+    relationship: background
+    license: "CC-BY-4.0"
+    note: >-
+      The companion paper. The paper named first quotes its main theorem and uses it in the first step of the proof. In
+      Lean this theorem is proved as well; it is the entry P0032.
+  - title: "Automorphism groups of countable arithmetically saturated models of Peano arithmetic"
+    authors: ["J. H. Schmerl"]
+    id: "doi:10.1017/jsl.2015.1, arXiv:1311.0772v3"
+    type: paper
+    location: "Pages 1 to 3, with Theorems 3 and 4 and Question 7 (arXiv version)"
+    relationship: background
+    note: >-
+      The source of the question. Schmerl adds that the analogous question for countable arithmetically saturated
+      models is also open. The introduction names partial answers. If exactly one of two countable recursively saturated
+      models is arithmetically saturated, then their automorphism groups are not isomorphic, by results of R. Kaye, R.
+      Kossak and H. Kotlarski (1991) and of D. Lascar (1994). By Kaye's theorem on closed normal subgroups the group
+      also shows whether a countable arithmetically saturated model satisfies the same sentences as the standard model.
+      E. S. Nurkhaidarov (2006) found four completions of Peano arithmetic such that countable arithmetically saturated
+      models of two different ones among them never have isomorphic automorphism groups (Theorem 3). Schmerl proves that
+      the Turing jumps of the theories of two countable arithmetically saturated models are Turing equivalent if the
+      automorphism groups are isomorphic (Theorem 4).
+  - title: "On elementary cuts in recursively saturated models of Peano arithmetic"
+    authors: ["H. Kotlarski"]
+    id: "doi:10.4064/fm-120-3-205-222"
+    type: paper
+    location: "Problem 5.1, page 221"
+    relationship: background
+    note: "The older question: what is the structure of the group Aut(M) for a countable recursively saturated model M, and does it depend on M?"
+  - title: "The automorphism group of a countable recursively saturated structure"
+    authors: ["R. Kaye"]
+    id: "doi:10.1112/plms/s3-65.2.225"
+    type: paper
+    relationship: background
+    note: >-
+      Two countable recursively saturated models M and N of the same completion of Peano arithmetic are isomorphic if
+      and only if there is an isomorphism j of their automorphism groups such that, for all f and g, the structure (M,
+      f, g) is recursively saturated if and only if (N, j(f), j(g)) is. Cited after the survey of H. Kotlarski, Theorem
+      17.
+  - title: "Arithmetically saturated models of arithmetic"
+    authors: ["R. Kossak", "J. H. Schmerl"]
+    id: "doi:10.1305/ndjfl/1040136914"
+    type: paper
+    location: "Page 532, Section 2"
+    relationship: background
+    note: >-
+      Page 532 says what was known about the question of Kotlarski: for arithmetically saturated models with the same
+      theory the automorphism group determines the model. Section 2 has the definition of recursive types.
+  - title: "The automorphism group of an arithmetically saturated model of Peano arithmetic"
+    authors: ["R. Kossak", "J. H. Schmerl"]
+    id: "doi:10.1112/jlms/52.2.235"
+    type: paper
+    location: "The theorem on the standard systems of two models with isomorphic automorphism groups"
+    relationship: background
+    note: "Cited after the article of the same authors named before, page 532."
+  - title: "More automorphism groups of countable, arithmetically saturated models of Peano arithmetic"
+    authors: ["J. H. Schmerl"]
+    id: "doi:10.1215/00294527-2018-0009"
+    type: paper
+    location: "Notre Dame J. Form. Log. 59 (2018), 491–496"
+    relationship: background
+    note: >-
+      Another partial answer: there is an infinite set of Turing equivalent completions of Peano arithmetic such that
+      two countable arithmetically saturated models whose theories belong to this set are isomorphic if their
+      automorphism groups are.
+  - title: "Decoding in the automorphism group of a recursively saturated model of arithmetic"
+    authors: ["E. S. Nurkhaidarov"]
+    id: "doi:10.1002/malq.201400008"
+    type: paper
+    location: "Math. Log. Q. 61 (2015), 179–188"
+    relationship: background
+    note: >-
+      There are infinitely many countable recursively saturated models that are not arithmetically saturated and whose
+      automorphism groups are pairwise not isomorphic as topological groups.
+  - title: "Automorphisms of models of true arithmetic: recognizing some basic open subgroups"
+    authors: ["H. Kotlarski", "R. Kaye"]
+    id: "doi:10.1305/ndjfl/1040609291"
+    type: paper
+    location: "Notre Dame J. Form. Log. 35 (1994), 1–14; cited after the survey of H. Kotlarski, page 513"
+    relationship: background
+    note: >-
+      For models of true arithmetic a part of the order is recovered from the topological group: the conjugates of
+      certain open subgroups have a linear order that is isomorphic to a family of elementary cuts of the model. The
+      second step of the proof here recovers the order of all nonstandard elements, up to a standard distance.
+  - title: "A Galois correspondence for countable recursively saturated models of Peano arithmetic"
+    authors: ["R. Kaye"]
+    id: "doi:10.1093/oso/9780198534686.003.0014"
+    type: paper
+    location: "The theorem on closed normal subgroups"
+    relationship: background
+    note: "Cited after the paper named first, which has a proof of the theorem (Theorem 5.1). In Lean it is proved for the stabilizer of an element."
+  - title: "The automorphism group of countable recursively saturated models of Peano arithmetic and strong cuts"
+    authors: ["S. Bahrami"]
+    id: "doi:10.1017/jsl.2026.10276, arXiv:2604.10282v1"
+    type: paper
+    location: "Corollary 4.6 (arXiv version)"
+    relationship: background
+    note: >-
+      A related result of 2026. Let M and N be countable recursively saturated models that share a cut I which is strong
+      in both and is an elementary submodel of M. If they have the same standard system, and if the groups of all
+      automorphisms that fix every element of I are isomorphic for M and N, then M and N are isomorphic. The paper named
+      first says that this does not answer the question. The proof in Lean does not use it.
+  - title: "Automorphisms of countable recursively saturated models of PA: a survey"
+    authors: ["H. Kotlarski"]
+    id: "doi:10.1305/ndjfl/1040136912"
+    type: paper
+    location: "Definition 2, page 505"
+    relationship: background
+    note: "The definition of recursively saturated models by formulas in one variable with finitely many parameters."
+  - title: "Order types of models of fragments of Peano arithmetic"
+    authors: ["L. Galeotti", "B. Löwe"]
+    id: "doi:10.1017/bsl.2021.48"
+    type: paper
+    location: "Section 2.1"
+    relationship: background
+    note: "A list of the axioms of Peano arithmetic, with which the definition of its models was compared."
+
+related_formalizations:
+  - id: "https://github.com/FormalizedFormalLogic/Foundation"
+    relationship: builds-on
+    note: >-
+      A dependency. In the library the models of Peano arithmetic are the models of the axioms of Foundation, and the
+      proof uses its theorems on these models, for example on the coding of finite sequences. The statement file uses
+      Mathlib only. The files in Formalized/Common/PeanoMathlib prove that the notions agree.
+  - id: "https://github.com/FormalizedFormalLogic/AlphaCentauri"
+    relationship: builds-on
+    note: "Some files on recursive saturation, elementary maps and formulas are copied to Formalized/Vendor/AlphaCentauri."
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). The proof uses its theorems on the topology of permutation groups, on Baire
+      category and on saturated ultraproducts. One file of a later version is copied to Formalized/Vendor/TauCeti.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The proof of the
+      small index property uses its theorems on indiscernible sequences and on partitions.
+
+classification:
+  arxiv: ["math.LO", "math.GR"]
+  msc2020: ["03C62", "03C50", "20B27"]
+
+status:
+  scope: >-
+    Theorem 1.2 of the paper, and so the complete answer to its Question 1.1. Arithmetically saturated models are
+    recursively saturated, so the theorems also answer the question for them. The third theorem is a check of the
+    hypotheses. The library also contains Corollary 1.3, that is, every automorphism of the group Aut(M) is inner, and
+    its centre is trivial (P0031.exists_eq_conj, P0031.center_eq_bot); Theorem 9.2 on bijections that preserve the
+    order, for models without constants (P0031.IsCompatible.exists_ringEquiv); and the theorem of Kaye on closed normal
+    subgroups, for the stabilizer of an element (P0031.exists_isExpCut_mem_iff). Not formalized: Section 10 on
+    isomorphisms between open subgroups, on saturated models of cardinality ℵ₁ and on the lattice of elementary
+    submodels; Example 6.2 and Remark 9.3; and the remarks on bi-interpretations. The small index property is proved in
+    the library and is the subject of the entry P0032. For two arithmetically saturated models with the same theory the
+    second theorem is a theorem of R. Kossak and J. H. Schmerl (1995), and there were other partial answers; the sources
+    name them. Whether the first two theorems are new in general is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0031.existsUnique_conj"
+      file: "P0031/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0031/comparator.json"
+    - declaration: "P0031.nonempty_ringEquiv"
+      file: "P0031/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0031/comparator.json"
+    - declaration: "P0031.exists_countable_model"
+      file: "P0031/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0031/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        Foundation, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) A model of Peano arithmetic is an ordered commutative semiring in which x ≤ y holds if and only if y
+    = x + z for some z, with induction for all sets that are definable with parameters. These are the models of the
+    usual axioms. The library uses the axioms of Foundation, and Formalized/Common/PeanoMathlib/Model.lean proves that
+    the models are the same, with the same operations. (2) Mathlib has no definition of recursive saturation. In the
+    statement file the types have one variable and finitely many parameters, and they are recursive if the set of the
+    Gödel numbers of their formulas is computable. The paper allows any finite number of variables. For models of Peano
+    arithmetic this is the same, because finite tuples have codes. Kotlarski takes recursive sequences of formulas
+    instead of recursive sets. This gives the same notion, because every recursively enumerable type is equivalent to a
+    recursive one. A test in Lean, made when this entry was read, shows it (see review). The Gödel numbers are defined
+    in the statement file. The library uses the Gödel numbers of Foundation and types in any finite number of variables,
+    and Formalized/Common/PeanoMathlib/Saturation.lean proves that the two definitions are equivalent. (3) The
+    isomorphisms are the bijections that preserve + and ·. They preserve the order, because it can be defined by the
+    addition.
+
+
+    The proof. (a) The paper cites the small index property from its companion paper. In Lean it is proved, in
+    Formalized/P0032. (b) The paper proves the theorem of Kaye for models with finitely many constants. In Lean there is
+    one constant, which is one more variable in all formulas, and Theorem 9.2 is proved for models without constants
+    only. (c) The paper considers all cuts whose setwise stabilizers are open. In Lean there are only the two cuts next
+    to each nonstandard element. (d) In place of bounded definable sets there are their codes, which are elements of the
+    model, and in the part on Ramsey's theorem increasing sequences take the place of coded sets. (e) Corollary 7.7 (ii)
+    on two sequences with suitable coincidences is proved for any two increasing sequences of the same length. (f) The
+    paper quotes the finite Ramsey theorem for nonstandard exponents (Fact 7.1). In Lean it is proved.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean, for which it used Mathlib and the statement file only: different formulas have different Gödel
+    numbers; for every structure, recursive saturation in the sense of the file is the same as in Definition 2 of the
+    survey of Kotlarski, which has recursive sequences of formulas; and every recursively saturated model has an element
+    that is larger than all natural numbers, so the standard model is not recursively saturated; the group RingAut M is
+    the group of all permutations of M that preserve 0, 1, +, · and the order; there are no models as in the question of
+    Schmerl, if all notions in it are written out; and the group of every countable recursively saturated model has a
+    trivial centre, so the group in the third theorem is not commutative. It also ran the tests of the writer again: the
+    bijections that preserve + and · are exactly the isomorphisms of the structures for the language of arithmetic, and
+    isomorphic models satisfy the same sentences; if two models satisfy different sentences, then their automorphism
+    groups are not isomorphic; every automorphism of the group Aut(M) is inner; and the group in the third theorem is
+    infinite. The definition of the models of Peano arithmetic is literally the one in the entry P0092. When that entry
+    was read, a test in Lean showed that these are exactly the models of the axioms in Section 2.1 of Galeotti and Löwe.
+    The agent compared the account of the proof with the explanations in the Lean files, but it did not check the proof.
+    This file and the README were corrected in some places during the reading; the statement file was not changed. No
+    person has checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by the
+    program "lake comparator", which compares the statement file with the solution, and by the independent kernels
+    con-ron and nanoda.
+
+alignment:
+  namespace: "P0031"
+  statements:
+    - source: "Theorem 1.2 of the paper"
+      lean: "P0031.existsUnique_conj"
+      module: "P0031.Challenge"
+      status: proved
+    - source: "Question 1.1 of the paper; Question 7 of J. H. Schmerl, arXiv:1311.0772v3"
+      lean: "P0031.nonempty_ringEquiv"
+      module: "P0031.Challenge"
+      status: proved
+      note: "The question is whether there are two models with isomorphic groups that are not isomorphic. The theorem says that there are none."
+    - source: "Existence of countable recursively saturated models (used in the paper without comment)"
+      lean: "P0031.exists_countable_model"
+      module: "P0031.Challenge"
+      status: proved
+      note: "With the addition that the automorphism group is not discrete, and so it is infinite."
+    - source: "The language of arithmetic and the models of Peano arithmetic (L. Galeotti and B. Löwe, Section 2.1)"
+      lean: "PA.lang, PA.instStructure, PA.Model"
+      module: "P0031.Challenge"
+      status: definition
+    - source: "Recursively saturated models (Section 1 of the paper; H. Kotlarski, 1995, Definition 2)"
+      lean: "PA.termCode, PA.code, PA.IsRecursivelySaturated"
+      module: "P0031.Challenge"
+      status: definition
+
+acknowledgements: >-
+  The formalization is based on Mathlib, Foundation, AlphaCentauri, TauCeti and PaperLib.
