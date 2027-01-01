@@ -25,7 +25,8 @@ project:
 
     For single formulas the answer is no. The third theorem gives a complete theory and a formula φ(x; y) that does not
     have ULCFS, although φ(x; y) and all formulas φ(x; y_1) ∧ … ∧ φ(x; y_t) are resilient. By the fourth and the fifth
-    theorem both statements of the conjecture are false for single formulas.
+    theorem both statements of the conjecture are false for single formulas. A. Chernikov has also proved these answers,
+    for theories and for single formulas, with a proof in Lean (2027, see related_formalizations).
 
 
     The idea for theories is the following. A tuple c of parameters protects a parameter b if φ(x; b) does not divide
@@ -123,6 +124,19 @@ sources:
       formulas of NIP theories it is a theorem of A. Chernikov and P. Simon (arXiv:1202.2650v1, Theorem 15).
 
 related_formalizations:
+  - id: "https://github.com/archernikov/ulcfs/tree/e24b3f58ace069e09e5ec96b68018b409dd36d2a"
+    relationship: independent
+    note: >-
+      "Uniform local character over finite sets in NTP₂ theories" by A. Chernikov (2027), a proof in Lean (Apache
+      License 2.0). Its theorem ULCFS.theory says that for a complete theory the five conditions of the first theorem
+      here are equivalent. ULCFS.counterexample: there is an atomic formula φ(x; y) in two single variables that has
+      neither ULCFS nor strong ULCFS for any k ≥ 2, although all formulas φ(x; y_1) ∧ … ∧ φ(x; y_t) with t ≥ 1 are NTP₂
+      and resilient. So both statements of Conjecture 9.17 are false for single formulas, as the third, the fourth and
+      the fifth theorem here say. A third theorem, ULCFS.uniform_cover, gives a stronger conclusion for NTP₂ theories,
+      with one formula for all finite sets of parameters. Polynomial bounds for the numbers of partial types, as in the
+      second and in the third theorem here, are not among its statements. The theorems are stated for languages and
+      models in Type 0, a bound of Lean for their size. Nothing here is taken from this project. According to its README
+      it shares an argument with the project ntp2-resilience, from which files are copied here (see the next entry).
   - id: "https://github.com/archernikov/ntp2-resilience"
     relationship: builds-on
     note: >-
@@ -158,8 +172,9 @@ status:
     strong ULCFS (Formalized/P0103/OneModel.lean); the proof of the compared theorems does not use this. Not formalized
     are the explicit exponent in the proof of Corollary 1.3, and the remarks of the paper on theories with several sorts
     and on Problems 9.12 and 9.30(2) of Chernikov and Jiang. The version of Conjecture 9.25 for single formulas is open,
-    as far as the paper knows; the formula in the third theorem satisfies it. Whether the results of this entry are new
-    is not known.
+    as far as the paper knows; the formula in the third theorem satisfies it. The first theorem, and that both
+    statements of Conjecture 9.17 are false for single formulas, were also proved by A. Chernikov (see
+    related_formalizations). Whether the other results of this entry are new is not known.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
