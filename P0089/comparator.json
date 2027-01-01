@@ -1,0 +1,11 @@
+{
+  "challenge_module": "P0089.Challenge",
+  "solution_module": "P0089.Solution",
+  "theorem_names": [
+    "P0089.exists_two_quantifier_formula",
+    "P0089.eq_valuationRing",
+    "P0089.powerSeries_not_definable",
+    "P0089.no_one_quantifier_formula"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

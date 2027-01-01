@@ -1,0 +1,308 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Two existential quantifiers, but not one, define henselian valuation rings with pseudo-algebraically closed residue field"
+  description: >-
+    Let k be a pseudo-algebraically closed (PAC) field that does not contain the algebraic closure of its prime field.
+    By a theorem of A. Fehm, the valuation ring of a henselian valued field with residue field k is defined by an
+    existential formula of the language of rings without parameters, and one formula works for all henselian valued
+    fields whose residue field is elementarily equivalent to k. S. Anscombe and B. Boissonneau asked whether two
+    quantifiers are enough, or even one, or a separated formula, that is, a formula "g(x) = h(y) for some y" with a
+    polynomial g and a rational function h. The answer is yes for two quantifiers, and no for one, for every such field
+    k. (1) For every such field k there is a formula with two quantifiers. (2) It is explicit. There is a nonconstant
+    monic polynomial f with integer coefficients whose image over k is separable and has no zero in k, and for every
+    such f the valuation ring in all these fields is the image of the rational function z/(f(y)f(z)) of the two
+    variables y and z. (3) For no PAC field k does a finite combination, by "and" and "or", of formulas with one
+    quantifier define the ring k[[t]] in the single field k((t)). The formulas may contain a symbol for the inverse, and
+    so the separated formulas are among them. (4) So for no PAC field k does such a formula define the valuation ring in
+    all henselian valued fields whose residue field is elementarily equivalent to k. In (1), (2) and (4) there is no
+    assumption on the characteristic of the valued fields or on the value group, and the trivial valuation is allowed.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper. In
+    (1) and (2), Hensel's lemma is applied to the other one of the two variables. In (3), a field of generalized power
+    series with rational exponents takes the place of the field of Laurent series, and the structure theory of complete
+    fields with a discrete valuation is not needed. The proof was written by AI agents and is checked by Lean. No human
+    expert has checked it or the statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Two existential quantifiers, but not one, define henselian valuation rings with pseudo-algebraically closed residue field"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0089/"
+    type: paper
+    location: "Version 2 of 1 January 2027, Question 1.1 and Theorems 1.2 and 1.3"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "Elimination results for tame fields with finite residue fields"
+    authors: ["S. Anscombe", "B. Boissonneau"]
+    id: "arXiv:2604.26129v1"
+    type: paper
+    location: "Question 3.11; Section 2, Theorems 3.1 and 3.3, Remark 3.4"
+    relationship: background
+    note: >-
+      The source of the question. In Section 2, the classes of formulas with a given number of quantifiers are closed
+      under finite conjunctions and disjunctions. Theorem 3.1 states the theorem of Fehm with one formula for all
+      henselian valued fields whose residue field is elementarily equivalent to k. Remark 3.4 has the notion of a
+      separated formula. By Theorem 3.3 and this remark, one quantifier and a separated formula are enough for finite
+      residue fields.
+  - title: "Universal-existential theories of fields"
+    authors: ["S. Anscombe", "A. Fehm"]
+    id: "doi:10.1017/S0013091525100771, arXiv:2405.12771v4"
+    type: paper
+    location: "Definition 2.3 of the arXiv version"
+    relationship: background
+    note: >-
+      The notation for formulas with n quantifiers; see (4) under fidelity.divergences. Anscombe and Boissonneau take
+      the notion of a fragment from Section 2 of this article.
+  - title: "Existential ∅-definability of henselian valuation rings"
+    authors: ["A. Fehm"]
+    id: "doi:10.1017/jsl.2014.13, arXiv:1307.1956v2"
+    type: paper
+    location: "Theorem 3.5; Lemmas 2.1, 3.1 and 3.4"
+    relationship: background
+    note: >-
+      The theorem that the valuation ring is defined by an existential formula without parameters. The proof of the
+      first two theorems here follows the same approach, with polynomials f of the same kind, but it does not use Fehm's
+      theorem.
+  - title: "Definable henselian valuation rings"
+    authors: ["A. Prestel"]
+    id: "doi:10.1017/jsl.2014.52, arXiv:1401.4813v2"
+    type: paper
+    location: "Theorem 3"
+    relationship: background
+    note: "Another proof that there is an existential formula. It does not construct the formula."
+  - title: "Characterizing diophantine henselian valuation rings and valuation ideals"
+    authors: ["S. Anscombe", "A. Fehm"]
+    id: "doi:10.1112/plms.12042, arXiv:1602.01233v1"
+    type: paper
+    location: "Theorem 3.11, Corollaries 6.2 and 6.6, Remark 6.3 and Proposition 6.8"
+    relationship: background
+    note: >-
+      Characterizes the elementary classes of residue fields for which one existential formula defines the valuation
+      ring in all henselian valued fields with a residue field in the class. By Corollary 6.6, no existential formula of
+      the language of rings defines k[[t]] in k((t)) if the PAC field k contains the algebraic closure of its prime
+      field. Proposition 6.8 has several descriptions of large fields.
+  - title: "Model completeness for finitely ramified Henselian fields valued in a ℤ-group and for pseudo-algebraically closed fields"
+    authors: ["J. Derakhshan", "A. Macintyre"]
+    id: "doi:10.5802/cml.96, arXiv:1603.08598"
+    type: paper
+    location: "Lemma 2.3 of the published version"
+    relationship: background
+    note: >-
+      One quantifier is enough for the henselian valued fields of characteristic 0 with the residue characteristic p and
+      the ramification index e, whatever the residue field is: if n > e is not divisible by p, then the formula
+      "1 + p x^n is an n-th power" defines the valuation ring. This does not contradict the last two theorems, because
+      the field k((t)) has the same characteristic as k.
+  - title: "Decidable fragments of theories in field arithmetic"
+    authors: ["C.-Y. Lin"]
+    id: "arXiv:1912.09155v2"
+    type: paper
+    location: "Proposition 1"
+    relationship: background
+    note: >-
+      An analysis of the witnesses of formulas with one quantifier that is similar to the one in the proof of the last
+      two theorems. For a closely related argument, Lin refers to S.-P. Tung, Decidable fragments of field theories, J.
+      Symb. Log. 55 (1990), 1007–1018.
+  - title: "Field arithmetic"
+    authors: ["M. D. Fried", "M. Jarden"]
+    id: "doi:10.1007/b138352"
+    type: book
+    location: "Chapter 11"
+    relationship: background
+    note: "For the notion of a pseudo-algebraically closed field, Fehm refers to this chapter."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency of the proof (version v4.37.0): henselian rings, fields of Laurent series and of Hahn series with
+      their valuations, and rings of germs. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files that are needed are copied to the folder PaperLib. The proof of the last two theorems uses its
+      theorem that the field of Hahn series over an algebraically closed field is algebraically closed if the group of
+      exponents is divisible. The statement file does not use it.
+
+classification:
+  arxiv: ["math.LO", "math.AC"]
+  msc2020: ["12L12", "03C60", "12E30", "12J10"]
+
+status:
+  scope: >-
+    Theorems 1.2 and 1.3 of the paper, which are its main results, and so its complete answer to the question of
+    Anscombe and Boissonneau. The library contains four more general or additional results that are not compared:
+    Theorem 1.3 for all large fields k, that is, for all fields k that are existentially closed in k((t))
+    (P0089.IsLarge.not_forall_realize_iff in Formalized/P0089/All.lean); Theorem 1.2 for polynomials f that need not be
+    monic (P0089.range_eq_of_isPAC); a proof that the definition of pseudo-algebraically closed fields by ideals, which
+    is used here, agrees with the one by varieties (P0089.isPAC_iff_forall_scheme in Formalized/P0089/PACSchemes.lean);
+    and another proof that in every characteristic there is a field k as in the question for which one quantifier is not
+    enough (P0089.exists_field_laurentSeries). The compared theorems do not use the last two results. If k contains the
+    algebraic closure of its prime field, then the third and the fourth theorem follow from Corollary 6.6 of S. Anscombe
+    and A. Fehm (see sources). Whether the other results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0089.exists_two_quantifier_formula"
+      file: "P0089/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0089/comparator.json"
+    - declaration: "P0089.eq_valuationRing"
+      file: "P0089/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0089/comparator.json"
+    - declaration: "P0089.powerSeries_not_definable"
+      file: "P0089/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0089/comparator.json"
+    - declaration: "P0089.no_one_quantifier_formula"
+      file: "P0089/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0089/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of PaperLib, the statement file, this file
+        and the README.
+        They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) A field k is pseudo-algebraically closed if every geometrically integral variety over k has a
+    k-rational point. Here this is said with ideals: every ideal of a polynomial ring over k that generates a prime
+    ideal over the algebraic closure of k has a zero in k. The paper uses the same form (Section 2). The library proves
+    that it is equivalent to the definition with varieties. (2) The polynomials in the separated formulas of the fourth
+    theorem have integer coefficients, and in the paper they have coefficients in the prime field. In characteristic p
+    the prime field is the image of the integers, and in characteristic 0 one can multiply the equation by a common
+    denominator. For the single field k((t)) the separated formulas with coefficients in the prime field are among the
+    formulas of the third theorem. (3) In the fourth theorem, the valued fields belong to the same one of the
+    collections in which Lean orders all sets by their size as the field k. This makes the theorem stronger, because it
+    says that every such formula fails for some valued field in this collection. (4) In the question, ∃ₙ is written
+    without square brackets. In Section 2 of the article of Anscombe and Boissonneau and in Definition 2.3 of Anscombe
+    and Fehm, this includes finite conjunctions and disjunctions of formulas with n quantifiers in front, and [∃ₙ]
+    stands for these formulas alone. Both readings are answered: the formula in the first theorem has two quantifiers in
+    front, and the last two theorems exclude also the finite conjunctions and disjunctions of formulas with one
+    quantifier.
+
+
+    The proof. For the first two theorems it has the same two parts as in the paper: points on the curve
+    c f(Y) f(Z) = Z over the residue field, and Hensel's lemma. The differences are: (a) The paper applies Hensel's
+    lemma to the variable y, and so it needs a point (a, b) with f'(a) ≠ 0 on the curve; it treats the elements of the
+    maximal ideal separately. Here Hensel's lemma is applied to z, the condition is c f(a) f'(b) ≠ 1, and all elements
+    of the valuation ring are treated together. (b) The paper adds a third variable to exclude the points with
+    f'(Y) = 0. Here other coordinates on the curve are used, and every point in these coordinates gives a solution. (c)
+    The paper takes for f the minimal polynomial of a generator of a finite Galois extension of the prime field, and
+    changes the variable. Here the existence of an irreducible polynomial over the prime field without zeros in k
+    follows from a theorem of I. M. Isaacs, which is in Mathlib.
+
+
+    The proof of the last two theorems has the same idea as in the paper: a formula that is true at all elements of k is
+    true at the element s⁻¹ of an extension k* of k that contains a field of series in s, its witnesses can be chosen in
+    a finite extension E of this field, and E embeds into k((t)) in such a way that s⁻¹ is mapped to an element outside
+    k[[t]]. Let F be the field of the elements of k that are algebraic over the prime field. The differences are: (d)
+    The paper takes the field F((s)). Its finite extensions are complete, and by Hensel's lemma and the structure theory
+    of complete fields with a discrete valuation they are isomorphic to F((t)) if they are contained in k*. Here the
+    field of series is the field L of all Hahn series over F with rational exponents that are algebraic over F(s). That
+    the witnesses lie in L follows from Galois theory, from Lagrange interpolation and from the theorem that Hahn series
+    over an algebraically closed field with rational exponents form an algebraically closed field. So E is a finite
+    extension of F(s), and the embedding of E is an expansion in powers of an element of least positive order. (e) The
+    paper takes k* from the compactness theorem, and here it is an ultrapower. (f) The paper replaces formulas with a
+    symbol for the inverse by formulas of the language of rings. Here they are treated directly: a term in one variable
+    is given by a rational function, up to finitely many arguments.
+
+
+review:
+  status: agent-reviewed
+  reviewers: ["Three AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    In an earlier form of this entry, the theorem on one quantifier was about one field k in every characteristic. An AI
+    agent that had written neither the proof nor the statement file read the statement file of that form by itself and
+    compared its definitions with the sources and its theorems with the question and with the paper. A second agent,
+    which had not written them either, read the statement file, this file and the README with the notes of the first
+    one, and finished the tests with small proofs in Lean: a symbol for the inverse can be eliminated from the
+    quantifier-free formulas; k[[t]] is a henselian valuation ring of k((t)) with the residue field k; and the field of
+    real numbers is not pseudo-algebraically closed in the sense of the definition. Then the last two theorems were
+    replaced by the theorems for every PAC field. A third agent, which had written nothing of this entry, compared these
+    theorems and their definitions, as they stand in the library, with the paper and with the question, and tested them
+    with small proofs in Lean: the theorem gives the statement in plain words for a formula of the language of rings;
+    the squares in k((t)) do not form the ring k[[t]]; for every k as in the question two quantifiers define k[[t]] in
+    k((t)) and one does not; and no separated formula does, also with the other reading of the quotient, where y must
+    not be a zero of the denominator. After that the statement file, this file and the README were written anew for the
+    new theorems. The third agent read them in this form, compared the quotation and the cited theorems with the sources
+    and the account of the proof with the explanations in the Lean files, and repeated the tests with the definitions of
+    the statement file. These agents have not checked the proof, and no person has checked that the statements say what
+    the paper says. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares the
+    statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+
+alignment:
+  namespace: "P0089"
+  statements:
+    - source: "First part of Question 1.1 of the paper, which is Question 3.11 of S. Anscombe and B. Boissonneau; the answer"
+      lean: "P0089.exists_two_quantifier_formula"
+      module: "P0089.Challenge"
+      status: proved
+    - source: "Theorem 1.2 of the paper"
+      lean: "P0089.eq_valuationRing"
+      module: "P0089.Challenge"
+      status: proved
+      note: "The first part of the conclusion says that there are polynomials f as in the theorem, and the second part is the theorem for all such f."
+    - source: "Theorem 1.3 of the paper"
+      lean: "P0089.powerSeries_not_definable"
+      module: "P0089.Challenge"
+      status: proved
+    - source: "Second part of Question 1.1 of the paper, which is Question 3.11 of S. Anscombe and B. Boissonneau; the answer, which the paper gives in the text after Theorem 1.3"
+      lean: "P0089.no_one_quantifier_formula"
+      module: "P0089.Challenge"
+      status: proved
+      note: "See (2), (3) and (4) under fidelity.divergences."
+    - source: "Pseudo-algebraically closed fields (Section 2 of the paper), and fields that contain the algebraic closure of their prime field (Section 1)"
+      lean: "P0089.IsPAC, P0089.ContainsAlgClosurePrimeField"
+      module: "P0089.Challenge"
+      status: definition
+      note: "See (1) under fidelity.divergences."
+    - source: "Elementary equivalence, and definability of the valuation ring in all henselian valued fields whose residue field is elementarily equivalent to k (Section 1 of the paper)"
+      lean: "P0089.ElemEquiv, P0089.definedSet, P0089.DefinesValuationRings"
+      module: "P0089.Challenge"
+      status: definition
+    - source: "Separated formulas (Section 1 of the paper; S. Anscombe and B. Boissonneau, Remark 3.4)"
+      lean: "P0089.separatedSet"
+      module: "P0089.Challenge"
+      status: definition
+      note: "See (2) under fidelity.divergences."
+    - source: "The language of fields (Section 1 of the paper), and the formulas in Theorem 1.3 of the paper"
+      lean: "P0089.FieldFunc, P0089.fieldLanguage, P0089.fieldStructure, P0089.IsCombination"
+      module: "P0089.Challenge"
+      status: definition
+
+acknowledgements: >-
+  The formalization is based on Mathlib, TauCeti and PaperLib.

@@ -34,6 +34,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0083](P0083) | Short limit models can be isomorphic without tameness | [Challenge.lean](P0083/Challenge.lean) |
 | [P0087](P0087) | Elimination down to additive formulas in Hahn fields over finite fields | [Challenge.lean](P0087/Challenge.lean) |
 | [P0088](P0088) | One rational function defines all henselian valuation rings with a given finite residue field | [Challenge.lean](P0088/Challenge.lean) |
+| [P0089](P0089) | Two existential quantifiers, but not one, define henselian valuation rings with pseudo-algebraically closed residue field | [Challenge.lean](P0089/Challenge.lean) |
 | [P0091](P0091) | Simplicity and order properties in NTP₂ theories | [Challenge.lean](P0091/Challenge.lean) |
 | [P0092](P0092) | The order types of nonstandard models of Peano arithmetic depend on the theory | [Challenge.lean](P0092/Challenge.lean) |
 | [P0095](P0095) | Minimal fields are algebraically closed | [Challenge.lean](P0095/Challenge.lean) |
