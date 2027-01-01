@@ -32,7 +32,7 @@ So the conjecture is true for theories. That NTP₂ theories are resilient is a 
 
 So both statements of the conjecture are false for single formulas.
 
-**Also proved by others.** A. Chernikov has also proved these answers, in a project with the same title: [*Uniform local character over finite sets in NTP₂ theories*](https://github.com/archernikov/ulcfs/tree/e24b3f58ace069e09e5ec96b68018b409dd36d2a), 2027, a proof in Lean. There the five conditions of Theorem 1.2 are equivalent, too (`ULCFS.theory`). There is also an atomic formula $`\varphi(x;y)`$ in two single variables that has neither ULCFS nor strong ULCFS for any $k \ge 2$, although the formula $`\varphi(x;y_1) \wedge \dots \wedge \varphi(x;y_t)`$ is NTP₂ and resilient for every $t \ge 1$ (`ULCFS.counterexample`). Bounds as in Corollary 1.3 are not among the statements there.
+**Also proved by others.** A. Chernikov has also proved these answers, in a project with the same title: [*Uniform local character over finite sets in NTP₂ theories*](https://github.com/archernikov/ulcfs/tree/e24b3f58ace069e09e5ec96b68018b409dd36d2a), 2027, a proof in Lean. There the five conditions of Theorem 1.2 are equivalent, too (`ULCFS.theory`). There is also an atomic formula $`\varphi(x;y)`$ in two single variables that has neither ULCFS nor strong ULCFS for any $k \ge 2$, although the formula $`\varphi(x;y_1) \wedge \dots \wedge \varphi(x;y_t)`$ is NTP₂ and resilient for every $t \ge 1$ (`ULCFS.counterexample`). Corollary 1.3 is also among the theorems in the files of that project (`TupleTheory.equivalences`).
 
 | In the paper | In Lean, in `Challenge.lean` |
 |---|---|
