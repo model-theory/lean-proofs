@@ -1,0 +1,16 @@
+{
+  "challenge_module": "P0055.Challenge",
+  "solution_module": "P0055.Solution",
+  "theorem_names": [
+    "P0055.isDistal_and_hasDpRank_two",
+    "P0055.expansion_group_without_dfg_fsg_subgroups",
+    "P0055.not_forall_exists_dfg_subgroup_fsg_quotient",
+    "P0055.not_forall_isDistal_exists_dfg_subgroup_fsg_quotient",
+    "P0055.exists_abelian_group_without_dfg_fsg_subgroups"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

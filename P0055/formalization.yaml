@@ -1,0 +1,402 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A definably amenable NIP group that is not an extension of an fsg group by a dfg group"
+  description: >-
+    A group that is definable in a structure is definably amenable if there is a finitely additive probability measure
+    on its definable subsets that is invariant under left translation. In NIP theories there are two extreme kinds of
+    such groups. A dfg group has a global type all of whose left translates are definable over one small model, and an
+    fsg group has a global type all of whose left translates are finitely satisfiable in one small model. A. Pillay and
+    N. Yao asked for a structure theorem for definably amenable groups in distal theories, which are special NIP
+    theories, and as an example, whether every such group is an extension of an fsg group by a dfg group. N. Yao and Z.
+    Zhang state this for all NIP theories, as a conjecture of Pillay and Yao: "Any definably amenable NIP group is an
+    extension of an fsg group by a dfg group" (arXiv:2310.20110v1, Conjecture 1.9). It is true for definably connected
+    groups that are definable in o-minimal expansions of real closed fields, and for groups that are definable in
+    p-adically closed fields. In general it is false. The counterexample is the structure M = (ℚ², +, <, C). Its linear
+    order comes from the real line by the homomorphism λ(r, s) = r + s√2, and its cyclic order C comes from the circle
+    ℝ/ℤ by the homomorphism μ(r, s) = r√2 + s√3. The first theorem says that the theory of M is distal, in particular
+    NIP, and that it has dp-rank 2. The second theorem is about the theory of M and the theories of all expansions of M:
+    for every uncountable cardinal κ that is larger than the language, the additive group of every κ-saturated model of
+    such a theory is definably amenable, but no definable subgroup except for the trivial one is a dfg group or an fsg
+    group. The third theorem says that the conjecture is false: for every uncountable cardinal κ there are a complete
+    NIP theory, a κ-saturated and strongly κ-homogeneous model of it and a definably amenable group X that is definable
+    in this model, such that X has no definable normal subgroup H for which H is a dfg group and X/H is an fsg group.
+    The fourth theorem says the same with a distal theory. So the answer to the question of Pillay and Yao, on
+    extensions of fsg groups by dfg groups in distal theories, is no as well. The fifth theorem describes the
+    counterexample without an explicit structure. There is a complete NIP theory in a countable language such that for
+    every uncountable cardinal κ every κ-saturated model has a definable group that is abelian, not trivial and
+    definably amenable, but in which no definable subgroup except for the trivial one is a dfg group or an fsg group.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper: the
+    description of the definable sets is proved for sets and not for formulas, and the upper bound for the dp-rank is
+    proved with sums of signs. The proof was written by AI agents and is checked by Lean. No human expert has checked it
+    or the statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A definably amenable NIP group that is not an extension of an fsg group by a dfg group"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0055/"
+    type: paper
+    location: "Version 2 of 1 January 2027, Theorem 1.4 and Corollary 1.5, with the definitions in Sections 1 and 4"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper; status.scope says which part of Corollary 1.5 is not in Lean. The
+      proof in Lean differs in part from the one in the paper; the places are listed under
+      fidelity.divergences and in the README. The paper says of itself that AI agents found its results and proofs and
+      wrote most of the text, and that no human expert has checked the proofs. The paper and the formalization come from
+      the same project, Open problems in model theory, and the author of the formalization takes part in it.
+  - title: "On minimal flows of definably amenable p-adic groups"
+    authors: ["N. Yao", "Z. Zhang"]
+    id: "doi:10.1016/j.apal.2026.103761, arXiv:2310.20110v1"
+    type: paper
+    location: "Conjecture 1.9 on page 4; the definitions on pages 1, 2 and 5 (arXiv version, with the title On definable f-generic groups and minimal flows in p-adically closed fields)"
+    relationship: background
+    note: >-
+      The source of the conjecture. The authors credit it to A. Pillay and N. Yao. Page 4 explains an extension as a
+      definable short exact sequence 1 → H → G → C → 1, where H has dfg and C has fsg. A set is called small there if it
+      has fewer elements than the monster model.
+  - title: "On minimal flows, definably amenable groups, and o-minimality"
+    authors: ["A. Pillay", "N. Yao"]
+    id: "doi:10.1016/j.aim.2015.12.010, arXiv:1504.00875v1"
+    type: paper
+    location: "Question 1.19, Fact 1.18 and Section 1.3 of the arXiv version"
+    relationship: background
+    note: >-
+      Question 1.19: "Is there a structure theorem for definably amenable groups G in distal theories along the lines of
+      Fact 1.18. For example is G an extension of C by H where C is fsg and H has a definable global f-generic?" Fact
+      1.18 is the theorem of Conversano and Pillay for o-minimal expansions of real closed fields. Section 1.3
+      introduces the two extreme cases. Remark 1.3 of the paper named above explains why, in NIP theories, the condition
+      on H is the same as that H is a dfg group.
+  - title: "Groups, measures, and the NIP"
+    authors: ["E. Hrushovski", "Y. Peterzil", "A. Pillay"]
+    id: "doi:10.1090/S0894-0347-07-00558-9, arXiv:math/0607442v1"
+    type: paper
+    location: "Definitions 4.1 and 5.1 and Theorem 8.1 of the arXiv version"
+    relationship: background
+    note: >-
+      The definitions of fsg groups and of definably amenable groups. By Theorem 8.1, definably connected and definably
+      compact groups that are definable in o-minimal expansions of real closed fields are fsg groups.
+  - title: "On groups with definable f-generics definable in p-adically closed fields"
+    authors: ["A. Pillay", "N. Yao"]
+    id: "doi:10.1017/jsl.2023.37, arXiv:1911.01833v2"
+    type: paper
+    location: "Section 1 of the arXiv version"
+    relationship: background
+    note: "The definition of dfg groups, and why they are opposite to fsg groups."
+  - title: "Connected components of definable groups and o-minimality I"
+    authors: ["A. Conversano", "A. Pillay"]
+    id: "doi:10.1016/j.aim.2012.05.022, arXiv:1101.5705v1"
+    type: paper
+    location: "Propositions 2.6, 4.6 and 4.7 of the arXiv version"
+    relationship: background
+    note: >-
+      The case of o-minimal expansions of real closed fields. A definably connected and definably amenable group has a
+      definable, definably connected, torsion-free normal subgroup H such that the quotient by H is definably compact,
+      and H has a definable global type that is invariant under left translation.
+  - title: "Abelian groups definable in p-adically closed fields"
+    authors: ["W. Johnson", "N. Yao"]
+    id: "doi:10.1017/jsl.2023.52, arXiv:2206.14364v2"
+    type: paper
+    location: "Theorem 1.1 of the arXiv version"
+    relationship: background
+    note: "The conjecture for abelian groups that are definable in p-adically closed fields."
+  - title: "On groups definable in p-adically closed fields"
+    authors: ["A. Pillay", "N. Yao", "Z. Zhang"]
+    id: "arXiv:2601.20565v2"
+    type: paper
+    location: "Theorem 8.8"
+    relationship: background
+    note: "The conjecture for all groups that are definable in p-adically closed fields."
+  - title: "dfg–fsg decompositions and dfg components in P-minimal fields with definable Skolem functions"
+    authors: ["Z. Zhang"]
+    id: "arXiv:2612.36036v1"
+    type: paper
+    location: "Theorem 2"
+    relationship: background
+    note: "The conjecture for groups that are definable in P-minimal fields with definable Skolem functions."
+  - title: "Distal and non-distal NIP theories"
+    authors: ["P. Simon"]
+    id: "doi:10.1016/j.apal.2012.10.015, arXiv:1103.2239v2"
+    type: paper
+    location: "Definition 2.1 and Lemma 2.7 of the arXiv version"
+    relationship: background
+    note: >-
+      The notion of distal theories. Definition 2.1 is the definition by indiscernible sequences with two cuts. The
+      statement file has the characterization of Lemma 2.7, as the paper does.
+  - title: "Additivity of the dp-rank"
+    authors: ["I. Kaplan", "A. Onshuus", "A. Usvyatsov"]
+    id: "doi:10.1090/S0002-9947-2013-05782-0, arXiv:1109.1601v2"
+    type: paper
+    location: "Definition 2.4, Lemma 2.5, the text before Proposition 2.6, and Remark 2.3 of the arXiv version"
+    relationship: background
+    note: "The definition of the dp-rank by patterns of formulas."
+  - title: "External definability and groups in NIP theories"
+    authors: ["A. Chernikov", "A. Pillay", "P. Simon"]
+    id: "doi:10.1112/jlms/jdu019, arXiv:1307.4794v2"
+    type: paper
+    location: "Proposition 5.7 and Remark 5.10 of the arXiv version"
+    relationship: background
+    note: >-
+      By Proposition 5.7, a definably amenable group of dp-rank one is an fsg group or has a definable global f-generic
+      type, so the conjecture is true for it. So the dp-rank of the counterexample cannot be lowered. Remark 5.10 speaks
+      of chains of definable subgroups whose factors are of the two kinds. By the second theorem such a chain need not
+      exist.
+  - title: "Upside down and backwards"
+    authors: ["K. Gannon", "T. Rzepecki"]
+    id: "arXiv:2512.03576v1"
+    type: paper
+    location: "Sections 1 and 6"
+    relationship: background
+    note: >-
+      Calls it an open question whether in NIP theories, or at least in distal theories, every definably amenable group
+      is built from an fsg group and a dfg group in this way, and studies the semidirect products of such groups.
+  - title: "A guide to NIP theories"
+    authors: ["P. Simon"]
+    id: "doi:10.1017/CBO9781107415133"
+    type: book
+    location: "Section 1.1, Definitions 2.1 and 2.10, Remark 2.3 and Lemma 2.5 (numbers of the author's version of 2015)"
+    relationship: background
+    note: "The definition of NIP theories and the convention on monster models."
+  - title: "(Yet) a(nother) course in model theory"
+    authors: ["R. Mennuni"]
+    id: "https://poisson.phc.dm.unipi.it/~mennuni/MT_course_notes.pdf"
+    type: other
+    location: "Lecture notes, Definition 4.4.3, Proposition 4.4.5, Section 4.6 and Corollary 4.6.10"
+    relationship: background
+    note: "The definitions of saturated structures and of monster models, and the theorem that every structure has an elementary extension that is a monster model."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency of the proof (version v4.37.0): saturated structures, definable sets, and the theorem that abelian
+      groups are amenable. Some lemmas from a later version are copied to Formalized/Vendor/TauCeti. The statement file
+      repeats the definition of saturated structures, so that it can be read without TauCeti.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The definition of
+      indiscernible sequences, IsIndiscernibleSeq, comes from it. The statement file repeats it, so that it can be read
+      without PaperLib.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C60", "03C64"]
+
+status:
+  scope: >-
+    Theorem 1.4 of the paper, with parts (ii) and (iii) for the theories of all expansions of the structure; the first
+    statement of Corollary 1.5, which refutes Conjecture 1.2; and the same for distal theories, which answers Question
+    1.19 of Pillay and Yao. The second statement of Corollary 1.5, that there is no chain of definable subgroups whose
+    factors are dfg groups or fsg groups, is not stated in Lean. It follows from the second theorem, because the first
+    factor would be a nontrivial definable subgroup. Not formalized: Remark 1.3, by which the condition in the question
+    of Pillay and Yao, that H has a definable global f-generic type, is the same in NIP theories as that H is a dfg
+    group; Proposition 5.1, by which the trivial group and the whole group are the only definable subgroups if the
+    structure is not expanded; and the remarks on dp-rank one and on each of the two orders alone. The library also
+    contains tests of the definitions, which the theorems do not use: finite definable groups are both dfg groups and
+    fsg groups (Formalized/Common/DefinableGroupFinite.lean), there are infinite dfg groups and infinite fsg groups
+    (Formalized/Common/DefinableGroupInfinite.lean), the conclusion of the conjecture is true for some infinite groups
+    (P0055.conclusion_holds), the theory of an infinite set is not distal (Formalized/Common/DistalExample.lean), distal
+    theories have the property by which Simon defines distal sequences (Theory.IsDistal.isIndiscernibleSeq_of_two in
+    Formalized/Common/Distal.lean), and the dp-rank is at least 1 if and only if the theory has an infinite model
+    (Theory.dpRankGE_one_iff in Formalized/Common/IctPattern.lean). Whether the results of this entry are new is not
+    known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0055.isDistal_and_hasDpRank_two"
+      file: "P0055/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0055/comparator.json"
+    - declaration: "P0055.expansion_group_without_dfg_fsg_subgroups"
+      file: "P0055/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0055/comparator.json"
+    - declaration: "P0055.not_forall_exists_dfg_subgroup_fsg_quotient"
+      file: "P0055/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0055/comparator.json"
+    - declaration: "P0055.not_forall_isDistal_exists_dfg_subgroup_fsg_quotient"
+      file: "P0055/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0055/comparator.json"
+    - declaration: "P0055.exists_abelian_group_without_dfg_fsg_subgroups"
+      file: "P0055/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0055/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The paper fixes a strong limit cardinal κ that is larger than the number of the formulas, and Yao
+    and Zhang call a set small if it has fewer elements than the monster model. Here κ is any uncountable cardinal that
+    is larger than the language. In the theorems on the conjecture this makes the conjecture weaker, and its negation
+    stronger. (2) The second and the fifth theorem need only that the model is κ-saturated. So they also cover the
+    convention of Yao and Zhang, for models that are saturated in their own cardinality. (3) An expansion of the
+    structure M is a structure on ℚ² for some language L together with a map φ from the language of M to L such that
+    every symbol has the same meaning as its image. This is the notion of Mathlib. (4) The cyclic order C is the one
+    that Mathlib defines on the quotient ℝ/ℤ. By P0055.cyc_iff in Formalized/P0055/Cyclic.lean, C(u, v, w) is true if
+    and only if the fractional parts of μ(u), μ(v) and μ(w) are in this order from left to right, up to a cyclic
+    permutation. (5) The definition of distal theories is the characterization in Lemma 2.7 of Simon's paper. It is
+    stated for finite tuples in all models of the theory in place of a monster model, and the orders that index the
+    sequences are in the smallest universe. By the theorem of Löwenheim and Skolem this is no restriction. (6) For the
+    dp-rank the pattern is in some model of the theory. A monster model contains all patterns that exist in other
+    models; this is Theory.dpRankGE_iff in Formalized/Common/IctPattern.lean. (7) An extension is given by the subgroup
+    H and the quotient X/H. It is not required that this quotient is isomorphic to a group that is definable in the
+    model. This, too, makes the conjecture weaker, and its negation stronger. (8) The quotient X/H is a group in the
+    expansion of the model by imaginary elements. Its global types are given by global types that contain the formula
+    x ∈ X, and its elements that belong to a small model are the cosets with a representative in this model. (9) For
+    definable subgroups H, the properties dfg and fsg are stated with global types that contain the formula x ∈ H,
+    inside of X. (10) That a type is definable over a model, or finitely satisfiable in it, is expressed by definable
+    sets: the formula x ∈ S belongs to a type if one of the formulas that define S does. (11) A definable group is a set
+    of tuples with a group structure. Only the set and the graph of the multiplication are required to be definable; the
+    inverse is then definable, too. (12) A Keisler measure is given by a function on all subsets of X, and only its
+    values for definable sets are used. (13) The independence property is stated with tuples in some model of the theory
+    and with finitely many tuples at a time; by compactness this gives the same complete theories. In φ(x; y) the tuples
+    x and y are exchanged in comparison with the book of Simon, which makes no difference by Lemma 2.5 there. (14) In
+    the second and the fifth theorem the group consists of tuples of length one and is written as a multiplicative
+    group, and it is said that it is not trivial, because otherwise the statement on its subgroups would be empty. It is
+    then infinite. (15) In the second theorem the language, the model and κ belong to the same universe, which is
+    arbitrary. The languages and the models of the last three theorems belong to Type, the smallest of the collections
+    in which Lean orders all sets by their size. This makes the negation of the conjecture stronger.
+
+
+    The proof. It has the same steps as in the paper. The differences are these. (a) Quantifier elimination is proved
+    for sets and not for formulas: the class of the Boolean combinations of comparisons is closed under projections.
+    This is proved at the same time for the structure of the paper and for the structure that has one half A of the
+    circle in place of the cyclic order C. Each of C and A is definable from the other one and the group. (b) The
+    comparisons contain the values of θ at all rational linear combinations of the variables. In the paper the variables
+    are divided by a common denominator. (c) The step from ℚ² to the models of the theory, for distality, is made once
+    for all formulas, by a general criterion for the complete theory of a structure (Theory.isDistal_completeTheory in
+    Formalized/Common/Distal.lean). In the paper there is a sentence for each comparison. (d) In the proof that the
+    dp-rank is at most 2, the paper counts the positions of a point with respect to finitely many points. In Lean these
+    positions are determined by two integers, which are sums of signs. (e) That definable groups which are abelian are
+    definably amenable is derived from the theorem on amenable groups in TauCeti; the paper cites this fact. (f) The
+    proof works with groups that are given by a definable set of tuples and a map onto the group, and with ultrafilters
+    of definable sets in place of types. This covers subgroups and quotients at the same time.
+    Formalized/P0055/Source.lean and P0055/Solution.lean prove that the properties agree with those in the statement
+    file.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the conjecture and with the paper, and tested them with small
+    proofs in Lean: the global types of the statement file are the same as the ultrafilters on the definable sets; in
+    this form, the definitions of dfg groups and fsg groups for a definable subgroup H, and that of fsg groups for the
+    quotient X/H, say for the groups H and X/H themselves what Yao and Zhang say for a definable group, and the third
+    theorem refutes the conjecture in these words; and for an ordered abelian group with a definable order, the additive
+    group is a dfg group if every formula in one variable, with parameters, is true for all sufficiently large elements
+    or false for all of them, as in o-minimal structures, and it is not an fsg group if all small sets are bounded, as
+    in saturated models. The agent compared the account of the proof with the explanations in the Lean files, but it did
+    not check the proof. This file and the README were corrected in some places during the reading; the statement file
+    was not changed. All this is about the third and the fifth theorem, which were the only ones then. The other
+    theorems, with the definitions of distal theories, of the dp-rank and of the structure, were added on 1 January
+    2027, and the explanations were changed accordingly. Then a second agent, which had written nothing of this entry,
+    compared the statement file, this file and the README with the paper, and the account of the proof with the
+    explanations in the Lean files. It corrected a sentence on the cardinal κ in the explanations of the statement file,
+    and it did not check the proof. No person has checked that the statements say what the paper says. The proof has
+    been checked by Lean's kernel, by the program "lake comparator", which compares the statement file with the
+    solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0055"
+  statements:
+    - source: "Theorem 1.4(i) of the paper"
+      lean: "P0055.isDistal_and_hasDpRank_two"
+      module: "P0055.Challenge"
+      status: proved
+      note: "That the theory is NIP is a part of the definition of distal theories."
+    - source: "Theorem 1.4(ii) and (iii) of the paper, for the theories of all expansions of the structure"
+      lean: "P0055.expansion_group_without_dfg_fsg_subgroups"
+      module: "P0055.Challenge"
+      status: proved
+      note: "For the identity map of the language this is the theory of the structure itself."
+    - source: "Corollary 1.5 of the paper, first statement; Conjecture 1.9 of N. Yao and Z. Zhang, arXiv:2310.20110v1"
+      lean: "P0055.not_forall_exists_dfg_subgroup_fsg_quotient"
+      module: "P0055.Challenge"
+      status: proved
+      note: "The negation of the conjecture, which is written out in the theorem, for every uncountable cardinal κ."
+    - source: "The text after Corollary 1.5 of the paper; Question 1.19 of A. Pillay and N. Yao, arXiv:1504.00875v1, second sentence"
+      lean: "P0055.not_forall_isDistal_exists_dfg_subgroup_fsg_quotient"
+      module: "P0055.Challenge"
+      status: proved
+      note: >-
+        The previous theorem for distal theories. Pillay and Yao ask that H has a definable global f-generic type; by
+        Remark 1.3 of the paper this is the same as that H is a dfg group.
+    - source: "Theorem 1.4 of the paper: parts (ii) and (iii), and from part (i) that the theory is NIP"
+      lean: "P0055.exists_abelian_group_without_dfg_fsg_subgroups"
+      module: "P0055.Challenge"
+      status: proved
+      note: "The theorem says that there are such a theory and such groups. It follows from the first two theorems."
+    - source: "The structure (ℚ², +, <, C) (Section 1 of the paper)"
+      lean: "P0055.toLine, P0055.toCircle, P0055.CycFunc, P0055.CycRel, P0055.cycLang, P0055.cycStructure"
+      module: "P0055.Challenge"
+      status: definition
+    - source: "Distal theories (Fact 4.6 of the paper; P. Simon, Distal and non-distal NIP theories, Lemma 2.7)"
+      lean: "Language.IsIndiscernibleSeq, Theory.IsDistal"
+      module: "P0055.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder and FirstOrder.Language. See (5) under fidelity.divergences."
+    - source: "The dp-rank (Section 4 of the paper; I. Kaplan, A. Onshuus and A. Usvyatsov, Definition 2.4 and Lemma 2.5)"
+      lean: "Language.HasIctPattern, Theory.DpRankGE, Theory.HasDpRank"
+      module: "P0055.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder and FirstOrder.Language. See (6) under fidelity.divergences."
+    - source: "NIP theories (P. Simon, A guide to NIP theories, Definitions 2.1 and 2.10)"
+      lean: "Formula.HasIndependencePropertyAt, Theory.HasIndependenceProperty, Theory.IsNIP"
+      module: "P0055.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language. See (13) under fidelity.divergences."
+    - source: "Monster models (Section 1 of the paper; R. Mennuni, Definition 4.4.3, Proposition 4.4.5 and Section 4.6)"
+      lean: "Language.IsSaturated, Language.IsMonster"
+      module: "P0055.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder. Types in one variable are enough for saturated structures."
+    - source: "Global types (Section 1 of the paper; N. Yao and Z. Zhang, Section 1.1)"
+      lean: "P0055.GlobalCompleteType, P0055.GlobalCompleteType.Contains"
+      module: "P0055.Challenge"
+      status: definition
+    - source: "Definable groups and definably amenable groups (Definition 1.1(i) of the paper; E. Hrushovski, Y. Peterzil and A. Pillay, Definition 5.1)"
+      lean: "P0055.IsDefinableSubset, P0055.IsDefinableGroup, P0055.IsDefinablyAmenable"
+      module: "P0055.Challenge"
+      status: definition
+    - source: "dfg groups and fsg groups (Definition 1.1(ii) and (iii) of the paper; N. Yao and Z. Zhang, page 2)"
+      lean: "P0055.SubgroupDfg, P0055.SubgroupFsg, P0055.QuotientFsg"
+      module: "P0055.Challenge"
+      status: definition
+      note: "For a definable subgroup, and for the quotient by a definable normal subgroup. See (8), (9) and (10) under fidelity.divergences."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."
