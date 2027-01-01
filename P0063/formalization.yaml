@@ -1,0 +1,237 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Existence for Kim-forking in NSOP₁ theories"
+  description: >-
+    Kim-forking is a variant of forking. It takes the place of forking in NSOP₁ theories, a class of first-order
+    theories that is larger than the class of simple theories. A formula φ(x; b) Kim-divides over a set A if there is a
+    Morley sequence c₀, c₁, … over A with c₀ = b, that is, a sequence that is indiscernible over A and such that the
+    type of each member over A and the earlier ones does not fork over A, for which the formulas φ(x; cᵢ) have no common
+    solution. It Kim-forks over A if it implies a disjunction of finitely many formulas that Kim-divide over A. J.
+    Dobrowolski, B. Kim and N. Ramsey asked whether in every NSOP₁ theory no complete type over a set A forks over A. By
+    a theorem of S. Mutchnik the answer is no. The corresponding question for Kim-forking is: is it true in every NSOP₁
+    theory that no complete type over a set A Kim-forks over A? The answer is yes. This is a theorem of B. Kim, J. Kim
+    and H. Lee.
+
+
+    The first theorem is this statement: in an NSOP₁ theory no complete type over a set A Kim-forks over A. The second
+    theorem is the other half of the theorem of Kim, Kim and Lee: every complete type over A contains a Morley sequence
+    over A in the sense of Kim-forking, that is, a sequence that is indiscernible over A and such that the type of each
+    member over A and the earlier ones does not Kim-fork over A. The set A is arbitrary, and it is not assumed that the
+    existence axiom for forking is true.
+
+
+    The statements are those of the paper of Kim, Kim and Lee that is named under sources. The proof is another one. The
+    paper constructs trees of tuples that are indiscernible in the sense of trees, and extracts an array from them. Here
+    rows of tuples are constructed by transfinite recursion, and the pigeonhole principle is used. The theorem is due to
+    B. Kim, J. Kim and H. Lee. Only the formal proof was made in the project Open problems in model theory,
+    https://model-theory.github.io/. It was written by AI agents and is checked by Lean. No human expert has checked it
+    or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Existence in NSOP₁ theories"
+    authors: ["B. Kim", "J. Kim", "H. Lee"]
+    id: "doi:10.1017/jsl.2025.10154, arXiv:2405.13741v2"
+    type: paper
+    location: "Theorem 3.2; Definitions 1.1, 1.4 and 1.6, Remark 1.5. The numbers are those of the arXiv version"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The theorem and the definitions. The two theorems in Lean are the two halves of Theorem 3.2, which are equivalent
+      by Remark 1.5(4). The proof in Lean is another one than in the paper; the differences are listed under
+      fidelity.divergences and in the README.
+  - title: "Independence over arbitrary sets in NSOP₁ theories"
+    authors: ["J. Dobrowolski", "B. Kim", "N. Ramsey"]
+    id: "doi:10.1016/j.apal.2021.103058, arXiv:1909.08368v1"
+    type: paper
+    location: "Question 6.6 and Definition 2.10 of the arXiv version"
+    relationship: background
+    note: >-
+      The question whether every NSOP₁ theory satisfies the existence axiom for forking, and the definition of
+      Kim-forking over arbitrary sets.
+  - title: "An NSOP₁ theory without the existence axiom"
+    authors: ["S. Mutchnik"]
+    id: "arXiv:2407.13082v1"
+    type: paper
+    location: "Theorem 1.5"
+    relationship: background
+    note: "The answer for forking: there is an NSOP₁ theory in which some type over a set A forks over A."
+  - title: "On Kim-independence"
+    authors: ["I. Kaplan", "N. Ramsey"]
+    id: "doi:10.4171/JEMS/948, arXiv:1702.03894v2"
+    type: paper
+    location: "Lemma 2.3, Definition 3.13, Theorems 3.16 and 7.7 of the arXiv version"
+    relationship: background
+    note: >-
+      The original definition of Kim-dividing, over models. By Theorem 7.7 it agrees over models with the one that is
+      used here. The criterion for SOP₁ that the proof uses (Lemma 2.3), and Kim's lemma over models, are theorems of
+      this paper; for the criterion Kim, Kim and Lee also cite A. Chernikov and N. Ramsey, On model-theoretic tree
+      properties, J. Math. Log. 16 (2016). The library on which the proof is based proves them from the definitions.
+  - title: "Transitivity of Kim-independence"
+    authors: ["I. Kaplan", "N. Ramsey"]
+    id: "doi:10.1016/j.aim.2021.107573, arXiv:1901.07026v2"
+    type: paper
+    location: "Theorem 5.1 of the arXiv version"
+    relationship: background
+    note: >-
+      Kim-dividing over a model is witnessed by all Morley sequences in the sense of Kim-independence. The proof uses
+      this theorem in a form in which the sequences need not be indiscernible. The library proves it.
+  - title: "A guide to NIP theories"
+    authors: ["P. Simon"]
+    id: "doi:10.1017/CBO9781107415133"
+    type: book
+    location: "Section 1.1 of the author's version of 16 October 2015"
+    relationship: background
+    note: "The convention on monster models."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency of the proof (version v4.37.0): saturated structures and the theorem of Erdős and Rado. Some lemmas
+      from a later version are copied to Formalized/Vendor/TauCeti. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. Parts of other
+      files are copied to Formalized/Vendor/PaperLib. The statement file does not use it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45"]
+
+status:
+  scope: >-
+    Theorem 3.2 of the paper of Kim, Kim and Lee, with both halves. It answers the question whether Kim-forking
+    satisfies existence in every NSOP₁ theory. The examples and remarks of Sections 3 and 4 of the paper are not
+    formalized. Remark 3.3(2) there mentions an unpublished note of J. E. Hanson on a related statement: if Kim-forking
+    is defined by Morley sequences of invariant types, then existence holds in every theory. This is not formalized
+    either.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0063.not_typeKimForks"
+      file: "P0063/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0063/comparator.json"
+    - declaration: "P0063.exists_isKimMorleySequence"
+      file: "P0063/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0063/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent designed the formalization and wrote the Lean files in Formalized/P0063, the statement file, this
+        file and the README. The files in Formalized/Common on which the proof is based were written by AI agents for
+        other entries, mainly for P0060. The agents worked with the Lean compiler, with Lake, and with a full-text
+        search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper of Kim, Kim and Lee and the rules for the statements were given to the agent. The rules ask
+    that the main theorem of the formalization answers the question and is stated with the usual definitions, and that
+    facts which the paper cites are proved as well. They allow another proof than that of the paper. People chose the
+    problem, set the goals and decide what is published. They did not write Lean code for this project, and they have
+    not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) NSOP₁ theories are defined inside of the monster model: no formula has the property SOP₁ there. In
+    the paper this is a property of the complete theory of the monster model. By compactness this is the same. (2) In
+    the definition of SOP₁ it is required that the formulas along every finite path of the tree have a common solution,
+    and in the paper along every infinite path. In a monster model this is the same. (3) The paper works in a large
+    model. Here the monster model is saturated and strongly homogeneous for a cardinal κ that is uncountable and larger
+    than the number of symbols of the language, and the set A has fewer than κ elements. Saturation is stated for
+    families of definable sets of elements with the finite intersection property, not for types; this is the same. (4)
+    That a type forks or Kim-forks is expressed by one formula of the type that does. In the paper the type only has to
+    imply such a formula. By compactness this is the same; the library proves it for Kim-forking
+    (typeKimForksOver_iff in Formalized/P0063/Defs.lean). (5) A type over A is given by a tuple that realizes it. In the
+    statement file the tuples are finite, and in the paper they may be infinite. The library proves both theorems for
+    infinite tuples as well (Formalized/P0063.lean). (6) The paper says that the two halves of Theorem 3.2 are
+    equivalent. Here they are two theorems.
+
+
+    The proof. Both proofs construct an array in which the first members of the rows satisfy formulas with a common
+    solution, while the formulas for the members of one row are inconsistent, and both lead this to a contradiction by
+    the criterion for SOP₁ and by Kim's lemma over a model M. The differences are: (a) The paper constructs trees of
+    tuples of arbitrary height that are indiscernible in the sense of trees (Lemmas 2.9 and 3.1); this needs a theorem
+    of Ramsey type for trees. Here rows of tuples are constructed by transfinite recursion such that every row is
+    indiscernible over the later ones, and Ramsey's theorem for sequences is enough. In each step only the new tuple is
+    chosen, and the earlier rows do not change. (b) The paper extracts a strongly indiscernible array by the theorem of
+    Erdős and Rado, and then chooses the model M and changes the array such that it is a weak Morley array over M
+    (Lemma 2.1). Here M is fixed at the beginning, and the rows are constructed over it. Rows and members of a row with the
+    same type over M are found by the pigeonhole principle. (c) The paper cites Kim's lemma for Morley sequences over
+    models and the criterion for SOP₁ with indiscernible sequences (Facts 1.7 and 1.8). Here a form of Kim's lemma is
+    used in which the sequences need not be indiscernible, and the criterion is used for finite sequences. Both are
+    proved from the definitions. (d) The passage from the first theorem to the second one is that of Remark 1.5(4).
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    The agent that wrote the proof and the statement file tested the definitions with small proofs in Lean, which are
+    part of the library: a type over a small set Kim-forks if and only if it implies a disjunction of finitely many
+    formulas that Kim-divide; and the formula x = b Kim-divides over every small model that does not contain b.
+
+
+    Another AI agent, which had written neither the proof nor the statement file, then read the statement file, this
+    file and the README. It compared the definitions and the theorems with Definitions 1.1, 1.4 and 1.6, Remark 1.5 and
+    Theorem 3.2 of Kim, Kim and Lee, and with Definition 2.10 of Dobrowolski, Kim and Ramsey. The definitions of monster
+    models, of NSOP₁ theories, of dividing, forking and Morley sequences and of Kim-dividing are, up to explanations,
+    those of the entry P0060 of this repository. With the statement file and Mathlib only the agent proved the
+    following. A formula that Kim-forks over a set also forks over it, so the first theorem is trivial for a type that
+    does not fork over A. If the type of b over A forks over A, then no formula φ(x; b) Kim-divides over A. The second
+    theorem implies the first one. In an uncountable set without structure let b be an element outside of the countable
+    set C. Then every sequence of different elements outside of C is a Morley sequence over C, the formula x = b
+    Kim-divides over C, and the type of b over C and b Kim-forks over C, while the type of b over C does not.
+
+
+    This agent compared the account of the proof with the explanations in the Lean files and with the paper, but it did
+    not check the proof. On its advice one explanation in the statement file and some sentences of this file and of the
+    README were changed; the definitions and the theorems were not. No person has checked that the statements say what
+    the paper says. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares the
+    statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0063"
+  statements:
+    - source: "Theorem 3.2 of B. Kim, J. Kim and H. Lee, arXiv:2405.13741v2: Kim-forking satisfies existence"
+      lean: "P0063.not_typeKimForks"
+      module: "P0063.Challenge"
+      status: proved
+      note: "For finite tuples. A formula has only finitely many variables, and so this is no restriction."
+    - source: "Theorem 3.2 of B. Kim, J. Kim and H. Lee, arXiv:2405.13741v2: any complete type has a Morley sequence in the sense of Kim-forking in it"
+      lean: "P0063.exists_isKimMorleySequence"
+      module: "P0063.Challenge"
+      status: proved
+      note: >-
+        For types of finite tuples. The library proves it for infinite tuples as well
+        (exists_isKimMorleySequenceOver in Formalized/P0063.lean).
+    - source: "NSOP₁ theories (Definition 1.6)"
+      lean: "P0063.IsNSOP1"
+      module: "P0063.Challenge"
+      status: definition
+    - source: "Dividing, forking and Morley sequences (Definition 1.1)"
+      lean: "P0063.IsIndiscernible, P0063.Divides, P0063.Forks, P0063.TypeForks, P0063.IsMorleySequence"
+      module: "P0063.Challenge"
+      status: definition
+    - source: "Kim-dividing, Kim-forking, and Morley sequences in the sense of Kim-forking (Definition 1.4)"
+      lean: "P0063.KimDivides, P0063.KimForks, P0063.TypeKimForks, P0063.IsKimMorleySequence"
+      module: "P0063.Challenge"
+      status: definition
+    - source: "The monster model and types over sets (Section 1); P. Simon, A guide to NIP theories, Section 1.1"
+      lean: "P0063.IsMonster, P0063.SameTypeOver"
+      module: "P0063.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."

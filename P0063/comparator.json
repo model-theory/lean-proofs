@@ -1,0 +1,9 @@
+{
+  "challenge_module": "P0063.Challenge",
+  "solution_module": "P0063.Solution",
+  "theorem_names": [
+    "P0063.not_typeKimForks",
+    "P0063.exists_isKimMorleySequence"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
