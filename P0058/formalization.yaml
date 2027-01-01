@@ -1,0 +1,326 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A simple theory without stable Kim-forking over models"
+  description: >-
+    Kim-forking, a notion of I. Kaplan and N. Ramsey, plays in NSOP₁ theories the role that forking plays in simple
+    theories. A theory has stable Kim-forking over models if every type over a set B that Kim-forks over a model M
+    contained in B contains a formula φ(x; b) that Kim-forks over M and for which φ(x; y), a formula with parameters
+    from M, is stable. The stable Kim-forking conjecture says that every NSOP₁ theory has this property. It was open,
+    and by A. Miguel-Gómez it would imply that every rosy NSOP₁ theory is simple. The first theorem says that the
+    conjecture is false. This can also be derived from the results of J. Freitag and S. Mutchnik, who found a simple
+    theory without stable forking in 2026. By the second theorem there is even a complete simple theory in a countable
+    language such that no monster model of it has stable Kim-forking over models. By the third theorem there is such a
+    theory for which this happens over every model M and for types of single elements: for some element b there are two
+    types over M and b that contain the same instances of stable formulas with parameters from M, but only one of the
+    two types Kim-forks over M. In the proof the points of a model lie on lines, and the language contains the distances
+    of the points only in rounded form.
+
+
+    The statements are those of the paper named under sources. The proof differs from the one in the paper: the main
+    example there is the theory of Freitag and Mutchnik. Here it is another simple theory, which the paper names as a
+    further example, and Kim-forking is computed from its definition, without the general theory of simple theories. The
+    proof was written by AI agents, except for parts of one file that are taken from a project of A. Chernikov (see
+    related_formalizations), and it is checked by Lean. No human expert has checked it or the statements. The
+    formalization is part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "A simple theory without stable Kim-forking over models"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0058/"
+    type: paper
+    location: "Version 4 of 31 December 2026, Conjecture 1.2, Theorem 1.3 and the last paragraph of Section 1"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The theory in the proof is not the main example of the paper, but
+      one that the last paragraph of its Section 1 names, and the proof in Lean differs from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "On stable Kim-forking and rosy theories"
+    authors: ["A. Miguel-Gómez"]
+    id: "doi:10.1017/jsl.2025.10173, arXiv:2503.23936v1"
+    type: paper
+    location: "Conjecture 3.2; Definitions 2.4 and 3.1; Section 3; Corollary 4.7"
+    relationship: background
+    note: >-
+      The source of the question: "Every NSOP₁ theory has the stable Kim-forking property over models." The definitions
+      of Kim-forking and of stable Kim-forking in the statement file are those of this paper. Section 3 shows that three
+      of the most studied NSOP₁ theories have the property. By Corollary 4.7 the conjecture implies that every rosy
+      NSOP₁ theory is simple.
+  - title: "A note on stable Kim-forking"
+    authors: ["Y. Bossut"]
+    id: "arXiv:2510.27347v1"
+    type: paper
+    location: "Definitions 2.1.6 and 3.2, Proposition 3.6, and Question 4 in Section 6"
+    relationship: background
+    note: >-
+      Introduces the property under the name weak stable Kim-forking over models, shows that a theory that has it is
+      NSOP₁, and asks whether there is any theory without it. Kim-dividing is defined there by coheirs and not by
+      invariant types; in NSOP₁ theories this gives the same notion (see fidelity.divergences). Miguel-Gómez credits the
+      property to a working paper of Bossut of 2024.
+  - title: "On the properties SOP_{2^{n+1}+1}"
+    authors: ["S. Mutchnik"]
+    id: "arXiv:2305.09811v2"
+    type: paper
+    location: "Remark 2.3"
+    relationship: background
+    note: "Calls the stable Kim-forking conjecture open for stable formulas with parameters from the model (May 2023)."
+  - title: "Simple homogeneous structures and indiscernible sequence invariants"
+    authors: ["J. Baldwin", "J. Freitag", "S. Mutchnik"]
+    id: "arXiv:2405.08211v3"
+    type: paper
+    location: "Question 7.3 and Remark 7.5"
+    relationship: background
+    note: >-
+      The conjecture is a part of Question 7.3. The other part, in which the formula φ(x; y) is only required not to
+      have the tree property, is not answered here: in a simple theory no formula has it. The proof in the paper uses
+      the argument of Remark 7.5.
+  - title: "A counterexample to the stable forking conjecture"
+    authors: ["J. Freitag", "S. Mutchnik"]
+    id: "arXiv:2609.00436v2"
+    type: paper
+    location: "Theorem 1.3, Section 4 and Remark 4.6; page 3"
+    relationship: background
+    note: >-
+      The theory of this preprint is the main example of the paper named first. It is simple, and by Remark 4.6 even
+      supersimple. The preprint names the stable Kim-forking conjecture on page 3, but it does not say whether the
+      conjecture holds for this theory. The Lean proof does not use this theory.
+  - title: "A simple 1-based theory that does not eliminate hyperimaginaries"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0041/"
+    type: paper
+    location: "Version 5 of 31 December 2026, Section 6, Theorem 6.1"
+    relationship: background
+    note: >-
+      The theory in the Lean proof is the theory T' of this section. Theorem 6.1 is the analogue of the third theorem
+      for dividing in the place of Kim-forking, with a proof on paper. This paper, too, was found and for the most part
+      written by AI agents, and no human expert has checked it.
+  - title: "On Kim-independence"
+    authors: ["I. Kaplan", "N. Ramsey"]
+    id: "doi:10.4171/JEMS/948, arXiv:1702.03894v2"
+    type: paper
+    location: "Definitions 2.1, 3.1, 3.3, 3.11 and 3.13; Theorem 3.16; Proposition 8.4"
+    relationship: background
+    note: >-
+      The definitions of SOP₁, of invariant types, of Morley sequences and of Kim-forking. By Proposition 8.4,
+      Kim-forking and forking over models are the same in simple theories.
+  - title: "On ◁*-maximality"
+    authors: ["M. Džamonja", "S. Shelah"]
+    id: "doi:10.1016/j.apal.2003.11.001, arXiv:math/0009087v2"
+    type: paper
+    location: "Definition 2.2"
+    relationship: background
+    note: "The source of the property SOP₁."
+  - title: "A course in model theory"
+    authors: ["K. Tent", "M. Ziegler"]
+    id: "doi:10.1017/CBO9781139015417"
+    type: book
+    location: "Definition 7.2.1"
+    relationship: background
+    note: "The definition of the tree property and of simple theories. It is quoted in arXiv:2010.08791v1, page 55."
+  - title: "(Yet) a(nother) course in model theory"
+    authors: ["R. Mennuni"]
+    id: "https://poisson.phc.dm.unipi.it/~mennuni/MT_course_notes.pdf"
+    type: other
+    location: "Lecture notes, Definition 4.4.3, Proposition 4.4.5, Section 4.6 and Corollary 4.6.10"
+    relationship: background
+    note: "The definitions of saturated structures and of monster models, and the theorem that every structure has an elementary extension that is a monster model."
+
+related_formalizations:
+  - id: "https://github.com/archernikov/compact-lascar"
+    relationship: adapts
+    note: >-
+      The definition of the axioms of a model completion and the construction of their models as unions of chains, in
+      Formalized/Common/ModelCompanion.lean, are taken from this project by A. Chernikov (Apache License 2.0). The
+      characterization of universal classes by ultraproducts in Formalized/Common/UniversalClass.lean is proved there
+      too, and the proof here has the same structure.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). The definition of a saturated structure is taken from it, and the statement file
+      repeats it. Some lemmas from a later version are copied to Formalized/Vendor/TauCeti.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The proof uses
+      its form of Ramsey's theorem. The statement file does not use PaperLib.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45"]
+
+status:
+  scope: >-
+    The negation of Conjecture 1.2 of the paper, and Theorem 1.3 as an existence statement for a simple theory. In the
+    paper, Theorem 1.3 is about the theory of Freitag and Mutchnik, which is supersimple. The theory in Lean is simple,
+    but not supersimple. That it is not supersimple is not formalized here; the paper in which the theory is defined
+    says it after its Corollary 6.8 (see sources). That the theory of Freitag and Mutchnik does not have stable
+    Kim-forking over models is not formalized. The library also contains a stronger form of the third theorem, by which
+    the choice of the invariant type and of the Morley sequence in the definition of Kim-dividing does not matter for
+    this example (P0058.exists_points_forall in Formalized/P0058.lean), and, as a test of the definitions, the fact that
+    a structure in which all formulas are stable has the property
+    (FirstOrder.Language.hasStableKimForkingIn_of_isStableAt in Formalized/Common/KimForking.lean). The answer to the
+    question can also be derived from the results of Freitag and Mutchnik and Remark 7.5 of Baldwin, Freitag and
+    Mutchnik. Whether the results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0058.not_forall_nsop1_hasStableKimForking"
+      file: "P0058/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0058/comparator.json"
+    - declaration: "P0058.exists_simple_not_hasStableKimForking"
+      file: "P0058/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0058/comparator.json"
+    - declaration: "P0058.exists_simple_two_types_over_every_model"
+      file: "P0058/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0058/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, except for the parts
+        of Formalized/Common/ModelCompanion.lean that are taken from compact-lascar (see related_formalizations). They
+        also wrote the statement file, this file and the README. They worked with the Lean compiler, with Lake, and with
+        a full-text search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The definitions are those of Kaplan and Ramsey and of Miguel-Gómez, in a κ-saturated and strongly
+    κ-homogeneous model, where κ is a given uncountable cardinal. The papers take κ larger than all cardinals that
+    occur; the theorems here hold for every uncountable κ and for every such model. (2) Miguel-Gómez asks that the
+    Morley sequence in the definition of Kim-dividing begins with the parameter b; Kaplan and Ramsey and the statement
+    file do not. By an automorphism over M this is the same. Bossut takes only Morley sequences of coheirs of the type
+    of b over M; in NSOP₁ theories this is the same by Theorem 3.16 of Kaplan and Ramsey. (3) Kaplan and Ramsey say that
+    a type Kim-forks if it implies a formula that does; here, as in Definition 2.4 of Miguel-Gómez, the type contains
+    such a formula. By compactness this is the same. (4) A type over B is the type of a tuple in the monster model, and
+    a formula with parameters from M is a formula without parameters with further variables for them. (5) The tree
+    property and SOP₁ are stated for tuples in some model of the theory, and the condition that infinitely many formulas
+    are consistent is replaced by the condition that any finitely many of them have a common solution. By compactness
+    this gives the same classes of complete theories. The tree property in the definition of Tent and Ziegler is the one
+    used here. (6) The first theorem is about theories in languages with fewer than κ symbols and about monster models
+    below a bound of Lean for the size of sets; this makes the negation of the conjecture only stronger. (7) Theorem 1.3
+    of the paper is about a given theory and finite tuples a, a* and b. The third theorem says that there is a simple
+    theory with the same properties, for single elements a, a' and b; this is what the last paragraph of Section 1 of
+    the paper says of the theory in the Lean proof. The second and the third theorem allow that the theory depends on
+    the bound for the size of κ; in the proof it does not.
+
+
+    The example. The main example of the paper is the theory that Freitag and Mutchnik construct from modules over a
+    division ring. The example in Lean is another theory, which the paper names in the last paragraph of Section 1. The
+    points of its models are divided into components, and in every component they have positions on the real line. The
+    language contains the differences of the positions only in rounded form, for infinitely many precisions, and it has
+    unary functions; for a point and its image under a function a slightly larger error is allowed. In contrast to the
+    theory of Freitag and Mutchnik this theory is not supersimple.
+
+
+    The proof. The paper quotes the properties of the theory of Freitag and Mutchnik, the basic theorems on forking in
+    simple theories, and the theorem of Kaplan and Ramsey that Kim-forking and forking over models are the same in
+    simple theories, and it extracts an indiscernible sequence with the theorem of Erdős and Rado. In Lean the theory is
+    constructed as a model completion, and that it is simple is proved from the definition of the tree property.
+    Kim-forking is computed from its definition with a global type that is written down directly, and for a formula that
+    distinguishes the two types a pattern is constructed which shows that it is not stable.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean: in a κ-monster model, for uncountable κ, the definition of Kim-dividing agrees with the one of
+    Miguel-Gómez, in which the Morley sequence begins with b; a type that is invariant over M contains no formula that
+    Kim-forks over M; the type over a set B ⊇ M of an element of B Kim-forks over the model M if and only if the element
+    is not in M; every such monster model of the theory of the random graph has stable Kim-forking over models, although
+    its edge relation is not stable; the theory of the order of the rational numbers is not NSOP₁; the third theorem
+    implies the second one, apart from the existence of monster models, and the second one implies the first one; and
+    the answer to the question follows from the second theorem in a form that speaks of the complete types over B in the
+    sense of Mathlib and of formulas in the language with constants for the elements of M. The agent compared the
+    account of the proof with the explanations in the Lean files, and it found with a program that the three theorems
+    use all files in Formalized/ that Solution.lean imports, but it did not check the proof. This file and the README
+    were revised during this reading. A second agent, which had not written them either, then read the statement file,
+    this file and the README with the notes of the first one. It found nothing to correct, and it did not repeat the
+    tests. The statement file was not changed. No person has checked that the statements say what the paper says. The
+    proof has been checked by Lean's kernel, by the program "lake comparator", which compares the statement file with
+    the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0058"
+  statements:
+    - source: "Conjecture 1.2 of the paper; Conjecture 3.2 of A. Miguel-Gómez, arXiv:2503.23936v1"
+      lean: "P0058.not_forall_nsop1_hasStableKimForking"
+      module: "P0058.Challenge"
+      status: proved
+      note: "The negation of the conjecture, for every uncountable cardinal κ in the definition of a monster model."
+    - source: "The last statement of Theorem 1.3 of the paper"
+      lean: "P0058.exists_simple_not_hasStableKimForking"
+      module: "P0058.Challenge"
+      status: proved
+      note: >-
+        In the paper this is said of the theory of Freitag and Mutchnik, which is supersimple. The theorem in Lean says
+        that there is a simple theory with this property.
+    - source: "Theorem 1.3 (i) and (ii) of the paper, for a theory in the last paragraph of Section 1"
+      lean: "P0058.exists_simple_two_types_over_every_model"
+      module: "P0058.Challenge"
+      status: proved
+      note: "The element a' is called a* in the paper. The theorem in Lean only says that there is such a theory."
+    - source: "Stable Kim-forking over models (Definition 1.1 of the paper; A. Miguel-Gómez, Definition 3.1; Y. Bossut, Definition 3.2)"
+      lean: "Formula.IsStableAt, Language.HasStableKimForkingIn"
+      module: "P0058.Challenge"
+      status: definition
+      note: "The property of a monster model. The full names begin with FirstOrder.Language and with FirstOrder."
+    - source: "Kim-forking (Section 1 of the paper; I. Kaplan and N. Ramsey, Definitions 3.11 and 3.13; A. Miguel-Gómez, Definition 2.4)"
+      lean: "Formula.KimDivides, Formula.KimForks, Language.TypeKimForks"
+      module: "P0058.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language and with FirstOrder."
+    - source: "Global types, invariant types and Morley sequences (I. Kaplan and N. Ramsey, Definitions 3.1 and 3.3)"
+      lean: "Language.SameType, Language.SameTypeOver, Language.GlobalType, GlobalType.Contains, GlobalType.Realizes, GlobalType.IsInvariant, GlobalType.IsMorleySequence"
+      module: "P0058.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder and with FirstOrder.Language."
+    - source: "Monster models (Section 2.1 of the paper; R. Mennuni, Definition 4.4.3, Proposition 4.4.5 and Section 4.6)"
+      lean: "Language.IsSaturated, Language.IsMonster"
+      module: "P0058.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder. Types in one variable are enough for saturated structures."
+    - source: "Simple theories (K. Tent and M. Ziegler, Definition 7.2.1)"
+      lean: "Formula.HasTreePropertyIn, Theory.HasTreeProperty, Theory.IsSimple"
+      module: "P0058.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "NSOP₁ theories (M. Džamonja and S. Shelah, Definition 2.2; I. Kaplan and N. Ramsey, Definition 2.1)"
+      lean: "Formula.HasSOPOneIn, Theory.HasSOPOne, Theory.IsNSOP1"
+      module: "P0058.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+
+acknowledgements: >-
+  The formalization is based on Mathlib, TauCeti and PaperLib, and it uses constructions from the project compact-lascar
+  by A. Chernikov.

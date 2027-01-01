@@ -1,0 +1,10 @@
+{
+  "challenge_module": "P0058.Challenge",
+  "solution_module": "P0058.Solution",
+  "theorem_names": [
+    "P0058.not_forall_nsop1_hasStableKimForking",
+    "P0058.exists_simple_not_hasStableKimForking",
+    "P0058.exists_simple_two_types_over_every_model"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
