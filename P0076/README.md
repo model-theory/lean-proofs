@@ -19,7 +19,7 @@ V. Guingona and M. C. Laskowski, *On VC-minimal theories and variants*, [arXiv:1
 
 Here $T$ has *low VC-density* if for every formula $\varphi(x; y)$ there is a number $K$ such that there are at most $K|B|^m$ types over $B$ in the formula $\varphi$, for all finite nonempty sets $B$ of tuples, where $m$ is the length of $x$. It is *convexly orderable* if every model has a linear order, which need not be definable, such that for every formula $\varphi(x; y)$ in a single variable $x$ there is a number $K$ for which all instances are unions of at most $K$ convex sets. Theories of both kinds are dp-minimal.
 
-Guingona and Laskowski proved that every weakly VC-minimal theory is stable or interprets an infinite linear order. So a positive answer would have given the same for dp-minimal theories. But the answer is no in all three cases.
+Guingona and Laskowski proved that every weakly VC-minimal theory is stable or interprets an infinite linear order. So a positive answer would have given the same for dp-minimal theories. But the answer is no in all three cases. Nevertheless every dp-minimal theory is stable or interprets an infinite linear order. Dp-minimal theories do not have the independence property, and A. Chernikov, [*Independent cuts and linear orders*](https://github.com/archernikov/linear-orders-NIP/tree/b39e35fe594168074de5f3569b47fe395e789920), 2026, proves this in Lean for all complete theories without the independence property.
 
 **Theorem 1.3.** The theory of dense cyclic orders has low VC-density, and hence it is dp-minimal. It is not weakly VC-minimal.
 

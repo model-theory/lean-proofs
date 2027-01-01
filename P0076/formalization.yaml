@@ -110,6 +110,13 @@ sources:
       elimination.
 
 related_formalizations:
+  - id: "https://github.com/archernikov/linear-orders-NIP/tree/b39e35fe594168074de5f3569b47fe395e789920"
+    relationship: other
+    note: >-
+      A. Chernikov, Independent cuts and linear orders (2026), a proof in Lean (Apache License 2.0). By its theorem
+      NIPOrders.unstable_nip_interprets_order every complete theory without the independence property is stable or
+      interprets an infinite linear order. Dp-minimal theories do not have the independence property. So this is true
+      for all of them, although they need not be weakly VC-minimal. Nothing here is taken from that project.
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: builds-on
     note: >-
