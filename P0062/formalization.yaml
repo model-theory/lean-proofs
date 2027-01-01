@@ -1,0 +1,235 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "An NSOP₁ theory without the existence axiom"
+  description: >-
+    A complete first-order theory satisfies the existence axiom if no complete type over a set A forks over A. All
+    simple theories satisfy it, and the class of the NSOP₁ theories contains all simple theories. J. Dobrowolski, B. Kim
+    and N. Ramsey studied Kim-independence over arbitrary sets in the NSOP₁ theories that satisfy the existence axiom,
+    and asked whether every NSOP₁ theory satisfies it. The answer is no. This is a theorem of S. Mutchnik.
+
+
+    The first theorem is that of Mutchnik: there is a complete NSOP₁ theory, in a countable language, that does not
+    satisfy the existence axiom. The second theorem states it as an answer to the question. The third theorem says that
+    there is such a theory in which, for every model, the type of every nonempty finite tuple over the empty set forks
+    over the empty set.
+
+
+    The statement is that of the paper of Mutchnik that is named under sources. The proof is another one. In the paper
+    there are points that stand for colourings of the vertices of a graph without cycles. Here every element stands for
+    an orientation of the edges of a graph, in which at most two edges leave a vertex. An auxiliary function gives
+    quantifier elimination. NSOP₁ is proved directly from the definition, by gluing three copies of a model. The theorem
+    and the idea of the example are due to S. Mutchnik. Only the formal proof was made in the project Open problems in
+    model theory, https://model-theory.github.io/. It was written by AI agents, except for parts of one file that are
+    taken from a project of A. Chernikov (see related_formalizations), and it is checked by Lean. No human expert has
+    checked it or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "An NSOP₁ theory without the existence axiom"
+    authors: ["S. Mutchnik"]
+    id: "arXiv:2407.13082v1"
+    type: paper
+    location: "Theorem 1.5 and Definition 1.2; Section 2"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The theorem and the idea of the example: points that have to choose, with a bound for the number of choices around
+      each vertex of a graph, so that their type implies a disjunction of two formulas that divide. The example in Lean
+      is a variant of the one in the paper, and the proof that its theory is NSOP₁ is another one. The places are listed
+      under fidelity.divergences and in the README.
+  - title: "Independence over arbitrary sets in NSOP₁ theories"
+    authors: ["J. Dobrowolski", "B. Kim", "N. Ramsey"]
+    id: "doi:10.1016/j.apal.2021.103058, arXiv:1909.08368v1"
+    type: paper
+    location: "Question 6.6 and Remark 6.7; Definitions 2.1 and 2.8 (arXiv version)"
+    relationship: background
+    note: >-
+      The source of the question and of the definitions of dividing, forking, the existence axiom and SOP₁. By Remark
+      6.7, in a theory without the strict order property a type cannot imply a disjunction of two formulas that both
+      2-divide over its set of parameters. In the example in Lean both formulas 3-divide.
+  - title: "On ◁*-maximality"
+    authors: ["M. Džamonja", "S. Shelah"]
+    id: "doi:10.1016/j.apal.2003.11.001, arXiv:math/0009087v2"
+    type: paper
+    location: "Definition 2.2"
+    relationship: background
+    note: "The source of the property SOP₁."
+  - title: "On Kim-independence"
+    authors: ["I. Kaplan", "N. Ramsey"]
+    id: "doi:10.4171/JEMS/948, arXiv:1702.03894v2"
+    type: paper
+    location: "Theorem 9.1"
+    relationship: background
+    note: >-
+      The criterion by which the paper of Mutchnik proves that the theory is NSOP₁. The proof in Lean does not use it.
+
+related_formalizations:
+  - id: "https://github.com/archernikov/compact-lascar"
+    relationship: adapts
+    note: >-
+      The definition of the axioms of a model completion and the construction of their models as unions of chains, in
+      Formalized/Common/ModelCompanion.lean, are taken from this project by A. Chernikov (Apache License 2.0). The
+      characterization of universal classes by ultraproducts in Formalized/Common/UniversalClass.lean is proved there
+      too, and the proof here has the same structure.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0), for the compactness theorem for formulas with free variables, for quantifier
+      elimination and for saturated structures. A few lemmas of a later version are copied to Formalized/Vendor/TauCeti.
+      The statement file does not use TauCeti.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The proof uses
+      its form of Ramsey's theorem for increasing tuples. The statement file does not use PaperLib.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45"]
+
+status:
+  scope: >-
+    Theorem 1.5 of the paper of Mutchnik, and so the answer to Question 6.6 of Dobrowolski, Kim and Ramsey. The theorems
+    say that there is a theory with the required properties; the theory in the proof is a variant of the one in the
+    paper. Not formalized: that the theory of the paper itself has these properties; Section 3, on theories in which the
+    type over the empty set implies a disjunction of three formulas that 2-divide; and the remarks on Kim-independence
+    in the example.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0062.exists_nsop1_not_hasExistence"
+      file: "P0062/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0062/comparator.json"
+    - declaration: "P0062.not_forall_nsop1_hasExistence"
+      file: "P0062/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0062/comparator.json"
+    - declaration: "P0062.exists_nsop1_forall_typeForks"
+      file: "P0062/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0062/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent designed the formalization and wrote the Lean files in Formalized/P0062, the files PartialEmbedding
+        and NSOP1Reduct in Formalized/Common, the statement file, this file and the README. The other files of
+        Formalized/Common were written by AI agents for other entries, except for the parts of
+        Formalized/Common/ModelCompanion.lean that are taken from compact-lascar (see related_formalizations). The
+        agents worked with the Lean compiler, with Lake, and with a full-text search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper of Mutchnik and the rules for the statements were given to the agent. The rules ask that the
+    main theorem of the formalization answers the question and is stated with the usual definitions, and they allow
+    another proof than that of the paper. People chose the problem, set the goals and decide what is published. They did
+    not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The sources define the notions in a monster model of a complete theory. In Lean the tuples and the
+    sets of parameters lie in some model of the theory, and further tuples may be taken from an elementary extension.
+    The condition that infinitely many formulas are consistent is replaced by the condition that any finitely many of
+    them have a common solution. By compactness this gives the same notions for complete theories. (2) A formula divides
+    if k-inconsistency occurs for an infinite sequence of tuples with the same type over the set of parameters; in the
+    sources this sequence is also indiscernible. By Ramsey's theorem and compactness this gives the same notion. (3) The
+    existence axiom is stated for types of finite tuples. This is the same, because every formula has only finitely many
+    variables. (4) Theorem 1.5 speaks of a theory; the theory in Lean is complete and has a countable language. (5) The
+    third theorem is not stated in the paper. For the theory of the paper it is true for the tuples with an entry in
+    the sort P. (6) Lean has bounds for the size of the models in the definitions. By the theorem of Löwenheim and
+    Skolem this is no restriction.
+
+
+    The proof. (1) The example. In the paper there are two sorts: the vertices of a graph without cycles whose edges
+    have two colours, and points that stand for colourings of the vertices with two colours, such that around each
+    vertex at most one neighbour along an edge of the first colour has the first colour, and at most two neighbours
+    along edges of the second colour have the second colour. In Lean there is one sort. Every element stands for an
+    orientation of the edges of a graph, in which at most two edges leave a vertex. (2) Both formulas that divide
+    3-divide; in the paper one of them 2-divides. (3) The theory is not given by axioms. It is the theory of a reduct of
+    the model completion of a universal class. In this class an auxiliary function f is named whose graph gives the
+    edges {v, f(v)}. So there is always a default orientation, and structures can be glued freely. (4) In the reduct, the
+    two ends of an edge have the same role. This is shown by moving the root of the function f along an edge. (5) NSOP₁ is
+    proved for the larger theory directly from the definition: from a tree for SOP₁ one gets tuples in a model, and three
+    copies of this model are glued. NSOP₁ passes to the reduct. The paper uses a theorem of Kaplan and Ramsey and
+    proves the independence theorem for a relation between closed sets.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    The agent that wrote the proof and the statement file tested the definitions with small proofs in Lean: a complete
+    NSOP₁ theory does not have the property SOP₃; the theory of algebraically closed fields of characteristic zero is
+    NSOP₁ and satisfies the existence axiom; and in the models of the example no element is algebraic over the empty
+    set, so they are infinite.
+
+
+    Another AI agent, which had written neither the proof nor the statement file, then read the statement file, this
+    file and the README. It compared the definitions and the theorems with Definition 1.2, Theorem 1.5 and Section 2 of
+    Mutchnik, and with Definitions 2.1 and 2.8, Question 6.6 and Remark 6.7 of Dobrowolski, Kim and Ramsey. The
+    definitions of dividing and forking are those of the entry P0110 of this repository, and those of SOP₁ and of NSOP₁
+    theories are those of the entries P0058, P0059 and P0111. With the statement file and Mathlib only the agent proved
+    the following. The third theorem implies the first one, and the first one implies the second one. If the type of a
+    part of a tuple over a set forks over this set, then so does the type of the tuple; so in the theory of the paper
+    the types over the empty set fork for all tuples with an entry in the sort P. In the structure of the natural
+    numbers and the sets of natural numbers, with the relation of membership, the type of a number over the empty set
+    forks over the empty set, because a number belongs to the set of the even numbers or to that of the odd numbers; so
+    the theory of this structure does not satisfy the existence axiom (see Remark 4.1(2) of B. Kim, J. Kim and H. Lee,
+    arXiv:2405.13741v2). The theory of a structure with one element is NSOP₁ and satisfies the axiom. The theory of the
+    finite sequences of zeros and ones, with the relation that one sequence is an initial segment of another one, is not
+    NSOP₁.
+
+
+    This agent compared the account of the proof with the explanations in the Lean files and with the paper, but it did
+    not check the proof. On its advice some sentences of this file and of the README were changed; the statement file
+    was not. No person has checked that the statements say what the sources say. The proof has been checked by Lean's
+    kernel, by the program "lake comparator", which compares the statement file with the solution, and by the
+    independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0062"
+  statements:
+    - source: "Theorem 1.5 of S. Mutchnik, arXiv:2407.13082v1"
+      lean: "P0062.exists_nsop1_not_hasExistence"
+      module: "P0062.Challenge"
+      status: proved
+      note: "In Lean the theory is also complete, and its language is countable."
+    - source: "Question 6.6 of J. Dobrowolski, B. Kim and N. Ramsey, arXiv:1909.08368v1; Question 1.4 of S. Mutchnik"
+      lean: "P0062.not_forall_nsop1_hasExistence"
+      module: "P0062.Challenge"
+      status: proved
+      note: "The negative answer to the question."
+    - source: "Not in the paper in this form; compare the last paragraph of the proof of Theorem 1.5, on the types in the sort P"
+      lean: "P0062.exists_nsop1_forall_typeForks"
+      module: "P0062.Challenge"
+      status: proved
+      note: "In the example every type of a nonempty tuple over the empty set forks over the empty set."
+    - source: "Dividing and forking (J. Dobrowolski, B. Kim and N. Ramsey, Definition 2.1)"
+      lean: "SameType, SameTypeOver, Formula.Divides, Formula.Forks, TypeForks"
+      module: "P0062.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "SOP₁ and NSOP₁ theories (M. Džamonja and S. Shelah, Definition 2.2; J. Dobrowolski, B. Kim and N. Ramsey, Definition 2.8)"
+      lean: "Formula.HasSOPOneIn, Theory.HasSOPOne, Theory.IsNSOP1"
+      module: "P0062.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "The existence axiom (S. Mutchnik, Definition 1.2)"
+      lean: "Theory.HasExistence"
+      module: "P0062.Challenge"
+      status: definition
+      note: "The full name begins with FirstOrder.Language."
+
+acknowledgements: >-
+  The formalization is based on Mathlib, TauCeti and PaperLib, and it uses constructions from the project compact-lascar
+  by A. Chernikov.

@@ -1,0 +1,10 @@
+{
+  "challenge_module": "P0062.Challenge",
+  "solution_module": "P0062.Solution",
+  "theorem_names": [
+    "P0062.exists_nsop1_not_hasExistence",
+    "P0062.not_forall_nsop1_hasExistence",
+    "P0062.exists_nsop1_forall_typeForks"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
