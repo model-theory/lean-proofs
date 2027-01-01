@@ -1,0 +1,16 @@
+{
+  "challenge_module": "P0158.Challenge",
+  "solution_module": "P0158.Solution",
+  "theorem_names": [
+    "P0158.vcDensity_le_one_of_dpMinimal",
+    "P0158.exists_card_types_le_of_dpMinimal",
+    "P0158.iSup_vcDensity_eq_one_of_dpMinimal",
+    "P0158.vcDensity_le_one_of_dpRank_le_one",
+    "P0158.exists_finite_part_of_dpRank_le_one"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,424 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Dp-minimal theories have VC-density one"
+  description: >-
+    Let φ(x; y) be a first-order formula, and let B be a finite set of y-tuples in a model of a theory. Every x-tuple a
+    cuts out the subset of all b in B for which φ(a; b) is true. The VC-density of φ is the infimum of all real numbers
+    r ≥ 0 for which there is a constant C such that there are always at most C |B|^r such subsets. I. Kaplan, A. Onshuus
+    and A. Usvyatsov asked whether in a dp-minimal theory all formulas φ(x; y) with a single variable x have VC-density
+    at most 1. The answer is yes. This is the first theorem; the second one says the same for finitely many formulas
+    together, and the third one that 1 is the best bound if the theory has an infinite model. The fourth and the fifth
+    theorem are more general. They answer a part of the following question, which is problem P0158 of the collection
+    Open problems in model theory: if a partial type p(x) has dp-rank at most n, does every formula have VC-density at
+    most n with respect to p, that is, if one counts only the subsets that belong to realizations a of p? The answer is
+    yes for n = 1 in all theories without the independence property, where x can be a tuple of any length, and for every
+    exponent r > 1 a finite part of p is enough. Dp-minimal theories are a special case. The question is open for n ≥ 2,
+    also in theories without the independence property, and for n = 1 in theories with the independence property.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper:
+    there is no measure on a space of types, a part of the most difficult step has another proof, and a theorem from the
+    literature on the dp-rank of pairs is not needed. The proof was written by AI agents and is checked by Lean. No
+    human expert has checked it or the statements. The formalization is part of the project Open problems in model
+    theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Dp-minimal theories have VC-density one"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0158/"
+    type: paper
+    location: "Version 1 of 1 January 2027, Theorems 1.2 and 1.3, with the definitions and the remarks in Sections 1.1 and 1.2"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "Additivity of the dp-rank"
+    authors: ["I. Kaplan", "A. Onshuus", "A. Usvyatsov"]
+    id: "doi:10.1090/S0002-9947-2013-05782-0, arXiv:1109.1601v2"
+    type: paper
+    location: "Question 5.6; Definitions 2.1 and 5.1 and the definition of VC*-density after it; Proposition 2.6 and Theorem 5.4 (numbers of the arXiv version)"
+    relationship: background
+    note: >-
+      The source of the question on dp-minimal theories, of the definition of the dp-rank by indiscernible sequences and
+      of the VC-density with respect to a partial type, which is called VC*-density there. Theorem 5.4: in every theory
+      a partial type has dp-rank at most n if and only if all formulas have VC-density at most n with respect to it,
+      where only the finite subsets of indiscernible sequences are considered. In particular, it has dp-rank at most n
+      if all formulas have VC-density at most n with respect to it. The paper uses the subadditivity of the dp-rank
+      (Theorem 4.8); the proof in Lean does not.
+  - title: "On Vapnik–Chervonenkis density over indiscernible sequences"
+    authors: ["V. Guingona", "C. D. Hill"]
+    id: "doi:10.1002/malq.201300040, arXiv:1108.2554v4"
+    type: paper
+    location: "Open Question 1.3, Definition 1.1, Proposition 1.4 and Theorem 1.7 (numbers of the arXiv version)"
+    relationship: background
+    note: >-
+      Open Question 1.3 is the general question for all n and all partial types, but with bounds C |B|^n in the place of
+      the infimum. With these bounds the answer is no for every n ≥ 1, by the next source. Theorem 1.7 is the
+      equivalence for the types over finite indiscernible sequences.
+  - title: "A dp-minimal theory without a linear bound on the number of types"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0050/"
+    type: paper
+    location: "Version 3 of 1 January 2027, Theorem 1.3 and Corollary 5.1"
+    relationship: background
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      Another paper of the same project. There is a dp-minimal theory with a formula in two single variables that has no
+      bound C |B|. So the number ε in the second theorem cannot be omitted. The folder P0050 of the repository has a
+      proof of this in Lean.
+  - title: "VC-density is bounded in terms of dp-rank"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0051/"
+    type: paper
+    location: "Version 4 of 1 January 2027, Theorem 1.2"
+    relationship: background
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      Another paper of the same project. In theories without the independence property there is a bound for the
+      VC-density with respect to a partial type of finite dp-rank that depends only on the dp-rank. It is much larger
+      than the dp-rank.
+  - title: "Vapnik–Chervonenkis density in some theories without the independence property, I"
+    authors: ["M. Aschenbrenner", "A. Dolich", "D. Haskell", "D. Macpherson", "S. Starchenko"]
+    id: "doi:10.1090/tran/6659, arXiv:1109.5438v1"
+    type: paper
+    location: "Sections 1.4 and 3.2, page 20, Proposition 5.12 and Corollary 5.13, page 41, Theorem 1.2, Corollary 5.8 and Theorem 6.8 (arXiv version)"
+    relationship: background
+    note: >-
+      It studies the VC-density of all formulas of a theory, and its function vc is the one in the third theorem. By
+      Corollary 5.13, which is due to A. Dolich, J. Goodrick and D. Lippel, a theory is dp-minimal if all formulas φ(x;
+      y) with a single variable x have a VC-density less than 2; page 41 leaves open whether the converse is true. In
+      weakly quasi-o-minimal theories every formula φ(x; y) has VC-density at most |x|, the length of the tuple x
+      (Corollary 5.8 and Theorem 6.8), in the field of p-adic numbers at most 2|x| - 1 (Theorem 1.2), and in VC-minimal
+      theories at most 1 if x is a single variable (page 20).
+  - title: "Dp-minimality: basic facts and examples"
+    authors: ["A. Dolich", "J. Goodrick", "D. Lippel"]
+    id: "doi:10.1215/00294527-1435456, arXiv:0910.3189v2"
+    type: paper
+    location: "Definitions 2.1 and 2.2, Section 3 (arXiv version)"
+    relationship: background
+    note: >-
+      The definition of dp-minimal theories by patterns of two formulas. Section 3: a theory is dp-minimal if it has
+      VC-density one.
+  - title: "A Guide to NIP Theories"
+    authors: ["P. Simon"]
+    id: "doi:10.1017/CBO9781107415133"
+    type: book
+    location: "Lecture Notes in Logic 44, 2015; Definitions 2.10 and 4.12, Propositions 2.11 and 4.22, Observation 4.13, Theorem 2.29, Propositions 2.33 and 2.35 (numbers of the author's version of 16 October 2015)"
+    relationship: background
+    note: >-
+      The definitions of NIP theories and of the dp-rank; the equivalence of the two definitions of the dp-rank
+      (Proposition 4.22); dp-minimal theories are NIP (Proposition 2.11 and Observation 4.13); and the facts on
+      generically stable types that the paper uses. Lean proves what is needed of these facts.
+  - title: "On VC-density in VC-minimal theories"
+    authors: ["V. Guingona"]
+    id: "doi:10.1215/00294527-2022-0019, arXiv:1409.8060v1"
+    type: paper
+    location: "Open Question 1.1 and Theorem 1.4 (arXiv version)"
+    relationship: background
+    note: >-
+      Open Question 1.1 repeats the general question with the bounds C |B|^n. Theorem 1.4: in VC-minimal theories every
+      formula φ(x; y) has VC-density at most |x| if x has length at most 2.
+  - title: "VC-minimal theories have low VC-density"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0052/"
+    type: paper
+    location: "Version 3 of 1 January 2027, Theorem 1.4"
+    relationship: background
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      Another paper of the same project: in VC-minimal theories, which are dp-minimal, every formula φ(x; y) has
+      VC-density at most |x|. The folder P0052 of the repository has a proof of this in Lean.
+  - title: "Monadically dependent classes have few types over finite sets"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0153/"
+    type: paper
+    location: "Version 4 of 1 January 2027, Corollary 1.3"
+    relationship: background
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      Another paper of the same project: every formula φ(x; y) has VC-density at most |x| in theories that stay NIP when
+      any unary predicates are added. The folder P0153 of the repository has a proof of this in Lean.
+  - title: "On the number of types in sparse graphs"
+    authors: ["M. Pilipczuk", "S. Siebertz", "S. Toruńczyk"]
+    id: "doi:10.1145/3209108.3209178, arXiv:1705.09336v2"
+    type: paper
+    location: "Theorem 4(1)"
+    relationship: background
+    note: >-
+      The bound with |x| for nowhere dense classes of finite graphs, which is a case of the source before.
+  - title: "VC density of definable families over valued fields"
+    authors: ["S. Basu", "D. Patel"]
+    id: "doi:10.4171/jems/1056, arXiv:1804.06429v3"
+    type: paper
+    location: "Corollary 1"
+    relationship: background
+    note: >-
+      The bound with |x| for algebraically closed valued fields and variables of the field sort.
+  - title: "VC-density for trees"
+    authors: ["A. Bobkov"]
+    id: "doi:10.1007/s00153-018-0652-1"
+    type: paper
+    location: "Arch. Math. Logic 58 (2019), 587–603"
+    relationship: background
+    note: >-
+      The bound with |x| for infinite trees, viewed as ordered sets.
+  - title: "Combinatorial bounds in distal structures"
+    authors: ["A. Anderson"]
+    id: "doi:10.1017/jsl.2023.74, arXiv:2104.07769v2"
+    type: paper
+    location: "Section 6"
+    relationship: background
+    note: >-
+      It has the theorem of A. Bobkov that the bound with |x| is true for the linear structure on the field of p-adic
+      numbers.
+  - title: "The dp-rank of abelian groups"
+    authors: ["Y. Halevi", "D. Palacín"]
+    id: "doi:10.1017/jsl.2018.89, arXiv:1712.04503v3"
+    type: paper
+    location: "Theorem 3.7"
+    relationship: background
+    note: >-
+      In one-based groups the dp-rank of the partial type x = x is equal to the supremum of the VC-densities of all
+      formulas φ(x; y), for tuples x of any length. So the answer to the general question is yes for this partial type
+      in these groups.
+  - title: "Strong ordered Abelian groups and dp-rank"
+    authors: ["R. Farré"]
+    id: "arXiv:1706.05471v1"
+    type: paper
+    location: "Proposition 4.4 and Theorem 8.3"
+    relationship: background
+    note: >-
+      The answer to the general question is yes for the partial type x = x in a single variable x in ordered abelian
+      groups with bounded regular rank; for dp-minimal ordered groups see Proposition 4.4.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). The proof uses its facts on compactness, on saturated models, on elementary
+      substructures and sublanguages, on finite families of sets that shatter a set, and on Rademacher averages. Some
+      lemmas of a later version are copied to Formalized/Vendor/TauCeti. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. They contain the
+      definition of indiscernible sequences, Ramsey's theorem and the theorem of Haussler and Welzl on ε-nets. The
+      statement file does not use them.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "05D10", "94A17"]
+
+status:
+  scope: >-
+    Theorems 1.2 and 1.3 of the paper, with the remarks in its Section 1.2 that the bound holds for finitely many
+    formulas together and that 1 is the best bound. Theorem 1.2 answers Question 5.6 of Kaplan, Onshuus and Usvyatsov.
+    Theorem 1.3 answers a part of problem P0158, which is Question 1.4 of the paper: does dp-rank at most n imply
+    VC-density at most n, for all partial types in all complete theories? The part is the case n = 1 in theories without
+    the independence property. The question is open for n ≥ 2, also in theories without the independence property, and
+    for n = 1 in theories with the independence property. Nothing is proved about these cases here. Not formalized: the
+    converses of the two theorems, which are known, with the infimum in their hypotheses, and so the equivalence of the
+    three properties of a theory in Section 1.2 of the paper; and the remark in Section 1.3 that the VC-density is
+    finite if the dp-rank is finite. In addition, Solution.lean proves that the definitions of the possible exponents
+    and of dp-rank at most 1 agree with those in a monster model, and the library proves the facts from the literature
+    that the proof uses, among them that dp-minimal theories do not have the independence property. Cases of the
+    theorems for special theories were proved by others (see sources). Whether the other results of this entry are new
+    is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0158.vcDensity_le_one_of_dpMinimal"
+      file: "P0158/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0158/comparator.json"
+    - declaration: "P0158.exists_card_types_le_of_dpMinimal"
+      file: "P0158/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0158/comparator.json"
+    - declaration: "P0158.iSup_vcDensity_eq_one_of_dpMinimal"
+      file: "P0158/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0158/comparator.json"
+    - declaration: "P0158.vcDensity_le_one_of_dpRank_le_one"
+      file: "P0158/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0158/comparator.json"
+    - declaration: "P0158.exists_finite_part_of_dpRank_le_one"
+      file: "P0158/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0158/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6", "claude-fable-5-2"]
+      tool_setup: >-
+        AI agents designed the formalization, found the parts of the proof that are not in the paper, and wrote all Lean
+        files outside of Formalized/Vendor, the statement file, this file and the README. They worked with the Lean
+        compiler, with Lake, and with a full-text search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The paper writes F(x; w) for the formula and counts the subsets of a finite set V of x-tuples that
+    are cut out by the parameters w. Lean counts the types of x-tuples over a finite set B of y-tuples in a formula φ(x;
+    y), and such a type is given by the set of all b in B for which φ(a; b) is true. So w, x and V in the paper are x, y
+    and B in Lean. (2) The paper works in a monster model of a complete theory. In Lean the conditions are required in
+    all models of the theory, up to a bound of Lean for their size, and a type is consistent with p if for every finite
+    part of p it is the type of a tuple that satisfies this part. For complete theories this is the same
+    (P0158.hasVCExponentOn_iff_of_isSaturated in Solution.lean). (3) The paper defines the dp-rank with indiscernible
+    sequences, Lean with patterns of formulas. For dp-rank at most 1, Solution.lean proves that this is the same
+    (P0158.dpRankLE_one_iff_of_isSaturated). A theory is called dp-minimal if the partial type x = x in a single
+    variable x has dp-rank at most 1. (4) In Lean partial types have no parameters. Parameters can be added to the
+    language as new constants, as in Section 2.1 of the paper; the theory is then still complete and without the
+    independence property. (5) The bounds are required for nonempty sets B only, because there is one type over the
+    empty set. (6) The paper calls a theory NIP if the VC-density of every formula is finite, and Lean if no formula has
+    the independence property. By the lemma of Sauer and Shelah this is the same. (7) The hypothesis of the third
+    theorem that there is an infinite model is given by a model with the same bound for its size. By the theorem of
+    Löwenheim and Skolem this is no restriction.
+
+
+    The proof. It has the same main steps as the paper, with the following differences. (a) In the paper the finite
+    probability spaces have a limit, which is a countably additive measure on a space of types. In Lean there is no such
+    measure: only the probabilities in the finite spaces are used, with the bound for the probability of a finite union,
+    and countably many formulas that are likely in almost all of these spaces are realized together in a saturated
+    model. (b) The sets of functions that are closed under Skolem functions are replaced by terms in an auxiliary
+    language with symbols for Skolem functions, tables and nets. (c) In Proposition 7.1, the most difficult step, the
+    case of an infinite sequence of pairwise independent elements has another proof. It uses two copies of the sequence,
+    where the type of one of them over the model and the other copy is finitely satisfiable in the model, and it needs
+    neither Lemma 7.2 nor types in infinitely many variables. (d) The chain of points with attached witnesses is
+    replaced by a random walk on the pairs of points together with their witnesses. So the additional randomness of the
+    ends need not be fixed in Section 10. (e) Lemma 8.2 is proved with the logarithmic convexity of the norms of
+    iterated conditional expectations, and not with the spectral theorem. (f) The weak bound of Proposition 9.1 has the
+    exponent 4 and not 3, because four sequences and a counting argument replace the theorem of Kaplan, Onshuus and
+    Usvyatsov on the dp-rank of pairs. (g) The products in Lemma 3.1 are ordered colexicographically. The constants in
+    Section 10 are different.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    Before the statement file was written, an AI agent that had written neither the proof nor the theorems of the
+    library read the main theorems in Formalized/P0158.lean and the definitions below them. It compared them with the
+    question, with Section 5 of Kaplan, Onshuus and Usvyatsov and with an earlier form of the paper. It tested in Lean
+    that the hypotheses of the first theorem hold for the theory of graphs of the entry P0050, while for the edge
+    relation of this theory no constant C is enough for the exponent 1.
+
+
+    Another AI agent, which had written neither the proof nor the statement file, then read the statement file by
+    itself. It compared the definitions with those of Kaplan, Onshuus and Usvyatsov, of Guingona and Hill, of Dolich,
+    Goodrick and Lippel, and of Simon, and the theorems with the question and with the paper. With the statement file
+    and Mathlib only it proved the following. For the partial type x = x all types are counted, and for a partial type
+    with one formula the types of its solutions. If there is an infinite model, then the formula x = y with single
+    variables has VC-density 1, the formula x₁ = y ∨ x₂ = y has VC-density at least 2, and the partial type x = x for
+    tuples of length n + 1 does not have dp-rank at most n. In a set without further structure the partial type x = x in
+    a single variable and the partial type x₁ = x₂ have dp-rank at most 1, and with respect to the second one the
+    formula x₁ = y ∨ x₂ = y has VC-density at most 1. A formula with the independence property has VC-density ∞, and
+    there is a complete theory with such a formula. Dp-rank at most n passes to larger partial types and implies dp-rank
+    at most n + 1. The fifth theorem implies the fourth one, and the second theorem for a single formula says the same
+    as the first one.
+
+
+    This agent also read the two additional theorems in Solution.lean together with the definitions that they use. Their
+    right sides are Definition 1.1 of Guingona and Hill, and Definition 2.1 of Kaplan, Onshuus and Usvyatsov for partial
+    types without parameters and dp-rank at most 1. It compared the numbers of theorems and definitions in this file
+    with the sources, and the account of the proof with the explanations in the Lean files and with the paper, but it
+    did not check the proof. After its reading one sentence of this file and one of the README were changed; the
+    statement file was not.
+
+
+    No person has checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by
+    the program "lake comparator", which compares the statement file with the solution, and by the independent kernels
+    con-ron and nanoda.
+
+alignment:
+  namespace: "P0158"
+  statements:
+    - source: "Theorem 1.2 of the paper, the answer to its Question 1.1, which is Question 5.6 of I. Kaplan, A. Onshuus and A. Usvyatsov, arXiv:1109.1601v2"
+      lean: "P0158.vcDensity_le_one_of_dpMinimal"
+      module: "P0158.Challenge"
+      status: proved
+      note: "The answer to the question is yes."
+    - source: "Section 1.2 of the paper, on finitely many formulas; the VC*-density of I. Kaplan, A. Onshuus and A. Usvyatsov for a finite set of formulas"
+      lean: "P0158.exists_card_types_le_of_dpMinimal"
+      module: "P0158.Challenge"
+      status: proved
+      note: "The bound is written with ε and a constant C."
+    - source: "Section 1.2 of the paper, after Theorem 1.2: 1 is the best bound"
+      lean: "P0158.iSup_vcDensity_eq_one_of_dpMinimal"
+      module: "P0158.Challenge"
+      status: proved
+      note: >-
+        The supremum is the value vc(1) of the function of M. Aschenbrenner, A. Dolich, D. Haskell, D. Macpherson and S.
+        Starchenko, arXiv:1109.5438v1, Section 3.2.
+    - source: "Theorem 1.3 of the paper, first sentence"
+      lean: "P0158.vcDensity_le_one_of_dpRank_le_one"
+      module: "P0158.Challenge"
+      status: proved
+      note: >-
+        It answers problem P0158, which is Question 1.4 of the paper, for n = 1 in theories without the independence
+        property. The other cases of the question are open.
+    - source: "Theorem 1.3 of the paper, second sentence"
+      lean: "P0158.exists_finite_part_of_dpRank_le_one"
+      module: "P0158.Challenge"
+      status: proved
+    - source: "Types over a finite set in one formula, and those that are consistent with a partial type (Sections 1.1 and 1.2 of the paper, as traces)"
+      lean: "Formula.typeOver, Formula.typesOver"
+      module: "P0158.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "VC-density with respect to a partial type (Sections 1.1 and 1.2 of the paper; Section 5 of I. Kaplan, A. Onshuus and A. Usvyatsov)"
+      lean: "Theory.HasVCExponentOn, Theory.vcDensityOn"
+      module: "P0158.Challenge"
+      status: definition
+      note: >-
+        The full names begin with FirstOrder.Language. For the partial type x = x, that is, for p = ∅, this is the
+        VC-density of the formula.
+    - source: "dp-rank and dp-minimal theories (Section 1.2 of the paper; Definition 2.1 of I. Kaplan, A. Onshuus and A. Usvyatsov; P. Simon, Definition 4.12 and Proposition 4.22)"
+      lean: "Theory.DpRankLE"
+      module: "P0158.Challenge"
+      status: definition
+      note: "The full name begins with FirstOrder.Language. The definition uses patterns of formulas."
+    - source: "Theories without the independence property, NIP (Section 1.2 of the paper; P. Simon, Definition 2.10)"
+      lean: "Formula.HasIndependencePropertyAt, Theory.HasIndependenceProperty, Theory.IsNIP"
+      module: "P0158.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."

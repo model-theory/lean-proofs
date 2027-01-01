@@ -59,6 +59,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0140](P0140) | Randomly generically stable Keisler measures are generically stable | [Challenge.lean](P0140/Challenge.lean) |
 | [P0144](P0144) | Real-valued functions with a tree of height O(2^k) have a ladder of length k | [Challenge.lean](P0144/Challenge.lean) |
 | [P0153](P0153) | Monadically dependent classes have few types over finite sets | [Challenge.lean](P0153/Challenge.lean) |
+| [P0158](P0158) | Dp-minimal theories have VC-density one | [Challenge.lean](P0158/Challenge.lean) |
 
 ### Theorems of others
 
