@@ -192,18 +192,18 @@ fidelity:
     1, as in the paper, and it is defined for all p. If p is algebraic, then the value is 1. If p is not algebraic, then
     0 does not have the property in a simple theory, so the condition n ≥ 1 changes nothing. (3) The type p may have
     infinitely many variables, as in the paper. (4) A supersimple theory is defined as a simple theory with the
-    finiteness condition in the definition of Casanovas; by his notes this condition alone implies that the theory is
-    simple. (5) That a type forks is expressed by one formula of the type that forks, and not by the whole type; by
-    compactness this is the same. In the definitions of dividing and of the tree property Casanovas has k ≥ 2; here k is
-    arbitrary, which makes no difference. (6) Regular types are defined as in the paper. Palacín's definition is for
-    hyperimaginaries, with "not bounded" for "not algebraic", and it uses a tuple of realizations of forking extensions
-    where the paper uses one realization; this is the same by induction. (7) In the second theorem the tuples lie in the
-    model M that contains A, and their index sets are not larger than M in the sense of the type hierarchy of Lean.
-    Neither is a restriction: M is an arbitrary model, and a tuple of elements of M has no more different entries than M
-    has elements. (8) In the third theorem a theory has finite SU-rank if some natural number bounds the SU-rank of all
-    elements of its models over the empty set. The paper and the preprint do not define the term. The proof in the paper
-    needs only the weaker condition that every type of a finite tuple has finite SU-rank; this case is treated under
-    status.scope. The SU-rank is defined only as far as natural numbers need it: that the rank is at least n. (9)
+    finiteness condition in the definition of Casanovas; by the notes of Casanovas this condition alone implies that the
+    theory is simple. (5) That a type forks is expressed by one formula of the type that forks, and not by the whole
+    type; by compactness this is the same. In the definitions of dividing and of the tree property Casanovas has k ≥ 2;
+    here k is arbitrary, which makes no difference. (6) Regular types are defined as in the paper. Palacín's definition
+    is for hyperimaginaries, with "not bounded" for "not algebraic", and it uses a tuple of realizations of forking
+    extensions where the paper uses one realization; this is the same by induction. (7) In the second theorem the tuples
+    lie in the model M that contains A, and their index sets are not larger than M in the sense of the type hierarchy of
+    Lean. Neither is a restriction: M is an arbitrary model, and a tuple of elements of M has no more different entries
+    than M has elements. (8) In the third theorem a theory has finite SU-rank if some natural number bounds the SU-rank
+    of all elements of its models over the empty set. The paper and the preprint do not define the term. The proof in
+    the paper needs only the weaker condition that every type of a finite tuple has finite SU-rank; this case is treated
+    under status.scope. The SU-rank is defined only as far as natural numbers need it: that the rank is at least n. (9)
     Algebraic forking is defined by imaginary elements, that is, classes of finite tuples modulo equivalence relations
     that are definable without parameters. Such a class is algebraic over a set if it belongs to a finite set of classes
     that is definable over this set. That the two algebraic closures have a larger intersection than the algebraic
