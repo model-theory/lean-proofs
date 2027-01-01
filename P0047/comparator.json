@@ -1,0 +1,12 @@
+{
+  "challenge_module": "P0047.Challenge",
+  "solution_module": "P0047.Solution",
+  "theorem_names": [
+    "P0047.exists_finite_index",
+    "P0047.finite_setOf_infinite_index",
+    "P0047.exists_uniform_bound",
+    "P0047.exists_small_subfamily",
+    "P0047.not_hasIndependenceProperty_of_inter_closed"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,299 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The chain condition for uniformly definable subgroups in NTP₂ theories does not need normality"
+  description: >-
+    Let G be a group that is definable in a model of an NTP₂ theory, and let H₀, H₁, H₂, … be a uniformly definable
+    family of subgroups of G. Let H be the intersection of all H_i, and let K_j be the intersection of all H_i with i ≠
+    j. A. Chernikov, I. Kaplan and P. Simon proved that the index [K_j : H] is finite for some j if all H_i are normal
+    subgroups, and they asked whether normality is needed. For NIP theories and for rosy theories, in particular for
+    simple theories, it was known that it is not. The theorems show this for all NTP₂ theories. The index [K_j : H] is
+    finite for all but finitely many j. Moreover, there is a number n, which depends only on the theory and on the
+    formulas that define the group and the subgroups, such that [K_j : H] < n for all but fewer than n indices j. There
+    are two consequences. In every finite family there are fewer than n members such that their intersection K satisfies
+    [K : K ∩ H_i] < n for all members H_i of the family. And a formula whose instances all define subgroups of G does
+    not have the independence property if the intersection of any two of these subgroups is again one of them. T.
+    Clausen proved this for normal subgroups and asked whether normality is needed; the answer is no. The main step of
+    the proof is not about groups: in an NTP₂ theory, uniformly definable equivalence relations cannot divide
+    arbitrarily long sequences into intervals in all possible ways.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper: in
+    the main step, an indiscernible sequence and finite arrays take the place of a sequence that is indexed by the
+    rational numbers and an infinite array. The proof was written by AI agents and is checked by Lean. No human expert
+    has checked it or the statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "The chain condition for uniformly definable subgroups in NTP₂ theories does not need normality"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0047/"
+    type: paper
+    location: "Version 2 of 1 January 2027, Question 1.1, Theorem 1.2 and Corollaries 1.3, 1.4 and 1.5"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "Groups and fields with NTP₂"
+    authors: ["A. Chernikov", "I. Kaplan", "P. Simon"]
+    id: "doi:10.1090/S0002-9939-2014-12229-5, arXiv:1212.6213v2"
+    type: paper
+    location: "Problem 2.2; Definition 1.5; Lemma 2.1; Corollary 2.3; Theorems 3.1 and 4.12"
+    relationship: background
+    note: >-
+      The source of the question. Lemma 2.1 is the chain condition for normal subgroups, and Corollary 2.3 is a uniform
+      form of it. By Theorem 3.1 an infinite field of positive characteristic that is definable in an NTP₂ theory has
+      only finitely many Artin–Schreier extensions. The proof of Theorem 4.12 gives the chain condition without
+      normality for the smaller class of strong² theories. Definition 1.5 is the definition of NTP₂ in the statement
+      file.
+  - title: "Dp-minimal profinite groups and valuations on the integers"
+    authors: ["T. Clausen"]
+    id: "arXiv:2008.08797v1"
+    type: paper
+    location: "Proposition 6.13 and Question 6.14"
+    relationship: background
+    note: >-
+      The source of the question that the last theorem answers. Proposition 6.13 is the statement for normal subgroups
+      and for formulas φ(x, y) in single variables x and y.
+  - title: "Groups in simple theories"
+    authors: ["F. O. Wagner"]
+    id: "arXiv:math/9704233v1"
+    type: paper
+    location: "Theorem 1.9"
+    relationship: background
+    note: >-
+      Chain conditions for uniformly definable subgroups in simple theories, without normality. Section 1.1 of the paper
+      explains why they answer the question for simple theories.
+  - title: "Groupes et corps dans des théories neostables: condition de chaîne et enveloppes définissables"
+    authors: ["N. Hempel"]
+    id: "https://theses.hal.science/tel-01393652v1"
+    type: other
+    location: "Ph.D. thesis, Université Claude Bernard Lyon 1, 2016, Fact 2.3 and Proposition 2.9"
+    relationship: background
+    note: >-
+      Fact 2.3: the chain condition for uniformly definable subgroups in rosy theories. By Section 1.1 of the paper it
+      answers the question for these theories, and all simple theories are rosy. Proposition 2.9: uniform bounds for
+      finite families of normal subgroups in NTP₂ theories, as in the theorem P0047.exists_small_subfamily.
+  - title: "Chain conditions in dependent groups"
+    authors: ["I. Kaplan", "S. Shelah"]
+    id: "doi:10.1016/j.apal.2013.06.014, arXiv:1112.0807v2"
+    type: paper
+    location: "Lemma 1.3"
+    relationship: background
+    note: >-
+      The theorem of Baldwin and Saxl with a short proof: in an NIP theory, every intersection of finitely many members
+      of a uniformly definable family of subgroups is the intersection of a bounded number of them.
+  - title: "Logical stability in group theory"
+    authors: ["J. T. Baldwin", "J. Saxl"]
+    id: "doi:10.1017/S1446788700018553"
+    type: paper
+    location: "J. Austral. Math. Soc. Ser. A 21 (1976), 267–276"
+    relationship: background
+    note: "The theorem of Baldwin and Saxl. Cited after I. Kaplan and S. Shelah, Lemma 1.3."
+  - title: "Artin–Schreier extensions and combinatorial complexity in henselian valued fields"
+    authors: ["B. Boissonneau"]
+    id: "doi:10.1017/jsl.2024.34, arXiv:2108.12678v2"
+    type: paper
+    location: "Porism 4.6 and Remark 4.7"
+    relationship: background
+    note: >-
+      Porism 4.6: a formula that defines only normal subgroups satisfies the chain condition if and only if the formula
+      for the cosets of these subgroups does not have TP₂. Remark 4.7 comes back to the question of Chernikov, Kaplan
+      and Simon. Sections 1.1 and 5 of the paper explain how the theorem here is related to this remark.
+  - title: "A guide to NIP theories"
+    authors: ["P. Simon"]
+    id: "doi:10.1017/CBO9781107415133"
+    type: book
+    location: "Definition 2.1, Remark 2.3 and Lemma 2.5 (numbers of the author's version of 2015)"
+    relationship: background
+    note: >-
+      The definition of the independence property. Lemma 2.5 says that the two tuples of variables may be exchanged.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0) of the proof, for saturated structures. A part of a later version of it is copied
+      to Formalized/Vendor/TauCeti. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib, for the definition of indiscernible sequences and for Ramsey's theorem. The files of it that the proof
+      uses are copied without changes to the folder PaperLib. The statement file does not use PaperLib.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C60", "20A15"]
+
+status:
+  scope: >-
+    The answer to Question 1.1 of the paper, Theorem 1.2 and its Corollaries 1.3, 1.4 and 1.5, which are all results of
+    the introduction. The languages have one sort; the paper allows several sorts. Groups that are definable in M^eq,
+    which the paper treats in this way, are treated directly. The library also contains the main step on equivalence
+    relations (Proposition 3.1 of the paper, in Formalized/P0047/Words.lean), a uniform version of the condition of
+    Baldwin and Saxl for families that are closed under intersections (Formalized/P0047/IntersectionClosed.lean), and a
+    variant of the theorem on finite families with another bound (Formalized/P0047.lean). These results are not
+    compared. Remark 4.1 of the paper, which shows that the bound for the index of the intersection of all members of a
+    finite family has to depend on the size of the family, Section 5, on the chain condition for a single formula, and
+    the examples in the introduction are not formalized. Whether the results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0047.exists_finite_index"
+      file: "P0047/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0047/comparator.json"
+    - declaration: "P0047.finite_setOf_infinite_index"
+      file: "P0047/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0047/comparator.json"
+    - declaration: "P0047.exists_uniform_bound"
+      file: "P0047/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0047/comparator.json"
+    - declaration: "P0047.exists_small_subfamily"
+      file: "P0047/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0047/comparator.json"
+    - declaration: "P0047.not_hasIndependenceProperty_of_inter_closed"
+      file: "P0047/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0047/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) In Lean a language has one sort. The paper allows several sorts, and so its theorem contains the
+    groups that are definable in M^eq. Here the first theorem is about a definable set of tuples with a definable group
+    operation, like the question. The other theorems are about groups that are given by three formulas with parameters:
+    for the tuples that represent an element, for equality, and for the multiplication. These are the groups that are
+    definable in M or in M^eq. (2) TP₂ is defined as in the paper, for theories that need not be complete: the tuples
+    lie in some model of the theory, and consistent means that any finitely many of the formulas have a common solution.
+    Chernikov, Kaplan and Simon work in a monster model of a complete theory; by compactness this is the same. (3) In
+    the definition of the independence property of φ(x; y), the finite set of tuples that is divided in all possible
+    ways belongs to y. In the paper and in the book of P. Simon it belongs to x. By Lemma 2.5 of the book both
+    definitions give the same formulas. (4) In the paper, the number n in the corollary on finite families is that of
+    the theorem on arbitrary families. In Lean each of the two theorems says that there is such a number. This is the
+    same, because both theorems remain true for every larger number. (5) The last theorem is about a group that is
+    definable in M or in M^eq, and about tuples x and y. In the question of Clausen, x and y are single variables for
+    elements of a group whose theory is NTP₂. The library has the theorem for a definable set of tuples, too. (6) Lean
+    has bounds for the sizes of the model, the group and the set of indices, and it allows that n depends on them. By
+    the theorem of Löwenheim and Skolem one number is enough for all sizes.
+
+
+    The proof. It has the same steps as the one in the paper, with the following differences. The main step needs a long
+    sequence on which all divisions into intervals occur and on which only the order of the indices matters. In the
+    paper it is indexed by the rational numbers, and it is obtained from the finite form of Ramsey's theorem and
+    compactness. In Lean it is an indiscernible sequence that is indexed by the natural numbers. In the same step the
+    paper uses an infinite array for TP₂, and the Lean proof finite arrays of all sizes. The formula which says that two
+    elements lie in the same left coset is another one: in Lean it says that both left cosets have the same elements,
+    and so it defines an equivalence relation for all parameters. For families that are closed under intersections, the
+    condition of Baldwin and Saxl is proved first.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI agent that had not written the proof (27 December 2026)"
+    - "Two AI agents that had written neither the proof nor the statement file"
+  notes: >-
+    When the proof was finished, on 27 December 2026, an AI agent that had not written it compared the theorems and the
+    definitions of the library with the question. The statement file has the same definitions; its theorems follow from
+    those of the library. Another AI agent that had written neither the proof nor the statement file read the statement
+    file by itself, compared its definitions with the sources and its theorems with the questions and with the paper,
+    and tested them with small proofs in Lean: the theory of an infinite vector space over the field with two elements
+    is NTP₂, and this group with the family of its subgroups {0, b} satisfies the hypotheses of all five theorems; the
+    formula that defines this family does not have the independence property; in the group of all functions from ℕ to ℤ
+    with finite support, with a relation for disjoint supports, the relation defines, among others, the subgroups H_j of
+    the functions with the value 0 at the place j, and for them the index [K_j : H], in the notation of the description
+    above, is infinite for every j; the family of all subgroups that the relation defines is closed under intersections,
+    but the relation has the independence property; so the conclusions of the theorems are false for this structure, and
+    its theory is not NTP₂; a definable set of tuples with a definable group operation is a group in the sense of the
+    other theorems, so the first theorem follows from the second one; and the questions of Chernikov, Kaplan and Simon
+    and of Clausen, in the words of their papers, are answered by the theorems. The agent compared the account of the
+    proof with the explanations in the Lean files, but it did not check the proof. This file, the README and an
+    explanation in the statement file were revised during this reading; the definitions and the theorems were not
+    changed. A second agent, which had not written them either, then read the statement file, this file and the README
+    with the notes of the first one, and compared the theorems with the paper once more. It corrected some words in this
+    file, and it did not repeat the tests. No person has checked that the statements say what the paper says. The proof
+    has been checked by Lean's kernel, by the program "lake comparator", which compares the statement file with the
+    solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0047"
+  statements:
+    - source: "Question 1.1 of the paper; Problem 2.2 of A. Chernikov, I. Kaplan and P. Simon, arXiv:1212.6213v2"
+      lean: "P0047.exists_finite_index"
+      module: "P0047.Challenge"
+      status: proved
+      note: >-
+        The group is a set G of m-tuples that is defined by γ(x; c), and μ(x, y, z; c) defines the graph of its
+        multiplication. The subgroups are defined by φ(x; a i).
+    - source: "Corollary 1.3 of the paper"
+      lean: "P0047.finite_setOf_infinite_index"
+      module: "P0047.Challenge"
+      status: proved
+      note: "For any set of indices. The group is definable in M or in M^eq."
+    - source: "Theorem 1.2 of the paper"
+      lean: "P0047.exists_uniform_bound"
+      module: "P0047.Challenge"
+      status: proved
+      note: "The structure GroupFormulas has the formulas γ and μ of the paper and one more for the equality of elements."
+    - source: "Corollary 1.4 of the paper"
+      lean: "P0047.exists_small_subfamily"
+      module: "P0047.Challenge"
+      status: proved
+      note: "The finite family is given by a finite subset s of a set of indices of any size."
+    - source: "Corollary 1.5 of the paper; Question 6.14 of T. Clausen, arXiv:2008.08797v1"
+      lean: "P0047.not_hasIndependenceProperty_of_inter_closed"
+      module: "P0047.Challenge"
+      status: proved
+      note: "The hypothesis hinter says that the intersection of any two of the subgroups is again one of them."
+    - source: "TP₂ and NTP₂ theories (Definition 2.1 of the paper; A. Chernikov, I. Kaplan and P. Simon, Definition 1.5)"
+      lean: "Formula.HasTreePropertyTwoIn, Theory.HasTreePropertyTwo, Theory.IsNTP2"
+      module: "P0047.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "The independence property (Section 2 of the paper; P. Simon, A guide to NIP theories, Definition 2.1)"
+      lean: "Formula.HasIndependencePropertyAt, Theory.HasIndependenceProperty"
+      module: "P0047.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language. The tuples x and y are exchanged, see fidelity.divergences (3)."
+    - source: "Groups that are defined by formulas with parameters in M or in M^eq (Theorem 1.2 of the paper and the text after it)"
+      lean: "GroupFormulas, GroupFormulas.Defines"
+      module: "P0047.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."
