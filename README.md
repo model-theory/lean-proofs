@@ -22,6 +22,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0076](P0076) | Dense cyclic orders are not weakly VC-minimal | [Challenge.lean](P0076/Challenge.lean) |
 | [P0077](P0077) | A convexly orderable theory that is not a reduct of a VC-minimal theory | [Challenge.lean](P0077/Challenge.lean) |
 | [P0079](P0079) | An unstable theory whose generic automorphisms are axiomatizable | [Challenge.lean](P0079/Challenge.lean) |
+| [P0081](P0081) | The Kₖ-free EPPA numbers of graphs are superexponential but not doubly exponential | [Challenge.lean](P0081/Challenge.lean) |
 | [P0083](P0083) | Short limit models can be isomorphic without tameness | [Challenge.lean](P0083/Challenge.lean) |
 | [P0088](P0088) | One rational function defines all henselian valuation rings with a given finite residue field | [Challenge.lean](P0088/Challenge.lean) |
 | [P0091](P0091) | Simplicity and order properties in NTP₂ theories | [Challenge.lean](P0091/Challenge.lean) |

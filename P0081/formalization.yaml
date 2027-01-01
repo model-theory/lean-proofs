@@ -1,0 +1,327 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Kₖ-free EPPA numbers of graphs are superexponential but not doubly exponential"
+  description: >-
+    An EPPA witness for a finite graph G is a finite graph H that contains G as an induced subgraph, such that every
+    isomorphism between two induced subgraphs of G extends to an automorphism of H. (EPPA stands for the extension
+    property for partial automorphisms.) B. Herwig proved that every finite graph without a complete subgraph on k
+    vertices, that is, every K_k-free graph, has a K_k-free EPPA witness. D. Bradley-Williams, P. J. Cameron, J. Hubička
+    and M. Konečný pose the problem of finding upper and lower bounds for the size of these witnesses. Let e_k(G) be the
+    least number of vertices of a K_k-free EPPA witness for G, and let E_k(n) be the maximum of e_k(G) over all K_k-free
+    graphs G with n vertices. The bounds known before were of the order of 2^n/√n from below and of the form 2^(2^(O(kn)))
+    from above. Both are improved here, and a gap between them remains. For every fixed k ≥ 3, the number E_k(n) grows
+    faster than c^n for every c, but it is at most 2^(O(n^(k-1))).
+
+
+    The theorems, for every k ≥ 3. Every K_k-free graph has a K_k-free EPPA witness, and e_k(G) and E_k(n) are a minimum
+    and a maximum. For all n, E_k(n) is at most n 2^(n-1) (k-1)^(2^binom(k-1,2) binom(n-1,k-1)), where binom(a,b) is the
+    binomial coefficient; for k = 3 this is n 2^((n-1)^2). For n ≥ k, it is at most
+    n binom(k(k-1)-1, k-1)^binom(n-1,k-1). There is a constant C, which depends on k, such that E_k(n) is at most
+    2^(C n^(k-1)) for all n. The lower limit of (log log n) E_k(n)^(1/n) / n for n → ∞ is at least 1/e; without a lower
+    limit, E_k(n) is at least (c n / log log n)^n if 0 < c < 1/e and n is sufficiently large. The quotient E_k(n)/c^n
+    tends to infinity for every c > 0.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper: the
+    graphs are the same or nearly the same, and some steps are carried out in another way. The proof was written by AI
+    agents and is checked by Lean. No human expert has checked it or the statements. The formalization is part of the
+    project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "The Kₖ-free EPPA numbers of graphs are superexponential but not doubly exponential"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0081/"
+    type: paper
+    location: "Version 1 of 26 December 2026, Definition 1.1, Theorem 1.3 and the two paragraphs after it"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its
+      results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
+      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
+      part in it.
+  - title: "EPPA numbers of graphs"
+    authors: ["D. Bradley-Williams", "P. J. Cameron", "J. Hubička", "M. Konečný"]
+    id: "doi:10.1016/j.jctb.2024.09.003, arXiv:2311.07995v3"
+    type: paper
+    location: "Problem 4.21; Sections 1 and 4.4, Theorems 1.1 and 2.4, Observation 4.24"
+    relationship: background
+    note: >-
+      The source of the question. Section 1 has the definitions, for witnesses without the condition on complete
+      subgraphs. Section 4.4 has the bounds for K_k-free witnesses that were known before. The construction for the
+      first upper bound here is a variant of the construction there. By Theorem 1.1, the maximum of the least numbers of
+      vertices of arbitrary witnesses, for graphs with n vertices, is between a constant multiple of 2^n/√n and
+      n 2^(n-1). Observation 4.24 says that some 3-uniform hypergraphs need witnesses of superexponential size. Section
+      4.4 also has a stronger form of the question of M. Sabok (see the next source) and names the K_k-free graphs as a
+      candidate for it.
+  - title: "Model theory and extremal combinatorics"
+    authors: ["M. Konečný"]
+    id: "hdl:20.500.11956/188236"
+    type: other
+    location: "Thesis, Charles University, Prague, 2023, Question 2.0.9"
+    relationship: background
+    note: >-
+      The question of M. Sabok: is there a class with EPPA in which some members have a superexponential lower bound for
+      the size of their EPPA witnesses?
+  - title: "Extending partial isomorphisms of graphs"
+    authors: ["E. Hrushovski"]
+    id: "doi:10.1007/BF01305233"
+    type: paper
+    location: "Combinatorica 12 (1992), 411–416"
+    relationship: background
+    note: >-
+      Every finite graph has an EPPA witness. The article also has a lower bound for the size of witnesses. Its idea, to
+      extend the permutations of a set of vertices without edges, is used for the lower bound here. Cited after
+      Bradley-Williams, Cameron, Hubička and Konečný, Sections 1 and 3.
+  - title: "Extending partial isomorphisms on finite structures"
+    authors: ["B. Herwig"]
+    id: "doi:10.1007/BF01299742"
+    type: paper
+    location: "Combinatorica 15 (1995), 365–371"
+    relationship: background
+    note: >-
+      Every finite triangle-free graph has a triangle-free EPPA witness. Cited after Bradley-Williams, Cameron, Hubička
+      and Konečný, Section 4.4.
+  - title: "Extending partial isomorphisms for the small index property of many ω-categorical structures"
+    authors: ["B. Herwig"]
+    id: "doi:10.1007/BF02764005"
+    type: paper
+    location: "Theorem 2 (numbered as in the author's version of 1997)"
+    relationship: background
+    note: >-
+      Every finite K_k-free graph has a K_k-free EPPA witness. With this theorem, the generic countable K_k-free graph
+      has the small index property.
+  - title: "The small index property for ω-stable ω-categorical structures and for the random graph"
+    authors: ["W. Hodges", "I. Hodkinson", "D. Lascar", "S. Shelah"]
+    id: "doi:10.1112/jlms/s2-48.2.204"
+    type: paper
+    location: "Abstract, page 1 of the authors' version"
+    relationship: background
+    note: "The small index property for the random graph, an application of Hrushovski's theorem."
+  - title: "Finite conformal hypergraph covers and Gaifman cliques in finite structures"
+    authors: ["I. Hodkinson", "M. Otto"]
+    id: "doi:10.2178/bsl/1058448678"
+    type: paper
+    location: "Section 2 and Corollary 10 (numbered as in the authors' version)"
+    relationship: background
+    note: >-
+      Another proof of Herwig's theorem. The upper bound known before and the first upper bound here come from
+      constructions that go back to this paper.
+  - title: "EPPA for two-graphs and antipodal metric spaces"
+    authors: ["D. M. Evans", "J. Hubička", "M. Konečný", "J. Nešetřil"]
+    id: "doi:10.1090/proc/14872, arXiv:1812.11157v2"
+    type: paper
+    location: "Section 3 and the proof of Theorem 1.2"
+    relationship: background
+    note: >-
+      Gives an EPPA witness with n 2^(n-1) vertices for every graph with n vertices. H. Andréka and I. Németi found this
+      construction independently (Extending partial isomorphisms, a small construction; cited after Bradley-Williams,
+      Cameron, Hubička and Konečný, Sections 1 and 2). The construction for the first upper bound starts from this
+      witness, in the simple form of the next source.
+  - title: "All those EPPA classes (strengthenings of the Herwig–Lascar theorem)"
+    authors: ["J. Hubička", "M. Konečný", "J. Nešetřil"]
+    id: "doi:10.1090/tran/8654, arXiv:1902.03855v4"
+    type: paper
+    location: "Sections 3 and 7"
+    relationship: background
+    note: >-
+      Section 3 has the simple form of the witness with n 2^(n-1) vertices. Section 7 has a refinement of the construction
+      of Hodkinson and Otto. The proof of the first upper bound combines arguments of both sections.
+  - title: "Extending partial automorphisms and the profinite topology on free groups"
+    authors: ["B. Herwig", "D. Lascar"]
+    id: "doi:10.1090/S0002-9947-99-02374-0"
+    type: paper
+    location: "Section 4.1"
+    relationship: background
+    note: >-
+      A proof of Hrushovski's theorem that represents the vertices of a graph by finite sets. The construction for the
+      second upper bound is based on it.
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["05C60", "03C13", "05E18"]
+
+status:
+  scope: >-
+    Theorem 1.3 of the paper with its three parts, the facts that make the numbers e_k(G) and E_k(n) well defined
+    (Herwig's theorem and the existence of the maximum), and the three consequences that the paper states after the
+    theorem: the bound 2^(O(n^(k-1))), the lower bound without a lower limit, and the superexponential growth. Two parts
+    of the paper are not formalized: the comparison of the two upper bounds with each other (Remark 2.5) and a simpler,
+    weaker lower bound for triangle-free graphs (Corollary 3.3). The existence of the witnesses is Herwig's theorem.
+    Whether the bounds are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0081.eppaNumber_isLeast"
+      file: "P0081/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0081/comparator.json"
+    - declaration: "P0081.E_isGreatest"
+      file: "P0081/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0081/comparator.json"
+    - declaration: "P0081.E_le_two_pow_mul_pow"
+      file: "P0081/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0081/comparator.json"
+    - declaration: "P0081.E_le_choose_pow"
+      file: "P0081/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0081/comparator.json"
+    - declaration: "P0081.exists_E_le_two_pow"
+      file: "P0081/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0081/comparator.json"
+    - declaration: "P0081.one_div_exp_le_liminf"
+      file: "P0081/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0081/comparator.json"
+    - declaration: "P0081.eventually_pow_le_E"
+      file: "P0081/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0081/comparator.json"
+    - declaration: "P0081.tendsto_E_div_pow_atTop"
+      file: "P0081/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0081/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files, the statement file, this file and the README.
+        They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. In Lean a graph with n vertices has the vertices 0, …, n-1, and a witness with m vertices has the
+    vertices 0, …, m-1. In the sources a graph is a subgraph of its witness; in Lean an isomorphism from the graph onto
+    a subgraph of the witness is given. In Lean, e_k(G) is defined as an infimum and E_k(n) as a supremum, and the first
+    two theorems say that these are a minimum and a maximum, as in the paper. The paper has n ≥ 1; in Lean n = 0 is
+    allowed, too, and E_k(0) = 0. The paper says that E_k(n)^(1/n) tends to infinity; in Lean the quotient E_k(n)/c^n
+    tends to infinity for every c > 0, which is equivalent.
+
+
+    The proof. It has the same main steps as in the paper, with the following differences. The first upper bound starts
+    from a known graph, which is a witness for all graphs with a given set V of n vertices, but contains complete
+    subgraphs on k vertices if n ≥ k. In the paper its vertices are the pairs of an element i of V and a function x from
+    the other elements to {0, 1}, and (i, x) and (j, y) are adjacent if i ≠ j and x(j) ≠ y(i). In Lean its vertices are
+    the pairs of an element i of V and a set X of other elements, and (i, X) and (j, Y) are adjacent if i ≠ j, and j
+    lies in X if and only if i lies in Y. These two graphs are isomorphic. In both proofs a vertex of the witness is a
+    vertex of this graph with one of k-1 colours for each of certain sets of vertices to which it belongs. In Lean this
+    step is proved for arbitrary graphs and arbitrary families of sets of vertices.
+
+
+    For the second upper bound, the witness is the same as in the paper. In the paper, a vertex of G is represented by
+    certain finite sets, which are first defined by the non-adjacent vertices and then filled up with new elements, and
+    the permutations that extend a given partial isomorphism are found by counting. In Lean, the elements of these sets
+    are labels of pairs of vertices, and the permutations are found directly.
+
+
+    For the lower bound, the paper first treats triangle-free graphs and then adds k-3 vertices that are adjacent to all
+    others. In Lean these vertices belong to the graph from the start, and all k are treated at once. The sizes of
+    certain sets of vertices are rounded up instead of down, an induction replaces a product over all steps, and some
+    constants in the estimates are different. The bound 2^(C n^(k-1)) is derived from the first upper bound in
+    P0081/Solution.lean.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean: the definition of a witness is equivalent to that of the source, where the graph is an induced
+    subgraph of its witness; the cycle with five vertices is a witness for itself, and its number e_3 is 5; the path
+    with three vertices has no witness with three vertices; the second upper bound is false without the condition n ≥ k,
+    and for k = 2 there is no superexponential growth; and an upper and a lower bound in the words of the question, for
+    the sizes of the witnesses themselves and without the numbers e_k(G) and E_k(n), follow from the theorems. The agent
+    compared the account of the proof with the explanations in the Lean files, but it did not check the proof. This file
+    and the README were revised during the reading; the statement file was not changed. No person has checked that the
+    statements say what the paper says. The proof has been checked by Lean's kernel, by the program "lake comparator",
+    which compares the statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0081"
+  statements:
+    - source: "Herwig's theorem, and Definition 1.1 of the paper: e_k(G) is the least number of vertices of a witness"
+      lean: "P0081.eppaNumber_isLeast"
+      module: "P0081.Challenge"
+      status: proved
+      note: "The paper cites Herwig's theorem. In Lean it follows from the constructions for the upper bounds."
+    - source: "Definition 1.1 of the paper: E_k(n) is the maximum of the numbers e_k(G)"
+      lean: "P0081.E_isGreatest"
+      module: "P0081.Challenge"
+      status: proved
+      note: >-
+        The maximum exists because there are only finitely many graphs with the vertices 0, …, n-1. The theorem says that
+        the definition in Lean, by a supremum, has the right meaning.
+    - source: "Theorem 1.3(i) of the paper"
+      lean: "P0081.E_le_two_pow_mul_pow"
+      module: "P0081.Challenge"
+      status: proved
+      note: "The same formula, also for n = 0, where both sides are 0."
+    - source: "Theorem 1.3(ii) of the paper"
+      lean: "P0081.E_le_choose_pow"
+      module: "P0081.Challenge"
+      status: proved
+      note: "The same formula."
+    - source: "The first sentence after Theorem 1.3 of the paper, for the first upper bound"
+      lean: "P0081.exists_E_le_two_pow"
+      module: "P0081.Challenge"
+      status: proved
+      note: "The paper writes 2^(O(n^(k-1))). In Lean there is a constant C, which depends on k, and the bound holds for all n."
+    - source: "Theorem 1.3(iii) of the paper"
+      lean: "P0081.one_div_exp_le_liminf"
+      module: "P0081.Challenge"
+      status: proved
+      note: "The lower limit is taken in the extended real numbers, because it is not known to be finite."
+    - source: "The formula after Theorem 1.3 of the paper: E_k(n) ≥ (cn / log log n)^n for c < 1/e and large n"
+      lean: "P0081.eventually_pow_le_E"
+      module: "P0081.Challenge"
+      status: proved
+      note: "Theorem 1.3(iii) without a lower limit."
+    - source: "After Theorem 1.3 of the paper: E_k(n) grows superexponentially"
+      lean: "P0081.tendsto_E_div_pow_atTop"
+      module: "P0081.Challenge"
+      status: proved
+      note: "The paper says that E_k(n)^(1/n) tends to infinity, which is equivalent."
+    - source: "EPPA witnesses, and K_k-free EPPA witnesses with m vertices (first paragraphs of the paper; Bradley-Williams, Cameron, Hubička and Konečný, Sections 1 and 4.4)"
+      lean: "P0081.IsWitness, P0081.HasWitness"
+      module: "P0081.Challenge"
+      status: definition
+      note: "The graph is embedded into the witness by a given isomorphism onto a subgraph."
+    - source: "The numbers e_k(G) and E_k(n) (Definition 1.1 of the paper)"
+      lean: "P0081.eppaNumber, P0081.E"
+      module: "P0081.Challenge"
+      status: definition
+      note: "Bradley-Williams, Cameron, Hubička and Konečný define the same numbers for arbitrary witnesses, in Section 1."
+
+acknowledgements: "The formalization is based on Mathlib."

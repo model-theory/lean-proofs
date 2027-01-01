@@ -1,0 +1,15 @@
+{
+  "challenge_module": "P0081.Challenge",
+  "solution_module": "P0081.Solution",
+  "theorem_names": [
+    "P0081.eppaNumber_isLeast",
+    "P0081.E_isGreatest",
+    "P0081.E_le_two_pow_mul_pow",
+    "P0081.E_le_choose_pow",
+    "P0081.exists_E_le_two_pow",
+    "P0081.one_div_exp_le_liminf",
+    "P0081.eventually_pow_le_E",
+    "P0081.tendsto_E_div_pow_atTop"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
