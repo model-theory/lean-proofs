@@ -1,0 +1,348 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Torsion-free abelian groups definable in o-minimal structures need not split"
+  description: >-
+    Let M be an o-minimal expansion of a real closed field, for example of the field of real numbers. A. Conversano
+    conjectured that every abelian torsion-free group of dimension two that is definable in M is the product of two
+    definable subgroups of dimension one. The question goes back to Y. Peterzil and C. Steinhorn. By a theorem of Y.
+    Peterzil and S. Starchenko the answer is yes for many structures, for example for the field of real numbers itself,
+    and they conjectured that it is yes for all polynomially bounded structures. If it were always yes, then every
+    abelian torsion-free definable group would be a direct sum of definable subgroups of dimension one. The first
+    theorem says that the conjecture of Conversano is false. By the second theorem there is a function F of two
+    variables such that the expansion of the field of real numbers by F is o-minimal and polynomially bounded, and the
+    set of all pairs (x, s) of real numbers with x > 0 is an abelian torsion-free group with the operation (x, s) * (y,
+    t) = (xy, s + t + F(x, y)), whose only definable subgroup of dimension one is the line x = 1. So the conjecture of
+    Peterzil and Starchenko is false, too. By the third theorem there is an o-minimal expansion of the field of real
+    numbers with a definable function F of two variables that is a 2-cocycle, that is, F(x, y) + F(x + y, z) = F(x, y +
+    z) + F(y, z), but not the coboundary of a definable function.
+
+
+    The second theorem is the main theorem of the paper named under sources, the first one is a consequence of it, and
+    the third one is stated in the introduction of the paper. The proof differs from the one in the paper. For the first
+    two theorems it is another one: the function F comes from two functions of one variable, B and B + log, which are
+    definable in two different polynomially bounded structures. That these structures are o-minimal and polynomially
+    bounded is proved with a theorem on generic functions. The proof was written by AI agents and is checked by Lean. No
+    human expert has checked it or the statements. The formalization is part of the project Open problems in model
+    theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Torsion-free abelian groups definable in o-minimal structures need not split"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0066/"
+    type: paper
+    location: "Version 3 of 1 January 2027, Conjecture 1.1, Theorem 1.2, and the paragraph on Section 7 in Section 1"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The first theorem in Lean says that Conjecture 1.1 is false. The second one is Theorem 1.2, and the third one is
+      stated in Section 1. The proofs in Lean are other ones than in the paper; the places are listed under
+      fidelity.divergences and in the README. The paper says of itself that AI agents found its results and proofs and
+      wrote most of the text, and that no human expert has checked the proofs. The paper and the formalization come from
+      the same project, Open problems in model theory, and the author of the formalization takes part in it.
+  - title: "Nilpotent groups, o-minimal Euler characteristic, and linear algebraic groups"
+    authors: ["A. Conversano"]
+    id: "doi:10.1016/j.jalgebra.2021.08.004, arXiv:1904.09738v2"
+    type: paper
+    location: "Conjecture 4.1 (page 9 of the arXiv version)"
+    relationship: background
+    note: >-
+      The source of the question: "Every abelian 2-dimensional torsion-free group definable in an o-minimal structure M
+      is the product of two definable 1-dimensional subgroups." The paper assumes that M expands a real closed field,
+      and definable means definable with parameters. Remark 8.5 of the paper named first is about the relation of its
+      example to Proposition 4.2 in the arXiv version.
+  - title: "Ring theory in o-minimal structures"
+    authors: ["A. Conversano"]
+    id: "arXiv:2503.02215v1"
+    type: paper
+    location: "Example 3.6"
+    relationship: background
+    note: >-
+      The source of the question behind the third theorem: "we do not know whether there is a definable 2-cocycle that
+      is not definably coboundary". Here the cocycles belong to the additive group of a real closed field that is
+      definable in an o-minimal structure.
+  - title: "On torsion-free groups in o-minimal structures"
+    authors: ["Y. Peterzil", "S. Starchenko"]
+    id: "doi:10.1215/ijm/1258138139"
+    type: paper
+    location: "Question 1A, Conjecture 1, Claim 2.10, Theorem 4.9 and Corollary 4.11"
+    relationship: background
+    note: >-
+      Asks the question for groups of any dimension, shows that the case of dimension two is sufficient (Claim 2.10),
+      and answers it positively for structures in which the definable functions of one variable have a certain expansion
+      at infinity (Theorem 4.9), for example for the field of real numbers itself (Corollary 4.11). Conjecture 1 says
+      that the answer is yes for polynomially bounded structures. The second theorem shows that this is not true.
+  - title: "Definable compactness and definable subgroups of o-minimal groups"
+    authors: ["Y. Peterzil", "C. Steinhorn"]
+    id: "doi:10.1112/S0024610799007528"
+    type: paper
+    relationship: background
+    note: "Peterzil and Starchenko say in the introduction of their paper that the question was asked here."
+  - title: "Solvable groups definable in o-minimal structures"
+    authors: ["M. J. Edmundo"]
+    id: "doi:10.1016/S0022-4049(03)00085-9, arXiv:math/0012041v2"
+    type: paper
+    location: "Page 6 and Corollary 5.10 of the arXiv version"
+    relationship: background
+    note: >-
+      Page 6 has the question of Peterzil and Steinhorn. By Corollary 5.10, every o-minimal expansion of the field of
+      real numbers has a further o-minimal expansion in which all groups as in the question that are definable in the
+      first one are products of definable subgroups of dimension one.
+  - title: "Decomposable ordered groups"
+    authors: ["E. Barriga", "A. Onshuus", "C. Steinhorn"]
+    id: "arXiv:1402.6520v1"
+    type: paper
+    location: "Section 1, page 2, and Section 5, condition (∗∗) on page 12"
+    relationship: background
+    note: >-
+      Classifies the ordered groups of dimension two and three that are definable in an o-minimal expansion of a real
+      closed field under two assumptions. The second one is that every abelian definable extension of the additive group
+      by itself splits; the authors say that in general they do not know whether this is so. In the structure of the
+      third theorem it is not so.
+  - title: "Lie groups and o-minimality: a guide on groups definable in o-minimal structures"
+    authors: ["A. Conversano", "A. Onshuus"]
+    id: "https://modnet.imj-prg.fr/preprints/papers/26-07%2C%20Conversano-Onshuus.pdf"
+    type: book
+    location: "Preprint of a book, version of 24 July 2026, Section 1.1 (Definitions 1.1 and 1.4, and the definition of the dimension before Fact 1.9) and Section 8.3"
+    relationship: background
+    note: >-
+      The definition of the dimension. Section 8.3 names the question for expansions of the field of real numbers as one
+      of two of the most important unsolved problems on groups definable in o-minimal structures.
+  - title: "Notes on o-minimality and variations"
+    authors: ["D. Macpherson"]
+    id: "https://library.slmath.org/books/Book39/contents.html"
+    type: paper
+    location: "Model Theory, Algebra, and Geometry, MSRI Publications 39 (2000), pages 97 to 130, Definitions 2.0.1 and 2.1.1, Theorem 2.2.9"
+    relationship: background
+    note: >-
+      The definitions of o-minimal structures and of cells; that of cells follows the book of van den Dries. By Theorem
+      2.2.9 the dimension that is defined there with the algebraic closure agrees with the one by projections, which the
+      paper named first uses.
+  - title: "Tame topology and o-minimal structures"
+    authors: ["L. van den Dries"]
+    id: "doi:10.1017/CBO9780511525919"
+    type: book
+    relationship: background
+    note: "The definitions in the last two works follow this book."
+  - title: "The elementary theory of restricted analytic fields with exponentiation"
+    authors: ["L. van den Dries", "A. Macintyre", "D. Marker"]
+    id: "doi:10.2307/2118545"
+    type: paper
+    relationship: background
+    note: >-
+      The field of real numbers with the exponential function and all restricted analytic functions is o-minimal. This
+      theorem is proved in PaperLib, and the structure in the third theorem is o-minimal because its relations are
+      definable there.
+  - title: "The real field with convergent generalized power series"
+    authors: ["L. van den Dries", "P. Speissegger"]
+    id: "doi:10.1090/S0002-9947-98-02105-9"
+    type: paper
+    relationship: background
+    note: >-
+      The paper named first takes from it that the structure in its Theorem 1.2 is o-minimal and polynomially bounded.
+      The proof in Lean does not use it.
+  - title: "The field of reals with multisummable series and the exponential function"
+    authors: ["L. van den Dries", "P. Speissegger"]
+    id: "doi:10.1112/S0024611500012648"
+    type: paper
+    relationship: background
+    note: >-
+      The paper named first takes from it that the structure with the exponential function in its Section 7 is
+      o-minimal. The proof in Lean does not use it.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. The proof uses
+      its theory of o-minimal structures on the real numbers and its proof of the theorem of van den Dries, Macintyre
+      and Marker. The statement file does not use it.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: "A dependency (version v4.37.0) of the proof and of PaperLib. The statement file does not use it."
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C64", "03C60", "20K35"]
+
+status:
+  scope: >-
+    The negation of Conjecture 1.1 of the paper, for expansions of real closed fields, its Theorem 1.2, and the
+    statement on cocycles in its Section 1. Not formalized are the examples with analytic functions F (Remark 7.4), the
+    theorem that the group in Theorem 1.2 still has only one definable subgroup of dimension one if the exponential
+    function is added to the structure (Theorem 7.2), and the results of Section 8 on the groups that are not products
+    of two definable subgroups of dimension one. The library also shows that the plane with the operation (x, s) * (y,
+    t) = (x + y, s + t + F(x, y)), where F is the function in the third theorem, has only one definable subgroup of
+    dimension one (P0066.exists_counterexample in Formalized/P0066.lean), and that the maps (x, s) -> (x, s + c x), for
+    all real numbers c, are a definable family of automorphisms of this group (P0066.definable_shear). Whether the
+    results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0066.not_forall_torsionFree_split"
+      file: "P0066/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0066/comparator.json"
+    - declaration: "P0066.exists_polynomiallyBounded_group"
+      file: "P0066/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0066/comparator.json"
+    - declaration: "P0066.exists_cocycle_not_coboundary"
+      file: "P0066/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0066/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files of this problem, the statement file, this file and
+        the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib, TauCeti and
+        PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) Conjecture 1.1 speaks of o-minimal structures. The paper of Conversano assumes that they expand a
+    real closed field, and so does the first theorem. (2) A structure expands an ordered field if the order, the
+    addition and the multiplication are definable without parameters. It would not change the notions here if there were
+    symbols for them. (3) The dimension of a definable set is the largest dimension of a cell that is contained in it.
+    The paper uses the largest number of coordinates such that the projection to them has nonempty interior, and
+    Conversano and Onshuus use the cells of a decomposition of the set. In o-minimal structures the three definitions
+    agree. For expansions of the field of real numbers it is proved in Formalized/P0066/Source.lean that the first two
+    agree (P0066.Source.hasDim_iff). (4) The cells in powers of M are defined by induction, beginning with the power
+    with the exponent 0, which has one element. The definition of Macpherson begins with the exponent 1. This gives the
+    same cells (P0066.Source.isCell_one_iff). (5) The first theorem denies already that every element of G is a product
+    of an element of H and an element of A. So G need not be the direct product of two such subgroups either. (6) The
+    second theorem also says that the group is definable and has dimension two. The paper does not say this in its
+    Theorem 1.2, because it is clear there. The order in the structure is ≤, and in the paper it is <. (7) In the paper
+    the cocycle is the function F(exp(x), exp(y)), because the group there is defined with positive real numbers. In the
+    third theorem it is F itself.
+
+
+    The proof of the first two theorems. In the paper B(x) is, for x ≥ 1, a series of powers of x with positive rational
+    exponents, and the structure is o-minimal and polynomially bounded because B is definable in the field of real
+    numbers with convergent generalized power series. The paper shows that B is not definable from F: for every formula
+    there is a bound for the number of values of F that are needed to describe, to first order, how the set defined by
+    the formula varies with the coefficients of the series, and such values do not determine B(2). In Lean B is a series
+    of the same kind, with other exponents. The function B + log has the same coboundary F as B. So F is definable in
+    two structures, one with B and one with B + log. Both are o-minimal and polynomially bounded, and so the logarithm
+    is not definable in them. Hence a second definable subgroup of dimension one would be the graph of B and also the
+    graph of B + log. That the two structures are o-minimal and polynomially bounded is proved in Lean and not taken
+    from the literature. Each of them is generated by one function on [0, 1], which is smooth on (0, 1] and has an
+    expansion in rational powers at 0. By the theorem of Baire the coefficients can be chosen such that both functions
+    are generic: for N different points and every h, the points and the first h derivatives there, or the first h
+    coefficients of the expansion for the point 0, have at least the transcendence degree Nh over the rational numbers.
+    A back-and-forth argument in the field of hyperreal numbers shows that generic functions generate an o-minimal and
+    polynomially bounded structure.
+
+
+    The proof of the third theorem. The structure is the field of real numbers with the exponential function and F,
+    where F(x, y) = B(x + y) - B(x) - B(y), and B(x) is the product of x |x| exp(1 + |x|) and a power series in 1/(1 +
+    |x|). In the paper it is the structure of Theorem 1.2 with the exponential function (Theorem 7.2). That the
+    structure in Lean is o-minimal follows from the theorem of van den Dries, Macintyre and Marker, which is proved in
+    PaperLib. The idea of the proof is that of the paper, as described above. The number that a second definable
+    subgroup would define without parameters is a combination of two values in the paper; in Lean it is B(1), which is
+    computed from a value and a derivative. The paper divides the coefficients into blocks and varies one block; in Lean
+    the first m coefficients vary. The interpolation at the end of the proof is different, because the functions are
+    different.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Three AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    Two AI agents that had written neither the proof nor the statement file read this entry one after the other, when
+    its second theorem was a weaker one: it said only that some o-minimal expansion of the field of real numbers has a
+    definable abelian torsion-free group of dimension two with only one definable subgroup of dimension one. The first
+    agent wrote most of the tests that are named here. The second one completed them; it read the statement file by
+    itself and compared its definitions with the sources and its theorems with the questions and with the paper. The
+    tests are small proofs in Lean from the statement file and Mathlib alone: cells are not empty, and a cell of
+    positive dimension is infinite; the n-th power of the set of the real numbers has dimension n, and the line x = 0 in
+    the plane has dimension one; a structure on the real numbers in which the sine function is definable is not
+    o-minimal; in an o-minimal structure on the real numbers, a definable subgroup of the additive group is {0} or the
+    whole group; the weaker theorem implies the first one; the third theorem implies the weaker one, because for its
+    cocycle F the line x = 0 is the only definable subgroup of dimension one of the plane with the operation (x, s) *
+    (y, t) = (x + y, s + t + F(x, y)), and this group has an infinite definable family of automorphisms; and in the
+    words of Example 3.6 of Conversano, no complement of the line x = 0 in this group is definable, while there is a
+    definable complement whenever F is the coboundary of a definable function. The second agent compared the account of
+    the proof of the third theorem with the explanations in the Lean files, but it did not check the proof. The second
+    theorem, in its present form, and the definitions of polynomially bounded structures and of the expansion by one
+    function were added after this reading, together with another proof of the first two theorems. The agent that wrote
+    them compared them with the paper and tested them with small proofs in Lean: the second theorem implies the weaker
+    one; for the function F in the second theorem there is no definable function b with F(x, y) = b(xy) - b(x) - b(y)
+    for all positive x and y; and the expansion of the field of real numbers by the exponential function is not
+    polynomially bounded in the sense of the file. Then a third agent, which had written nothing of this entry, compared
+    the statement file, this file and the README with the paper, and the account of the proof with the explanations in
+    the Lean files. Nothing had to be changed in the statement file, and the agent did not check the proof. No person
+    has checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by the program
+    "lake comparator", which compares the statement file with the solution, and by the independent kernels con-ron and
+    nanoda.
+
+alignment:
+  namespace: "P0066"
+  statements:
+    - source: "Conjecture 1.1 of the paper; Conjecture 4.1 of A. Conversano, J. Algebra 587 (2021)"
+      lean: "P0066.not_forall_torsionFree_split"
+      module: "P0066.Challenge"
+      status: proved
+      note: "The theorem says that the conjecture is false, for expansions of real closed fields."
+    - source: "Theorem 1.2 of the paper; for polynomially bounded structures the negation of Conjecture 1 of Y. Peterzil and S. Starchenko, Illinois J. Math. 49 (2005)"
+      lean: "P0066.exists_polynomiallyBounded_group"
+      module: "P0066.Challenge"
+      status: proved
+      note: "The theorem also says that the group is definable and has dimension two. The function F is another one than in the paper."
+    - source: "The paragraph on Section 7 in Section 1 of the paper; the question in Example 3.6 of A. Conversano, arXiv:2503.02215v1"
+      lean: "P0066.exists_cocycle_not_coboundary"
+      module: "P0066.Challenge"
+      status: proved
+      note: >-
+        The theorem says in addition that the cocycle is continuous and symmetric and that it is definable without
+        parameters.
+    - source: "O-minimal structures (Section 2.1 of the paper; D. Macpherson, Definition 2.0.1)"
+      lean: "Source.IsOMinimal, Source.interval, Source.Extended"
+      module: "P0066.Challenge"
+      status: definition
+      note: "The full names begin with P0066. The proof shows that the definition agrees with the one in PaperLib."
+    - source: "Polynomially bounded structures (Section 2.1 of the paper)"
+      lean: "FirstOrder.Language.IsPolynomiallyBounded"
+      module: "P0066.Challenge"
+      status: definition
+    - source: "The expansion of the field of real numbers by one function (Theorem 1.2 of the paper)"
+      lean: "FirstOrder.Language.realFieldWith, with FirstOrder.Language.realFieldLang, FirstOrder.Language.RealFieldFun and FirstOrder.Language.RealFieldRel"
+      module: "P0066.Challenge"
+      status: definition
+    - source: "Expansions of a real closed field (Section 1 of the paper; A. Conversano, Section 1)"
+      lean: "Source.ExpandsField"
+      module: "P0066.Challenge"
+      status: definition
+      note: "The full name begins with P0066. Real closed fields are those of Mathlib."
+    - source: "Cells and dimension (Section 2.1 of the paper; D. Macpherson, Definition 2.1.1; A. Conversano and A. Onshuus, Section 1.1)"
+      lean: "Source.IsContDefinable, Source.IsBound, Source.IsCell, Source.HasDim"
+      module: "P0066.Challenge"
+      status: definition
+      note: "The full names begin with P0066. The paper defines the dimension by projections."
+    - source: "Definable groups and their definable subgroups (Section 1 of the paper)"
+      lean: "Source.IsDefinableGroup, Source.IsDefinableSubgroup"
+      module: "P0066.Challenge"
+      status: definition
+      note: "The full names begin with P0066. Definable means definable with parameters."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."

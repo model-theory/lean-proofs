@@ -1,0 +1,10 @@
+{
+  "challenge_module": "P0066.Challenge",
+  "solution_module": "P0066.Solution",
+  "theorem_names": [
+    "P0066.not_forall_torsionFree_split",
+    "P0066.exists_polynomiallyBounded_group",
+    "P0066.exists_cocycle_not_coboundary"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

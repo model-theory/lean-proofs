@@ -20,6 +20,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0055](P0055) | A definably amenable NIP group that is not an extension of an fsg group by a dfg group | [Challenge.lean](P0055/Challenge.lean) |
 | [P0058](P0058) | A simple theory without stable Kim-forking over models | [Challenge.lean](P0058/Challenge.lean) |
 | [P0060](P0060) | Kim-stabilizers of Lascar strong types are type-definable | [Challenge.lean](P0060/Challenge.lean) |
+| [P0066](P0066) | Torsion-free abelian groups definable in o-minimal structures need not split | [Challenge.lean](P0066/Challenge.lean) |
 | [P0076](P0076) | Dense cyclic orders are not weakly VC-minimal | [Challenge.lean](P0076/Challenge.lean) |
 | [P0077](P0077) | A convexly orderable theory that is not a reduct of a VC-minimal theory | [Challenge.lean](P0077/Challenge.lean) |
 | [P0079](P0079) | An unstable theory whose generic automorphisms are axiomatizable | [Challenge.lean](P0079/Challenge.lean) |
@@ -71,7 +72,7 @@ This program belongs to Lean. It builds both files in a sandbox, compares the st
 
 On some systems, for example Ubuntu 24.04, the command stops with `bwrap: setting up uid map: Permission denied`, because programs of ordinary users may not set up such a sandbox there. The option `--inadvisably-no-sandbox` leaves the sandbox out; the result then assumes that the files of this repository and its libraries do not try to deceive the program. `lake comparator --help` lists what the check assumes. For the strictest form use a fresh copy and leave out `lake build`.
 
-The libraries and the compiled files of Mathlib need at least 10 GB of disk space. After that, with 4 processors, the proof of P0102 was built in about 5 minutes, that of P0095 in about 4 minutes, that of P0045 in about 5 minutes, and the others in less than 3 minutes each. The comparison, with the other kernels, took about 4 minutes for P0102, 3 minutes for P0095 and at most about 1 minute for each of the others, and up to 5 GB of memory.
+The libraries and the compiled files of Mathlib need at least 10 GB of disk space. After that, with 4 processors, the proof of P0102 was built in about 5 minutes, that of P0045 as well, that of P0095 in about 4 minutes, and the others in less than 3 minutes each, except for that of P0066, which took half an hour because it uses many files of PaperLib. The comparison, with the other kernels, took about 14 minutes for P0066 and at most about 4 minutes for each of the others, and up to 6 GB of memory.
 
 ## How the proofs were made
 
