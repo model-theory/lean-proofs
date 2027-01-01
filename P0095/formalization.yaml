@@ -24,15 +24,19 @@ project:
     finite set Ω in K with the following property: for every finite set S that contains Ω and every subset A of B,
     some fractional linear transformation without pole in B maps the points of A into S and the other points of B
     outside of S. It follows that arithmetic is definable in such a field, with or without additional structure, if
-    every finite subset of the field is contained in a member of one uniformly definable family of finite sets.
+    every finite subset of the field is contained in a member of one uniformly definable family of finite sets. This is
+    also proved for a field that is only a part of a structure, for example one of several sorts, with further
+    consequences: the theory of the structure is undecidable, some formula has the independence property, the strict
+    order property and the tree property of the second kind, and the Grothendieck ring is zero. Finally, an infinite
+    field is minimal if its definable subsets fall into only finitely many classes, where sets with a finite symmetric
+    difference belong to the same class.
 
 
-    The statements are those of the paper named under sources; the theorem on arithmetic is stated only for the case
-    that the field is the whole structure, and without its last part, by which the theory of the structure is
-    undecidable. The proof differs in part from the one in the paper: positive characteristic is treated separately, in
-    part with the proof of Wagner, and some steps of the main theorem are proved in another way. The proof was written
-    by AI agents and is checked by Lean. No human expert has checked it or the statements. The formalization is part of
-    the project Open problems in model theory, https://model-theory.github.io/.
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper:
+    positive characteristic is treated separately, in part with the proof of Wagner, and some steps of the main theorem
+    are proved in another way. The proof was written by AI agents and is checked by Lean. No human expert has checked it
+    or the statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
   authors:
     - "Yawara Ishida"
   responsible_maintainers:
@@ -46,22 +50,21 @@ sources:
         role: "the project from which the paper comes"
     id: "anonymath:99YEVVTZ56GGv1"
     type: paper
-    location: "Theorems 1.1, 1.2 and 1.3 (i) to (iii), Corollaries 1.4 and 1.5; https://anonymath.ai/papers/99YEVVTZ56GG, version 1 of 29 December 2026 (UTC)"
+    location: "Theorems 1.1, 1.2, 1.3 and 8.3, Corollaries 1.4, 1.5 and 3.1 and Proposition 8.5; https://anonymath.ai/papers/99YEVVTZ56GG, version 1 of 29 December 2026 (UTC)"
     relationship: formalizes
     license: "CC0-1.0"
     author_endorsement: other
     note: >-
-      The statements in Lean are those of the paper; Theorem 1.3 is stated for the case that the field is the whole
-      structure, and without its last part. The proof in Lean differs in part from the one in the paper; the main places
-      are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found its results
-      and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and the
-      formalization come from the same project, Open problems in model theory, and the author of the formalization takes
-      part in it.
+      The statements in Lean are those of the paper. The proof in Lean differs in part from the one in the paper; the
+      main places are listed under fidelity.divergences and in the README. The paper says of itself that AI agents found
+      its results and proofs and wrote most of the text, and that no human expert has checked the proofs. The paper and
+      the formalization come from the same project, Open problems in model theory, and the author of the formalization
+      takes part in it.
   - title: "A proof of Podewski's conjecture in characteristic zero"
     authors: ["A. Henriksson"]
     id: "hexagon:2612.12063v1"
     type: paper
-    location: "Theorems 1 and 2; https://hexagonmath.org/2612.12063, version 1 of 30 December 2026"
+    location: "Theorems 1 and 2; https://hexagonmath.org/2612.12063, version 1"
     relationship: background
     license: "CC-BY-4.0"
     note: >-
@@ -73,15 +76,17 @@ sources:
     id: "doi:10.4064/fm222-2-4, arXiv:1201.5709v2"
     type: paper
     location: >-
-      Pages 1 to 3 of the arXiv version: Conjectures 1 and 2, Theorem 1 and Lemma 1.1; Section 2: another Theorem 1, on
-      symmetric minimal fields
+      Pages 1 to 3 of the arXiv version: Conjectures 1 and 2, Theorems 1 and 3 and Lemma 1.1; Section 2: another Theorem
+      1, on symmetric minimal fields
     relationship: background
     note: >-
       The source of the question and of the definition of minimal structures. Conjecture 1 is Podewski's conjecture.
       Conjecture 2 says that no minimal field of characteristic zero has a definable strict partial order that is not
-      definable from equality. Theorem 1 is Podewski's conjecture for the minimal fields without such an order. The
-      proof in Lean contains a proof of the corresponding theorem on the quantifier "for all but finitely many" (Theorem
-      1 in Section 2), and of Lemma 1.1, by which this quantifier preserves definability.
+      definable from equality. Theorem 1 is Podewski's conjecture for the minimal fields without such an order. Theorem
+      3 is a part of Conjecture 2, in every characteristic: no minimal field has a definable strict partial order with
+      an infinite chain for which incomparability is an equivalence relation. The proof in Lean contains a proof of the
+      corresponding theorem on the quantifier "for all but finitely many" (Theorem 1 in Section 2), and of Lemma 1.1, by
+      which this quantifier preserves definability.
   - title: "Minimale Ringe"
     authors: ["K.-P. Podewski"]
     id: "https://zbmath.org/3494583"
@@ -104,11 +109,12 @@ sources:
     authors: ["T. Gogacz", "K. Krupiński"]
     id: "doi:10.1017/jsl.2013.36, arXiv:1211.3852v1"
     type: paper
-    location: "Section 2 of the arXiv version, before Corollary 2.3 and at the end"
+    location: "Theorem 5 of the arXiv version (page 2), and Section 2, before Corollary 2.3 and at the end"
     relationship: background
     note: >-
       Says that uncountable minimal structures are strongly minimal, as is well known, and outlines the proof of the
-      conjecture in positive characteristic.
+      conjecture in positive characteristic. Theorem 5 contains the conjecture for the minimal fields whose generic type
+      is generically stable; by page 2 this was noticed by Krupiński, Tanović and Wagner.
   - title: "Progress on the stable fields conjecture"
     authors: ["G. Conant", "J. Freitag", "C. Terry", "J. Ye"]
     id: "arXiv:2611.31356v2"
@@ -134,6 +140,16 @@ sources:
     note: >-
       The conjecture for minimal fields with an infinite basis, that is, for those that are not the model-theoretic
       algebraic closure of a finite set.
+  - title: "Minimale Körper"
+    authors: ["R. Schmücker"]
+    id: "https://zbmath.org/983103"
+    type: other
+    location: "Universität Hannover, Fachbereich Mathematik (1996), 57 pages; review Zbl 0891.12001"
+    relationship: background
+    note: >-
+      Results on minimal fields, cited after the review: the multiplicative group of a minimal field is divisible, and
+      an algebraic extension of a minimal field is algebraically closed if it is Henselian. So the conjecture holds for
+      Henselian minimal fields.
   - title: "Minimale Gruppen"
     authors: ["J. Reineke"]
     id: "doi:10.1002/malq.19750210145"
@@ -143,6 +159,41 @@ sources:
     note: >-
       Every minimal group is abelian, cited after T. Gogacz and K. Krupiński, arXiv:1211.3852v1, page 1. The theorem on
       minimal rings uses this fact, and the proof in Lean contains a proof of it.
+  - title: "Characterizing finitely generated fields by a single field axiom"
+    authors: ["P. Dittmann", "F. Pop"]
+    id: "doi:10.4007/annals.2023.198.3.4, arXiv:2012.01307v2"
+    type: paper
+    location: "Page 1 and Theorem 1.2 of the arXiv version"
+    relationship: background
+    note: >-
+      By Theorem 1.2 every infinite finitely generated field K of characteristic different from 2 is bi-interpretable
+      with the ring of integers. So the finite subsets of K are uniformly definable already in the field K alone, which
+      is part (i) of Theorem 1.3 for these fields, without its hypothesis on families. For global fields this follows
+      from the coding of finite sequences by R. S. Rumely, Undecidability and definability for the theory of global
+      fields, Trans. Amer. Math. Soc. 262 (1980), 195–217, doi:10.1090/S0002-9947-1980-0583852-6; see page 1.
+  - title: "Undecidability in number theory"
+    authors: ["J. Koenigsmann"]
+    id: "doi:10.1007/978-3-642-54936-6_5, arXiv:1309.0441v1"
+    type: paper
+    location: "Lemma 2.15 of the arXiv version"
+    relationship: background
+    note: >-
+      If a uniformly definable family of finite subsets of an integral domain contains the sets {0, 1, …, n} for all
+      natural numbers n, then the set of the natural numbers is definable. The lemma belongs to a proof of J. Robinson
+      (On the decision problem for algebraic rings, 1962). In characteristic zero this is the way from part (i) to part
+      (ii) of Theorem 1.3.
+  - title: "Projective curves and weak second-order logic"
+    authors: ["A. Berarducci", "F. Gallinaro"]
+    id: "doi:10.1142/S0219061326500091, arXiv:2503.10473v5"
+    type: paper
+    location: "Page 3 and Section 3 of the arXiv version"
+    relationship: background
+    note: >-
+      An infinite field together with a sort for its finite subsets interprets the natural numbers with addition and
+      multiplication, and in characteristic zero the set of the natural numbers is definable in it (Section 3). So parts
+      (ii) to (iv) of Theorem 1.3 follow from part (i) by known arguments. By a theorem of A. Bauval (Polynomial rings
+      and weak second-order logic, J. Symb. Log. 50 (1985), 953–972, doi:10.2307/2273983) this structure and the ring of
+      polynomials in one variable over the field are mutually interpretable; see page 3.
   - title: "Joint ergodicity of sequences"
     authors: ["N. Frantzikinakis"]
     id: "doi:10.1016/j.aim.2023.108918, arXiv:2102.09967v3"
@@ -159,14 +210,27 @@ sources:
     location: "Page 3 and Section 4 of the arXiv version"
     relationship: background
     note: "The same technique, for finite fields."
+  - title: "Quelques tentatives de définir une notion générale de groupes et de corps de dimension un et de déterminer leurs propriétés algébriques"
+    authors: ["B. Poizat"]
+    id: "doi:10.1142/S1793744209000043"
+    type: paper
+    location: "Confluentes Math. 1 (2009), 111–122, Sections 3 and 4"
+    relationship: background
+    note: >-
+      An infinite structure that cannot be divided into more than d infinite definable sets is called d-minimal there,
+      and fields with this property are shown to be algebraically closed in positive characteristic. By the last theorem
+      here they are minimal, in every characteristic. The first two steps of its proof are essentially those of this
+      source, as the paper says.
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-papers"
     relationship: builds-on
     note: >-
       PaperLib (Apache License 2.0). The files of it that the proof uses are copied without changes to the folder
-      PaperLib. The definition of a minimal structure in Formalized/P0095/DefTools.lean is taken from it, and the statement file repeats it word for word. That
-      algebraically closed fields are minimal is derived from its theorem on quantifier elimination.
+      PaperLib. The definition of a minimal structure in Formalized/P0095/DefTools.lean is taken from it, and the
+      statement file repeats it word for word. That algebraically closed fields are minimal is derived from its theorem
+      on quantifier elimination. The theorem on undecidability uses its theorem that every consistent theory that
+      contains Robinson's arithmetic is undecidable, and its translation of formulas along interpretations.
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: builds-on
     note: >-
@@ -175,19 +239,18 @@ related_formalizations:
   - id: "https://github.com/lefttosolve2/open-math-agents/blob/3a40f84f798e55a6fe9dee156cf8b1b895d91c71/proofs/wp-algebraically-closed.R1.H1.lean"
     relationship: independent
     note: >-
-      A proof in Lean (12 December 2026) of the following part of the conjecture: an infinite minimal field of
-      characteristic zero is algebraically closed if the quantifier "for all but finitely many" commutes with itself for
-      all relations that are definable in the field. It follows Theorem 1 in Section 2 of Krupiński, Tanović and Wagner,
-      too. The corresponding step here is in Formalized/P0095/Symmetric.lean, and the proof here does not use that
-      project.
+      A proof in Lean (2026) of the following part of the conjecture: an infinite minimal field of characteristic zero
+      is algebraically closed if the quantifier "for all but finitely many" commutes with itself for all relations that
+      are definable in the field. It follows Theorem 1 in Section 2 of Krupiński, Tanović and Wagner, too. The
+      corresponding step here is in Formalized/P0095/Symmetric.lean, and the proof here does not use that project.
   - id: "https://github.com/ad-he-nx/podewski-lean/tree/851a0958db82607e79e9f9dbd99df45ce2def4d2"
     relationship: independent
     note: >-
-      The proof in Lean that belongs to A. Henriksson, A proof of Podewski's conjecture in characteristic zero (30
-      December 2026, hexagon:2612.12063v1, doi:10.5281/zenodo.25778108). Its two theorems are the conjecture for fields
-      of characteristic zero, stated in the language of rings, and that no minimal expansion of a field of
-      characteristic zero has a uniformly definable cofinal family of finite sets. Positive characteristic is not among
-      its statements. The proof here does not use that project.
+      The proof in Lean that belongs to A. Henriksson, A proof of Podewski's conjecture in characteristic zero (2026,
+      hexagon:2612.12063v1, doi:10.5281/zenodo.25778560). Its two theorems are the conjecture for fields of
+      characteristic zero, stated in the language of rings, and that no minimal expansion of a field of characteristic
+      zero has a uniformly definable cofinal family of finite sets. Positive characteristic is not among its statements.
+      The proof here does not use that project.
 
 classification:
   arxiv: ["math.LO"]
@@ -195,17 +258,22 @@ classification:
 
 status:
   scope: >-
-    Theorems 1.1 and 1.2, parts (i) to (iii) of Theorem 1.3, and Corollaries 1.4 and 1.5 of the paper. In the paper, the
-    field of Theorem 1.3 may also be one of several sorts of a larger structure; here it is the whole structure. Part
-    (iv) of that theorem says that the theory of the structure is undecidable. The library proves it
-    (P0095.isUndecidable_completeTheory in Formalized/P0095/Arithmetic.lean), but it is not among the compared theorems,
-    because its statement needs further definitions from PaperLib, of computable languages and of undecidable theories.
-    The library also proves Theorem 8.3 of the paper, by which part (i) of Theorem 1.3 holds for all infinite fields,
-    again for a field that is the whole structure (P0095.isUniformlyDefinable_finite_of_infinite). Not part of this
-    entry: Corollary 3.1 (ii) and (iii), Proposition 8.5, and the remarks, examples and questions of the paper. In
-    positive characteristic, Podewski's conjecture is a theorem of F. O. Wagner (2000). In characteristic zero A.
-    Henriksson has also proved it, with a proof in Lean; see sources and related_formalizations. Whether the other
-    results of this entry are new is not known.
+    Theorems 1.1, 1.2, 1.3 and 8.3, Corollaries 1.4, 1.5 and 3.1 and Proposition 8.5 of the paper, completely. Parts (i)
+    to (iii) of Theorem 1.3 are stated twice, for a field that is the whole structure and for a field that is a part of
+    a structure. Not part of this entry: Corollary 8.4, by which no uniformly definable family of finite subsets of a
+    minimal field is cofinal (the library has it, P0095.not_hasCofinalFamily_of_isMinimal), the other steps of the
+    proof, and the remarks, examples and questions of the paper. The library also proves Theorem 1.3 for a field that is
+    interpretable in a structure (P0095.ImaginarySort.DefinesRing.arithmetic_of_hasCofinalFamily), the undecidability
+    for all languages whose symbols are numbered in a computable way
+    (P0095.IsDefinableRing.isUndecidable_completeTheory), and two variants of Proposition 8.5
+    (P0095.isMinimal_iff_almostEqual_add_one, P0095.isMinimal_of_forall_finite_classes). In positive characteristic,
+    Podewski's conjecture is a theorem of F. O. Wagner (2000). In characteristic zero A. Henriksson has also proved it,
+    with a proof in Lean; see sources and related_formalizations. Parts of the other results are known as well, see
+    sources: Corollary 1.4 for orders with an infinite chain for which incomparability is an equivalence relation
+    (Krupiński, Tanović and Wagner); Theorem 1.3 (i) for global fields (R. S. Rumely) and for infinite finitely
+    generated fields of characteristic different from 2 (P. Dittmann and F. Pop), and the arguments that lead from there
+    to the parts (ii) to (iv); and, in positive characteristic, that the fields in Proposition 8.5 are algebraically
+    closed (B. Poizat). Whether the other results of this entry are new is not known.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -240,6 +308,31 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "P0095/comparator.json"
+    - declaration: "P0095.arithmetic_of_cofinal_family_of_part"
+      file: "P0095/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0095/comparator.json"
+    - declaration: "P0095.finite_subsets_definable_of_cofinal_family"
+      file: "P0095/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0095/comparator.json"
+    - declaration: "P0095.undecidable_of_cofinal_family"
+      file: "P0095/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0095/comparator.json"
+    - declaration: "P0095.wild_of_cofinal_family"
+      file: "P0095/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0095/comparator.json"
+    - declaration: "P0095.isMinimal_of_finitely_many_classes"
+      file: "P0095/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0095/comparator.json"
 
 automation:
   methods:
@@ -263,10 +356,24 @@ fidelity:
     paper is stated twice: for fields without additional structure, with the well-known converse, and for fields with
     additional structure. The paper states Theorem 1.2 for infinite fields and with elements of the group PGL₂(K). In
     Lean it is stated for all fields, because both conditions fail for finite fields, and a transformation is given by
-    its coefficients a, b, c, d with ad - bc ≠ 0. In Theorem 1.3 the paper has a structure of which the field is one of
-    the sorts, and here the field is the whole structure; part (iv) of the theorem, on undecidability, is left out. In
-    its part (ii) the paper speaks of the powers of a transcendental element in positive characteristic, and the theorem
-    in Lean in every characteristic. Corollaries 1.4 and 1.5 are as in the paper.
+    its coefficients a, b, c, d with ad - bc ≠ 0. Corollaries 1.4 and 1.5 are as in the paper. In Theorems 1.3 and 8.3
+    and in Corollary 3.1 the paper has a structure of which the field K is one of the sorts. In Mathlib a structure has
+    one sort. In Lean K is a definable subset of the structure with definable operations, given by an injective map e
+    from K. This is the case of the paper if a structure with several sorts is regarded, as usual, as a structure with
+    one sort, whose elements are those of the disjoint union of the sorts and which has a predicate for each sort. Then
+    definable sets of tuples of elements of given sorts are the same in both; the library proves this
+    (P0095.ManySorted.definable_iff). The sixth theorem is the case that K is the whole structure. In part (ii) of
+    Theorem 1.3 the paper speaks of the powers of a transcendental element in positive characteristic, and the theorem
+    in Lean in every characteristic. Part (iv) is stated for a structure in a finite language, and the paper takes a
+    finite part of the language of the given structure. That the theory is undecidable means that the set of the codes
+    of the sentences that are true in the structure is not computable, in the sense of Mathlib, for every numbering of
+    the symbols; the codes are written down in the statement file. In Corollary 3.1 (ii) the three properties are stated
+    with finite patterns in the structure, for elements x of K. By compactness there are then infinite patterns in an
+    elementary extension, as in the usual definitions. The formula has no parameters. In part (iii) the Grothendieck
+    ring is given by its additive group, which is the free abelian group over the definable sets of tuples, divided by
+    the relations that the paper lists; the theorem says that the relations generate the whole free abelian group. The
+    multiplication of the ring plays no role for this statement. In Proposition 8.5 the hypothesis is that there are
+    finitely many sets such that every definable set is almost equal to one of them.
 
 
     The proof in positive characteristic. The paper uses the first part of Wagner's proof for fields that are
@@ -299,9 +406,15 @@ fidelity:
     Corollary 1.4 for locally finite fields. The proof is the one of the paper, with small differences, which are named
     at the beginning of Formalized/P0095/LocallyFiniteCut.lean and Formalized/P0095/LocallyFinite.lean.
 
+
+    Theorem 1.3 (iv), Corollary 3.1, Theorem 8.3 and Proposition 8.5. The proofs are those of the paper, up to small
+    differences. For the Grothendieck ring the paper shows that the class of a point is both 0 and 1. In Lean the class
+    of every definable set X is shown to be zero directly, with the product of X and an infinite definable set that is
+    in definable bijection with itself without one point.
+
 review:
   status: agent-reviewed
-  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  reviewers: ["Three AI agents that had written neither the proof nor the statement file"]
   notes: >-
     An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
     its definitions with the source and with the paper and its theorems with the question and with the paper, and tested
@@ -315,7 +428,7 @@ review:
     transformations is equivalent to its form with elements of GL₂(K) that act on the projective line; a field is
     locally finite if and only if it has positive characteristic and is algebraic over its prime field; in finite fields
     and in the algebraic closure of the field with two elements the second condition of that theorem fails; and the
-    hypotheses of the last theorem hold for the field of the rational numbers with a predicate for every set of tuples,
+    hypotheses of the sixth theorem hold for the field of the rational numbers with a predicate for every set of tuples,
     while the field of the complex numbers has no cofinal family. The agent compared the account of the proof with the
     explanations in the Lean files, but it did not check the proof. This file, the README and one explanation in the
     statement file were revised during the reading; the definitions and the theorems were not changed. Another AI agent
@@ -323,6 +436,22 @@ review:
     person has checked that the statements say what the paper says. The proof has been checked by Lean's kernel, by the
     program "lake comparator", which compares the statement file with the solution, and by the independent kernels
     con-ron and nanoda.
+
+
+    The last five theorems and their definitions were added later, by an agent that had written the two files of the
+    library from which most of these definitions come (Formalized/P0095/Sorts/Codes.lean and
+    Formalized/P0095/Sorts/Wild.lean). Other agents had written the theorems of the library that these files use, and
+    agents that had not written them had compared their statements with the paper. The agent that wrote the five
+    statements compared them with the paper, too.
+
+
+    Another agent, which had written neither the library nor the entry, then read the five statements and their
+    definitions and compared them with the paper. With the statement file and Mathlib only it proved the following.
+    Different formulas have different codes. The seventh theorem contains the sixth. The formula x = z has none of the
+    three properties in Corollary 3.1, in any structure. By the tenth theorem a minimal field that is not locally finite
+    has no uniformly definable cofinal family of finite subsets. Every minimal structure satisfies the hypothesis of the
+    last theorem. This agent did not check the proof. After its reading some explanations in the statement file and some
+    sentences of this file and of the README were changed; the definitions and the theorems were not.
 
 alignment:
   namespace: "P0095"
@@ -356,7 +485,28 @@ alignment:
       lean: "P0095.arithmetic_of_cofinal_family"
       module: "P0095.Challenge"
       status: proved
-      note: "The field is the whole structure."
+      note: "For the case that the field is the whole structure."
+    - source: "Theorem 1.3 of the paper, parts (i) to (iii)"
+      lean: "P0095.arithmetic_of_cofinal_family_of_part"
+      module: "P0095.Challenge"
+      status: proved
+      note: "For the general case. For the description of a structure that contains a field see fidelity.divergences."
+    - source: "Theorem 8.3 of the paper"
+      lean: "P0095.finite_subsets_definable_of_cofinal_family"
+      module: "P0095.Challenge"
+      status: proved
+    - source: "Theorem 1.3 of the paper, part (iv)"
+      lean: "P0095.undecidable_of_cofinal_family"
+      module: "P0095.Challenge"
+      status: proved
+    - source: "Corollary 3.1 of the paper"
+      lean: "P0095.wild_of_cofinal_family"
+      module: "P0095.Challenge"
+      status: proved
+    - source: "Proposition 8.5 of the paper"
+      lean: "P0095.isMinimal_of_finitely_many_classes"
+      module: "P0095.Challenge"
+      status: proved
     - source: "Minimal structures (K. Krupiński, P. Tanović and F. O. Wagner, arXiv:1201.5709v2, page 1)"
       lean: "FirstOrder.Language.IsMinimal"
       module: "P0095.Challenge"
@@ -369,5 +519,24 @@ alignment:
       lean: "P0095.IsLocallyFinite, P0095.IsUniformlyDefinable, P0095.HasCofinalFamily, P0095.DefinesNat"
       module: "P0095.Challenge"
       status: definition
+    - source: "Structures that contain a field, and cofinal families for them (Section 1 of the paper)"
+      lean: "P0095.IsDefinableRing, P0095.HasCofinalFamilyOn"
+      module: "P0095.Challenge"
+      status: definition
+      note: "See fidelity.divergences."
+    - source: "Undecidable theories (Section 1 of the paper)"
+      lean: "P0095.HasUndecidableTheory, with P0095.termCode and P0095.formulaCode"
+      module: "P0095.Challenge"
+      status: definition
+    - source: "The independence property, the strict order property and the tree property of the second kind for a formula (Section 3 of the paper)"
+      lean: "P0095.HasIndependencePropertyOn, P0095.HasStrictOrderPropertyOn, P0095.HasTreePropertyTwoOn"
+      module: "P0095.Challenge"
+      status: definition
+      note: "For a formula with a single variable for elements of a given set, here the field."
+    - source: "The Grothendieck ring (Section 3 of the paper)"
+      lean: "P0095.grothendieckRelations, with P0095.DefinableSets and P0095.InDefinableBijection"
+      module: "P0095.Challenge"
+      status: definition
+      note: "The relations of its additive group."
 
 acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."

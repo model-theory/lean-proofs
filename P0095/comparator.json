@@ -7,7 +7,12 @@
     "P0095.partial_order_definable_from_equality",
     "P0095.isMinimal_ring_dichotomy",
     "P0095.not_isLocallyFinite_iff_cutting_out",
-    "P0095.arithmetic_of_cofinal_family"
+    "P0095.arithmetic_of_cofinal_family",
+    "P0095.arithmetic_of_cofinal_family_of_part",
+    "P0095.finite_subsets_definable_of_cofinal_family",
+    "P0095.undecidable_of_cofinal_family",
+    "P0095.wild_of_cofinal_family",
+    "P0095.isMinimal_of_finitely_many_classes"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }
