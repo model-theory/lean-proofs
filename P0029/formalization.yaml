@@ -1,0 +1,295 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Recursively saturated models of Peano arithmetic without full satisfaction classes"
+  description: >-
+    A full satisfaction class on a model M of Peano arithmetic is a set of sentences in the sense of M, with names for
+    the elements of M, that satisfies Tarski's conditions for truth for all such sentences, including those of
+    nonstandard length. By a theorem of A. H. Lachlan (1981), every nonstandard model with a full satisfaction class is
+    recursively saturated. H. Kotlarski, S. Krajewski and A. H. Lachlan (1981) proved that every countable recursively
+    saturated model has a full satisfaction class, and they asked whether there is an uncountable recursively saturated
+    model without one. The answer is yes. It is due to S. T. Smith (1989): every model with a full satisfaction class
+    has an undefinable class, and some uncountable recursively saturated models have none, by theorems of M. Kaufmann
+    and of S. Shelah.
+
+
+    The first theorem is the answer: there is a recursively saturated model with ℵ₁ elements that has no full
+    satisfaction class. The second one is more precise: every countable recursively saturated model has an elementary
+    end extension of this kind. The third one is the theorem of Kotlarski, Krajewski and Lachlan for countable models.
+    The fourth one is the theorem of Smith on undefinable classes.
+
+
+    The first half of the proof follows a paper of R. Kossak and B. Wcisło. The second half was written for this
+    formalization and does not use the theorems of Kaufmann and Shelah. The theorem is due to S. T. Smith. Only the
+    formal proof was made in the project Open problems in model theory, https://model-theory.github.io/. It was written
+    by AI agents and is checked by Lean. No human expert has checked it or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Nonstandard definability"
+    authors: ["S. T. Smith"]
+    id: "doi:10.1016/0168-0072(89)90064-X"
+    type: paper
+    location: "Theorem 2.10; Ann. Pure Appl. Logic 42 (1989), 21-43"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The fourth theorem in Lean is Theorem 2.10, cited after R. Kossak and B. Wcisło, arXiv:1810.07437v2, pages 2 and
+      13. With the theorems of Kaufmann and Shelah it answers the question. The answer itself is cited after the review
+      Zbl 0701.03038 and after Kossak and Wcisło, page 2. On this page it is added that the undefinable class can be
+      defined from the satisfaction class. This is not part of the statement in Lean.
+  - title: "Construction of satisfaction classes for nonstandard models"
+    authors: ["H. Kotlarski", "S. Krajewski", "A. H. Lachlan"]
+    id: "doi:10.4153/CMB-1981-045-3"
+    type: paper
+    location: "Pages 283 and 284; Canad. Math. Bull. 24 (1981), 283-293"
+    relationship: background
+    note: >-
+      The definition of full satisfaction classes (page 283) and the question (page 284). The main theorem of the paper
+      says that every resplendent model of Peano arithmetic has a full satisfaction class. Countable recursively
+      saturated models are resplendent. The third theorem in Lean is the theorem for these models, with another proof.
+  - title: "Disjunctions with stopping conditions"
+    authors: ["R. Kossak", "B. Wcisło"]
+    id: "arXiv:1810.07437v2"
+    type: paper
+    location: "Sections 3 to 5; Bull. Symb. Log. 27 (2021)"
+    relationship: background
+    note: >-
+      The first half of the proof in Lean follows these sections. They contain a proof of Lachlan's theorem and a
+      stronger form of Smith's theorem, in which the undefinable class is an inductive truth predicate for all sentences
+      up to some nonstandard complexity. The proof in Lean constructs a class with another property; see the README. The
+      paper attributes the results of Sections 3 to 5 to Wcisło. The stronger form of Smith's theorem is also Theorem 4.1
+      of M. Łełyk and B. Wcisło, Models of weak theories of truth, Arch. Math. Logic 56 (2017), 453-474.
+  - title: "A rather classless model"
+    authors: ["M. Kaufmann"]
+    id: "doi:10.1090/s0002-9939-1977-0476498-7"
+    type: paper
+    location: "Proc. Amer. Math. Soc. 62 (1977), 330-333"
+    relationship: background
+    note: >-
+      With Jensen's principle ◇ some uncountable recursively saturated models of Peano arithmetic have no undefinable
+      class. Cited after R. Kossak, arXiv:2208.03156v2, page 12. This theorem is not formalized and not used.
+  - title: "Models with second order properties. II. Trees with no undefined branches"
+    authors: ["S. Shelah"]
+    id: "doi:10.1016/0003-4843(78)90009-8"
+    type: paper
+    location: "Theorem 6; Ann. Math. Logic 14 (1978), 73-87"
+    relationship: background
+    note: >-
+      Kaufmann's theorem does not need the principle ◇. Cited after C. B. Switzer, arXiv:2008.13540v3, pages 1 and 2.
+      This theorem is not formalized and not used.
+  - title: "Full satisfaction classes and recursive saturation"
+    authors: ["A. H. Lachlan"]
+    id: "doi:10.4153/CMB-1981-046-0"
+    type: paper
+    location: "Canad. Math. Bull. 24 (1981), 295-297"
+    relationship: background
+    note: >-
+      Every nonstandard model with a full satisfaction class is recursively saturated. The question is whether the
+      converse is true. Cited after Kossak and Wcisło, page 1. This theorem is not formalized.
+  - title: "New constructions of satisfaction classes"
+    authors: ["A. Enayat", "A. Visser"]
+    id: "doi:10.1007/978-94-017-9673-6_16"
+    type: paper
+    location: "In: Unifying the Philosophy of Truth, Springer, 2015, 321-335"
+    relationship: background
+    note: "The method of the proof of the third theorem."
+  - title: "Order types of models of fragments of Peano arithmetic"
+    authors: ["L. Galeotti", "B. Löwe"]
+    id: "doi:10.1017/bsl.2021.48"
+    type: paper
+    location: "Section 2.1"
+    relationship: background
+    note: "A list of the axioms of Peano arithmetic, with which the definition of its models was compared."
+  - title: "Automorphisms of countable recursively saturated models of PA: a survey"
+    authors: ["H. Kotlarski"]
+    id: "doi:10.1305/ndjfl/1040136912"
+    type: paper
+    location: "Definition 2, page 505"
+    relationship: background
+    note: "The definition of recursively saturated models by formulas in one variable with finitely many parameters."
+
+related_formalizations:
+  - id: "https://github.com/FormalizedFormalLogic/Foundation"
+    relationship: builds-on
+    note: >-
+      A dependency. In the library the models of Peano arithmetic are the models of the axioms of Foundation, and the
+      proof uses its theorems on these models, for example on the coding of finite sequences. The statement file uses
+      Mathlib only. The files in Formalized/Common/PeanoMathlib prove that the notions agree.
+  - id: "https://github.com/FormalizedFormalLogic/AlphaCentauri"
+    relationship: builds-on
+    note: "Some files on recursive saturation, elementary maps and formulas are copied to Formalized/Vendor/AlphaCentauri."
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). The chain of models in the second half of the proof is constructed inside of a
+      saturated structure, and the existence of countable recursively saturated models is proved with a saturated
+      ultraproduct. Both use definitions and theorems of TauCeti.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C62", "03C50", "03H15"]
+
+status:
+  scope: >-
+    The answer to the question of Kotlarski, Krajewski and Lachlan, also in the form that every countable recursively
+    saturated model has an elementary end extension with ℵ₁ elements that is recursively saturated and has no full
+    satisfaction class; the theorem of Kotlarski, Krajewski and Lachlan for countable models; and Theorem 2.10 of Smith.
+    Not formalized: the theorems of Kaufmann and Shelah on recursively saturated models without undefinable classes;
+    Lachlan's theorem that nonstandard models with full satisfaction classes are recursively saturated; the theorem of
+    Kotlarski, Krajewski and Lachlan for uncountable resplendent models; and that the class in Smith's theorem can be
+    defined from the satisfaction class.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0029.exists_model_without_satisfactionClass"
+      file: "P0029/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0029/comparator.json"
+    - declaration: "P0029.exists_endExtension_without_satisfactionClass"
+      file: "P0029/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0029/comparator.json"
+    - declaration: "P0029.exists_satisfactionClass_of_countable"
+      file: "P0029/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0029/comparator.json"
+    - declaration: "P0029.exists_undefinable_class_of_satisfactionClass"
+      file: "P0029/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0029/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent designed the formalization and wrote the Lean files in Formalized/P0029, the statement file, this
+        file and the README. It used the files on Peano arithmetic in Formalized/Common, which AI agents had written for
+        other entries. Another AI agent had written out the proof on paper. The agents worked with the Lean compiler, with
+        Lake, and with a full-text search in Mathlib and Foundation.
+  notes: >-
+    The question, the references to the theorems and the rules for the statements were given to the agents. The rules ask
+    that the main theorem of the formalization answers the question and is stated with the usual definitions. They allow
+    another proof than that of the sources. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) A model of Peano arithmetic is an ordered commutative semiring in which x ≤ y holds if and only if y
+    = x + z for some z, with induction for all sets that are definable with parameters. These are the models of the
+    usual axioms. The library uses the axioms of Foundation, and Formalized/Common/PeanoMathlib/Model.lean proves that
+    the models are the same, with the same operations. (2) Mathlib has no definition of recursive saturation. In the
+    statement file the types have one variable and finitely many parameters, and they are recursive if the set of the
+    Gödel numbers of their formulas is computable. The library proves that this is the notion of Foundation, where the
+    types may have any finite number of variables. (3) Kotlarski, Krajewski and Lachlan take any finite language without
+    function symbols in which Peano arithmetic can be formulated. Here the atomic formulas are s = t, s + t = u and s ·
+    t = u, where s, t and u are variables or names of elements of the model. The order is not among the symbols,
+    because x ≤ y means that x + z = y for some z. The logical symbols are ¬, ∨ and ∃, as in the paper. (4) Mathlib does
+    not contain the syntax inside of a model of arithmetic. In the statement file variables, names and formulas are
+    elements of the model, which are built from their parts with a pairing function. A formula is an element that belongs
+    to all definable sets that contain the atomic formulas and are closed under ¬, ∨ and ∃. By induction in the model
+    this is the same as the usual definition by recursion. The library proves this (isFormula_iff in
+    Formalized/P0029/Transfer.lean). (5) The
+    sentence φ(a) is the value at φ of a definable function that satisfies the recursive equations for the substitution
+    of the name of a. The condition for ∃ and the definition of sentences speak of some function of this kind. The library
+    proves that there is one for every variable and every a, and that two of them have the same values for all formulas
+    (isSubstitution_sub and eq_sub_of_isSubstitution in the same file). (6) Kotlarski, Krajewski and Lachlan require
+    that S contains all true atomic and negated atomic sentences and exactly one of φ and ¬φ for every sentence φ. Here
+    an atomic sentence belongs to S if and only if it is true, and ¬φ belongs to S if and only if φ does not. This is
+    the same. (7) Other authors define satisfaction classes as sets of pairs of a formula and an assignment, or admit
+    function symbols in the formulas. Smith's theorem is stated here with the definition of Kotlarski, Krajewski and
+    Lachlan. (8) The theorem of Smith is often stated with the condition that all bounded parts of the class are coded
+    in the model. In Lean they are definable with parameters. In models of Peano arithmetic this is the same for bounded
+    sets.
+
+
+    The proof. In the sources both halves are theorems on undefinable classes. Here they are theorems on fast classes: a
+    fast class consists of pairs (u, w), its bounded parts are definable, every u occurs in it, and w is always larger
+    than all elements that are definable from u. Such a class is not definable. The first half is close to the proof of
+    Kossak and Wcisło, who construct an inductive truth predicate in the place of a fast class. In the second half every
+    countable recursively saturated model is a proper elementary end extension of an isomorphic model such that no
+    element of the extension codes a fast class of the smaller model. This extension is repeated ω₁ times. The README
+    describes the steps.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    The agent that wrote the proof and the statement file compared the definition of full satisfaction classes and the
+    question with pages 283 and 284 of Kotlarski, Krajewski and Lachlan, and the fourth theorem with Smith's theorem as
+    Kossak and Wcisło quote it. It tested the definitions with small proofs in Lean (Formalized/P0029/Sanity.lean): for
+    natural numbers the pairing function is that of Mathlib; for every full satisfaction class S the sentence ∃v (v + v
+    = a) belongs to S if and only if a is even in the model, and ¬(¬φ ∨ ¬ψ) belongs to S if and only if φ and ψ do; and
+    the formula v + v = a is not a sentence. The third theorem shows that full satisfaction classes in the sense of the
+    statement file exist on all countable recursively saturated models. The definitions of the models of Peano arithmetic
+    and of recursive saturation are those of the entry P0034 of this repository.
+
+
+    Another agent, which had written nothing of this entry, read the statement file, this file, the README and the
+    explanations and statements in the Lean files in Formalized/P0029. It compared the definitions and the question with
+    pages 283 and 284 of Kotlarski, Krajewski and Lachlan, and the fourth theorem with Smith's theorem as Kossak and
+    Wcisło quote it (arXiv:1810.07437v2, pages 2 and 13). It proved in Lean that the full satisfaction classes of the
+    statement file are, clause by clause, those of page 283: an equation in the sense of the model is a sentence if and
+    only if both sides are names; the true ones among the atomic and the negated atomic sentences belong to the class;
+    exactly one of φ and ¬φ does, for every sentence φ; and in the condition for ∃ one can speak of some substitution
+    function or of all of them. The definitions of the models of Peano arithmetic and of recursive saturation are, up to
+    explanations, those of the entry P0034. The agent compared the account of the proof in the README with the
+    explanations in the Lean files, but it did not check the proof. On its advice some sentences of this file and of the
+    README and some explanations in the statement file were changed; the definitions and the theorems were not changed.
+    No person has checked that the statements say what the sources say. The proof has been checked by Lean's kernel, by
+    the program "lake comparator", which compares the statement file with the solution, and by the independent kernels
+    con-ron and nanoda.
+
+alignment:
+  namespace: "P0029"
+  statements:
+    - source: "The question on page 284 of H. Kotlarski, S. Krajewski and A. H. Lachlan; S. T. Smith (1989)"
+      lean: "P0029.exists_model_without_satisfactionClass"
+      module: "P0029.Challenge"
+      status: proved
+    - source: "The same question, for end extensions of a given countable model"
+      lean: "P0029.exists_endExtension_without_satisfactionClass"
+      module: "P0029.Challenge"
+      status: proved
+      note: "With the additions that the extension is elementary and that every element has only countably many predecessors."
+    - source: "The main theorem of H. Kotlarski, S. Krajewski and A. H. Lachlan, for countable recursively saturated models"
+      lean: "P0029.exists_satisfactionClass_of_countable"
+      module: "P0029.Challenge"
+      status: proved
+    - source: "Theorem 2.10 of S. T. Smith, Ann. Pure Appl. Logic 42 (1989)"
+      lean: "P0029.exists_undefinable_class_of_satisfactionClass"
+      module: "P0029.Challenge"
+      status: proved
+    - source: "The language of arithmetic and the models of Peano arithmetic (L. Galeotti and B. Löwe, Section 2.1)"
+      lean: "PA.lang, PA.instStructure, PA.Model"
+      module: "P0029.Challenge"
+      status: definition
+    - source: "Recursively saturated models (H. Kotlarski, Definition 2)"
+      lean: "PA.termCode, PA.code, PA.IsRecursivelySaturated"
+      module: "P0029.Challenge"
+      status: definition
+    - source: "Formulas in the sense of a model (H. Kotlarski, S. Krajewski and A. H. Lachlan, page 283)"
+      lean: "PA.pair, PA.Syntax.var, PA.Syntax.name, PA.Syntax.eq, PA.Syntax.add, PA.Syntax.mul, PA.Syntax.neg, PA.Syntax.or, PA.Syntax.ex, PA.IsTerm, PA.ContainsFormulas, PA.IsFormula"
+      module: "P0029.Challenge"
+      status: definition
+    - source: "The sentence φ(a), and sentences in the sense of a model (the same page)"
+      lean: "PA.substTerm, PA.IsSubstitution, PA.IsSentence"
+      module: "P0029.Challenge"
+      status: definition
+    - source: "Full satisfaction classes (the same page)"
+      lean: "PA.IsFullSatisfactionClass"
+      module: "P0029.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib, Foundation, AlphaCentauri and TauCeti."
