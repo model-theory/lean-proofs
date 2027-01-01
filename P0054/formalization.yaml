@@ -1,0 +1,199 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Morley products of generically stable types are generically stable"
+  description: >-
+    Let T be a complete theory with a monster model U, and let M be a small elementary submodel. A global type p, that
+    is, a complete type over U, is generically stable over M if it is invariant over M and every Morley sequence of p
+    over M converges to p: every formula in p is true of all but finitely many members of the sequence. The Morley
+    product p ⊗ q of two invariant types is the type of the pairs (a, b) such that b realizes q and a realizes p over
+    b. G. Conant, K. Gannon and J. E. Hanson asked whether the Morley product of two generically stable types is
+    generically stable; for the powers of one type this is a question of J. Dobrowolski and K. Krupiński. It was known
+    that the answer is yes in theories without the independence property, in NTP₂ theories and in treeless theories.
+    The answer is yes in every theory. This is a theorem of Conant, Gannon and Hanson, who proved it for discrete and
+    for continuous logic, and also for Keisler measures.
+
+
+    The theorem in Lean is their Theorem 5.4 for discrete logic, that is, for classical first-order logic: if the global
+    types p and q in finitely many variables are generically stable over a small set M, then p ⊗ q exists, is unique,
+    and is generically stable over M. The proof follows the one in the paper, with some simplifications: it does not use
+    that generically stable types are definable, and it uses Morley sequences only as indiscernible sequences, not as
+    indiscernible sets. The theorem is due to these three authors. Only the formal proof was made in the project Open
+    problems in model theory, https://model-theory.github.io/. It was written by AI agents and is checked by Lean. No
+    human expert has checked it or the statement.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Generically stable Keisler measures"
+    authors: ["G. Conant", "K. Gannon", "J. E. Hanson"]
+    id: "arXiv:2608.24605v2"
+    type: paper
+    location: "Theorem 5.4, with Lemma 5.2 and Fact 5.1; Definition 3.1"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The theorem and its proof. In the paper T is a complete theory in discrete or in continuous logic. In Lean it is a
+      complete theory in discrete logic. The places where the proof in Lean differs from the one in the paper are listed
+      under fidelity.divergences and in the README.
+  - title: "Generic stability, randomizations, and NIP formulas"
+    authors: ["G. Conant", "K. Gannon", "J. E. Hanson"]
+    id: "doi:10.1142/S0219061325500163, arXiv:2308.01801v3"
+    type: paper
+    location: "Question 4.1, Corollary 4.13, Definition 1.7 and Fact 3.4 of the arXiv version"
+    relationship: background
+    note: >-
+      The source of the question, "Is the Morley product of two generically stable types generically stable?", and of the
+      definition of the Morley product. Corollary 4.13 is the answer for NTP₂ theories.
+  - title: "On ω-categorical, generically stable groups"
+    authors: ["J. Dobrowolski", "K. Krupiński"]
+    id: "arXiv:1108.3481"
+    type: paper
+    location: "Question 3.3; J. Symb. Log. 77 (2012)"
+    relationship: background
+    note: "The question for the powers of one generically stable type."
+  - title: "Generic stability, regularity, and quasiminimality"
+    authors: ["A. Pillay", "P. Tanović"]
+    id: "arXiv:0912.1115v2"
+    type: paper
+    location: "Models, logics, and higher-dimensional categories, CRM Proc. Lecture Notes 53 (2011), 189–211"
+    relationship: background
+    note: "The source of the notion of a generically stable type in arbitrary theories."
+  - title: "Generic stability independence and treeless theories"
+    authors: ["I. Kaplan", "N. Ramsey", "P. Simon"]
+    id: "doi:10.1017/fms.2024.35, arXiv:2305.01296v2"
+    type: paper
+    location: "Corollary 4.7 of the arXiv version"
+    relationship: background
+    note: "The answer for treeless theories."
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0), for saturated structures and for the compactness theorem for formulas with free
+      variables. Some lemmas of a later version are copied to Formalized/Vendor/TauCeti. The statement file does not use
+      TauCeti; it has its own definition of monster models.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45"]
+
+status:
+  scope: >-
+    Theorem 5.4 of the paper for discrete logic, that is, for classical first-order logic. This is the answer to
+    Question 4.1 of Conant, Gannon and Hanson, Generic stability, randomizations, and NIP formulas. Theorem 5.4 for
+    continuous logic, Theorem 1.3, which is the same result for Keisler measures, and the other results of the paper are
+    not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0054.morleyProduct_isGenericallyStable"
+      file: "P0054/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0054/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent designed the formalization and wrote the Lean files in Formalized/P0054, the statement file, this
+        file and the README. It worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agent, and also an account of the proof
+    for classical logic that another AI agent had written. The rules ask that the main theorem of the formalization
+    answers the question and is stated with the usual definitions, and that facts which the paper cites are proved as
+    well. People chose the problem, set the goals and decide what is published. They did not write Lean code for this
+    project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statement. (1) The logic is classical first-order logic; the paper treats discrete and continuous logic together.
+    (2) The theory is not mentioned. It is the theory of the monster model U, which is saturated and strongly
+    homogeneous for some uncountable cardinal κ, and small means of size less than κ. (3) M is any small subset of U; in
+    the paper it is an elementary submodel. (4) That a type is invariant over M is defined with types over M: whether
+    φ(x; b) belongs to p depends only on φ and on the type of b over M. In a monster model and for small M this is the
+    same as invariance under the automorphisms that fix M. (5) In a Morley sequence every member realizes the
+    restriction of p to M and the earlier members. In Definition 1.7 of Conant, Gannon and Hanson, Generic stability,
+    randomizations, and NIP formulas, the powers of p are formed in the other order, so that every member realizes the
+    restriction of p to M and the later members. Both conventions give the same generically stable types, because in both
+    cases the members of the Morley sequences of such a type can be put into any order. (6) The Morley product is
+    defined by the condition that φ(x, y; c) belongs to p ⊗ q if and only if φ(x; b, c) belongs to p, for all tuples b
+    that realize the restriction of q to M and c. This is Definition 1.7 for types. The theorem says that there is
+    exactly one such type.
+
+
+    The proof. The steps are those of the paper: the pairs of a Morley sequence of p and of a convergent sequence of
+    parameters converge to p ⊗ q (Lemma 5.2 there), and this is proved by an induction on the number n of members of a
+    Morley sequence that are needed for a contradiction. The paper uses that p is definable over M, with a uniform bound
+    for the number of the members of a Morley sequence that differ from p; in Lean a single compactness argument gives a
+    formula over M and a number, and definability is not used. The paper uses an automorphism that moves every second
+    member of a Morley sequence and fixes the others, which exists because the Morley sequences of p are indiscernible
+    sets; in Lean the members are chosen by increasing maps on the indices, so that indiscernible sequences are enough.
+    The induction begins with n = 0 in place of n = 1. That the first components of a Morley sequence of p ⊗ q are a
+    Morley sequence of p over all second components follows in the paper from a fact on mutually indiscernible
+    sequences; in Lean it is proved directly from the fact that p commutes with q.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    The agent that wrote the proof and the statement file tested the definitions with small proofs in Lean: the type of
+    a tuple from M is generically stable over M, and the Morley product of two such types is the type of the pair; in an
+    infinite monster model in which all definable sets of elements are finite or cofinite, the generic type is
+    generically stable over every small set, and it is not realized; and in a saturated elementary extension of the
+    order of the rational numbers, the type of an element that is larger than all rational numbers, but smaller than all
+    other elements with this property, is invariant over the rational numbers and not generically stable over them.
+
+
+    Another agent, which had written nothing of this entry, read the statement file, this file and the README. It
+    compared the definitions and the theorem with Definition 3.1 and Theorem 5.4 of the paper, and with Question 4.1 and
+    Definition 1.7 of Generic stability, randomizations, and NIP formulas. It proved in Lean that every structure has an
+    elementary extension that is a monster model as defined here; that in a monster model a type is invariant over a
+    small set, as defined here, if and only if the automorphisms that fix the elements of this set fix the type; that r
+    is the Morley product of p and q if and only if (a, b) realizes r over C whenever C is a small set that contains M,
+    b realizes q over C, and a realizes p over C and b; and that the same types are generically stable if every member
+    of a Morley sequence realizes the type over M and the later members, as in the papers of Conant, Gannon and Hanson.
+    The agent compared the account of the proof with the Lean files and with Section 5 of the paper, but it did not
+    check the proof. On its advice an explanation of the order in Morley sequences was added to the statement file and
+    to the README; the definitions and the theorem were not changed. No person has checked that the statement says what
+    the paper says. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares the
+    statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0054"
+  statements:
+    - source: "Theorem 5.4 of G. Conant, K. Gannon and J. E. Hanson, arXiv:2608.24605v2, for discrete logic; Question 4.1 of arXiv:2308.01801v3"
+      lean: "P0054.morleyProduct_isGenericallyStable"
+      module: "P0054.Challenge"
+      status: proved
+      note: "With the existence and the uniqueness of the Morley product. In the paper M is an elementary submodel; here it is any small subset."
+    - source: "Global types, invariant types and Morley sequences (as usual; see arXiv:2308.01801v3, Section 1)"
+      lean: "SameType, SameTypeOver, GlobalType, GlobalType.Contains, GlobalType.Realizes, GlobalType.IsInvariant, GlobalType.IsMorleySequence"
+      module: "P0054.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Generically stable types (arXiv:2608.24605v2, Definition 3.1)"
+      lean: "GlobalType.IsGenericallyStable"
+      module: "P0054.Challenge"
+      status: definition
+      note: "The full name begins with FirstOrder.Language."
+    - source: "The Morley product (arXiv:2308.01801v3, Definition 1.7, for types)"
+      lean: "GlobalType.IsMorleyProduct"
+      module: "P0054.Challenge"
+      status: definition
+      note: "The full name begins with FirstOrder.Language."
+    - source: "Monster models"
+      lean: "P0054.IsMonster"
+      module: "P0054.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib and TauCeti."

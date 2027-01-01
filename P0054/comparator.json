@@ -1,0 +1,6 @@
+{
+  "challenge_module": "P0054.Challenge",
+  "solution_module": "P0054.Solution",
+  "theorem_names": ["P0054.morleyProduct_isGenericallyStable"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
