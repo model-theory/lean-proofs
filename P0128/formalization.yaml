@@ -339,7 +339,8 @@ related_formalizations:
     note: >-
       PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. Parts of some
       others are copied to Formalized/Vendor/PaperLib, among them the theorem of Engeler, Ryll-Nardzewski and Svenonius,
-      which the proof uses, and the algebraic closure. The statement file does not use it.
+      which the proof uses, and the algebraic closure. The statement file does not import it, but it repeats the
+      definition of the algebraic closure.
 
 classification:
   arxiv: ["math.LO", "math.GR"]
@@ -632,7 +633,7 @@ alignment:
       status: proved
       note: >-
         The theorem says that the answer is yes. The example in the proof is the graph of Theorem 1.2, as in the paper.
-    - source: "Conjecture 1.1 of the paper, which is Conjecture 1.1 of D. Macpherson (1991) and Conjecture 6.4.4 of his survey (2011)"
+    - source: "Conjecture 1.1 of the paper, which is Conjecture 1.1 of D. Macpherson (1991) and Conjecture 6.4.4 of Macpherson's survey (2011)"
       lean: "P0128.not_forall_strictOrderProperty"
       module: "P0128.Challenge"
       status: proved
