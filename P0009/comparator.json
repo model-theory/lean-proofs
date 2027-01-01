@@ -1,0 +1,9 @@
+{
+  "challenge_module": "P0009.Challenge",
+  "solution_module": "P0009.Solution",
+  "theorem_names": [
+    "P0009.nsop3_implies_nsop2",
+    "P0009.nsop2_iff_nsop3"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,215 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "NSOP₃ theories are NSOP₂"
+  description: >-
+    S. Shelah defined the strong order properties SOPₙ of first-order theories, for n ≥ 3. M. Džamonja and S. Shelah
+    added the properties SOP₂ and SOP₁, which are about binary trees of formulas, and proved that SOP₃ implies SOP₂ and
+    that SOP₂ implies SOP₁. They asked in 2004 whether these implications can be reversed. S. Mutchnik proved that SOP₁
+    implies SOP₂, and asked the other half of the question again: does every complete theory with SOP₂ have SOP₃? In
+    other words, is every complete NSOP₃ theory NSOP₂? The answer is yes. This is a theorem of A. Chernikov. The two
+    properties may belong to different formulas.
+
+
+    The first theorem is that of Chernikov: every complete theory that is NSOP₃ is NSOP₂. The second theorem adds the
+    implication of Džamonja and Shelah: a complete theory is NSOP₂ if and only if it is NSOP₃. So SOP₂ and SOP₃ are the
+    same property of complete theories. The theorem of Mutchnik is not formalized.
+
+
+    The statement is that of the paper of Chernikov that is named under sources. The proof has the same two cases and
+    the same formulas for SOP₃ as the one in the paper, but it differs from it in the part on trees: it does not use
+    indiscernible trees, whose existence depends on a theorem of Ramsey type for trees. An induction with the pigeonhole
+    principle and Ramsey's theorem for sequences take their place. The theorem is due to A. Chernikov, and its converse
+    to M. Džamonja and S. Shelah. Only the formal proof was made in the project Open problems in model theory,
+    https://model-theory.github.io/. It was written by AI agents and is checked by Lean. No human expert has checked it
+    or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "SOP₂ = SOP₃"
+    authors: ["A. Chernikov"]
+    id: "arXiv:2608.13291v1"
+    type: paper
+    location: "Theorem 1.1, which is proved as Theorem 3.2; Definitions 2.1 and 2.2, Lemmas 2.3 and 3.1, Facts 2.6 and 2.8"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The theorem and the idea of its proof. The first theorem in Lean is Theorem 1.1, without the addition in brackets
+      that SOP₁, SOP₂ and SOP₃ are equivalent, which also uses the theorem of Mutchnik. The proof in Lean differs in
+      part from the one in the paper; the places are listed under fidelity.divergences and in the README. The
+      introduction of the paper names partial results of G. Conant, of I. Kaplan, N. Ramsey and P. Simon, and of S.
+      Mutchnik.
+  - title: "On ◁*-maximality"
+    authors: ["M. Džamonja", "S. Shelah"]
+    id: "doi:10.1016/j.apal.2003.11.001, arXiv:math/0009087v2"
+    type: paper
+    location: "Definition 2.2, Claim 2.3 and Question 2.4"
+    relationship: background
+    note: >-
+      The source of the property SOP₂ and of the question. The implication from SOP₃ to SOP₂ is the first part of Claim
+      2.3. It is proved here as well, with the same idea.
+  - title: "On NSOP₂ theories"
+    authors: ["S. Mutchnik"]
+    id: "doi:10.4171/JEMS/1679"
+    type: paper
+    location: "Problem 1.5 and Theorem 1.6"
+    relationship: background
+    note: >-
+      The question is the first one of Problem 1.5. Theorem 1.6 answers the second one: every NSOP₂ theory is NSOP₁. So
+      with the theorem of Chernikov, SOP₁, SOP₂ and SOP₃ are the same property of complete theories.
+  - title: "Toward classifying unstable theories"
+    authors: ["S. Shelah"]
+    id: "doi:10.1016/0168-0072(95)00066-6, arXiv:math/9508205v1"
+    type: paper
+    location: "Definition 2.5"
+    relationship: background
+    note: "The source of the strong order properties SOPₙ for n ≥ 3."
+  - title: "On what I do not understand (and have something to say), model theory"
+    authors: ["S. Shelah"]
+    id: "arXiv:math/9910158"
+    type: paper
+    location: "After Problem 5.12, page 33 of the preprint; Math. Japonica 51 (2000)"
+    relationship: background
+    note: "The question stands there, too."
+  - title: "Generic stability independence and treeless theories"
+    authors: ["I. Kaplan", "N. Ramsey", "P. Simon"]
+    id: "doi:10.1017/fms.2024.35, arXiv:2305.01296v2"
+    type: paper
+    location: "Lemmas 3.8 and 7.9"
+    relationship: background
+    note: >-
+      The theorem on trees of indiscernibles with leaves from which the paper of Chernikov starts; see also Remark 2.7
+      there. The proof in Lean does not use these lemmas.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0), for Ramsey's theorem for increasing tuples and for the compactness theorem for
+      formulas with free variables. Some lemmas of a later version are copied to Formalized/Vendor/TauCeti; the
+      theorems do not use them. The statement file does not use TauCeti.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: other
+    note: >-
+      PaperLib. It is not a dependency of this proof. A part of one of its files, on the order property and on stable
+      formulas, is copied to Formalized/Vendor/PaperLib and is imported by Formalized/P0091/StrictOrder.lean. The
+      theorems do not use it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45"]
+
+status:
+  scope: >-
+    Theorem 1.1 of the paper of Chernikov: SOP₂ implies SOP₃, for complete theories. With the converse, the first part
+    of Claim 2.3 of Džamonja and Shelah, this is the equivalence of the two properties. It answers the first half of
+    Question 2.4 of Džamonja and Shelah, which is the first question of Problem 1.5 of Mutchnik. The other half, that
+    SOP₁ implies SOP₂, is Theorem 1.6 of Mutchnik; it is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0009.nsop3_implies_nsop2"
+      file: "P0009/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0009/comparator.json"
+    - declaration: "P0009.nsop2_iff_nsop3"
+      file: "P0009/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0009/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent designed the formalization and wrote the Lean files in Formalized/P0009, the statement file, this
+        file and the README. It worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper of Chernikov and the rules for the statements were given to the agent. The rules ask that
+    the main theorem of the formalization answers the question and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) The sources define the notions in a monster model of a complete theory. In Lean the tuples lie in
+    some model of the theory, and the condition that infinitely many formulas are consistent is replaced by the
+    condition that any finitely many of them have a common solution. By compactness this gives the same notions for
+    complete theories. (2) In the definition of SOP₂ the tree consists of the finite sequences of zeros and ones, as in
+    the definition of Džamonja and Shelah. Chernikov uses sequences of arbitrary natural numbers. This gives the same
+    property; the library proves it (Formula.hasSOPTwoIn_iff_nat in Formalized/P0009/Trees.lean), and the explanation of
+    the definition in the statement file says why. (3) The definition of SOP₃ is the one of Shelah for SOPₙ, for n = 3,
+    and that of Chernikov. Džamonja and Shelah use another form, with two formulas; they cite Shelah for the
+    equivalence. (4) The theorems are stated for complete theories, as in the sources. The proofs do not use this
+    assumption. (5) Lean has bounds for the size of the models in the definitions. By the theorem of Löwenheim and
+    Skolem this is no restriction.
+
+
+    The proof. The paper replaces the tree by a tree of indiscernibles that has leaves at the ends of the branches. It
+    exists by a lemma of Kaplan, Ramsey and Simon, which depends on a theorem of Ramsey type for trees. Then one chain
+    of nodes is enough to distinguish the two cases, and in the second case the types of two configurations of nodes and
+    leaves are compared. In Lean the tree is not changed. The two cases are distinguished by all chains of a given
+    length. For the second case the proof constructs, by an induction on the length and with the pigeonhole principle,
+    long chains of nodes such that for each node the later nodes have a copy that is not comparable with them, but has
+    the same relations to the earlier nodes. Ramsey's theorem for sequences then gives the tuples to which the criterion
+    for SOP₃ of the paper, Lemma 2.3, is applied. The infinite sequences that the definition of SOP₃ needs come from the
+    compactness theorem. The implication from SOP₃ to SOP₂ is proved with intervals of rational numbers, which are
+    nested like the nodes of the tree; Džamonja and Shelah use natural numbers and finite trees.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    The agent that wrote the proof and the statement file proved in the library that one gets the same property SOP₂
+    with trees of sequences of natural numbers. Another agent, which had written nothing of this entry, read the
+    statement file, this file and the README. It compared the definitions and the theorems with Definitions 2.1 and 2.2
+    and Theorem 1.1 of Chernikov, with Section 2 of Džamonja and Shelah up to Question 2.4, with Definition 2.5 of
+    Shelah, and with Problem 1.5 and Theorem 1.6 of Mutchnik. The definition of the properties SOPₙ is that of the entry
+    P0091, word for word. The agent tested the definitions with small proofs in Lean. A formula has SOP₂ in a model of
+    T, as defined here, if and only if some model of T has tuples for the nodes of the binary tree such that the
+    formulas along every infinite branch have a common solution, and those of two nodes that are not comparable have
+    none; this is the definition of Džamonja and Shelah. For n = 3 the definition of SOPₙ is Definition 2.2 of
+    Chernikov. A complete theory with a finite model has neither property. The theory of the order of the rational
+    numbers has SOP₃, and so it is not NSOP₂ by the second theorem.
+
+
+    The agent compared the account of the proof with the Lean files and with the paper of Chernikov, but it did not
+    check the proof. On its advice some explanations in this file and in the README were changed; the statement file was
+    not. No person has checked that the statements say what the sources say. The proof has been checked by Lean's
+    kernel, by the program "lake comparator", which compares the statement file with the solution, and by the
+    independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0009"
+  statements:
+    - source: "Theorem 1.1 of A. Chernikov, arXiv:2608.13291v1; the first question of Problem 1.5 of S. Mutchnik; the first half of Question 2.4 of M. Džamonja and S. Shelah"
+      lean: "P0009.nsop3_implies_nsop2"
+      module: "P0009.Challenge"
+      status: proved
+      note: "Theorem 1.1 says that SOP₂ implies SOP₃. In Lean this is stated for the negations."
+    - source: "Theorem 1.1 of A. Chernikov and the first part of Claim 2.3 of M. Džamonja and S. Shelah"
+      lean: "P0009.nsop2_iff_nsop3"
+      module: "P0009.Challenge"
+      status: proved
+      note: "The equivalence of SOP₂ and SOP₃, stated for the negations."
+    - source: "SOP₂ and NSOP₂ theories (M. Džamonja and S. Shelah, Definition 2.2; A. Chernikov, Definition 2.1)"
+      lean: "Formula.HasSOPTwoIn, Theory.HasSOPTwo, Theory.IsNSOP2"
+      module: "P0009.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "SOPₙ (S. Shelah, Definition 2.5; for n = 3 A. Chernikov, Definition 2.2)"
+      lean: "Formula.HasStrongOrderPropertyIn, Theory.HasStrongOrderProperty"
+      module: "P0009.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language. The theorems use these definitions for n = 3 only."
+
+acknowledgements: "The formalization is based on Mathlib and TauCeti."
