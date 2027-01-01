@@ -1,0 +1,269 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Adler's conjecture on two-cardinal type-counting functions"
+  description: >-
+    Let T be a complete theory in a countable language with infinite models. For infinite cardinals κ ≤ λ let f_T(κ, λ)
+    be the supremum of the cardinalities of families of pairwise inconsistent partial types in finitely many variables,
+    each of size at most κ, over a common set of λ parameters. S. Shelah introduced these functions to characterize
+    simple theories. H. Adler conjectured in 2009 that there are only finitely many functions f_T, and that one can tell
+    from f_T whether T is NTP₂. A. Chernikov and C. Jiang proved that the first statement is true under the generalized
+    continuum hypothesis, and that the second one is false (Corollaries 10.17 and 10.18 in arXiv:2605.18123v1).
+
+
+    The first two theorems are these two corollaries. The third theorem is the one from which the second corollary
+    follows: if T is neither simple nor NIP, then f_T(κ, λ) = λ^κ for all κ ≤ λ. The fourth theorem says that f_T is one
+    of five functions if T is simple. Under the generalized continuum hypothesis f_T(κ, λ) = λ^κ for all theories T that
+    are not simple. This is the fifth theorem.
+
+
+    The statements are those of the paper of Chernikov and Jiang that is named under sources. The proof considers the
+    same classes of theories as the one in the paper. The paper cites the bounds for simple theories and some theorems
+    on tree properties; here they are proved, and several steps have other proofs. The theorems are due to A. Chernikov
+    and C. Jiang; the first one is also stated on slides of a talk of Chernikov of 2013, as joint work with S. Shelah.
+    The functions f_T of simple theories were studied before by S. Shelah, E. Casanovas and O. Lessmann; see sources.
+    Only the formal proof was made in the project Open problems in model theory, https://model-theory.github.io/. It was
+    written by AI agents and is checked by Lean. No human expert has checked it or the statements.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Fractional Helly property and combinatorics of forking in NTP₂ theories"
+    authors: ["A. Chernikov", "C. Jiang"]
+    id: "arXiv:2605.18123v1"
+    type: paper
+    location: "Corollaries 10.17 and 10.18; Definition 10.3, Conjecture 10.6, Propositions 10.9 and 10.15"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      The theorems. The first theorem in Lean is Corollary 10.17 for Conjecture 10.6(1), the second one is Corollary
+      10.18, the third one is Proposition 10.15(7), and the fourth one is a part of Proposition 10.15(1)-(5). The proof
+      in Lean differs in part from the one in the paper; the places are listed under fidelity.divergences and in the
+      README.
+  - title: "On the number of Dedekind cuts"
+    authors: ["A. Chernikov"]
+    id: "https://chernikov.umd.edu/slides/ded_nopause.pdf"
+    type: other
+    location: "Pages 15 and 16; slides of a talk, Évora 2013"
+    relationship: background
+    note: >-
+      The slides state that there are only finitely many functions f_T under the generalized continuum hypothesis, as a
+      theorem of Chernikov and S. Shelah. They also state the values of f_T for simple theories and for theories that
+      are neither simple nor NIP.
+  - title: "Combinatorics and geometry in an unstable world"
+    authors: ["H. Adler"]
+    id: "https://www.birs.ca/workshops/2009/09w5113/files/adler.pdf"
+    type: other
+    location: "Slides of a talk, Banff 2009; cited after Conjecture 10.6 of Chernikov and Jiang"
+    relationship: background
+    note: "The source of the two questions."
+  - title: "Simple unstable theories"
+    authors: ["S. Shelah"]
+    id: "doi:10.1016/0003-4843(80)90009-1"
+    type: paper
+    location: "Theorem 0.2, cited after Fact 10.5 of Chernikov and Jiang; Ann. Math. Logic 19 (1980), 177-203"
+    relationship: background
+    note: >-
+      The source of the functions f_T and of the upper bound for simple theories, which is proved here in another way.
+  - title: "The number of types in simple theories"
+    authors: ["E. Casanovas"]
+    id: "doi:10.1016/s0168-0072(98)00050-5"
+    type: paper
+    location: "Theorems 2.8 and 3.2, cited after Fact 10.5 of Chernikov and Jiang, and Proposition 4.2; Ann. Pure Appl. Logic 98 (1999), 69-86"
+    relationship: background
+    note: >-
+      The bounds for simple and for supersimple theories, and the lower bound for simple theories that are not
+      supersimple. They are proved here in another way. For the values for stable theories Chernikov and Jiang also
+      refer to Proposition 4.2.
+  - title: "Counting partial types in simple theories"
+    authors: ["O. Lessmann"]
+    id: "doi:10.4064/cm-83-2-201-208"
+    type: paper
+    location: "Colloq. Math. 83 (2000), 201-208"
+    relationship: background
+    note: >-
+      An upper bound for all simple theories, and the largest size of the families of pairwise inconsistent partial
+      types for countable simple theories. The values for simple theories are proved here in another way.
+  - title: "Six classes of theories"
+    authors: ["H. J. Keisler"]
+    id: "doi:10.1017/s1446788700018541"
+    type: paper
+    location: "Cited after Fact 10.2 of Chernikov and Jiang; J. Austral. Math. Soc. 21 (1976), 257-266"
+    relationship: background
+    note: >-
+      The numbers of complete types over models of a countable theory. Chernikov and Jiang use them for the bounds for
+      stable theories and for the lower bound 2^κ for theories with the independence property. They also name H. J.
+      Keisler, The number of types in a first order theory (1974) and The stability function of a theory (1978), and
+      earlier work of M. Morley and of S. Shelah.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency of the proof (version v4.37.0): saturated structures and the theorem of Erdős and Rado. Some lemmas
+      from a later version are copied to Formalized/Vendor/TauCeti. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib. The files of it that the proof uses are copied without changes to the folder PaperLib. Parts of other
+      files are copied to Formalized/Vendor/PaperLib. The statement file does not use it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03E04"]
+
+status:
+  scope: >-
+    Corollaries 10.17 and 10.18 of the paper of Chernikov and Jiang, as answers to the two questions of Conjecture 10.6,
+    and Proposition 10.15(7). Of Proposition 10.15(1)-(5) the statement file contains only that f_T is one of five
+    functions if T is simple. Which one it is, for ω-stable, superstable, stable, supersimple and the other simple
+    theories, is proved in Formalized/P0049/Values.lean. Not formalized: the functions for a fixed number of variables,
+    and the bounds of Proposition 10.15(6), (8) and (9) for theories that are not simple, if λ^κ ≤ 2^κ. Nothing is proved
+    on the first question without the generalized continuum hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0049.finitely_many_functions_of_gch"
+      file: "P0049/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0049/comparator.json"
+    - declaration: "P0049.exists_ntp2_not_ntp2_same_function"
+      file: "P0049/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0049/comparator.json"
+    - declaration: "P0049.function_eq_power"
+      file: "P0049/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0049/comparator.json"
+    - declaration: "P0049.function_mem_fiveFunctions"
+      file: "P0049/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0049/comparator.json"
+    - declaration: "P0049.function_eq_power_of_gch"
+      file: "P0049/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0049/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        An AI agent designed the formalization and wrote the Lean files in Formalized/P0049, the statement file, this
+        file and the README. The files in Formalized/Common, on forking, monster models and simple theories, and those
+        in Formalized/P0045 and Formalized/P0103 had been written by AI agents for other proofs of the project. The
+        agent worked with the Lean compiler, with Lake, and with a full-text search in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The questions, the paper of Chernikov and Jiang and the rules for the statements were given to the agent. The rules
+    ask that the main theorem of the formalization answers the questions and is stated with the usual definitions, and
+    that facts which the paper cites are proved as well, and they allow another proof than that of the paper. People
+    chose the problem, set the goals and decide what is published. They did not write Lean code for this project, and
+    they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) A partial type over a set A of elements of a model M is a set of formulas with parameters from A
+    such that any finitely many of them have a common solution in M. This is the same as consistency with the complete
+    theory of M with constants for the elements of A. (2) The supremum is taken over all models M of T, all subsets A of
+    M with exactly λ elements and all numbers of variables. It makes no difference if A has at most λ elements. (3) The
+    cardinals κ and λ, the models and the values of f_T belong to the same universe of Lean. The supremum exists,
+    because the sizes of the families are bounded; this is proved in Formalized/P0049/Pattern.lean. The first theorem
+    and the last three hold for every universe, and the theories T₁ and T₂ of the second theorem are in the lowest one.
+    (4) A countable theory is a complete theory in a language with at most countably many symbols that has an infinite
+    model. Chernikov and Jiang make the same assumptions. (5) In the definition of the tree property of the second kind
+    the formulas in a row of the array are k-inconsistent for some number k. This is the definition of Chernikov and
+    Jiang. In the definitions of simple and of NTP₂ theories the condition that infinitely many formulas are consistent
+    is replaced by the condition that any finitely many of them have a common solution in the model. By compactness this
+    gives the same theories. The independence property of φ(x; y) is stated with finite sets of every size, and with
+    sets of tuples for y in the place of sets of tuples for x. This gives the same NIP theories. (6) The generalized
+    continuum hypothesis is a hypothesis of the first and of the fifth theorem. It says that 2^c is the successor of c
+    for all infinite cardinals c of the same universe.
+
+
+    The proof. Chernikov and Jiang cite the bounds for simple theories from Shelah, from Casanovas and from Keisler.
+    They also cite that simple theories without the independence property are stable, and that a theory which is not
+    simple has the tree property of the first or of the second kind. In Lean the upper bounds for simple theories come
+    from countable models over which a type does not fork and from the independence theorem, and the lower bound for
+    simple theories that are not supersimple from the maximal consistent subtrees of a tree of dividing formulas. For
+    theories that are not simple a criterion for the property SOP₁ and the finite Ramsey theorem for products give the
+    tree property of the second kind, or trees in which the formulas of two children of the same node are inconsistent.
+    The trees with at most λ nodes and λ^κ branches are not those of Proposition 10.9, although they use the same
+    cardinal μ. In the case λ^κ ≤ 2^κ of Corollary 10.17 a tree of sequences with the members 0 and 1 takes the place of
+    the Dedekind cuts of linear orders. The paper does not name theories for Corollary 10.18. Here they are the theory
+    of the generic coloured ultrametric spaces and the theory of a graph. The README has a table of the differences.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    The agent that wrote the proof and the statement file compared the definitions and the theorems with Definition
+    10.3, Conjecture 10.6, Proposition 10.15 and Corollaries 10.17 and 10.18 of Chernikov and Jiang. It tested the
+    definitions with small proofs in Lean. A set of formulas over A is a partial type, as defined here, if and only if
+    it is consistent with the complete theory of the model with constants for the elements of A. For theories without
+    finite models f_T(κ, λ) does not change if the sets of parameters may have fewer than λ elements, and it increases
+    with κ and with λ. Another agent, which had written nothing of this entry, read the statement file, this file and
+    the README. It compared the theorems and the definitions with Section 10 and with Definition 2.17 of the paper, the
+    definitions of simple, NIP and NTP₂ theories also with those of other entries of this repository, and the account of
+    the proof with the Lean files, but it did not check the proof. After its reading the sources on simple theories were
+    completed, and the description of one tree was corrected; the definitions and the theorems were not changed. No
+    person has checked that the statements say what the sources say. The proof has been checked by Lean's kernel, by the
+    program "lake comparator", which compares the statement file with the solution, and by the independent kernels
+    con-ron and nanoda.
+
+alignment:
+  namespace: "P0049"
+  statements:
+    - source: "Corollary 10.17 of A. Chernikov and C. Jiang, arXiv:2605.18123v1, for Conjecture 10.6(1)"
+      lean: "P0049.finitely_many_functions_of_gch"
+      module: "P0049.Challenge"
+      status: proved
+    - source: "Corollary 10.18 of A. Chernikov and C. Jiang"
+      lean: "P0049.exists_ntp2_not_ntp2_same_function"
+      module: "P0049.Challenge"
+      status: proved
+      note: "The corollary says that Conjecture 10.6(2) is false. In Lean this is stated with two theories that have the same function."
+    - source: "Proposition 10.15(7) of A. Chernikov and C. Jiang"
+      lean: "P0049.function_eq_power"
+      module: "P0049.Challenge"
+      status: proved
+      note: "Only for the functions f_T, in which the number of variables is arbitrary."
+    - source: "Proposition 10.15(1)-(5) of A. Chernikov and C. Jiang, in part"
+      lean: "P0049.function_mem_fiveFunctions"
+      module: "P0049.Challenge"
+      status: proved
+      note: "The theorem does not say for which theories each of the five functions occurs. This is proved in Formalized/P0049/Values.lean."
+    - source: "Corollary 10.17 with Proposition 10.15(6)-(9) of A. Chernikov and C. Jiang"
+      lean: "P0049.function_eq_power_of_gch"
+      module: "P0049.Challenge"
+      status: proved
+    - source: "Definition 10.3 of A. Chernikov and C. Jiang"
+      lean: "IsPartialType, IsTypeFamily, Theory.IsCountableComplete, Theory.typeCount, InfinitePairs, Theory.countingFunction"
+      module: "P0049.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "Simple theories and NTP₂ theories (Definition 2.17 and Fact 2.19(1) of A. Chernikov and C. Jiang)"
+      lean: "Formula.HasTreePropertyIn, Theory.HasTreeProperty, Theory.IsSimple, Formula.HasTreePropertyTwoIn, Theory.HasTreePropertyTwo, Theory.IsNTP2"
+      module: "P0049.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "NIP theories (usual definition)"
+      lean: "Formula.HasIndependencePropertyAt, Theory.HasIndependenceProperty, Theory.IsNIP"
+      module: "P0049.Challenge"
+      status: definition
+      note: "The full names begin with FirstOrder.Language."
+    - source: "The values of f_T for simple theories in Proposition 10.15(1)-(5) of A. Chernikov and C. Jiang"
+      lean: "P0049.fiveFunctions"
+      module: "P0049.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "P0049.Challenge",
+  "solution_module": "P0049.Solution",
+  "theorem_names": [
+    "P0049.finitely_many_functions_of_gch",
+    "P0049.exists_ntp2_not_ntp2_same_function",
+    "P0049.function_eq_power",
+    "P0049.function_mem_fiveFunctions",
+    "P0049.function_eq_power_of_gch"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
