@@ -10,8 +10,8 @@ A theory `T` has *dependent dividing* if the following holds: whenever a type ov
 divides over `M` and for which `φ(x; y)` does not have the independence property. A. Chernikov,
 *Theories without the tree property of the second kind*, Ann. Pure Appl. Logic 165 (2014),
 arXiv:1204.0832v3, introduced this notion (Definition 4.13) and proved that every theory with
-dependent dividing is NTP₂ (Proposition 4.14). He writes on page 16: "It is natural to ask if every
-NTP₂ theory T has dependent dividing." So the question is:
+dependent dividing is NTP₂ (Proposition 4.14). Chernikov writes on page 16: "It is natural to ask if
+every NTP₂ theory T has dependent dividing." So the question is:
 
 *Does every NTP₂ theory have dependent dividing?*
 
