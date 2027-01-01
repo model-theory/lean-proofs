@@ -38,8 +38,8 @@ subset `C` of the bounded closure `bdd(B)` such that `a` is independent from `B`
 realizations of the type of `a` over `C` have the same Lascar strong type over `C`. Palacín's proof
 for CM-trivial theories uses only one consequence of CM-triviality: for every finite tuple `b` in
 `B` there is a hyperimaginary `b'` in `bdd(B)` that is bounded over a finite tuple, such that
-`b ∈ bdd(b')` and `Cb(a/b') ⊆ bdd(Cb(a/B))`. The question at the end of Section 4 of his paper is
-whether this property holds in general. In a slightly different form, this question is already in
+`b ∈ bdd(b')` and `Cb(a/b') ⊆ bdd(Cb(a/B))`. The question at the end of Section 4 of Palacín's paper
+is whether this property holds in general. In a slightly different form, this question is already in
 D. Palacín and F. O. Wagner, *Elimination of hyperimaginaries and stable independence in simple
 CM-trivial theories*, Notre Dame J. Form. Log. 54 (2013), arXiv:1006.5526v5, Section 3. The answer
 is no.

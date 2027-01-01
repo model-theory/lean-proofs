@@ -259,8 +259,8 @@ fidelity:
     tuples in some model of the theory, and the condition that infinitely many formulas are consistent is again replaced
     by the condition for finitely many of them. For complete theories this gives the usual notions, by compactness. In
     the definition of NTP₂ theories A. Chernikov has k = 2, and here k is arbitrary; this gives the same theories, by
-    the proof of his Lemma 3.2. (2) Some texts call only simple theories low, for example the lecture notes of E.
-    Casanovas, Stable and simple theories (version of 5 September 2007, Definition 18.15). Here, as in the paper of
+    the proof of Chernikov's Lemma 3.2. (2) Some texts call only simple theories low, for example the lecture notes of
+    E. Casanovas, Stable and simple theories (version of 5 September 2007, Definition 18.15). Here, as in the paper of
     Ben-Yaacov, Pillay and Vassiliev, any theory can be low. For the answers this makes no difference. Day and Mutchnik
     define low theories without indiscernible sequences (Definition 24): a theory is not low if there are a formula φ(x;
     y), numbers k_0 < k_1 < … and, for every n, a sequence of tuples b_i such that any k_n of the formulas φ(x; b_i) are
