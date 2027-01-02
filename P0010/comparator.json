@@ -1,0 +1,12 @@
+{
+  "challenge_module": "P0010.Challenge",
+  "solution_module": "P0010.Solution",
+  "theorem_names": [
+    "P0010.interprets_field_on_interval",
+    "P0010.interprets_field_adjoin_i",
+    "P0010.exists_definable_ringEquiv",
+    "P0010.dimension_eq_two",
+    "P0010.interprets_stronglyMinimal_group"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

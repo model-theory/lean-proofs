@@ -1,0 +1,405 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Castle and Hasson's theorem, conjectured by Peterzil: another proof"
+  description: >-
+    Peterzil's conjecture says that a strongly minimal structure that is interpreted in an o-minimal structure and is
+    not locally modular interprets an algebraically closed field. This is Castle and Hasson's theorem: Benjamin Castle
+    and Assaf Hasson have announced it in Strongly minimal relics of T-convex fields, Model Theory 5 (2026), page 184.
+    Their proof has not yet appeared. This is another proof, in Lean, for all o-minimal structures; the order need not
+    be dense.
+
+
+    B. Zilber conjectured that every strongly minimal structure that is not locally modular interprets an algebraically
+    closed field. E. Hrushovski refuted this in general. In 2005, Y. Peterzil asked whether it holds for strongly
+    minimal structures that are interpretable in o-minimal structures. For an o-minimal expansion R of a real closed
+    field, Peterzil's conjecture says: if a structure M that is interpreted in R is strongly minimal and not locally
+    modular, then M interprets a copy of the algebraically closed field R[i]. Such a structure M has the o-minimal
+    dimension 2 (A. Hasson, A. Onshuus and Y. Peterzil; B. Castle), and the conjecture holds if M expands a group (P. E.
+    Eleftheriou, A. Hasson and Y. Peterzil). The last step, from a structure M of dimension 2 to a strongly minimal
+    group, is the one that Castle and Hasson announce.
+
+
+    Let U be an o-minimal structure, and let M be a strongly minimal structure that is interpreted in U and is not
+    locally modular. The first theorem here says that there is a real closed field J that is definable in U, whose
+    universe is an open interval of U and whose order is the order of U, such that the field J[i] is interpretable in M.
+    The universe of the interpreted field is a strongly minimal set, the isomorphism between it and J[i] is definable in
+    U, and there is a relation between the field and M that is interpretable in M and whose two projections have finite
+    fibres and images with finite complements. The second theorem says that R can be taken for J if U is an o-minimal
+    expansion of an ordered field R; this contains the conjecture for expansions of fields. In this case, every
+    algebraically closed field that is interpretable in M is isomorphic to R[i] by an isomorphism that is definable in R
+    (the third theorem), and the dimension of M is 2 (the fourth theorem). The fifth theorem says that a strongly
+    minimal group is interpretable in M, for every o-minimal structure U.
+
+
+    The statements are Theorem 1.2 and Corollary 1.3 of the paper named under sources. The proof differs in part from
+    the one in the paper: the group and the field are found in another way, without the field configuration theorem, and
+    the case of an arbitrary o-minimal structure does not use the trichotomy theorem of Y. Peterzil and S. Starchenko. The proof was written by AI agents and is checked by Lean. No human expert has checked it or the
+    statements. The formalization is part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Strongly minimal relics of T-convex fields"
+    authors: ["B. Castle", "A. Hasson"]
+    id: "doi:10.2140/mt.2026.5.179, arXiv:2410.22442v1"
+    type: paper
+    location: "Page 184 of the journal, at the end of Section 1.2; Corollary 3.7 of the arXiv version"
+    relationship: background
+    note: >-
+      On page 184 the authors announce that they have proved Peterzil's conjecture in dimension 2, and that this gives
+      the whole conjecture. Their proof has not yet appeared. Section 1.2 is not in the arXiv version.
+      Corollary 3.7: if Zilber's trichotomy holds for the strongly minimal structures that are interpreted in o-minimal
+      fields, then it holds for those that are interpreted in any o-minimal structure with a dense order. In Lean this
+      step has another proof, which includes orders that are not dense.
+  - title: "Zilber's trichotomy holds for strongly minimal structures interpreted in o-minimal structures"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0010/"
+    type: paper
+    location: "Version 5 of 1 January 2027, Theorem 1.2 and Corollary 1.3"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are Theorem 1.2 and Corollary 1.3 of the paper. The proof in Lean differs in part from the one in the paper; the places are listed under
+      fidelity.divergences and in the README. The paper says of itself that AI agents found its proofs and wrote most of
+      the text, and that no human expert has checked the proofs. The paper and the formalization come from the same
+      project, Open problems in model theory, and the author of the formalization takes part in it.
+  - title: "The o-minimal Zilber conjecture in dimension greater than 2"
+    authors: ["B. Castle"]
+    id: "doi:10.1016/j.aim.2026.111128, arXiv:2406.09285v1"
+    type: paper
+    location: "Conjecture 2, Section 1.2 and Theorem 1 of the arXiv version, which has the title The o-minimal Zilber conjecture in higher dimensions"
+    relationship: background
+    note: >-
+      The source of the question. Conjecture 2 is Peterzil's conjecture for expansions of fields. Section 1.2 divides it
+      into four steps and reduces it to Step 3, the one that Castle and Hasson announce. Theorem 1 is Step 2: the
+      dimension of M is not greater than 2. The definition of relics that is used here is in Section 1, after Theorem 1,
+      and that of strongly minimal structures is at the beginning of Section 1.1.
+  - title: "Strongly minimal reducts of valued fields"
+    authors: ["P. Kowalski", "S. Randriambololona"]
+    id: "doi:10.1017/jsl.2015.61, arXiv:1408.3298v2"
+    type: paper
+    location: "Page 1 of the arXiv version"
+    relationship: background
+    note: >-
+      Says that Y. Peterzil asked the question, for all o-minimal structures, in the problem session of a conference in
+      Norwich in July 2005.
+  - title: "Strongly minimal groups in o-minimal structures"
+    authors: ["P. E. Eleftheriou", "A. Hasson", "Y. Peterzil"]
+    id: "doi:10.4171/JEMS/1095, arXiv:1810.01650v3"
+    type: paper
+    location: "Section 1.2 and Theorem 9.5; Section 2.1 for the definition of o-minimal structures"
+    relationship: background
+    note: >-
+      Theorem 9.5 is the conjecture for structures of dimension 2 that expand a group (Step 4 of Castle). Section 1.2
+      has another form of the conjecture, which also says that the interpreted field is pure; by Remark 1.1 there, this
+      part was known.
+  - title: "Definable one dimensional structures in o-minimal theories"
+    authors: ["A. Hasson", "A. Onshuus", "Y. Peterzil"]
+    id: "doi:10.1007/s11856-010-0084-z, arXiv:math/0702748v1"
+    type: paper
+    location: "Abstract of the arXiv version, which has the title One dimensional structures in o-minimal theories"
+    relationship: background
+    note: "Stable structures of dimension 1 that are definable in o-minimal structures are locally modular (Step 1 of Castle)."
+  - title: "Zilber's restricted trichotomy in characteristic zero"
+    authors: ["B. Castle"]
+    id: "doi:10.1090/jams/1037, arXiv:2209.00730v1"
+    type: paper
+    location: "Definition 2.28 and Remark 2.29; Convention 2.1 and Fact 2.3; Theorem 9.9"
+    relationship: background
+    note: >-
+      The definition of local modularity by families of plane curves, and the conventions on interpretable sets and on
+      ranks. Theorem 9.9 is Zilber's conjecture for structures that are interpreted in algebraically closed fields of
+      characteristic 0. This is a special case of Peterzil's conjecture.
+  - title: "On groups and rings definable in o-minimal expansions of real closed fields"
+    authors: ["M. Otero", "Y. Peterzil", "A. Pillay"]
+    id: "doi:10.1112/blms/28.1.7"
+    type: paper
+    location: "Theorem 1.1 and Lemma 4.3"
+    relationship: background
+    note: >-
+      By Theorem 1.1 every infinite field that is definable in an o-minimal expansion of a real closed field R is
+      definably isomorphic to R or to R[i]. The third theorem here is the case of algebraically closed fields. Its proof
+      follows that of Lemma 4.3, as in the paper.
+  - title: "A trichotomy theorem for o-minimal structures"
+    authors: ["Y. Peterzil", "S. Starchenko"]
+    id: "doi:10.1112/S0024611598000549"
+    type: paper
+    relationship: background
+    note: >-
+      The paper quotes this theorem for the case of an arbitrary o-minimal structure. The proof in Lean does not use it.
+      It proves directly what is needed: a definable family of functions on an interval that is not coherent on any
+      smaller box gives a definable real closed field on an interval.
+  - title: "Definable sets in ordered structures. III"
+    authors: ["A. Pillay", "C. Steinhorn"]
+    id: "doi:10.1090/S0002-9947-1988-0943306-9"
+    type: paper
+    relationship: background
+    note: >-
+      The paper quotes the theorem that a structure is o-minimal if it is elementarily equivalent to an o-minimal
+      structure, for orders that are not dense. The proof in Lean does not use it, because the case of an arbitrary
+      o-minimal structure is treated without elementary extensions.
+  - title: "Geometric stability theory"
+    authors: ["M. Bays"]
+    id: "doi:10.4171/184-1/2"
+    type: other
+    location: "Theorem 3.12 in the version of the lecture notes on the page of the author"
+    relationship: background
+    note: >-
+      Local modularity by the modular law and by the absence of two-dimensional families of plane curves are the same.
+      Section 6 there has the theorem on group configurations, which the paper uses and the proof in Lean does not.
+  - title: "A new strongly minimal set"
+    authors: ["E. Hrushovski"]
+    id: "doi:10.1016/0168-0072(93)90171-9"
+    type: paper
+    relationship: background
+    note: "The counterexamples to the conjecture of Zilber, cited after B. Castle, arXiv:2406.09285v1, Section 1.1."
+  - title: "The structure of models of uncountably categorical theories"
+    authors: ["B. Zilber"]
+    type: paper
+    location: "Proceedings of the International Congress of Mathematicians, Warsaw 1983, Theorem 3.1 and Conjecture B"
+    relationship: background
+    note: "The conjecture of Zilber, cited after B. Castle, arXiv:2406.09285v1, Section 1.1."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib, a dependency. The definitions of o-minimal and of strongly minimal structures are taken from it, and the
+      statement file repeats them word for word.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0) of the proof, for o-minimal structures, real closed fields and saturated models.
+      Files of a later version, on the decomposition of definable sets into cells, on their dimension and on the
+      monotonicity of definable functions, and four lemmas on saturated models are copied to Formalized/Vendor/TauCeti.
+      The statement file does not use it.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C64"]
+
+status:
+  scope: >-
+    Theorem 1.2 and Corollary 1.3 of the paper in full. Theorem 1.2 is Peterzil's conjecture for all o-minimal
+    structures, with additional information on the interpreted field. Corollary 1.3 is about o-minimal expansions of a
+    real closed field R: the field R[i] is interpretable in M, every algebraically closed field that is interpretable in
+    M is isomorphic to R[i] by an isomorphism definable in R, the dimension of M is 2, and a strongly minimal group is
+    interpretable in M. The conjecture is Castle and Hasson's theorem (announced in Model Theory 5 (2026), page 184;
+    their proof has not yet appeared), and the proof here is another one.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0010.interprets_field_on_interval"
+      file: "P0010/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0010/comparator.json"
+    - declaration: "P0010.interprets_field_adjoin_i"
+      file: "P0010/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0010/comparator.json"
+    - declaration: "P0010.exists_definable_ringEquiv"
+      file: "P0010/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0010/comparator.json"
+    - declaration: "P0010.dimension_eq_two"
+      file: "P0010/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0010/comparator.json"
+    - declaration: "P0010.interprets_stronglyMinimal_group"
+      file: "P0010/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0010/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file,
+        this file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib,
+        TauCeti and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. People chose the problem, set the goals and decide what is published. They
+    did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. The order of the o-minimal structure, and in the second, the third and the fourth theorem also the
+    addition and the multiplication of the ordered field R, are definable with parameters; they need not be symbols of
+    the language. That R is real closed is not a hypothesis, but a part of the second theorem. The group in the fifth
+    theorem exists for all o-minimal structures; in the paper this is stated for expansions of real closed fields. The
+    field on an interval J of U is given by a field structure on the set J such that J is an ordered field with the
+    order of U and the graphs of the addition and of the multiplication are definable in U. In the paper a structure is
+    strongly minimal if, in every elementarily equivalent structure, all definable sets of elements are finite or
+    cofinite. In Lean this is the condition that for every formula φ(x; y) there is a number k such that each of the
+    sets φ(a; y) or its complement has at most k elements. By compactness this is the same. The same holds for strongly
+    minimal groups and for fields whose universe is a strongly minimal set. Local modularity is defined by families of
+    plane curves, as in the paper and by Castle. That this is equivalent to the definition by the modular law is not
+    proved. The definition uses the rank of definable sets, which is the Morley rank in the paper and in Castle. In Lean
+    it is defined by counting: the rank of a set is at least m if for some m coordinates there are infinitely many
+    values of the first one for which there are infinitely many values of the second one, and so on. For definable sets
+    in a strongly minimal structure this is the Morley rank (Section 2.1 of the paper). An interpreted structure, group
+    or ring is given by a set of tuples and a map of this set onto the structure, the group or the ring. For the
+    structure M the paper asks that the universe, the relations and the functions of M are interpretable in R. In Lean
+    this is asked for all relations that are definable in M, as by Castle. This is the same, because definable sets are
+    given by formulas. The dimension of M is the dimension of a definable set of tuples that contains exactly one
+    representative of every element of M; the fourth theorem says that there is such a set and that all of them have
+    dimension 2. The dimension of a set of tuples is defined by projections: it is at least d if the projection of the
+    set to some d coordinates contains an open box. That this is the usual dimension of definable sets is proved in
+    Formalized/P0010/General/Dimension.lean.
+
+
+    The first half of the proof is the same as in the paper, up to details: a family of plane curves whose
+    parameters are points of the plane; the lemma that a curve through a given point is determined, up to finitely
+    many possibilities, by the image of one generic vector under its derivative; the lemma on limits of algebraic
+    relations, which is proved by counting common points of a definable set and two curves; and the lemma on
+    calculations with derivatives that follows from it.
+
+
+    The group. The paper considers affine maps whose coefficients are derivatives of curves, shows that their parameters
+    form a field configuration, and quotes the field configuration theorem of Hrushovski. This gives a strongly minimal
+    field, and the group is its additive group. In Lean the sums of vectors are used, and nothing is quoted. A vector is
+    represented by the parameter of a curve. The parameter of a generic sum is algebraic over the parameters of the two
+    vectors. So the difference of two vectors is known in M up to finitely many possibilities. The definable maps that
+    preserve this difference for almost all pairs form a group that is interpretable in M, and this group has a strongly
+    minimal subgroup of finite index. All this takes place in a saturated elementary extension. The group in the fifth
+    theorem is the additive group of the field in M.
+
+
+    The field. In Lean the multiplication of vectors by certain matrices, which are quotients of derivatives of
+    curves, gives definable endomorphisms of the group. A strongly minimal group with sufficiently many definable
+    endomorphisms is the additive group of a field that is interpretable in M; this is a special case of a theorem
+    of Zilber, and it is proved here. The elements of the field act on the vectors as matrices with entries in R,
+    and this identifies the field with R[i]. The relation between the field and M comes in the paper from the field
+    configuration theorem. In Lean it is a general fact on strongly minimal sets that are interpretable in a
+    strongly minimal structure.
+
+
+    Arbitrary o-minimal structures. The paper passes to a saturated elementary extension, quotes the theorem of
+    Pillay and Steinhorn that such an extension is o-minimal, if the order is not dense, and quotes the trichotomy
+    theorem of Peterzil and Starchenko. The proof in Lean works in the given structure U. For dense orders, points
+    of boxes take the place of generic points, and a definable family of functions that is not coherent on any
+    smaller box gives the field on an interval. For orders that are not dense, definable functions are studied along
+    sequences of consecutive elements. Every definable map from U to M is eventually constant along such a sequence,
+    and it follows that M is interpreted in a dense o-minimal structure that is contained in U.
+
+
+    The corollary. The proof that every algebraically closed field that is interpretable in M is isomorphic to R[i] is
+    the one in the paper. For the dimension, see the second theorem: the relation between the field and M has finite
+    fibres, and so the dimension of M is that of R[i].
+
+
+    That o-minimal expansions of ordered fields are real closed, that elementary extensions of them are o-minimal,
+    and the facts on dimension, on generic points and on derivatives of definable functions are proved, too.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    An AI agent that had written neither the proof nor the statement file read the statement file by itself, compared
+    its definitions with the sources and its theorems with the question and with the paper, and tested them with small
+    proofs in Lean: a structure is strongly minimal in the sense of the file if and only if it is infinite and, in every
+    elementarily equivalent structure, all definable sets of elements are finite or cofinite; algebraically closed
+    fields are strongly minimal, and no infinite field is locally modular, because of the family of the lines; the field
+    of the real numbers is o-minimal (with the theorem of Tarski from TauCeti), and the field of the complex numbers,
+    interpreted in it, satisfies all hypotheses of the theorems; an infinite set without structure is strongly minimal,
+    locally modular and interprets no infinite group, so the hypothesis that M is not locally modular is needed; and
+    Castle's Conjecture 2 follows from the second theorem in a form in which M is given by a definable set, a definable
+    equivalence relation and definable functions and relations, and in which R[i] is the ring R[X]/(X² + 1). The agent
+    compared the account of the proof with the explanations in the Lean files, but it did not check the proof. This
+    file, the README and some explanations in the statement file were revised during the reading; the definitions and
+    the theorems were not changed. At that time the entry had only the theorem on the group and the first half of the
+    second theorem, for o-minimal expansions of ordered fields. The theorem for all o-minimal structures, the statements
+    of the second theorem on the universe of the field and on its relation to M, the theorems on the algebraically
+    closed fields in M and on the dimension, and their definitions were added later. The agent that wrote them tested
+    the first theorem with two small proofs in Lean: if every element of U that is not the last one has an immediate
+    successor, then every strongly minimal structure that is interpreted in U is locally modular; and if M is not
+    locally modular, then U contains an interval whose order is dense. It tested the definition of the dimension with a
+    line and a point in the plane. Another AI agent that had written neither the proof nor the statement file then read
+    the statement file, this file and the README completely, and compared the five theorems and all definitions with
+    version 5 of the paper and with the articles of Castle, of Castle and Hasson, and of Kowalski and Randriambololona.
+    It tested them with small proofs in Lean: the first theorem gives an algebraically closed field K with an
+    isomorphism onto J[i], in the words of the paper; the additive group of an interpreted ring with a strongly minimal
+    universe is a strongly minimal group; for a ring that is interpreted in itself the two definitions of strongly
+    minimal agree; there is no finite-to-finite correspondence between an infinite and a finite set; the dimension of a
+    set of tuples is unique, and that of the set of all n-tuples is n; and every strongly minimal structure that is
+    interpreted in an o-minimal structure on the integers is locally modular. It compared the account of the proof with
+    the explanations in the Lean files, but it did not check the proof. No person has checked that the statements say
+    what the paper says. The proof has been checked by Lean's kernel, by the program "lake comparator", which compares
+    the statement file with the solution, and by the independent kernels con-ron and nanoda. The first of the two agents
+    used an earlier version of the paper named under sources.
+
+alignment:
+  namespace: "P0010"
+  statements:
+    - source: "Theorem 1.2 of the paper; the question of Y. Peterzil (P. Kowalski and S. Randriambololona, arXiv:1408.3298v2, page 1)"
+      lean: "P0010.interprets_field_on_interval"
+      module: "P0010.Challenge"
+      status: proved
+      note: >-
+        The field K of the paper is J[i] itself, with an interpretation in M: an isomorphism from a field that is
+        interpreted in M onto J[i] is the same as such an interpretation. QuadraticAlgebra J (-1) 0 is the name in
+        Mathlib of the ring J[X]/(X² + 1). It is an algebraically closed field, because J is real closed.
+    - source: "Theorem 1.2 of the paper, last sentence, and the first statement of Corollary 1.3(i); Conjecture 2 of B. Castle, arXiv:2406.09285v1"
+      lean: "P0010.interprets_field_adjoin_i"
+      module: "P0010.Challenge"
+      status: proved
+    - source: "Corollary 1.3(i) of the paper, second statement; a case of Theorem 1.1 of M. Otero, Y. Peterzil and A. Pillay, doi:10.1112/blms/28.1.7"
+      lean: "P0010.exists_definable_ringEquiv"
+      module: "P0010.Challenge"
+      status: proved
+      note: >-
+        M is any structure that is interpreted in R. The statement does not need that M is strongly minimal.
+    - source: "Corollary 1.3(ii) of the paper, the dimension"
+      lean: "P0010.dimension_eq_two"
+      module: "P0010.Challenge"
+      status: proved
+    - source: "Corollary 1.3(ii) of the paper, the existence of the group; Step 3 in Section 1.2 of B. Castle, arXiv:2406.09285v1"
+      lean: "P0010.interprets_stronglyMinimal_group"
+      module: "P0010.Challenge"
+      status: proved
+      note: >-
+        Castle asks for a group if the dimension of M is 2. The theorem does not assume anything on the dimension, as in
+        the paper.
+    - source: "O-minimal structures (Section 1 of the paper; P. E. Eleftheriou, A. Hasson and Y. Peterzil, arXiv:1810.01650v3, Section 2.1)"
+      lean: "FirstOrder.Language.IsOMinimal, with Set.IsOpenIntervalOrRay and Set.IsFiniteUnionOfPointsAndIntervals"
+      module: "P0010.Challenge"
+      status: definition
+    - source: "Strongly minimal structures, groups and sets (Section 1 of the paper)"
+      lean: "FirstOrder.Language.IsStronglyMinimal, FirstOrder.Language.InterpGroup.IsStronglyMinimal, P0010.InterpRing.IsStronglyMinimal"
+      module: "P0010.Challenge"
+      status: definition
+    - source: "Local modularity (Section 1 of the paper; B. Castle, arXiv:2209.00730v1, Definition 2.28 and Remark 2.29) and the rank of a definable set (Section 2.1 of the paper)"
+      lean: "P0010.IsLocallyModular, with P0010.IteratedInfinite, P0010.RankGE and P0010.HasRank"
+      module: "P0010.Challenge"
+      status: definition
+    - source: "Structures, groups and fields that are interpreted in a structure (Section 1 of the paper)"
+      lean: "P0010.InducedReduct, FirstOrder.Language.InterpGroup, P0010.InterpRing"
+      module: "P0010.Challenge"
+      status: definition
+    - source: "The set Γ in Theorem 1.2(iv) of the paper"
+      lean: "P0010.InterpRing.IsDefinableRel, P0010.IsFiniteCorrespondence"
+      module: "P0010.Challenge"
+      status: definition
+    - source: "The dimension of M (Section 1 of the paper)"
+      lean: "P0010.HasDim, with P0010.DimGE"
+      module: "P0010.Challenge"
+      status: definition
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."
