@@ -20,6 +20,7 @@ P0082, P0093, P0094 and P0096 share four geometric results, all proved in Lean. 
 | [P0010](P0010) | Castle and Hasson's theorem, conjectured by Peterzil: another proof | [Challenge.lean](P0010/Challenge.lean) |
 | [P0021](P0021) | Zilber's trichotomy for structures interpretable in algebraically closed valued fields | [Challenge.lean](P0021/Challenge.lean) |
 | [P0025](P0025) | The theory ∀E₁(ℕ) has no nonstandard computable model | [Challenge.lean](P0025/Challenge.lean) |
+| [P0026](P0026) | Disjunctive correctness for sentences without closed terms implies the consistency of Peano arithmetic | [Challenge.lean](P0026/Challenge.lean) |
 | [P0027](P0027) | An uncountable model of Peano arithmetic without minimal cofinal extensions | [Challenge.lean](P0027/Challenge.lean) |
 | [P0028](P0028) | Lofty models of Peano arithmetic without recursively saturated simple extensions | [Challenge.lean](P0028/Challenge.lean) |
 | [P0030](P0030) | Scott's problem and the continuum hypothesis | [Challenge.lean](P0030/Challenge.lean) |

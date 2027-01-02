@@ -1,0 +1,24 @@
+{
+  "challenge_module": "P0026.Challenge",
+  "solution_module": "P0026.Solution",
+  "theorem_names": [
+    "P0026.syntax_exists",
+    "P0026.syntax_invariant",
+    "P0026.readings",
+    "P0026.consistency",
+    "P0026.consistency_of_dc",
+    "P0026.counterexample",
+    "P0026.undefinability",
+    "P0026.no_extension_definable",
+    "P0026.diagram_exists",
+    "P0026.no_extension_generated",
+    "P0026.no_extension_inconsistent",
+    "P0026.relational",
+    "P0026.standard_truth"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

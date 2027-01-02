@@ -1,0 +1,397 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disjunctive correctness for sentences without closed terms implies the consistency of Peano arithmetic"
+  description: >-
+    A model of Peano arithmetic can regard nonstandard numbers as codes of sentences. A full
+    truth class obeys the inductive clauses for truth on all these sentences. Enayat asks
+    whether every countable recursively saturated model has such a class correct for disjunctions
+    of nonstandard length on certain sets of sentences, and whether particular partial classes
+    extend to full ones. The answers in the language with functions are both negative. Even the
+    outward implication for left-associated disjunctions of sentences without closed terms forces
+    the consistency sentence for PA to hold in the model. Some countable recursively saturated
+    models violate that sentence. The frugal part of any full truth class is undefinable, and
+    Enayat's partial classes have no full extension. In the relational language every countable
+    recursively saturated model has a full truth class with constants correct for disjunctions
+    involving only finitely many distinct names.
+
+
+    The Lean statements use the numeral clause in the language with functions. AI agents wrote
+    the formal proof and the statements. No human expert has checked the formalization. This is
+    part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Disjunctive correctness for sentences without closed terms implies the consistency of Peano arithmetic"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0026/"
+    type: paper
+    location: "Version 3 of 1 January 2027, Theorems 1.2–1.4, Corollary 3.2, Lemma 5.1, Corollaries 5.3, 5.5 and 5.6"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The formalization covers the numeral-clause conclusions specified under status.scope.
+      The paper and the formalization are from the same project. The paper records that AI
+      agents found its results and proofs and wrote most of the text, and that no human expert
+      has checked the proofs.
+  - title: "Satisfaction classes with approximate disjunctive correctness"
+    authors: ["A. Enayat"]
+    id: "arXiv:2308.07463v3"
+    type: paper
+    location: "Definitions 2.2.4–2.2.5 and 3.1, Theorems 3.3 and 3.4, Question 3.7, Theorem 4.5 and Remark 4.6"
+    relationship: background
+    note: >-
+      Source of the questions, the numeral clause and the construction in the functional language.
+  - title: "Curious satisfaction classes"
+    authors: ["A. Enayat"]
+    id: "arXiv:2308.07463v1"
+    type: paper
+    location: "Theorem 4.1 and Question 4.5"
+    relationship: background
+    note: >-
+      First version of the preceding paper. It gives the relational formulation.
+  - title: "Truth, disjunction, and induction"
+    authors: ["A. Enayat", "F. Pakhomov"]
+    id: "arXiv:1805.09890v1"
+    type: paper
+    location: "Theorem 1 and footnote 3"
+    relationship: background
+    note: >-
+      Cited after Section 1 of the first paper. It relates disjunctive correctness on all sentences to
+      bounded induction for the numeral clause.
+  - title: "Notes on bounded induction for the compositional truth predicate"
+    authors: ["B. Wcisło", "M. Łełyk"]
+    id: "arXiv:1712.00470v1"
+    type: paper
+    location: "Section 3 and Theorem 13"
+    relationship: background
+    note: >-
+      Cited after Sections 1 and 4 of the first paper. Bounded induction implies consistency. The proof
+      uses truth predicates indexed by internal complexity.
+  - title: "The two halves of disjunctive correctness"
+    authors: ["C. Cieśliński", "M. Łełyk", "B. Wcisło"]
+    id: "arXiv:2108.13718v1"
+    type: paper
+    location: "Theorem 8, Corollary 18 and Sections 4 and 6"
+    relationship: background
+    note: >-
+      Cited after Sections 1 and 4 of the first paper. Sequential induction from the outward implication
+      supplies the argument used here for frugal sentences.
+  - title: "Pathologies in satisfaction classes"
+    authors: ["A. Abdul-Quader", "M. Łełyk"]
+    id: "arXiv:2303.18069v1"
+    type: paper
+    location: "Proposition 43"
+    relationship: background
+    note: >-
+      Cited after Section 1 of the first paper. The proposition sketches a local version for regular
+      classes with a further hypothesis on induction axioms.
+  - title: "Construction of satisfaction classes for nonstandard models"
+    authors: ["H. Kotlarski", "S. Krajewski", "A. H. Lachlan"]
+    id: "doi:10.4153/CMB-1981-045-3"
+    type: paper
+    location: "Canadian Mathematical Bulletin 24 (1981), 283–293"
+    relationship: background
+    note: >-
+      Cited after Section 1 of the first paper. Existence of full satisfaction classes for countable
+      recursively saturated models in a relational language.
+  - title: "New constructions of satisfaction classes"
+    authors: ["A. Enayat", "A. Visser"]
+    id: "doi:10.1007/978-94-017-9673-6_16"
+    type: paper
+    location: "Sections 3 and 4, including Corollary 3.4 and the extension method, in Unifying the Philosophy of Truth (2015), 321–335"
+    relationship: background
+    note: >-
+      Cited after Section 6 of the first paper. The Lean proof uses this method for the relational case.
+  - title: "An introduction to recursively saturated and resplendent models"
+    authors: ["J. Barwise", "J. Schlipf"]
+    id: "doi:10.2307/2272253"
+    type: paper
+    location: "Journal of Symbolic Logic 41 (1976), 531–536"
+    relationship: background
+    note: >-
+      Resplendence of countable recursively saturated models, used in Section 6 of the first paper. The
+      needed version is proved in Lean.
+  - title: "Satisfaction classes in nonstandard models of first-order arithmetic"
+    authors: ["F. Engström"]
+    id: "arXiv:math/0209408v1"
+    type: paper
+    location: "Proposition 2.4 and Theorem 2.7"
+    relationship: background
+    note: >-
+      Cited after Fact 5.2(a) of the first paper for the existence of countable recursively saturated
+      elementary extensions. Fact 6.3 credits Barwise and Schlipf and also Ressayre for resplendence,
+      citing Engström.
+  - title: "Nonconservativity of CT⁻ + PS over PA"
+    authors: ["C. Cieśliński"]
+    id: "arXiv:2612.11590v1"
+    type: paper
+    location: "Corollary 3 and Section 4"
+    relationship: background
+    note: >-
+      Background for Remark 4.10 and the discussion in Section 1 of the first paper. The
+      characterization by bounded induction is outside this formalization.
+  - title: "Automorphisms of countable recursively saturated models of PA: a survey"
+    authors: ["H. Kotlarski"]
+    id: "doi:10.1305/ndjfl/1040136912"
+    type: paper
+    location: "Definition 2, page 505"
+    relationship: background
+    note: >-
+      Definition of recursive saturation using one variable and finitely many parameters.
+  - title: "Order types of models of fragments of Peano arithmetic"
+    authors: ["L. Galeotti", "B. Löwe"]
+    id: "doi:10.1017/bsl.2021.48"
+    type: paper
+    location: "Section 2.1"
+    relationship: background
+    note: >-
+      The axioms of arithmetic discussed in the statement file.
+
+related_formalizations:
+  - id: "https://github.com/FormalizedFormalLogic/Foundation"
+    relationship: builds-on
+    note: >-
+      The proof uses Foundation's arithmetic, internal syntax and one-sided sequent calculus.
+      The statement imports only Mathlib. The solution identifies both presentations.
+  - id: "https://github.com/FormalizedFormalLogic/AlphaCentauri"
+    relationship: builds-on
+    note: >-
+      Files copied from AlphaCentauri supply internal proof theory and model theory.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C62", "03F30", "03H15"]
+
+status:
+  scope: >-
+    Theorems 1.2 and 1.3 for full truth classes with the numeral clause, the existence
+    assertion of Theorem 1.4, and the resulting answers to Enayat's questions. The negative
+    answer for correctness on all sentences already follows from work of Enayat and Pakhomov
+    and of Wcisło and Łełyk. Section 1 and Remark 4.10 of the paper explain the connection
+    with the work of Cieśliński, Łełyk and Wcisło for the numeral clause on frugal sentences.
+    The proof includes Lemma 5.1, the counterexample and exclusion assertions of Corollary 5.3,
+    and the nonextension conclusions of Corollaries 3.2, 5.5 and 5.6 for full extensions.
+    Outside the formalization are the term clause, the generalizations to partial domains,
+    the unrestricted functional existence assertion in Corollary 5.3, the bounded induction
+    results, and extension of a particular partial class in the relational case.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0026.syntax_exists"
+      file: "P0026/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0026/comparator.json"
+    - declaration: "P0026.syntax_invariant"
+      file: "P0026/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0026/comparator.json"
+    - declaration: "P0026.readings"
+      file: "P0026/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0026/comparator.json"
+    - declaration: "P0026.consistency"
+      file: "P0026/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0026/comparator.json"
+    - declaration: "P0026.consistency_of_dc"
+      file: "P0026/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0026/comparator.json"
+    - declaration: "P0026.counterexample"
+      file: "P0026/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0026/comparator.json"
+    - declaration: "P0026.undefinability"
+      file: "P0026/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0026/comparator.json"
+    - declaration: "P0026.no_extension_definable"
+      file: "P0026/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0026/comparator.json"
+    - declaration: "P0026.diagram_exists"
+      file: "P0026/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0026/comparator.json"
+    - declaration: "P0026.no_extension_generated"
+      file: "P0026/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0026/comparator.json"
+    - declaration: "P0026.no_extension_inconsistent"
+      file: "P0026/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0026/comparator.json"
+    - declaration: "P0026.relational"
+      file: "P0026/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0026/comparator.json"
+    - declaration: "P0026.standard_truth"
+      file: "P0026/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0026/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6", "gpt-6"]
+      tool_setup: >-
+        AI agents worked with the Lean compiler, Lake, Mathlib, Foundation, AlphaCentauri
+        and the shared library of the project. A second stage connected the proof to a
+        standalone statement file and formalized the left-associated argument.
+  notes: >-
+    People selected the problem and the publication policy. The agents worked from the
+    paper and the existing formalization. The statement file specifies all operations
+    on the syntax inside a model without importing a formal arithmetic library.
+
+fidelity:
+  divergences: >-
+    The language with functions uses 0, 1, +, multiplication, equality and strict order.
+    The paper uses 0, successor, +, multiplication and equality. Internal formulas are in
+    negation normal form, with primitive conjunction and universal quantification.
+    The quantifier clauses use the numerals of the elements. Truth classes need not be
+    regular. The relational language has two ternary graphs, equality and names for elements.
+    The underlying PA model and recursive saturation are specified in the language with
+    functions for both presentations. The recursive types have one variable and finitely
+    many parameters. The library proves equivalence with its version using more variables.
+
+
+    A formula with a standard finite list of variables in Lemma 5.1 is represented by a
+    template with that many placeholders and no free indices. Substitution of just the two
+    constants in a frugal template already gives every sentence. The third reading uses a
+    definable closure test for subterms and counts its distinct closed terms externally.
+    Disjunctions are represented by an internal record of each node and its set of leaves.
+    The proof for Theorem 1.2 uses only the outward direction with parentheses grouped to
+    the left. It obtains sequential induction by appending negated stages on the right.
+    Foundation's consistency predicate uses a one-sided sequent calculus. Its equivalence to
+    the definable closure criterion in the statement is proved in both directions.
+
+
+    In the Lean version of Construction 5.4 the diagram names the images of elements by
+    constants. The paper uses the numerals of the target model. The statement
+    gives the properties of the diagram that are used, and the solution obtains them from
+    a Henkin completion and an isomorphism. A presentation of the sentence by substitution
+    suffices for acceptance when the corresponding named instance is in the diagram.
+    Remark 5.7 discusses different presentations. The separate definability obstruction
+    applies also to a choice of presentation that retains the frugal decisions.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["An independent AI agent who wrote neither the statements nor the proof"]
+  notes: >-
+    The review checked the thirteen statements against the paper and the library. Separate
+    Lean tests recover the two original families of instances with arbitrarily named free
+    variables in the counterexample, the nonextension result for actual completions and
+    isomorphisms, the relational existence theorem and the standard example. An additional
+    test proves that frugality is equivalent to being a sentence with no closed subterm,
+    including at nonstandard depths. These checks use the same three standard axioms.
+    No human expert has checked the formalization.
+
+alignment:
+  namespace: "P0026"
+  statements:
+    - source: "Coding of syntax used throughout Sections 2–6"
+      lean: "P0026.syntax_exists"
+      module: "P0026.Challenge"
+      status: proved
+    - source: "Independence of the choices in the formal coding"
+      lean: "P0026.syntax_invariant"
+      module: "P0026.Challenge"
+      status: proved
+    - source: "Lemma 5.1, with two constants in the functional language"
+      lean: "P0026.readings"
+      module: "P0026.Challenge"
+      status: proved
+    - source: "Theorem 1.2, numeral clause for full truth classes"
+      lean: "P0026.consistency"
+      module: "P0026.Challenge"
+      status: proved
+    - source: "Theorem 1.2 applied to a set containing all frugal sentences"
+      lean: "P0026.consistency_of_dc"
+      module: "P0026.Challenge"
+      status: proved
+    - source: "Corollary 5.3, counterexample and exclusion assertions for the numeral clause"
+      lean: "P0026.counterexample"
+      module: "P0026.Challenge"
+      status: proved
+    - source: "Theorem 1.3, numeral clause for full truth classes"
+      lean: "P0026.undefinability"
+      module: "P0026.Challenge"
+      status: proved
+    - source: "Corollary 3.2, obstruction to full extensions"
+      lean: "P0026.no_extension_definable"
+      module: "P0026.Challenge"
+      status: proved
+    - source: "Construction 5.4, existence of the diagram data"
+      lean: "P0026.diagram_exists"
+      module: "P0026.Challenge"
+      status: proved
+    - source: "Construction 5.4 and Corollary 5.5, with constants naming the images"
+      lean: "P0026.no_extension_generated"
+      module: "P0026.Challenge"
+      status: proved
+    - source: "Corollary 5.6, using the outward implication alone"
+      lean: "P0026.no_extension_inconsistent"
+      module: "P0026.Challenge"
+      status: proved
+    - source: "Theorem 1.4, existence assertion"
+      lean: "P0026.relational"
+      module: "P0026.Challenge"
+      status: proved
+    - source: "Check on the standard model of arithmetic"
+      lean: "P0026.standard_truth"
+      module: "P0026.Challenge"
+      status: proved
+    - source: "Models of arithmetic and recursive saturation"
+      lean: "PA.lang, PA.instStructure, PA.Model, PA.code, PA.IsRecursivelySaturated"
+      module: "P0026.Challenge"
+      status: definition
+    - source: "Internal syntax in the language with functions"
+      lean: "P0026.Coded.Grammar, P0026.Coded.ArithSyntax, P0026.Coded.Free"
+      module: "P0026.Challenge"
+      status: definition
+    - source: "Disjunctions and restricted correctness"
+      lean: "P0026.Coded.bit, P0026.Coded.disj, P0026.Coded.dc, P0026.Coded.leftOut"
+      module: "P0026.Challenge"
+      status: definition
+    - source: "Definition 2.1 and Lemma 5.1"
+      lean: "P0026.Coded.Full, P0026.Coded.ArithSyntax.frugal, P0026.Coded.ArithSyntax.instances, P0026.Coded.ArithSyntax.few"
+      module: "P0026.Challenge"
+      status: definition
+    - source: "Internal proof system"
+      lean: "P0026.Coded.SeqRules, P0026.Coded.consistent, P0026.Coded.ArithSyntax.pa"
+      module: "P0026.Challenge"
+      status: definition
+    - source: "Construction 5.4"
+      lean: "P0026.Coded.Diagram, P0026.Coded.Free.generated"
+      module: "P0026.Challenge"
+      status: definition
+    - source: "Relational presentation, Section 6"
+      lean: "P0026.Coded.RelSyntax, P0026.Coded.RelFull, P0026.Coded.RelFew"
+      module: "P0026.Challenge"
+      status: definition
+
+acknowledgements: >-
+  The formalization uses Mathlib, Foundation and AlphaCentauri.
