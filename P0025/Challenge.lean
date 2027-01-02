@@ -30,10 +30,10 @@ For `∀E₁(ℕ)`, Kaye reduced the question to the existence of a certain slow
 graph is defined by an `E₁` formula (Proposition 6.7, with a sketch of the proof). D'Aquino proved
 that the answer is no for the analogous theory in a language with one more function symbol.
 
-**The answer is no.** The theorems below are those of the introduction of the paper *A dichotomy for
-nonstandard models of weak arithmetic, and a problem of Kaye*, and its Proposition 2.3, in the order
-of the paper. They are about the nonstandard models of the theory `PA⁻`, whose axioms say that the
-model is the nonnegative part of a discretely ordered ring, and of the two stronger theories
+**The answer is no.** The paper *Tennenbaum phenomena in weak arithmetic: a dichotomy and a
+problem of Kaye* states these results in its introduction and Proposition 2.3. We follow the order
+of the paper. The results concern nonstandard models of the theory `PA⁻`, whose axioms say that
+the model is the nonnegative part of a discretely ordered ring, and of the two stronger theories
 `∀E₁(ℕ)` and `IE₁⁻`.
 
 * `P0025.exists_formula_dichotomy` (Theorem 1.2): a nonstandard model of `PA⁻` either has a

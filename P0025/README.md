@@ -2,7 +2,7 @@
 
 This folder contains a proof in [Lean 4](https://lean-lang.org/) of all theorems in the introduction, that is, Theorems 1.2, 1.3 and 1.7 and Corollaries 1.4 to 1.6, and of Proposition 2.3 of the paper
 
-> *Tennenbaum phenomena in weak arithmetic: a dichotomy and a problem of Kaye*, version 6 of 1 January 2027, <https://model-theory.github.io/papers/P0025/>.
+> *Tennenbaum phenomena in weak arithmetic: a dichotomy and a problem of Kaye*, anonymath:N0TZ3NJXE6N9v1, <https://anonymath.ai/papers/N0TZ3NJXE6N9>.
 
 **The statements in Lean are those of the paper. The proof differs in part from the one in the paper**; the places are listed [below](#where-the-proof-leaves-the-paper).
 
