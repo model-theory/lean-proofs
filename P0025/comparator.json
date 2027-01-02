@@ -1,0 +1,26 @@
+{
+  "challenge_module": "P0025.Challenge",
+  "solution_module": "P0025.Solution",
+  "theorem_names": [
+    "P0025.exists_formula_dichotomy",
+    "P0025.exists_sentence_hasPASegment",
+    "P0025.hasPASegment_of_models_trueForallE₁",
+    "P0025.not_exists_nonstandard_computable_model",
+    "P0025.hasPASegment_of_models_IE₁Minus",
+    "P0025.not_exists_nonstandard_computable_model_IE₁Minus",
+    "P0025.tfae_oracle_trueForallE₁",
+    "P0025.tfae_oracle_IE₁Minus",
+    "P0025.haltingSet_turingReducible_add_and_mul",
+    "P0025.isRecursivelySaturated_add",
+    "P0025.exists_E₁_function",
+    "P0025.not_computable_add_and_mul",
+    "P0025.isNonstandard_iff_isEmpty_equiv",
+    "P0025.isModelIE₁Minus_of_models_trueForallE₁",
+    "P0025.exists_nonstandard_model_equiv_nat"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

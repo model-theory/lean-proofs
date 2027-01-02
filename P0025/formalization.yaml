@@ -1,0 +1,504 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The theory ∀E₁(ℕ) has no nonstandard computable model"
+  description: >-
+    S. Tennenbaum proved in 1959 that Peano arithmetic has no nonstandard computable model. For which other theories of
+    arithmetic is this true, too? The theory ∀E₁(ℕ) is the set of all sentences "for all x, φ(x)" of the
+    language {0, S, +, ·, <} that are true in ℕ and in which φ is a bounded existential formula, that is, a
+    quantifier-free formula with quantifiers "there is x < t" in front of it, where the term t does not contain x. R.
+    Kaye asked in 1990 whether this theory has a nonstandard computable model. Before, G. Wilmers and J. Paris had
+    proved that the theory of induction for bounded existential formulas with parameters has none, and J. Shepherdson
+    had constructed one for induction for quantifier-free formulas. Kaye reduced the question to the existence of a
+    certain slowly growing function. The answer is no. This entry contains the theorems on which the answer rests and
+    their consequences. The first one is a dichotomy for the nonstandard models of the theory PA⁻, that is, for the
+    nonnegative parts of discretely ordered rings. Such a model either has a nonstandard initial segment that satisfies
+    Peano arithmetic, or one fixed formula with bounded quantifiers defines its standard part. One true sentence of
+    ∀E₁(ℕ) excludes the second case. So every nonstandard model of ∀E₁(ℕ) has a nonstandard initial segment that
+    satisfies Peano arithmetic, and by Tennenbaum's argument it is not computable. The same is proved for the theory
+    IE₁⁻ of induction for bounded existential formulas without parameters. A set B of natural numbers computes a
+    nonstandard model of ∀E₁(ℕ) with the universe ℕ if and only if B is of PA degree over the halting problem, and for
+    IE₁⁻ if and only if B is of PA degree. In particular, the halting problem is computable from the addition, and also
+    from the multiplication, of every nonstandard model of ∀E₁(ℕ) with the universe ℕ. The addition of every nonstandard
+    model of the two theories is recursively saturated. The last main theorem is about ℕ alone: there is a function with
+    a bounded existential definition that differs from a constant multiple of the square root of log x by a bounded
+    amount. Three more theorems are checks of the definitions.
+
+
+    The statements are those of the paper named under sources. The proof differs in part from the one in the paper; the
+    places are listed under fidelity.divergences. The proof was written by AI agents and is checked by Lean. No human
+    expert has checked it or the statements. The formalization is part of the project Open problems in model theory,
+    https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Tennenbaum phenomena in weak arithmetic: a dichotomy and a problem of Kaye"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0025/"
+    type: paper
+    location: "Version 6 of 1 January 2027, Question 1.1, Theorems 1.2, 1.3 and 1.7, Corollaries 1.4, 1.5 and 1.6, and Proposition 2.3, with the definitions in Sections 1 and 2"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The statements in Lean are those of the paper: all theorems and corollaries of its introduction, and Proposition
+      2.3. The proof in Lean differs in part from the one in the paper; the places are listed under
+      fidelity.divergences and in the README. The paper says of itself that AI agents found its results and proofs and
+      wrote most of the text, and that no human expert has checked the proofs. The paper and the formalization come from
+      the same project, Open problems in model theory, and the author of the formalization takes part in it.
+  - title: "Diophantine induction"
+    authors: ["R. Kaye"]
+    id: "doi:10.1016/0168-0072(90)90076-E"
+    type: paper
+    location: "Problem 6.6, page 39; Theorem 5.4, page 29; Propositions 6.5 and 6.7; pages 1 and 2 for the definitions"
+    relationship: background
+    note: >-
+      The source of the question: "Are there any nonstandard recursive models of ∀E₁(ℕ)?" Pages 1 and 2 have the
+      definitions of the bounded existential formulas, of the theory PA⁻ and of parameter-free induction. Proposition
+      6.7, whose proof is sketched, says that there are no such models if there is a function from ℕ onto ℕ with certain
+      properties, which grows slowly and has a graph that is defined by a bounded existential formula. The paper named
+      first also obtains such a function (Remark 5.5 there). The proof in Lean uses the idea, but not the proposition.
+      Theorem 5.4, on a form of induction with parameters that follows from parameter-free induction, is proved in the
+      library and used for the theorems on IE₁⁻. By page 38, the axioms of IE₁⁻ follow from ∀E₁(ℕ).
+  - title: "Toward the limits of the Tennenbaum phenomenon"
+    authors: ["P. D'Aquino"]
+    id: "doi:10.1305/ndjfl/1039700698"
+    type: paper
+    location: "Definition 1.1, Theorem 1.2, and Theorems 3.3 and 3.5"
+    relationship: background
+    note: >-
+      It says that the question of Kaye is open. Theorem 1.2, which is due to Kaye, gives the equivalence with the same
+      question for the theory of parameter-free induction for bounded existential formulas. Theorems 3.3 and 3.5 give a
+      negative answer for the analogous theories in the language with a symbol for the function that maps x and y to
+      the power of x whose exponent is the integer part of the binary logarithm of y.
+  - title: "Open problems"
+    authors: ["P. Clote", "J. Krajíček"]
+    id: "doi:10.1093/oso/9780198536901.003.0001"
+    type: paper
+    location: "In: Arithmetic, Proof Theory, and Computational Complexity, 1993, Problem 32, page 12"
+    relationship: background
+    note: >-
+      It asks, after G. Wilmers, whether the theory of parameter-free induction for bounded existential formulas has a
+      nonstandard computable model.
+  - title: "Tennenbaum phenomena in models of arithmetic"
+    authors: ["L. Kriško"]
+    id: "https://hdl.handle.net/20.500.11956/188294"
+    type: other
+    location: "Bachelor thesis, Charles University, Prague, 2024, pages 3 to 6"
+    relationship: background
+    note: "An overview of the known results. It lists the question among the unanswered ones (page 6)."
+  - title: "Bounded existential induction"
+    authors: ["G. Wilmers"]
+    id: "doi:10.2307/2273790"
+    type: paper
+    location: "J. Symb. Log. 50 (1985), pages 72 to 90"
+    relationship: background
+    note: >-
+      Cited after L. Kriško, page 5. The addition of a nonstandard model of induction for bounded existential formulas
+      is not computable, if the universe of the model is ℕ.
+  - title: "O struktuře modelů omezené E₁-indukce"
+    authors: ["J. B. Paris"]
+    id: "doi:10.21136/CPM.1984.118206"
+    type: paper
+    location: "Pages 374 and 378"
+    relationship: background
+    note: "The same for the multiplication. The paper is in Czech."
+  - title: "A non-standard model for a free variable fragment of number theory"
+    authors: ["J. C. Shepherdson"]
+    type: paper
+    location: "Bull. Acad. Polon. Sci. Sér. Sci. Math. Astronom. Phys. 12 (1964), pages 79 to 86"
+    relationship: background
+    note: "Cited after L. Kriško, page 4. A nonstandard computable model of induction for quantifier-free formulas."
+  - title: "Non-Archimedean models for arithmetic"
+    authors: ["S. Tennenbaum"]
+    type: paper
+    location: "Notices Amer. Math. Soc. 6 (1959), page 270"
+    relationship: background
+    note: "Cited after D'Aquino, page 81. The theorem on Peano arithmetic."
+  - title: "On the complexity of models of arithmetic"
+    authors: ["K. McAloon"]
+    id: "doi:10.2307/2273150"
+    type: paper
+    location: "J. Symb. Log. 47 (1982), pages 403 to 415"
+    relationship: background
+    note: >-
+      Cited after D'Aquino, page 85. Nonstandard models of induction for formulas with bounded quantifiers have
+      nonstandard initial segments that satisfy Peano arithmetic. The paper named first uses this theorem; it cites
+      McAloon for countable models and P. D'Aquino (Ann. Pure Appl. Logic 61 (1993), pages 49 to 62) for all models. The
+      proof in Lean does not need it.
+  - title: "Modèles récursivement saturés de l'addition et de la multiplication des entiers naturels"
+    authors: ["P. Cegielski", "K. McAloon", "G. Wilmers"]
+    id: "doi:10.1016/S0049-237X(09)70503-8"
+    type: paper
+    location: "In: Logic Colloquium '80, 1982, Théorème 1, page 59"
+    relationship: background
+    note: >-
+      The addition of every nonstandard model of induction for formulas with bounded quantifiers is recursively
+      saturated. For induction for bounded existential formulas with parameters, the same is a theorem of the article of
+      G. Wilmers named above. The theorem of this entry is about IE₁⁻, which is contained in these two theories, and
+      about ∀E₁(ℕ).
+  - title: "Fragments of Peano's arithmetic and the MRDP theorem"
+    authors: ["H. Gaifman", "C. Dimitracopoulos"]
+    type: paper
+    location: "In: Logic and Algorithmic, Monogr. Enseign. Math. 30, Geneva, 1982, pages 187 to 206"
+    relationship: background
+    note: >-
+      Cited after Result 1.2 of R. Kaye's paper. It proves the theorem of Matiyasevich, Robinson, Davis and Putnam in a
+      weak theory of arithmetic. The proof in Lean uses the theorem itself.
+  - title: "Single-fold Diophantine representations"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Single-fold-Diophantine-representations-September-24-2026/paper.pdf"
+    type: paper
+    location: "Propositions 4.2 and 5.2"
+    relationship: background
+    note: >-
+      A preprint of 2026 on Diophantine representations with unique witnesses. An answer to the question of Kaye can
+      also be derived from these two propositions; Section 1.6 of the paper explains how.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0). The proof uses its theorems on the rational points of the elliptic curve y² = x³
+      - x + 1 and on the canonical height, on computability with oracles, among them Post's theorem on the arithmetical
+      hierarchy, and on the ring of differences of a semiring. The statement file does not use it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib, a dependency. The proof uses its proof of the theorem of Matiyasevich, Robinson, Davis and Putnam, its
+      theorem on the halting problem, its files on models of arithmetic, on codes of formulas and proofs and on
+      primitive recursive functions, and quantifier elimination and decidability for Presburger arithmetic. The
+      statement file does not use it.
+  - id: "https://github.com/FormalizedFormalLogic/AlphaCentauri"
+    relationship: other
+    note: >-
+      It contains a proof in Lean of Tennenbaum's theorem for the nonstandard models of the theory IΣ₁, and for those
+      of the theory PA⁻ that satisfy overspill for bounded formulas. Neither the statements nor the proof here use it.
+  - id: "arXiv:2302.14699"
+    relationship: other
+    note: >-
+      M. Hermes and D. Kirst, An analysis of Tennenbaum's theorem in constructive type theory, with proofs in Coq of
+      versions of the theorem for Peano arithmetic. Not used here.
+
+classification:
+  arxiv: ["math.LO", "math.NT"]
+  msc2020: ["03H15", "03C57", "03F30", "11G05"]
+
+status:
+  scope: >-
+    Theorems 1.2, 1.3 and 1.7, Corollaries 1.4, 1.5 and 1.6 and Proposition 2.3 of the paper, and so the answer to its
+    Question 1.1; the consequence of Corollary 1.5 on the halting problem; and three checks of the definitions. The
+    library has the formula of Theorem 1.2 and the sentence of Theorem 1.3 as definitions (P0025.phi and P0025.tau),
+    which do not depend on the size of the models. It also has the answer to the question in a slightly more general
+    form, for models whose elements are coded by the elements of a primitive recursive set (P0025.main). Not formalized:
+    the remarks in Sections 4 and 5 of the paper, among them those on the theory of induction for bounded existential
+    formulas with parameters, on an existential formula in place of the formula of Theorem 1.2 and on a function that
+    satisfies the conditions of Kaye's Proposition 6.7; and the examples in Section 7, with the table in Section 1.4
+    that depends on them. An answer to Question 1.1 can also be derived from two propositions of a preprint of 2026,
+    Single-fold Diophantine representations (see sources). Whether the results of this entry are new is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0025.exists_formula_dichotomy"
+      file: "P0025/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0025/comparator.json"
+    - declaration: "P0025.exists_sentence_hasPASegment"
+      file: "P0025/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0025/comparator.json"
+    - declaration: "P0025.hasPASegment_of_models_trueForallE₁"
+      file: "P0025/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0025/comparator.json"
+    - declaration: "P0025.not_exists_nonstandard_computable_model"
+      file: "P0025/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0025/comparator.json"
+    - declaration: "P0025.hasPASegment_of_models_IE₁Minus"
+      file: "P0025/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0025/comparator.json"
+    - declaration: "P0025.not_exists_nonstandard_computable_model_IE₁Minus"
+      file: "P0025/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0025/comparator.json"
+    - declaration: "P0025.tfae_oracle_trueForallE₁"
+      file: "P0025/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0025/comparator.json"
+    - declaration: "P0025.tfae_oracle_IE₁Minus"
+      file: "P0025/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0025/comparator.json"
+    - declaration: "P0025.haltingSet_turingReducible_add_and_mul"
+      file: "P0025/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0025/comparator.json"
+    - declaration: "P0025.isRecursivelySaturated_add"
+      file: "P0025/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0025/comparator.json"
+    - declaration: "P0025.exists_E₁_function"
+      file: "P0025/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0025/comparator.json"
+    - declaration: "P0025.not_computable_add_and_mul"
+      file: "P0025/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0025/comparator.json"
+    - declaration: "P0025.isNonstandard_iff_isEmpty_equiv"
+      file: "P0025/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0025/comparator.json"
+    - declaration: "P0025.isModelIE₁Minus_of_models_trueForallE₁"
+      file: "P0025/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0025/comparator.json"
+    - declaration: "P0025.exists_nonstandard_model_equiv_nat"
+      file: "P0025/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0025/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files of this problem, the statement file, this file
+        and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib, TauCeti
+        and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorems of the formalization agree with those of the paper and are stated with the usual definitions, and that
+    facts which the paper cites are proved as well. People chose the problem, set the goals and decide what is published.
+    They did not write Lean code for this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. (1) In Lean the set ℕ already is the standard model. Therefore a model with the universe ℕ is given as a
+    model on any set together with a bijection between this set and ℕ, and "computable" is meant for the numbers of the
+    elements. (2) The language is that of the paper and of D'Aquino, {0, S, +, ·, <}; Kaye has the constant 1 in place of
+    the function S. This makes no difference, because 1 = S(0) and S(x) = x + 1. (3) The axioms of PA⁻, of Peano
+    arithmetic and of IE₁⁻ are written as conditions on a structure, and not as sentences. The paper describes PA⁻ by its
+    models, the nonnegative parts of commutative discretely ordered rings; the axioms in Lean are a usual list for this.
+    (4) As in the paper, an element is standard if it is the value of a term S(…S(0)…), and a structure is nonstandard if
+    it has other elements. The question speaks of models that are not isomorphic to ℕ. By the thirteenth theorem this is
+    the same for models of PA⁻. (5) As in the paper, the operations and the order of a computable model are computable;
+    Definition 1.1 of D'Aquino only speaks of the addition and the multiplication. By the twelfth theorem neither of the
+    two is computable in the models that are considered. (6) In a bounded existential formula the bound of a quantifier
+    may contain the variables that are quantified before, as in the paper. In Kaye's definition it contains only the free
+    variables of the formula. For ∀E₁(ℕ) this gives an equivalent theory: all terms are monotone in ℕ, so each quantified
+    variable can be bounded by a term in the free variables, and the old bound can be moved into the quantifier-free
+    part. For IE₁⁻ the same change of the formula works in all models of PA⁻, because terms are monotone there as well.
+    (7) In Theorem 1.2 the formula, and in Theorem 1.3 the sentence, is given by an existential quantifier. In the
+    library they are explicit definitions. (8) Corollary 1.5 is stated as the equivalence of four statements, for
+    ∀E₁(ℕ) and for IE₁⁻. A set B as an oracle is the function with the value 1 on B and the value 0 elsewhere. (9) The
+    halting problem is that of Mathlib's programs for the partial computable functions, for each program with its own
+    number as the input; the paper does not fix a version. (10) For recursive saturation the formulas need Gödel numbers.
+    They are defined by recursion, with the pairing function of Mathlib. Every other numbering that can be computed from
+    this one, and from which this one can be computed, gives the same notion. (11) The O-notation in Theorem 1.7 is
+    written out. (12) The theorems about models that need not be countable hold for models of every size (the letter u in
+    Type u).
+
+
+    The proof. (a) The paper has two proofs of the dichotomy. The one in Lean is the second, with truth values (Section
+    3.2). The tables are pairs of numbers that code an array by Gödel's β-function; assignments of values to variables
+    are iterated pairs, and in place of formulas the tables contain relations that are built with eight operations. So
+    the theorem of McAloon and D'Aquino on initial segments and axioms for the theory with exponentiation (Facts 2.1 and
+    2.2) are not needed. (b) For Theorem 1.3 the paper goes down a chain of values of a slowly growing function and uses
+    two compactness arguments. In Lean a table of nonstandard length is found directly: if an equation Q(k, y) = 0 has a
+    solution in ℕ for every k, then finitely many true ∀E₁ sentences are enough to show that every nonstandard model has
+    a solution for a nonstandard k. For this one needs iterated logarithms, and certificates with explicit witnesses
+    which express that an equation has no small solution. (c) For Corollary 1.4 the paper cites results of Kaye on the
+    models of IE₁⁻ in which some sentence of ∀E₁(ℕ) is false. In Lean there is a short argument, which uses Theorem 1.3
+    and, of the results of Kaye, only Theorem 5.4. (d) Proposition 2.3 and one direction of Corollary 1.5 use binary
+    digits, and not prime divisors, to code a path of a tree. (e) For the other direction of Corollary 1.5 the paper
+    constructs models that consist of terms, from complete extensions of Peano arithmetic. In Lean the model of ∀E₁(ℕ)
+    consists of the primitive recursive functions modulo an ultrafilter, and the model of IE₁⁻ consists of the elements
+    that are definable from one element in a model of a complete theory. This theory contains PA⁻ and says that every
+    nonempty set that is definable from this element has a smallest element. (f) The proof of Corollary 1.6 is that of
+    the paper, with two changes: the simultaneous approximation is replaced by one approximation after the other, and the
+    computable sequence of formulas without quantifiers by a computable set of clauses. (g) The slowly growing functions
+    come from the curve y² = x³ - x + 1, and not from y² + y = x³ - x, because its group of rational points and its
+    canonical height are known in the library TauCeti. (h) The theorem on the halting problem has a separate proof, which
+    follows an earlier version of the paper: the halting problem is coded in the binary digits of an element of the
+    model.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Two AI agents that had written neither the proof nor the statement file"]
+  notes: >-
+    The statement file had three theorems at first, on computable models of ∀E₁(ℕ), on the halting problem and on the
+    existence of nonstandard models. An AI agent that had written neither the proof nor the statement file read this
+    version by itself, compared its definitions with Mathlib and with the sources and its theorems with the question and
+    with the paper, and tested them with small proofs in Lean: Kaye's own definition of the bounded existential formulas,
+    with one common bound that contains only the free variables, gives a theory with the same models, so that the theorem
+    on computable models answers the question for Kaye's definition as well; a model of the theory is nonstandard if and
+    only if it has an element that is larger than all standard numbers; every recursively enumerable set is many-one
+    reducible to the halting problem of the file; and neither the addition nor the multiplication of a nonstandard model
+    is computable in any numbering of its elements, which is the Tennenbaum phenomenon in the sense of Definition 1.1 of
+    D'Aquino. The agent did not check the proof. The other twelve theorems and their definitions were added after this
+    reading, and in the three older theorems the condition that a model is not isomorphic to ℕ was replaced by the
+    equivalent condition that it has a nonstandard element. Then a second agent, which had written nothing of this
+    entry, compared the statement file, this file and the README with the paper, the definitions of PA⁻ and of IE₁⁻ also
+    with R. Kaye's article, and the account of the proof with the explanations in the Lean files. It changed some
+    sentences of this file and of the README, and it did not check the proof. No person has checked that the statements
+    say what the paper says. The proof has been checked by Lean's kernel, by the program "lake comparator", which
+    compares the statement file with the solution, and by the independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0025"
+  statements:
+    - source: "Theorem 1.2 of the paper"
+      lean: "P0025.exists_formula_dichotomy"
+      module: "P0025.Challenge"
+      status: proved
+      note: "Xor says that exactly one of two statements is true."
+    - source: "Theorem 1.3 of the paper, first statement"
+      lean: "P0025.exists_sentence_hasPASegment"
+      module: "P0025.Challenge"
+      status: proved
+    - source: "Theorem 1.3 of the paper, second statement"
+      lean: "P0025.hasPASegment_of_models_trueForallE₁"
+      module: "P0025.Challenge"
+      status: proved
+    - source: "Theorem 1.3 of the paper, last statement; Question 1.1, which is Problem 6.6 of R. Kaye (1990)"
+      lean: "P0025.not_exists_nonstandard_computable_model"
+      module: "P0025.Challenge"
+      status: proved
+      note: "The answer to the question is no."
+    - source: "Corollary 1.4 of the paper, first statement"
+      lean: "P0025.hasPASegment_of_models_IE₁Minus"
+      module: "P0025.Challenge"
+      status: proved
+    - source: "Corollary 1.4 of the paper, second statement"
+      lean: "P0025.not_exists_nonstandard_computable_model_IE₁Minus"
+      module: "P0025.Challenge"
+      status: proved
+    - source: "Corollary 1.5 of the paper, for the theory ∀E₁(ℕ)"
+      lean: "P0025.tfae_oracle_trueForallE₁"
+      module: "P0025.Challenge"
+      status: proved
+      note: "The second, the third and the fourth of the equivalent statements are about the addition, the multiplication, and all operations and the order together."
+    - source: "Corollary 1.5 of the paper, for the theory IE₁⁻"
+      lean: "P0025.tfae_oracle_IE₁Minus"
+      module: "P0025.Challenge"
+      status: proved
+    - source: "A consequence of Corollary 1.5 of the paper"
+      lean: "P0025.haltingSet_turingReducible_add_and_mul"
+      module: "P0025.Challenge"
+      status: proved
+      note: "The two parts of the conclusion are the statements on the addition and on the multiplication."
+    - source: "Corollary 1.6 of the paper"
+      lean: "P0025.isRecursivelySaturated_add"
+      module: "P0025.Challenge"
+      status: proved
+    - source: "Theorem 1.7 of the paper"
+      lean: "P0025.exists_E₁_function"
+      module: "P0025.Challenge"
+      status: proved
+    - source: "Proposition 2.3 of the paper"
+      lean: "P0025.not_computable_add_and_mul"
+      module: "P0025.Challenge"
+      status: proved
+    - source: "Sections 1.1 and 1.2 of the paper: a model of PA⁻ is nonstandard if and only if it is not isomorphic to ℕ"
+      lean: "P0025.isNonstandard_iff_isEmpty_equiv"
+      module: "P0025.Challenge"
+      status: proved
+      note: "A check of the definitions."
+    - source: "Section 2.2 of the paper; R. Kaye, page 38: IE₁⁻ follows from ∀E₁(ℕ)"
+      lean: "P0025.isModelIE₁Minus_of_models_trueForallE₁"
+      module: "P0025.Challenge"
+      status: proved
+      note: "A check of the definitions."
+    - source: "Well known; it shows that the theorems before are not about an empty class"
+      lean: "P0025.exists_nonstandard_model_equiv_nat"
+      module: "P0025.Challenge"
+      status: proved
+      note: "The model in the proof satisfies all sentences that are true in ℕ."
+    - source: "The language of arithmetic and the standard model (Section 1.1 of the paper; P. D'Aquino, page 81)"
+      lean: "Question.lang, Question.instStructureNat"
+      module: "P0025.Challenge"
+      status: definition
+      note: "The full names begin with P0025. The second one is an instance: Lean uses it whenever ℕ is taken as a structure."
+    - source: "Standard elements and nonstandard models (Section 1.2 of the paper)"
+      lean: "Question.IsStandard, Question.IsNonstandard"
+      module: "P0025.Challenge"
+      status: definition
+      note: "The full names begin with P0025."
+    - source: "Bounded existential formulas (Section 1.1 of the paper; R. Kaye, page 1)"
+      lean: "Question.exLt, Question.IsE₁"
+      module: "P0025.Challenge"
+      status: definition
+      note: "The full names begin with P0025."
+    - source: "Δ₀ formulas (Section 1.1 of the paper)"
+      lean: "Question.allLt, Question.IsDelta0"
+      module: "P0025.Challenge"
+      status: definition
+      note: "The full names begin with P0025."
+    - source: "The theory ∀E₁(ℕ) (Section 1.1 of the paper, where it is called T; P. D'Aquino, page 81)"
+      lean: "Question.trueForallE₁"
+      module: "P0025.Challenge"
+      status: definition
+      note: "The full name begins with P0025."
+    - source: "Models of PA⁻, of Peano arithmetic and of IE₁⁻ (Section 1.1 of the paper; R. Kaye, pages 1 and 2)"
+      lean: "Question.IsModelPAMinus, Question.SatisfiesInduction, Question.IsModelPA, Question.IsModelIE₁Minus"
+      module: "P0025.Challenge"
+      status: definition
+      note: "The full names begin with P0025."
+    - source: "Nonstandard initial segments that satisfy Peano arithmetic, and formulas that define ℕ (Section 1.2 of the paper)"
+      lean: "Question.HasPASegment, Question.DefinesStandard"
+      module: "P0025.Challenge"
+      status: definition
+      note: "The full names begin with P0025."
+    - source: "Computable models (Section 1.1 of the paper; P. D'Aquino, Definition 1.1)"
+      lean: "P0025.IsComputable"
+      module: "P0025.Challenge"
+      status: definition
+      note: "The bijection is a part of the definition: the model has a copy with the universe ℕ that is computable."
+    - source: "The halting problem"
+      lean: "P0025.haltingSet"
+      module: "P0025.Challenge"
+      status: definition
+      note: "The set of the programs that stop if they get their own number as the input."
+    - source: "Binary trees, paths and PA degrees (Section 1.3 of the paper)"
+      lean: "Question.IsBinaryTree, Question.IsPath, Question.IsPADegree, Question.IsPADegreeOver"
+      module: "P0025.Challenge"
+      status: definition
+      note: "The full names begin with P0025."
+    - source: "The operations of a model with the universe ℕ are computable from a set (Corollary 1.5 of the paper)"
+      lean: "Question.oracle, Question.AddComputableFrom, Question.MulComputableFrom, Question.ComputableFrom"
+      module: "P0025.Challenge"
+      status: definition
+      note: "The full names begin with P0025."
+    - source: "Recursively saturated structures, and the structure (M, +) (Section 1.3 of the paper)"
+      lean: "Question.IsRecursivelySaturated, Question.formulaCode, P0025.additiveStructure"
+      module: "P0025.Challenge"
+      status: definition
+      note: "The full names begin with P0025. The second definition gives the Gödel numbers of formulas."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."
