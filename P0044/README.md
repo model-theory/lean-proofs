@@ -8,7 +8,7 @@ A. Chernikov, [*NTP₂ and resilience*](https://github.com/archernikov/ntp2-resi
 
 ## Statements
 
-Let $(a_i)_{i\in\mathbb Z}$ and $(b_j)_{j\in\mathbb Z}$ be indiscernible sequences of tuples with $a_0=b_0$. Suppose that $(b_j)$ is indiscernible over all the entries of $a_i$ for $i\ne0$. A theory is **resilient** if, for every formula $\varphi(x,y)$ and every such pair of sequences in a model of the theory, consistency of the formulas $\varphi(x,a_i)$ implies consistency of the formulas $\varphi(x,b_j)$. Consistency means that each finite subset has a common solution.
+Let $(a_i)$ and $(b_j)$ be indiscernible sequences of tuples indexed by the integers with $a_0=b_0$. Suppose that $(b_j)$ is indiscernible over all the entries of $a_i$ for $i\ne0$. A theory is **resilient** if, for every formula $\varphi(x,y)$ and every such pair of sequences in a model of the theory, consistency of the formulas $\varphi(x,a_i)$ implies consistency of the formulas $\varphi(x,b_j)$. Consistency means that each finite subset has a common solution.
 
 | In the sources | In `Challenge.lean` |
 |---|---|
