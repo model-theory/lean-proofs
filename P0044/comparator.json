@@ -1,0 +1,9 @@
+{
+  "challenge_module": "P0044.Challenge",
+  "solution_module": "P0044.Solution",
+  "theorem_names": [
+    "P0044.resilient_iff_ntp2",
+    "P0044.resilient_reduct"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

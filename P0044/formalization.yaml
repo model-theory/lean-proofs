@@ -1,0 +1,168 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Resilience is preserved under reducts"
+  description: >-
+    A. Chernikov, NTP₂ and resilience (Lean formalization, 2026,
+    https://github.com/archernikov/ntp2-resilience/tree/7b32e4c2c37f3692162cf235b9260c688c733550),
+    proves that a theory is resilient if and only if it is NTP₂. The implication from resilience to
+    NTP₂ is Proposition 4.11(iii) of I. Ben Yaacov and A. Chernikov, An independence theorem for
+    NTP₂ theories. Their Question 4.14(ii) asks whether resilience passes to reducts.
+
+
+    The first theorem gives the equivalence with both sequences in the definition of resilience
+    indexed by the integers. The second theorem answers the question. If M is a model of a resilient
+    theory T in a language L, then the complete theory of M in any smaller language is resilient.
+    Indeed the complete L-theory of M is NTP₂, NTP₂ passes to reducts, and NTP₂ implies resilience.
+    The formalization includes the proof of each step.
+
+
+    This deduction was formalized for Open problems in model theory, https://model-theory.github.io/.
+    The proof incorporates the part of Chernikov's Lean project for the implication from NTP₂ to
+    resilience. AI agents wrote the proof and the statement file. No human expert has checked this entry.
+  authors: ["Yawara Ishida"]
+  responsible_maintainers: ["Yawara Ishida"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "NTP₂ and resilience"
+    authors: ["A. Chernikov"]
+    id: "https://github.com/archernikov/ntp2-resilience/blob/7b32e4c2c37f3692162cf235b9260c688c733550/Challenge.lean#L21-L66"
+    type: other
+    location: "NTP2Resilience.ntp2_iff_resilient in Solution.lean, PALOMAR-2026-12-24-000151"
+    relationship: adapts
+    license: "Apache-2.0"
+    author_endorsement: not-contacted
+    note: >-
+      This Lean formalization proves the equivalence. Its metadata identify the mathematical source
+      as Theorem 7.2 of the manuscript Simplicity and cuts in indiscernible sequences. The theorem
+      on reducts here is a consequence of the equivalence.
+  - title: "An independence theorem for NTP₂ theories"
+    authors: ["I. Ben Yaacov", "A. Chernikov"]
+    id: "doi:10.1017/jsl.2013.22, arXiv:1207.0289v2"
+    type: paper
+    location: "Definition 4.8, Remark 4.9(i), Proposition 4.11(iii) and Question 4.14(ii)"
+    relationship: background
+    note: >-
+      The definition of resilience, the change of index set for the second sequence, the implication
+      from resilience to NTP₂ and the question about reducts.
+
+related_formalizations:
+  - id: "https://github.com/archernikov/ntp2-resilience/tree/7b32e4c2c37f3692162cf235b9260c688c733550"
+    relationship: builds-on
+    note: >-
+      A. Chernikov, NTP₂ and resilience (2026). The 20 files for the implication from NTP₂ to
+      resilience are in Formalized/Vendor/NTP2Resilience with the licence, notice and a list of
+      changes in each header. The proof of the other implication here uses the project's own
+      lemmas on arrays and dividing.
+  - id: "https://github.com/model-theory/lean-proofs/blob/93bcd49acd5c5f942cc7b8bbeefd499fccb20b2c/Formalized/Common/NTP2.lean#L29-L53"
+    relationship: builds-on
+    note: >-
+      The lemma that NTP₂ passes to reducts was already in this library. So were the transfer
+      of Chernikov's implication to arbitrary languages and models in Formalized/Common/ResilienceTransfer.lean
+      and the two implications with the second sequence indexed by the natural numbers in
+      Formalized/P0103/Converse.lean.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      The proof uses TauCeti v4.37.0 for saturation and includes additional lemmas from
+      97a439ed in Formalized/Vendor/TauCeti/ModelTheory/Saturation/Supplement.lean.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      The files of PaperLib that the proof needs are copied without changes. The statement file
+      repeats the definition of indiscernibility from PaperLib.ModelTheory.Classification.Basic.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45"]
+
+status:
+  scope: >-
+    The equivalence of resilience and NTP₂ and the positive answer to Question 4.14(ii) of
+    Ben Yaacov and Chernikov. Theories are one-sorted. The reduct uses a map of languages
+    that preserves the interpretations of symbols on the same underlying set.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0044.resilient_iff_ntp2"
+      file: "P0044/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0044/comparator.json"
+    - declaration: "P0044.resilient_reduct"
+      file: "P0044/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0044/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents wrote the proof in Formalized/P0044.lean and the library lemmas used in it,
+        with the Lean compiler, Lake and searches in Mathlib, TauCeti and PaperLib.
+    - method: agent
+      models: ["OpenAI GPT-6 (Codex)"]
+      tool_setup: >-
+        An agent prepared the statement file, solution file, metadata and README and ran local
+        checks with Lean, Lake, con-ron and nanoda. The metadata of Chernikov's project identify
+        the same model for the agent that wrote the copied Lean proofs.
+  notes: >-
+    The counts of proof holes refer to the solution. The statement file has one deliberate
+    hole for each comparison target.
+
+fidelity:
+  divergences: >-
+    Ben Yaacov and Chernikov work in a monster model of a complete theory. The Lean definitions
+    quantify over nonempty models in the universe of the language and test consistency on finite
+    subsets. For a complete theory this agrees with the source by compactness and downward
+    Löwenheim–Skolem. The theorem allows any T and concludes resilience for the complete theory
+    of each reduct. The map of languages may identify symbols. Expanding by definitions before
+    passing to a reduct, and a conversion from several sorts to one, are outside the formalization.
+
+
+    Chernikov's Lean equivalence uses the lowest universe and a second sequence indexed by the
+    natural numbers. The proof here passes to a small language and an elementary submodel for
+    each formula and pair of sequences. For the implication from NTP₂ to resilience it translates
+    a finite set of integers into the natural numbers and uses indiscernibility. In the converse
+    direction a dividing sequence extends to the integers. These steps give the integer indexing
+    of Definition 4.8 for both sequences. The reduct lemma uses a saturated elementary extension
+    of M to accommodate a potential TP₂ array from a different model of the reduct theory.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["An AI agent who did not write the proof or the statement file"]
+  notes: >-
+    An independent AI agent checked both statements against the sources, including the
+    reduct argument, and verified the definitions in Lean.
+    Lean's kernel, lake comparator on exports with the sandbox disabled, con-ron and nanoda
+    accepted the solution. No human expert has checked the statements or the proof.
+
+alignment:
+  namespace: "P0044"
+  statements:
+    - source: "The equivalence in Chernikov's NTP₂ and resilience with Definition 4.8 of Ben Yaacov and Chernikov"
+      lean: "P0044.resilient_iff_ntp2"
+      module: "P0044.Challenge"
+      status: proved
+      note: "Both sequences are indexed by the integers."
+    - source: "Question 4.14(ii) of Ben Yaacov and Chernikov"
+      lean: "P0044.resilient_reduct"
+      module: "P0044.Challenge"
+      status: proved
+      note: "The deduction from the equivalence and preservation of NTP₂ under reducts."
+    - source: "Definition 4.8 of Ben Yaacov and Chernikov"
+      lean: "P0044.IsResilient, IsIndiscernibleSeq, entries"
+      module: "P0044.Challenge"
+      status: definition
+    - source: "The tree property of the second kind and its absence"
+      lean: "Formula.HasTreePropertyTwoIn, Theory.HasTreePropertyTwo, Theory.IsNTP2"
+      module: "P0044.Challenge"
+      status: definition
+
+acknowledgements: >-
+  The proof uses Mathlib, TauCeti, PaperLib and A. Chernikov's Lean project NTP₂ and resilience.
