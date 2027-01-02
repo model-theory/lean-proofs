@@ -29,9 +29,13 @@ property the following facts are proved.
 * The admissible varieties in a family form a constructible set [CFT, Lemma 4.5]
   (`P0096.exists_family`), from the uniform theorem on pluricanonical forms.
 
-Four theorems of algebraic geometry remain. They have no proof in a library, and they are the
-hypotheses of the structure `P0096.DeepFacts`. The numbers refer to G. Conant, J. Freitag, C. Terry,
-C.-M. Tran, E. Walsberg and J. Ye, *A new stable field*, arXiv:2612.31953v1, cited as [CFT].
+The structure `P0096.DeepFacts` collects four geometric statements. In the final proof,
+`P0096.RatioCriterion.geometricLang` gives openness via `P0096.GeometricLang.isOpen`.
+`P0096.ArcCover.additivity` supplies the tower property. `P0096.AbcBridge` supplies the uniform
+pluricanonical bound and the fibered power theorem. See `P0096.geometricFacts`.
+
+The numbers refer to G. Conant, J. Freitag, C. Terry, C.-M. Tran, E. Walsberg and J. Ye,
+*A new stable field*, arXiv:2612.31953v1, cited as [CFT].
 
 ## Main definitions
 
@@ -46,8 +50,7 @@ C.-M. Tran, E. Walsberg and J. Ye, *A new stable field*, arXiv:2612.31953v1, cit
 
 namespace P0096
 
-/-- The four theorems of algebraic geometry that are used in the paper on P0096 and that are not
-proved here. -/
+/-- The four geometric properties used by the construction of strictly `n`-dependent fields. -/
 structure DeepFacts : Prop where
   /-- [CFT, Corollary 3.2(2)]: if the base and the generic fibre of a dominant rational map are of
   general type, then its source is of general type. This is the additivity of the Kodaira dimension

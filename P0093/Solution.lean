@@ -4,11 +4,11 @@ public import Formalized.P0093
 public import Formalized.P0096
 
 /-!
-# A stable field that is not separably closed, from four theorems of algebraic geometry
+# A stable field that is not separably closed
 
 The theorems of `P0093.Challenge` with their proofs. The definitions come from
 `Formalized.Vendor.PaperLib.ModelTheory.Stability` and `Formalized.P0096.FunctionField`, and the
-proofs from `Formalized.P0093`.
+proofs from `Formalized.P0093` and `Formalized.P0096`.
 -/
 
 @[expose] public section
@@ -17,20 +17,18 @@ namespace P0093
 
 open FirstOrder P0096
 
-theorem exists_stable_not_isSepClosed (h₁ : Additivity) (h₂ : GeometricLang)
-    (h₃ : UniformPluricanonicalMaps) (h₄ : FiberedPowers) :
+theorem exists_stable_not_isSepClosed :
     ∃ (K : Type) (_ : Field K) (_ : CharZero K) (_ : Countable K),
       letI := Ring.compatibleRingOfRing K
       (Language.ring.completeTheory K).IsStable ∧ ¬ IsSepClosed K ∧
         {E : IntermediateField K (AlgebraicClosure K) | Module.finrank K E = 2}.Infinite :=
-  exists_stable_field h₁ h₂ h₃ h₄
+  exists_stable_field
 
-theorem not_forall_stable_isSepClosed (h₁ : Additivity) (h₂ : GeometricLang)
-    (h₃ : UniformPluricanonicalMaps) (h₄ : FiberedPowers) :
+theorem not_forall_stable_isSepClosed :
     ¬ ∀ (K : Type) [Field K] [Infinite K],
       letI := Ring.compatibleRingOfRing K
       (Language.ring.completeTheory K).IsStable → IsSepClosed K :=
-  answer h₁ h₂ h₃ h₄
+  answer
 
 theorem generalType_iff_isAlgebraic {F E : Type} [Field F] [CharZero F] [Field E] [Algebra F E] :
     GeneralType F E ↔ (⊤ : IntermediateField F E).FG ∧

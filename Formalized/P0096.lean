@@ -1,6 +1,7 @@
 module
 
 public import Formalized.P0096.Bridge
+public import Formalized.P0096.Geometry
 public import Mathlib.FieldTheory.RatFunc.Basic
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 
@@ -9,11 +10,11 @@ import Mathlib.FieldTheory.RatFunc.IntermediateField
 
 The main theorem of the paper on P0096, *Strictly `n`-dependent fields*: for every `n ≥ 2` there is
 a countable field of characteristic zero whose theory in the language of rings is `n`-dependent, but
-not `(n - 1)`-dependent. Here it is derived from four theorems of algebraic geometry, which are its
-hypotheses and are not proved here: the additivity of the Kodaira dimension over a base of general
-type (`P0096.Additivity`), the geometric Lang conjecture (`P0096.GeometricLang`), a uniform bound
-for pluricanonical maps (`P0096.UniformPluricanonicalMaps`) and the fibered power theorem
-(`P0096.FiberedPowers`).
+not `(n - 1)`-dependent.
+
+The four geometric inputs are proved in Lean. `Formalized.P0096.Geometry` combines the
+additivity theorem, geometric Lang, a uniform bound for pluricanonical maps and the fibered
+power theorem in `P0096.geometricFacts`.
 
 ## The files
 
@@ -32,7 +33,14 @@ for pluricanonical maps (`P0096.UniformPluricanonicalMaps`) and the fibered powe
 * `Main`: the theorem from the facts on general type.
 * the folder `GeneralType`: general type for subfields of a field, and proofs of the facts from the
   four theorems.
-* `Bridge`: the comparison of the two definitions of general type.
+* `Bridge`: the comparison of the two function-field definitions of general type.
+* `Lang`: the comparison with the canonical bundle on a smooth proper model, passage to a
+  resolution, and the proof of geometric Lang for specializations of tuples.
+* `Additivity`: the tensor criterion for general type and induction on the generators of
+  the intermediate field.
+* `Pluricanonical`: the uniform pluricanonical bound and recovery of general points of a fibered
+  power from a general type image and any one coordinate.
+* `Geometry`: the four geometric results together.
 
 ## Main statements
 
@@ -47,16 +55,15 @@ namespace P0096
 
 open FirstOrder
 
-/-- Theorem 1.3 of the paper, from four theorems of algebraic geometry: for every `n ≥ 2` there is a
+/-- Theorem 1.3 of the paper. For every `n ≥ 2` there is a
 countable field of characteristic zero whose theory in the language of rings is `n`-dependent, but
 not `(n - 1)`-dependent. -/
-theorem main (h₁ : Additivity) (h₂ : GeometricLang)
-    (h₃ : UniformPluricanonicalMaps) (h₄ : FiberedPowers) (n : ℕ) (hn : 2 ≤ n) :
+theorem main (n : ℕ) (hn : 2 ≤ n) :
     ∃ (K : Type) (_ : Field K) (_ : CharZero K) (_ : Countable K),
       letI := Ring.compatibleRingOfRing K
       (Language.ring.completeTheory K).IsNDependent n ∧
         ¬ (Language.ring.completeTheory K).IsNDependent (n - 1) :=
-  main_of_deepFacts (deepFacts h₁ h₂ h₃ h₄) n hn
+  main_of_deepFacts geometricFacts n hn
 
 /-- The function field of the curve `y² = x⁵ - 1` is of general type. -/
 theorem generalType_curve {F E : Type} [Field F] [CharZero F] [Field E] [Algebra F E] {x y : E}

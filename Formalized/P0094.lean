@@ -14,8 +14,8 @@ rational point. It is false. The stable field of
 G. Conant, J. Freitag, C. Terry, C.-M. Tran, E. Walsberg and J. Ye, *A new stable field*,
 arXiv:2612.31953v1 (2026), <https://arxiv.org/abs/2612.31953>
 
-is a counterexample, because stable theories are simple. As in `Formalized.P0093`, the theorem is
-derived from four theorems of algebraic geometry, which are its hypotheses.
+is a counterexample, because stable theories are simple. The construction and the proof of
+stability are given in `Formalized.P0093`.
 
 That the field is not pseudo-algebraically closed follows from a theorem of J.-L. Duret: a stable
 pseudo-algebraically closed field is separably closed. This theorem is not used here. Instead there
@@ -40,27 +40,25 @@ point over `K`.
 
 namespace P0094
 
-open P0096 FirstOrder
+open FirstOrder
 
 /-- There is a countable field of characteristic zero whose theory in the language of rings is
 simple, even stable, and that is not pseudo-algebraically closed. -/
-theorem exists_simple_field (h₁ : Additivity) (h₂ : GeometricLang)
-    (h₃ : UniformPluricanonicalMaps) (h₄ : FiberedPowers) :
+theorem exists_simple_field :
     ∃ (K : Type) (_ : Field K) (_ : CharZero K) (_ : Countable K),
       letI := Ring.compatibleRingOfRing K
       (Language.ring.completeTheory K).IsStable ∧ (Language.ring.completeTheory K).IsSimple ∧
         ¬ P0089.IsPAC K := by
-  obtain ⟨K, _, _, _, hs, k, t, h⟩ := P0093.exists_field h₁ h₂ h₃ h₄
+  obtain ⟨K, _, _, _, hs, k, t, h⟩ := P0093.exists_field
   exact ⟨K, inferInstance, inferInstance, inferInstance, hs, hs.isSimple, h.not_isPAC⟩
 
 /-- **The answer to P0094 is no**: it is not true that every infinite field whose theory in the
 language of rings is simple is pseudo-algebraically closed. -/
-theorem answer (h₁ : Additivity) (h₂ : GeometricLang) (h₃ : UniformPluricanonicalMaps)
-    (h₄ : FiberedPowers) : ¬ ∀ (K : Type) [Field K] [Infinite K],
+theorem answer : ¬ ∀ (K : Type) [Field K] [Infinite K],
       letI := Ring.compatibleRingOfRing K
       (Language.ring.completeTheory K).IsSimple → P0089.IsPAC K := by
   intro hall
-  obtain ⟨K, _, _, _, -, hs, hK⟩ := exists_simple_field h₁ h₂ h₃ h₄
+  obtain ⟨K, _, _, _, -, hs, hK⟩ := exists_simple_field
   exact hK (hall K hs)
 
 end P0094

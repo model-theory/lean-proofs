@@ -7,10 +7,11 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.ModelTheory.Algebra.Ring.Basic
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import Mathlib.RingTheory.Derivation.Basic
+public import Mathlib.RingTheory.SimpleRing.Principal
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 
 /-!
-# Strictly `n`-dependent fields, from four theorems of algebraic geometry
+# Strictly `n`-dependent fields
 
 Let `T` be a complete theory and `n ≥ 1`. A formula `φ(x; y₁, …, yₙ)`, where `x` and all `yₗ` are
 tuples of variables, has the *`n`-independence property* in `T` if in some model of `T` there are
@@ -28,40 +29,20 @@ Israel J. Math. 230 (2019), 745–769, Problem 4.10, ask whether there are field
 II*, Forum Math. Sigma 9 (2021), e38, they conjecture that there are none (Conjecture 1.1).
 
 **The answer.** There are such fields for every `n ≥ 2`, even countable ones of characteristic zero:
-`P0096.exists_strictlyNDependent_field`. Here this is derived from four theorems of algebraic
-geometry on varieties of general type. **These four theorems are hypotheses of the theorem in Lean.
-They are not proved here.**
+`P0096.exists_strictlyNDependent_field`.
 
-* `P0096.Additivity`: the additivity of the Kodaira dimension over a base of general type, a theorem
-  of E. Viehweg.
-* `P0096.GeometricLang`: the geometric Lang conjecture. A proof is contained in a recent preprint,
-  which is named in `README.md`.
-* `P0096.UniformPluricanonicalMaps`: a uniform bound for pluricanonical maps, a theorem of
-  C. D. Hacon and J. McKernan, S. Takayama, and H. Tsuji.
-* `P0096.FiberedPowers`: the fibered power theorem of D. Abramovich.
-
-All four are stated over an arbitrary algebraically closed field of characteristic zero. The sources
-of the first, the third and the fourth theorem work over the complex numbers. The passage to other
-fields is explained in `README.md`.
-
-Varieties of general type are described here by their function fields, with valuation rings and
-derivations, and without schemes. Three theorems are tests of this definition.
-
-* `P0096.generalType_iff_isAlgebraic`: it is enough that some pluricanonical map is generically
-  finite onto its image. In the definition it is birational onto its image.
-* `P0096.generalType_of_sq_eq`: the curve `y² = x⁵ - 1` is of general type.
-* `P0096.not_generalType_ratFunc`: the line is not of general type.
+The construction uses four results proved below in the language of function fields. They concern
+additivity, geometric Lang, a uniform bound for pluricanonical maps and fibered powers. Three
+further theorems test the definition of general type via valuation rings and derivations.
 
 ## Conventions
 
 * `Language.ring` is the language of rings, `Ring.compatibleRingOfRing K` gives its symbols their
   usual meaning in the field `K`, and `Language.ring.completeTheory K` is the theory of `K`, that
   is, the set of all sentences that are true in `K`. `M ⊨ T` says that `M` is a model of `T`.
-* `L.Formula γ` consists of the formulas of the language `L` whose free variables belong to the set
-  `γ`, and `φ.Realize v` says that `φ` is true if the variables have the values `v`. The elements of
-  `α ⊕ (Fin n × β)` are those of `α` and the pairs of a number `l < n` and an element of `β`. If `c`
-  and `b` are functions on `α` and on the set of these pairs, then `Sum.elim c b` is the function on
-  `α ⊕ (Fin n × β)` that agrees with them. `Fin n` is the set `{0, …, n - 1}`.
+* `L.Formula γ` contains formulas with free variables in `γ`. `φ.Realize v` says `φ` holds at `v`.
+  `Sum.elim c b` on `α ⊕ (Fin n × β)` uses `c` for the object tuple and `b` for the `n` blocks of
+  parameters, indexed by `Fin n = {0, …, n - 1}`.
 * `∃ (K : Type) (_ : Field K) (_ : CharZero K) (_ : Countable K), …` says that there is a countable
   field `K` of characteristic zero such that ….
 * `[Algebra F E]` says that the field `E` is an extension of the field `F`; the inclusion is called
@@ -194,8 +175,6 @@ def GeneralType : Prop :=
 
 end GeneralType
 
-/-! ### Four theorems of algebraic geometry -/
-
 /-- **Additivity of the Kodaira dimension** over a base of general type. Let `f` be a dominant
 rational map to a variety of general type whose generic fibre is of general type. Then the source of
 `f` is of general type. Here `E` is the function field of the base and `E'` that of the source, so
@@ -225,8 +204,8 @@ def GeometricLang : Prop :=
 
 /-- A **uniform bound for pluricanonical maps**: for every `d` there is an `m ≥ 1` such that for all
 varieties of general type of dimension `d` over algebraically closed fields of characteristic zero
-the `m`-canonical map is generically finite onto its image. In fact the `m`-canonical maps are
-birational onto their images for all sufficiently large `m`, with a bound that depends only on `d`.
+the `m`-canonical map is generically finite onto its image. The classical results also give
+birationality for every sufficiently large `m`, with a bound depending only on `d`.
 (C. D. Hacon and J. McKernan, *Boundedness of pluricanonical maps of varieties of general type*,
 Invent. Math. 166 (2006), 1–25, Theorem 1.1; S. Takayama, *Pluricanonical systems on algebraic
 varieties of general type*, Invent. Math. 165 (2006), 551–587; H. Tsuji, *Pluricanonical systems of
@@ -238,8 +217,8 @@ def UniformPluricanonicalMaps : Prop :=
 /-- The **fibered power theorem** of D. Abramovich. Let `X → B` be a family of varieties of general
 type over an algebraically closed field `k` of characteristic zero. Then for some `m ≥ 2` there is a
 dominant rational map from the `m`-th fibered power of `X` over `B` to a variety `W` of general type
-over `k` such that on a general fibre a point `(p₀, …, p_{m-1})` is determined by its image in `W`
-together with any one of its coordinates.
+over `k`. A general point `(p₀, …, p_{m-1})` of a general fibre is determined by its image in
+`W` together with any one of its coordinates.
 
 Here `F` is the function field of `B`, and `E` is the function field of the generic fibre of `X`
 over `F`. The function field `L` of the fibered power is generated by the images of `m` embeddings
@@ -250,7 +229,7 @@ The variety `W` is given by its function field, which is a subfield of `L`.
 
 (D. Abramovich, *A high fibered power of a family of varieties of general type dominates a variety
 of general type*, Invent. Math. 128 (1997), 481–494, Theorems 0.1 and 3.1: there `W` is the image of
-the pointed birational moduli map, and two points of a general fibre with the same image are
+the pointed birational moduli map, and two general points of the same fibre with the same image are
 conjugate under a birational automorphism of the variety that belongs to the fibre. Such an
 automorphism fixes a general point only if it is the identity, because the group of all birational
 automorphisms is finite. In the form that is used here this is Lemma 5.9 of [CFT], that is,
@@ -269,12 +248,11 @@ def FiberedPowers : Prop :=
 
 open FirstOrder
 
-/-- **Strictly `n`-dependent fields**, from four theorems of algebraic geometry. For every `n ≥ 2`
+/-- **Strictly `n`-dependent fields**. For every `n ≥ 2`
 there is a countable field of characteristic zero whose theory in the language of rings is
 `n`-dependent, but not `(n - 1)`-dependent. For `n = 2` this is a `2`-dependent field with the
-independence property. The four hypotheses are explained above. -/
-theorem exists_strictlyNDependent_field (h₁ : Additivity) (h₂ : GeometricLang)
-    (h₃ : UniformPluricanonicalMaps) (h₄ : FiberedPowers) (n : ℕ) (hn : 2 ≤ n) :
+independence property. -/
+theorem exists_strictlyNDependent_field (n : ℕ) (hn : 2 ≤ n) :
     ∃ (K : Type) (_ : Field K) (_ : CharZero K) (_ : Countable K),
       letI := Ring.compatibleRingOfRing K
       (Language.ring.completeTheory K).IsNDependent n ∧
@@ -290,8 +268,8 @@ theorem generalType_iff_isAlgebraic {F E : Type} [Field F] [CharZero F] [Field E
       ∃ (d : ℕ) (c : Coordinates F E d) (m : ℕ), 0 < m ∧ Algebra.IsAlgebraic (c.formField m) E := by
   sorry
 
-/-- A test of the definition of general type: the curve `y² = x⁵ - 1`, whose genus is 2, is of
-general type over every field of characteristic zero. -/
+/-- A field generated by a point of `y² = x⁵ - 1` is of general type. This includes the case
+of a closed point. -/
 theorem generalType_of_sq_eq {F E : Type} [Field F] [CharZero F] [Field E] [Algebra F E] {x y : E}
     (hxy : y ^ 2 = x ^ 5 - 1) (hE : IntermediateField.adjoin F {x, y} = ⊤) : GeneralType F E := by
   sorry
@@ -300,6 +278,22 @@ theorem generalType_of_sq_eq {F E : Type} [Field F] [CharZero F] [Field E] [Alge
 characteristic zero. Its function field is the field of the rational functions in one variable. -/
 theorem not_generalType_ratFunc (F : Type) [Field F] [CharZero F] :
     ¬ GeneralType F (RatFunc F) := by
+  sorry
+
+/-- Geometric Lang for every specialization of a tuple satisfying the stated conditions. -/
+theorem geometricLang : GeometricLang := by
+  sorry
+
+/-- A tower of two extensions of general type has general type. -/
+theorem additivity : Additivity := by
+  sorry
+
+/-- A common level in each dimension gives a generically finite pluricanonical map. -/
+theorem uniformPluricanonicalMaps : UniformPluricanonicalMaps := by
+  sorry
+
+/-- A general type image of a fibered power with recovery from any one coordinate. -/
+theorem fiberedPowers : FiberedPowers := by
   sorry
 
 end P0096

@@ -1,0 +1,62 @@
+OpenAI geometry library
+
+Authors: OpenAI. Distributed under the Apache License, Version 2.0.
+See Formalized/Vendor/OAI/LICENSE.
+
+The 502 Lean files under Formalized/Vendor/OAI are the transitive closure
+of the imports from openai/math used in Formalized/P0096/Lang. They come
+from the following revision, originally for Lean 4.34.1.
+
+https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI
+https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/LICENSE
+
+The publication is OpenAI, Vojta's conjecture and strong Bombieri–Lang,
+Theorem 14.1. The application uses the resolution theorem and geometric
+exceptional set lemmas for the empty boundary. It does not require the
+arithmetic conclusions of Vojta.Main.
+
+Formalized/P0096/Additivity uses three results from the same modules
+for the tower of two extensions of general type. They are Arc.arc,
+Arc.HeightFiltration.cheapDeterminant and InvariantTheory.tensorPrinciple.
+The argument for additivity is developed in this project.
+
+https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf
+
+Changes for Lean and Mathlib 4.37.0
+
+All local imports use Formalized.Vendor.OAI in place of OAI. The original
+namespaces are preserved. File headers give the exact upstream paths.
+The Lean 4.37.0 port changes 105 files before these mechanical edits.
+The changes include imports, qualified names, explicit ring homomorphisms
+and structure fields, polynomial and linear algebra lemmas, and the API
+for derivations, Witt vectors and the Jacobson radical. W.mathEquiv now
+states the required assumptions on its prime and coefficient ring.
+HenselianPair.of_fixed uses Ring.jacobson, with Ideal.jacobson_bot
+relating it to its original formulation. The heartbeat budget for
+section_of_smooth in Shared/FieldDerivation.lean is 600000.
+
+Seven names were adjusted to avoid collisions with TauCeti. The last
+component of Algebra.IsPushout.ringHom_ext is now ringHom_ext_of_pushout_OAI.
+The following six names have the suffix _OAI.
+
+  AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_comp
+  AlgebraicGeometry.Scheme.IdealSheafData.comap_mul
+  AlgebraicGeometry.Scheme.IdealSheafData.comap_pow
+  AlgebraicGeometry.Scheme.IdealSheafData.comap_prod
+  CategoryTheory.IsPullback.of_prod_snd_with_id
+  Ideal.isPrincipal_of_free
+
+The original Lean 4.34.1 comparison covered 501 modules. The present
+application also uses NumberTheory/Vojta/KrullDimension.lean for the
+dimension test in the specialization argument. The Lean 4.37.0 port
+was checked on its own terms. No equivalence of all declarations
+across compiler versions is claimed.
+
+OpenAI free group factor library
+
+Distributions that include Formalized/Vendor/OAI/Analysis/FreeGroupFactor
+also contain 27 files from OpenAI's An isomorphism of the free group
+factors at revision 25d68c071b4859f800ddbe07a3d51f37830104d2. The same
+Apache License, Version 2.0, applies. In these distributions Analysis/NOTICE
+records the sources and changes. The count of 502 files above refers
+only to the geometry port.

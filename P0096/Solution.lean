@@ -3,7 +3,7 @@ module
 public import Formalized.P0096
 
 /-!
-# Strictly `n`-dependent fields, from four theorems of algebraic geometry
+# Strictly `n`-dependent fields
 
 The theorems of `P0096.Challenge` with their proofs. The definitions come from
 `Formalized.P0096.Statement` and `Formalized.P0096.FunctionField`, and the proofs from
@@ -16,13 +16,12 @@ namespace P0096
 
 open FirstOrder
 
-theorem exists_strictlyNDependent_field (h₁ : Additivity) (h₂ : GeometricLang)
-    (h₃ : UniformPluricanonicalMaps) (h₄ : FiberedPowers) (n : ℕ) (hn : 2 ≤ n) :
+theorem exists_strictlyNDependent_field (n : ℕ) (hn : 2 ≤ n) :
     ∃ (K : Type) (_ : Field K) (_ : CharZero K) (_ : Countable K),
       letI := Ring.compatibleRingOfRing K
       (Language.ring.completeTheory K).IsNDependent n ∧
         ¬ (Language.ring.completeTheory K).IsNDependent (n - 1) :=
-  main h₁ h₂ h₃ h₄ n hn
+  main n hn
 
 theorem generalType_iff_isAlgebraic {F E : Type} [Field F] [CharZero F] [Field E] [Algebra F E] :
     GeneralType F E ↔ (⊤ : IntermediateField F E).FG ∧
@@ -37,5 +36,19 @@ theorem generalType_of_sq_eq {F E : Type} [Field F] [CharZero F] [Field E] [Alge
 theorem not_generalType_ratFunc (F : Type) [Field F] [CharZero F] :
     ¬ GeneralType F (RatFunc F) :=
   not_generalType_line F
+
+/-- Geometric Lang for every specialization of a tuple satisfying the stated conditions. -/
+theorem geometricLang : GeometricLang := RatioCriterion.geometricLang
+
+/-- A tower of two extensions of general type has general type. -/
+theorem additivity : Additivity := ArcCover.additivity
+
+/-- A common level in each dimension gives a generically finite pluricanonical map. -/
+theorem uniformPluricanonicalMaps : UniformPluricanonicalMaps :=
+  AbcBridge.uniformPluricanonicalMaps
+
+/-- A general type image of a fibered power with recovery from any one coordinate. -/
+theorem fiberedPowers : FiberedPowers :=
+  AbcBridge.fiberedPowers
 
 end P0096

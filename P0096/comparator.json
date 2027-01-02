@@ -5,7 +5,11 @@
     "P0096.exists_strictlyNDependent_field",
     "P0096.generalType_iff_isAlgebraic",
     "P0096.generalType_of_sq_eq",
-    "P0096.not_generalType_ratFunc"
+    "P0096.not_generalType_ratFunc",
+    "P0096.geometricLang",
+    "P0096.additivity",
+    "P0096.uniformPluricanonicalMaps",
+    "P0096.fiberedPowers"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }
