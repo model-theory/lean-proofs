@@ -1,0 +1,9 @@
+{
+  "challenge_module": "P0094.Challenge",
+  "solution_module": "P0094.Solution",
+  "theorem_names": [
+    "P0094.exists_simple_not_isPAC",
+    "P0094.not_forall_simple_isPAC"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,9 @@
+{
+  "challenge_module": "P0082.Challenge",
+  "solution_module": "P0082.Solution",
+  "theorem_names": [
+    "P0082.exists_nip_not_henselian",
+    "P0082.not_forall_nip_henselian"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

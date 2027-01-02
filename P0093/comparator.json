@@ -1,0 +1,12 @@
+{
+  "challenge_module": "P0093.Challenge",
+  "solution_module": "P0093.Solution",
+  "theorem_names": [
+    "P0093.exists_stable_not_isSepClosed",
+    "P0093.not_forall_stable_isSepClosed",
+    "P0093.generalType_iff_isAlgebraic",
+    "P0093.generalType_of_sq_eq",
+    "P0093.not_generalType_ratFunc"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

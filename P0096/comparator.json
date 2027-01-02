@@ -1,0 +1,11 @@
+{
+  "challenge_module": "P0096.Challenge",
+  "solution_module": "P0096.Solution",
+  "theorem_names": [
+    "P0096.exists_strictlyNDependent_field",
+    "P0096.generalType_iff_isAlgebraic",
+    "P0096.generalType_of_sq_eq",
+    "P0096.not_generalType_ratFunc"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

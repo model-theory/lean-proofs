@@ -1,0 +1,375 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Strictly n-dependent fields, from four theorems of algebraic geometry"
+  description: >-
+    The main theorem has four hypotheses, which are not proved here: the geometric Lang conjecture and three theorems of
+    algebraic geometry, namely the additivity of the Kodaira dimension over a base of general type, a uniform bound for
+    pluricanonical maps, and the fibered power theorem.
+
+
+    Let n ≥ 1. A formula φ(x; y_1, …, y_n) has the n-independence property in a complete theory if in some model there are
+    tuples a_{l,i} such that every relation between n indices i_1, …, i_n is described by φ(c; a_{1,i_1}, …, a_{n,i_n}) for
+    some tuple c. A theory is n-dependent if no formula has this property; for n = 1 this is NIP. This notion is due to S.
+    Shelah. A. Chernikov and N. Hempel asked whether there are fields whose theory in the language of rings is n-dependent,
+    but not (n-1)-dependent, for some n ≥ 2, and later they conjectured that there are none.
+
+
+    The theorem says that there are such fields for every n ≥ 2, even countable ones of characteristic zero, provided that
+    four theorems of algebraic geometry are true. These four theorems are hypotheses of the theorem in Lean, and they are
+    not proved here. They are about varieties of general type: the additivity of the Kodaira dimension over a base of
+    general type (E. Viehweg), the geometric Lang conjecture, a uniform bound for pluricanonical maps (C. D. Hacon and J.
+    McKernan, S. Takayama, H. Tsuji), and the fibered power theorem (D. Abramovich). Varieties are described by their
+    function fields, with valuation rings and derivations. Three more theorems, which have no such hypotheses, are tests of
+    this description: it is enough that a pluricanonical map is generically finite onto its image, the curve y² = x⁵ - 1 is
+    of general type, and the line is not.
+
+
+    Apart from the hypotheses, the statement is that of the paper named under sources. The proof differs in many places
+    from the one in the paper. In particular, the results on admissible extensions of fields that the paper takes from a
+    preprint by G. Conant, J. Freitag, C. Terry, C.-M. Tran, E. Walsberg and J. Ye are derived here from the four theorems.
+    The proof was written by AI agents and is checked by Lean. No human expert has checked it or the statements. The
+    formalization is part of the project Open problems in model theory, https://model-theory.github.io/.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Strictly n-dependent fields"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the paper comes"
+    id: "https://model-theory.github.io/papers/P0096/"
+    type: paper
+    location: "Version 2 of 1 January 2027, Theorem 1.3"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: other
+    note: >-
+      The theorem in Lean is Theorem 1.3 of the paper with four hypotheses, which are theorems of algebraic geometry. The
+      paper uses them through the results of Conant, Freitag, Terry, Tran, Walsberg and Ye. The proof in Lean differs in
+      many places from the one in the paper; they are listed under fidelity.divergences and in the README. The paper says of
+      itself that AI agents found its results and proofs and wrote most of the text, and that no human expert has checked
+      the proofs. The paper and the formalization come from the same project, Open problems in model theory, and the author
+      of the formalization takes part in it.
+  - title: "Mekler's construction and generalized stability"
+    authors: ["A. Chernikov", "N. Hempel"]
+    id: "doi:10.1007/s11856-019-1836-z, arXiv:1708.03724v2"
+    type: paper
+    location: "Problem 4.10"
+    relationship: background
+    note: >-
+      The source of the question whether there are fields that are n-dependent, but not (n-1)-dependent, for some n ≥ 2.
+  - title: "On n-dependent groups and fields II"
+    authors: ["A. Chernikov", "N. Hempel"]
+    id: "doi:10.1017/fms.2021.35, arXiv:1912.02385v3"
+    type: paper
+    location: "Conjecture 1.1; Proposition 7.11"
+    relationship: background
+    note: >-
+      The conjecture that there are no such fields. Lemma 7.1 of our paper, which is proved directly in Lean, follows from
+      Proposition 7.11 for n ≥ 2.
+  - title: "Definable groups for dependent and 2-dependent theories"
+    authors: ["S. Shelah"]
+    id: "doi:10.5644/SJM.13.1.01, arXiv:math/0703045v5"
+    type: paper
+    location: "Definition 2.4, Example 2.9"
+    relationship: background
+    note: "The definition of n-dependent theories, and the example of the random n-uniform hypergraph."
+  - title: "A new stable field"
+    authors: ["G. Conant", "J. Freitag", "C. Terry", "C.-M. Tran", "E. Walsberg", "J. Ye"]
+    id: "arXiv:2612.31953v1"
+    type: paper
+    location: "Sections 2 to 6; Theorem 2.4, Fact 3.1, Theorem 3.4, Corollaries 3.2 and 3.6, Lemmas 4.3 to 4.5, Corollary 4.6, Propositions 5.2 and 5.11, Lemma 5.9"
+    relationship: background
+    note: >-
+      The construction of the field and the method of the proof come from this work, where it is used for a stable field.
+      On page 2 the authors announce that a variant of it codes every countable graph in a field and preserves many
+      dividing lines of model theory. They do not mention n-dependence.
+      The results on admissible extensions that our paper cites from it are derived in Lean from the four hypotheses. Two of
+      the hypotheses have the form in which they are used there: Corollary 3.6 for the geometric Lang conjecture, and Lemma
+      5.9 for the fibered power theorem.
+  - title: "Die Additivität der Kodaira Dimension für projektive Faserräume über Varietäten des allgemeinen Typs"
+    authors: ["E. Viehweg"]
+    id: "doi:10.1515/crll.1982.330.132"
+    type: paper
+    location: "Satz III"
+    relationship: background
+    note: >-
+      The first hypothesis, P0096.Additivity: if the base and the generic fibre of a dominant rational map are of general
+      type, then so is its source. Satz III says κ(V) ≥ κ(V_w) + κ(W) for surjective morphisms V → W with connected fibres
+      between smooth projective complex varieties with κ(W) = dim W, where V_w is the general fibre. For fibres that are not
+      connected see Conant, Freitag, Terry, Tran, Walsberg and Ye, Corollary 3.2(2).
+  - title: "Vojta's conjecture and strong Bombieri–Lang"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf"
+    type: paper
+    location: "Theorem 14.1"
+    relationship: background
+    note: >-
+      The second hypothesis, P0096.GeometricLang: every variety X of general type has a nonempty open subset U such that all
+      closed subvarieties of X that meet U are of general type. This is the geometric Lang conjecture.
+  - title: "Boundedness of pluricanonical maps of varieties of general type"
+    authors: ["C. D. Hacon", "J. McKernan"]
+    id: "doi:10.1007/s00222-006-0504-1, arXiv:math/0504327v1"
+    type: paper
+    location: "Theorem 1.1"
+    relationship: background
+    note: >-
+      The third hypothesis, P0096.UniformPluricanonicalMaps, in a stronger form: for every d there is a number such that for
+      all larger m the m-canonical maps of all varieties of general type of dimension d are birational onto their images.
+      The hypothesis asks only for one m for which these maps are generically finite onto their images.
+  - title: "Pluricanonical systems on algebraic varieties of general type"
+    authors: ["S. Takayama"]
+    id: "doi:10.1007/s00222-006-0503-2"
+    type: paper
+    location: "Invent. Math. 165 (2006), 551–587"
+    relationship: background
+    note: "The same theorem, proved independently. Cited after Conant, Freitag, Terry, Tran, Walsberg and Ye, Theorem 2.4."
+  - title: "Pluricanonical systems of projective varieties of general type II"
+    authors: ["H. Tsuji"]
+    id: "arXiv:math/0409318v3"
+    type: paper
+    location: "Theorem 1.1 of the arXiv version; Osaka J. Math. 44 (2007), 723–764"
+    relationship: background
+    note: "The same theorem, proved independently."
+  - title: "A high fibered power of a family of varieties of general type dominates a variety of general type"
+    authors: ["D. Abramovich"]
+    id: "doi:10.1007/s002220050149, arXiv:alg-geom/9604024v1"
+    type: paper
+    location: "Theorems 0.1 and 3.1"
+    relationship: background
+    note: >-
+      The fourth hypothesis, P0096.FiberedPowers: a high fibered power of a family of varieties of general type has a
+      dominant rational map to a variety W of general type, the image of the pointed birational moduli map, and two points of
+      a general fibre with the same image are conjugate under a birational automorphism of the variety that belongs to the
+      fibre. The hypothesis says that a point of a general fibre is determined by its image in W and one of its coordinates.
+      This follows because an automorphism that fixes a general point is the identity; see Conant, Freitag, Terry, Tran,
+      Walsberg and Ye, Lemma 5.9.
+  - title: "On the birational automorphisms of varieties of general type"
+    authors: ["C. D. Hacon", "J. McKernan", "C. Xu"]
+    id: "doi:10.4007/annals.2013.177.3.6, arXiv:1011.1464v2"
+    type: paper
+    location: "Theorem 1.1"
+    relationship: background
+    note: >-
+      The group of birational automorphisms of a variety of general type is finite. This is used in the step from
+      Abramovich's theorem to the fourth hypothesis; see Conant, Freitag, Terry, Tran, Walsberg and Ye, Lemma 5.9.
+
+related_formalizations:
+  - id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Main.lean"
+    relationship: other
+    note: >-
+      The theorem geometric_and_arithmetic_setup contains a formal proof of the geometric Lang conjecture, for schemes and
+      for another version of Lean. It is not used here: the second hypothesis is not derived from it.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: other
+    note: >-
+      PaperLib. It is not a dependency of this proof. A part of one of its files, on the order property and on stable
+      formulas, is copied to Formalized/Vendor/PaperLib and is imported by Formalized/Common/DividingLines.lean. The
+      theorems do not use it, and neither does the statement file.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      A dependency (version v4.37.0) of the proof, for valuation rings of function fields, for Kähler differentials, for
+      minimal polynomials over integrally closed rings, for homomorphisms of finitely generated algebras to
+      algebraically closed fields, and for rings of germs. The statement file does not use it.
+
+classification:
+  arxiv: ["math.LO", "math.AG"]
+  msc2020: ["03C60", "03C45", "12L12", "14E05"]
+
+status:
+  scope: >-
+    Theorem 1.3 of the paper, with four hypotheses: the additivity of the Kodaira dimension over a base of general type, the
+    geometric Lang conjecture, a uniform bound for pluricanonical maps, and the fibered power theorem. These four theorems
+    of algebraic geometry are not proved here. All other results that the paper cites are proved, namely those of Conant,
+    Freitag, Terry, Tran, Walsberg and Ye on admissible extensions of fields, which are derived from the four theorems, and
+    the combinatorial lemma. That the definition of general type with function fields agrees with the usual one on smooth
+    projective varieties is explained, but not proved in Lean. The remarks of the paper that are not part of the proof of
+    Theorem 1.3 are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0096.exists_strictlyNDependent_field"
+      file: "P0096/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0096/comparator.json"
+      literature_dependencies:
+        - statement: >-
+            Hypothesis P0096.Additivity: if the base and the generic fibre of a dominant rational map are of general
+            type, then its source is of general type.
+          source: >-
+            E. Viehweg, Die Additivität der Kodaira Dimension für projektive Faserräume über Varietäten des allgemeinen
+            Typs, Satz III
+        - statement: >-
+            Hypothesis P0096.GeometricLang, the geometric Lang conjecture: every variety X of general type has a
+            nonempty open subset U such that all closed subvarieties of X that meet U are of general type.
+          source: "OpenAI, Vojta's conjecture and strong Bombieri–Lang, Theorem 14.1"
+        - statement: >-
+            Hypothesis P0096.UniformPluricanonicalMaps: for every d there is an m ≥ 1 such that the m-canonical map of
+            every variety of general type of dimension d is generically finite onto its image.
+          source: >-
+            C. D. Hacon and J. McKernan, Boundedness of pluricanonical maps of varieties of general type, Theorem 1.1;
+            also S. Takayama, and H. Tsuji
+        - statement: >-
+            Hypothesis P0096.FiberedPowers: for every family X → B of varieties of general type there are an m ≥ 2 and a
+            dominant rational map from the m-th fibered power of X over B to a variety W of general type such that a
+            point of a general fibre is determined by its image in W and any one of its m coordinates.
+          source: >-
+            D. Abramovich, A high fibered power of a family of varieties of general type dominates a variety of general
+            type, Theorems 0.1 and 3.1, together with C. D. Hacon, J. McKernan and C. Xu, On the birational
+            automorphisms of varieties of general type, Theorem 1.1
+    - declaration: "P0096.generalType_iff_isAlgebraic"
+      file: "P0096/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0096/comparator.json"
+    - declaration: "P0096.generalType_of_sq_eq"
+      file: "P0096/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0096/comparator.json"
+    - declaration: "P0096.not_generalType_ratFunc"
+      file: "P0096/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0096/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-6"]
+      tool_setup: >-
+        AI agents designed the formalization and wrote all Lean files outside of Formalized/Vendor, the statement file, this
+        file and the README. They worked with the Lean compiler, with Lake, and with a full-text search in Mathlib, TauCeti
+        and PaperLib.
+  notes: >-
+    The question, the paper and the rules for the statements were given to the agents. The rules ask that the main
+    theorem of the formalization agrees with that of the paper and is stated with the usual definitions, and that facts
+    which the paper cites are proved as well. For the four theorems of algebraic geometry this was not possible, and they
+    became hypotheses. People chose the problem, set the goals and decide what is published. They did not write Lean code for
+    this project, and they have not checked the proof.
+
+fidelity:
+  divergences: >-
+    Statements. The theorem has four hypotheses, which are theorems of algebraic geometry. In the definition of the
+    n-independence property there is an array of side N for every number N, in some model, and not one infinite array;
+    this is the same by the compactness theorem. All tuples y_1, …, y_n have the same length, which is no restriction.
+    Varieties over a field F are given by their function fields E, which are finitely generated extensions of F. A
+    rational m-canonical form is given by its coefficient with respect to a transcendence basis of E over F, and it is
+    regular if it is regular at all prime divisors of E over F, that is, at the local rings of the prime divisors on all
+    smooth projective varieties with the function field E. A variety is of general type if the quotients of its regular
+    m-canonical forms generate the function field for some m ≥ 1, as in the paper. In the third hypothesis the function
+    field only has to be algebraic over the field that they generate, and so this hypothesis is weaker than the cited
+    theorem. The fourth hypothesis is the theorem of D. Abramovich in the form of a lemma of Conant, Freitag, Terry,
+    Tran, Walsberg and Ye, in which the finiteness of the group of birational automorphisms is already used. All four
+    hypotheses are stated over every algebraically closed field of characteristic zero. The source of the second one has
+    this generality, and the sources of the others work over the complex numbers; the passage to other fields is
+    explained in the README and not proved in Lean. In the first hypothesis the fibres need not be connected, as they
+    are in the source; the general case follows, because finite covers of varieties of general type are of general type.
+
+
+    The proof. It has the same main steps as in the paper: a field that codes a random hypergraph, generic points of
+    admissible varieties, tuples of general type in elementary extensions, strong pairs, and a combinatorial lemma. The
+    results on admissible extensions that the paper cites are derived from the four hypotheses. The criterion for admissible
+    extensions is proved with iterated ultrapowers of fields. That the admissible varieties in a family form a constructible
+    set is proved by a limit argument with ultraproducts and estimates for the poles of differential forms, and not with
+    smooth projective families. The hypergraph is n-partite: an edge consists of one vertex from each of n disjoint sets. The
+    only elementary extensions that occur are ultrapowers, and no formal language is used except that of rings: the properties
+    of the structure that are needed are listed, and it is proved that ultrapowers inherit them. So there are no saturated
+    models, and the lemma that embeds every model in an ultrapower is not needed. In the last section the array consists of
+    germs of functions that depend on one coordinate only, for a tensor power of an ultrafilter, and not of indiscernible
+    sequences, and the countable submodel is replaced by a small elementary substructure that is the image of an explicit
+    map. The combinatorial lemma has the same index set for all coordinates.
+
+review:
+  status: agent-reviewed
+  reviewers: ["An AI agent that had written neither the proof nor the statement file"]
+  notes: >-
+    The agent that wrote the statement file tested in Lean that the two usual forms of the definition of general type
+    agree, that the curve y² = x⁵ - 1 is of general type, and that the line is not; these are the last three theorems.
+    The library also proves that general type in this sense is preserved by isomorphisms, that it does not depend on the
+    coordinates or on the algebraically closed base field, and that subvarieties of varieties of general type through
+    generic points are of general type. Another agent, which had written nothing of this entry, read the statement file,
+    this file and the README. It compared the main theorem and the definition of n-dependent theories with the paper and
+    with the question, the definition of general type with the usual one on smooth projective varieties, and the four
+    hypotheses with the cited theorems, also in the degenerate cases. It found that they follow from the cited theorems
+    by elementary steps, which are explained in the README and under fidelity.divergences and are not proved in Lean.
+    The agent tested the definitions and the hypotheses with small proofs in Lean: every n-dependent theory is
+    (n+1)-dependent, and so the theorem gives for every n ≥ 2 an n-dependent field that is not NIP; the curve y² = x³ -
+    1, whose genus is 1, is not of general type; in transcendence degree one the prime divisors are all valuation rings
+    of the function field, different from it, that contain the base field; the first hypothesis follows from its case in
+    which the fibres are connected; the third hypothesis follows from the theorem in the form of Hacon and McKernan; and
+    the fourth hypothesis says nothing if the generic fibre is not geometrically irreducible, and its conclusion is true
+    if the generic fibre is a point. It compared the account of the proof with the explanations in the Lean files, but
+    it did not check the proof. On its advice, five explanations in the statement file and some parts of this file and
+    of the README were changed; the definitions and the theorems were not. No person has checked that the statements say
+    what the paper says, or that the hypotheses say what the cited theorems say. The proof has been checked by Lean's
+    kernel, by the program "lake comparator", which compares the statement file with the solution, and by the
+    independent kernels con-ron and nanoda.
+
+alignment:
+  namespace: "P0096"
+  statements:
+    - source: "Theorem 1.3 of the paper, from four theorems of algebraic geometry as hypotheses; the answer to Problem 4.10 of Chernikov and Hempel, Mekler's construction and generalized stability"
+      lean: "P0096.exists_strictlyNDependent_field"
+      module: "P0096.Challenge"
+      status: proved
+      note: >-
+        The theorem of the paper, with the four hypotheses P0096.Additivity, P0096.GeometricLang,
+        P0096.UniformPluricanonicalMaps and P0096.FiberedPowers.
+    - source: "Section 2 of the paper: the definition of general type"
+      lean: "P0096.generalType_iff_isAlgebraic"
+      module: "P0096.Challenge"
+      status: proved
+      note: >-
+        A test of the definition: a pluricanonical map is birational onto its image for some m ≥ 1 if it is generically
+        finite onto its image for some m ≥ 1. It has no hypotheses from algebraic geometry.
+    - source: "Section 4 of the paper: the curve y² = x⁵ - 1 has genus 2"
+      lean: "P0096.generalType_of_sq_eq"
+      module: "P0096.Challenge"
+      status: proved
+      note: "A test of the definition of general type. It has no hypotheses from algebraic geometry."
+    - source: "Section 2 of the paper: a curve is of general type if and only if its genus is at least 2"
+      lean: "P0096.not_generalType_ratFunc"
+      module: "P0096.Challenge"
+      status: proved
+      note: "A test of the definition of general type, for the line. It has no hypotheses from algebraic geometry."
+    - source: "Definition 1.1 of the paper; Definition 2.4 of Shelah"
+      lean: "FirstOrder.Language.Formula.HasIPAt, FirstOrder.Language.Theory.HasNIndependenceProperty, FirstOrder.Language.Theory.IsNDependent"
+      module: "P0096.Challenge"
+      status: definition
+      note: "With finite arrays of every side, which is the same by compactness."
+    - source: "Section 2 of the paper: varieties of general type"
+      lean: "P0096.Coordinates, P0096.Coordinates.jacobian, P0096.IsPrimeDivisor, P0096.Coordinates.IsRegular, P0096.Coordinates.formField, P0096.GeneralType"
+      module: "P0096.Challenge"
+      status: definition
+      note: "For function fields, with valuation rings and derivations."
+    - source: "Viehweg, Satz III; Conant, Freitag, Terry, Tran, Walsberg and Ye, Corollary 3.2(2)"
+      lean: "P0096.Additivity"
+      module: "P0096.Challenge"
+      status: definition
+      note: "A hypothesis of the main theorem, not proved here."
+    - source: "The geometric Lang conjecture; Conant, Freitag, Terry, Tran, Walsberg and Ye, Theorem 3.4 and Corollary 3.6"
+      lean: "P0096.GeometricLang"
+      module: "P0096.Challenge"
+      status: definition
+      note: "A hypothesis of the main theorem, not proved here."
+    - source: "Hacon and McKernan, Theorem 1.1; Takayama; Tsuji"
+      lean: "P0096.UniformPluricanonicalMaps"
+      module: "P0096.Challenge"
+      status: definition
+      note: "A hypothesis of the main theorem, not proved here. It is weaker than the cited theorem."
+    - source: "Abramovich, Theorems 0.1 and 3.1; Conant, Freitag, Terry, Tran, Walsberg and Ye, Lemma 5.9"
+      lean: "P0096.FiberedPowers"
+      module: "P0096.Challenge"
+      status: definition
+      note: "A hypothesis of the main theorem, not proved here."
+
+acknowledgements: "The formalization is based on Mathlib and TauCeti."
