@@ -78,6 +78,20 @@ sources:
       The idea that the lengths of loops which are not filled by shorter loops, the taut loops, distinguish groups up to
       quasi-isometry. S. Thomas used taut loops in the same way for connected 4-regular graphs (Groups Geom. Dyn. 2
       (2008), Theorem 4.6, with Lemmas 4.11 and 4.12).
+  - title: "Taut loops and quasi-isometry of finitely generated groups"
+    contributors:
+      - name: "Open problems in model theory"
+        role: "the project from which the note comes"
+    id: "https://model-theory.github.io/notes/N008/"
+    type: paper
+    location: "Version 1 of 1 January 2027, Theorem 1.2 and Sections 2 to 5"
+    relationship: background
+    license: "CC-BY-4.0"
+    note: >-
+      A proof of Theorem A and Corollary B (1) of Lupini in ordinary mathematical language, with the groups that are
+      used in Lean. To distinguish groups that are not quasi-isometric, the note uses the lengths of taut loops and a
+      lemma of Bowditch, and the files use functions of two points instead (see the README). No human expert has checked
+      the note.
 
 classification:
   arxiv: ["math.LO", "math.GR"]

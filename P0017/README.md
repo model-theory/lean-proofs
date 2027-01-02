@@ -37,7 +37,7 @@ The other theorems of the paper are not formalized here, among them those on vir
 
 ## The proof in Lean
 
-The main file is [`Formalized/P0017.lean`](../Formalized/P0017.lean); the names below are files in `Formalized/P0017`.
+The main file is [`Formalized/P0017.lean`](../Formalized/P0017.lean); the names below are files in `Formalized/P0017`. The note [*Taut loops and quasi-isometry of finitely generated groups*](https://model-theory.github.io/notes/N008/) of the same project has a proof with the groups $G_f$ below in ordinary mathematical language.
 
 * **The groups** (`Groups`). Fix a fast growing sequence of numbers $L_j$. Let $f$ be a sequence of natural numbers with $f_j \le j + 1$. The group $G_f$ has the generators $a, b, p, q, t$. The generator $t$ commutes with $a$, $p$ and $q$, and for every $j$ the generator $b$ commutes with its conjugate by $e_j = u_j t^{L_j f_j}$. Here $u_j$ is a product of three conjugates of $a^{L_j}$ by words in $p$ and $q$, and these words are different for all factors of all $u_j$.
 * **Short words need only short relations** (`Groups`). If a short word is trivial in $G_f$, then its triviality follows from the first finitely many relations. For the proof let $G'$ be the group that has only these relations. Let $a, p, q, t$ act on $G'$ by left multiplication. Let $b$ act by left multiplication on the elements whose exponent sums of $a$ and $t$ are small, and trivially on the other elements. All relations of $G_f$ hold for these permutations, and the short word never leaves the region where $b$ acts by left multiplication. Moreover, no relation with a number $j$ follows from the others: this is shown by an action on $`\mathbb Z^2 \times \{1, 2, 3\}`$.
