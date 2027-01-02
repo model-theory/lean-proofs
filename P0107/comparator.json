@@ -1,0 +1,9 @@
+{
+  "challenge_module": "P0107.Challenge",
+  "solution_module": "P0107.Solution",
+  "theorem_names": [
+    "P0107.hjorth_kechris",
+    "P0107.isomorphism_degree_e0"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
