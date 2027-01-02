@@ -1,0 +1,13 @@
+{
+  "challenge_module": "P0151.Challenge",
+  "solution_module": "P0151.Solution",
+  "theorem_names": [
+    "P0151.Statement.answer",
+    "P0151.Statement.exists_formula"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

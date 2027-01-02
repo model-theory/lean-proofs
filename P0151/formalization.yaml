@@ -1,0 +1,205 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Defining multiplication from addition and primality"
+  description: >-
+    S. Z. Fazekas and F. Manea proved that the graph of multiplication on the natural
+    numbers is first-order definable from addition and the predicate for primes.
+    Only this alternative formal proof was made in the project Open problems in
+    model theory, https://model-theory.github.io/. The paper proves the result
+    unconditionally. Its accompanying Lean development assumes facts about primes.
+    Here a proof using prime clusters and Fourier analysis gives the result without
+    any number-theoretic hypothesis. The language has exactly two nonlogical symbols.
+    One formula with three free variables and no parameters works on all natural
+    numbers, including zero. AI agents developed this proof and wrote the
+    formalization. No human expert has checked it.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Which Skolem Relations Can Be Added to Addition?"
+    authors: ["S. Z. Fazekas", "F. Manea"]
+    id: "hexagon:2612.13159v1"
+    type: paper
+    location: "https://hexagonmath.org/abs/2612.13159v1 (2026), Theorem 4, page 4, last sentence"
+    relationship: adapts
+    license: "CC-BY-4.0"
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 4 specializes to the prime predicate by taking S empty and J = {1}.
+      The proof on pages 16–18 extends multiplication from the positive integers to
+      the natural numbers. This proof works directly on the natural numbers. It uses
+      the ideas of finite initial segments and adjacent labels from Lemma 15 and
+      Proposition 22. The number theory differs from Lemmas 20 and 21 and their
+      proofs in Appendices B and C. Appendix I.1 describes the hypotheses of the
+      accompanying Lean proof.
+  - title: "On Presburger Arithmetic Expanded with Prime Numbers"
+    authors: ["J. Nieuwveld"]
+    id: "arXiv:2611.32977v1"
+    type: paper
+    location: "Section 5, Theorems 1.2 and 1.3, and Lemma 1.5 (2026)"
+    relationship: background
+    note: >-
+      The question for the prime predicate. Theorem 1.2 proves undecidability for
+      the predicate and Theorem 1.3 proves definability of multiplication with the
+      function giving the nth prime. Lemma 1.5 compares two runs of consecutive primes.
+  - title: "Some problems in logic and number theory, and their connections"
+    authors: ["A. R. Woods"]
+    id: "https://zbmath.org/7183905"
+    type: other
+    location: "University of Manchester, doctoral thesis (1981), Chapter 3. The linked record is for the reprint in New studies in weak arithmetics (2013), pp. 271–388."
+    relationship: background
+    note: "Definability assuming Dickson's conjecture."
+  - title: "Decidability and undecidability of theories with a predicate for the primes"
+    authors: ["P. T. Bateman", "C. G. Jockusch", "A. R. Woods"]
+    id: "https://doi.org/10.2307/2275227"
+    type: paper
+    location: "Journal of Symbolic Logic 58 (1993), pages 672–687, Theorem 1"
+    relationship: background
+    note: "Definability assuming the linear case of Schinzel's hypothesis."
+  - title: "More on an undecidability result of Bateman, Jockusch and Woods"
+    authors: ["M. Boffa"]
+    id: "https://doi.org/10.2307/2586585"
+    type: paper
+    location: "Journal of Symbolic Logic 63 (1998), page 50"
+    relationship: background
+    note: >-
+      Under the same hypothesis, a predicate for the primes in a single reduced
+      residue class modulo a fixed integer greater than two suffices.
+  - title: "Small gaps between primes"
+    authors: ["J. Maynard"]
+    id: "https://doi.org/10.4007/annals.2015.181.1.7"
+    type: paper
+    location: "Annals of Mathematics 181 (2015), page 391"
+    relationship: background
+    note: >-
+      The Maynard–Tao theorem gives many prime values in a translate of a large
+      admissible tuple. The proof here uses the version in arithmetic progressions
+      proved in PaperLib.
+  - title: "Consecutive primes in tuples"
+    authors: ["W. D. Banks", "T. Freiberg", "C. L. Turnage-Butterbaugh"]
+    id: "arXiv:1311.7003"
+    type: paper
+    location: "Theorem 1 and its proof in Section 2"
+    relationship: background
+    note: >-
+      A congruence forces the intervening numbers outside the tuple to be composite.
+      The Lean proof uses the corresponding sieve in PaperLib.
+
+related_formalizations:
+  - id: "https://hexagonmath.org/api/v1/works/2612.13159v1/source?path=anc%2FSkolem%2FResults16.lean"
+    relationship: adapts
+    note: >-
+      S. Z. Fazekas and F. Manea, Lean 4.24.0, Skolem.FV.Readiness.corollary4,
+      lines 140–144. The general result on positive integers takes PrimeInputs
+      (anc/Skolem/UnaryConverse.lean, lines 408–411). For all primes, the authors'
+      argument needs Gaps.Many Nat.Prime and Labels.LinearPrimes. The third field
+      grids is for higher powers. The proof here imports no Skolem modules.
+      PrimeRun in Formalized/P0151/Cluster.lean adapts the authors' Run in
+      anc/Skolem/UnaryDense.lean, lines 100–102, by specializing to primality
+      and naming the two fields. The original is copyright S. Z. Fazekas and
+      F. Manea, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib, commit a83cc06f548cf3e81555fba2de928e8d66fbe8e5, Apache-2.0.
+      The proof uses its theorems on prime clusters, sieving, Ramanujan sums and
+      exponential sums. The first two private lemmas of Formalized/P0151/MinorArcs.lean
+      are adapted from PaperLib/NumberTheory/Prime/Goldbach/CircleMethodArcs.lean,
+      lines 492–592. The imports and namespace have changed. See PaperLib/LICENSE.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      TauCeti v4.37.0, Apache-2.0. The proof uses lemmas on finite Fourier
+      transforms, additive characters and counting in cyclic groups.
+
+classification:
+  arxiv: ["math.LO", "math.NT", "cs.LO"]
+  msc2020: ["03B25", "11U05", "11N05"]
+
+status:
+  scope: >-
+    The last sentence of Theorem 4 of Fazekas and Manea, in two equivalent
+    formulations on the natural numbers including zero. Both give definability
+    with no parameters or unproved hypotheses. The general prime-power theorem,
+    the classification of Skolem relations and undecidability are outside the
+    scope. Woods and Bateman, Jockusch and Woods obtained definability assuming
+    Dickson's conjecture. Boffa treated a reduced residue class under the same
+    assumption. Nieuwveld proved unconditional undecidability for the predicate
+    and definability of multiplication for the nth-prime function.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0151.Statement.answer"
+      file: "P0151/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0151/comparator.json"
+    - declaration: "P0151.Statement.exists_formula"
+      file: "P0151/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0151/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["gpt-6"]
+      tool_setup: >-
+        AI agents developed the alternative argument, implemented the Lean proof
+        and wrote the statement file and documentation. They used the Lean compiler,
+        Lake and searches in Mathlib, TauCeti and PaperLib.
+  notes: >-
+    The source record credits Fazekas and Manea with the initial ideas and direction
+    and describes AI assistance with the paper and the accompanying Lean files.
+
+fidelity:
+  divergences: >-
+    The source obtains equally spaced displacements from many prime gap patterns,
+    then uses a consequence of the theorem of Green, Tao and Ziegler on linear
+    equations in primes. Here the Maynard–Tao theorem and the sieve of Banks,
+    Freiberg and Turnage-Butterbaugh supply runs of consecutive primes. Fourier
+    estimates give two runs whose differences realize all the labels i(i+1) for
+    i from 0 to k. Congruences exclude other labels. This replaces the two prime
+    inputs for the case at hand without establishing Labels.LinearPrimes. The
+    formula quantifies ten numbers encoding a finite set of labels. It checks the
+    square recurrence from zero and uses three squares to express multiplication.
+    The only nonlogical symbols are addition and primality.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["Two AI agents who did not write the proof or the statement file"]
+  notes: >-
+    Separate AI agents checked the language, the quantifiers and both conclusions
+    against Theorem 4. One rebuilt all 18 modules and independently stated the two
+    theorems using only Mathlib. Another checked the statement and solution files
+    against the paper and its accompanying Lean code, including the scope of the
+    assumptions about primes. No human expert has checked this formalization.
+
+alignment:
+  namespace: "P0151"
+  statements:
+    - source: "Fazekas and Manea, Section 1.1 and Theorem 4"
+      lean: "P0151.primeLanguage"
+      module: "P0151.Challenge"
+      status: definition
+      note: "One binary function symbol for addition and one unary predicate for primes."
+    - source: "Fazekas and Manea, Theorem 4, last sentence"
+      lean: "P0151.Statement.answer"
+      module: "P0151.Challenge"
+      status: proved
+      note: "The multiplication graph on the natural numbers is definable over the empty set."
+    - source: "Fazekas and Manea, Theorem 4, last sentence"
+      lean: "P0151.Statement.exists_formula"
+      module: "P0151.Challenge"
+      status: proved
+      note: "One formula recognizes exactly the triples (x,y,z) with xy = z."
+
+acknowledgements: >-
+  Mathlib, TauCeti and PaperLib are used under the Apache License 2.0.
+  The adaptation of Run credits S. Z. Fazekas and F. Manea under CC BY 4.0.
