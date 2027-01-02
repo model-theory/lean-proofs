@@ -1,0 +1,12 @@
+{
+  "challenge_module": "P0154.Challenge",
+  "solution_module": "P0154.Solution",
+  "theorem_names": [
+    "P0154.projective_counterexample"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

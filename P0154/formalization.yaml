@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Projective clone homomorphisms and countable binary tests"
+  description: >-
+    M. Okuno answers Question 1.3 of Bodirsky, Pinsker and Pongrácz negatively. A closed
+    polymorphism clone of a countably infinite ω-categorical relational structure admits a
+    projective homomorphism but no continuous projective homomorphism. The proof in Lean gives
+    a different example for the opening sentence of Theorem C. The theorem is due to M. Okuno.
+    Only the formal proof was made in the project Open problems in model theory,
+    https://model-theory.github.io/. AI agents wrote the Lean proof. No human expert has checked
+    the proof or the statement in Lean.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Projective clone homomorphisms and countable binary tests"
+    authors: ["M. Okuno"]
+    id: "https://github.com/okn0/projective-clone-homomorphisms/blob/27505cf7d7cb4ff3be2684ce55bae5e0511b1870/projective-clone-homomorphisms.pdf"
+    type: paper
+    location: "Theorem C, opening sentence, page 8"
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      Okuno proves the existence of a closed oligomorphic clone on a countably infinite set with
+      projective homomorphisms and no continuous one. Further properties of his example and the
+      finite binary language of Theorem 12.1 are outside the Lean theorem.
+  - title: "Projective clone homomorphisms"
+    authors: ["M. Bodirsky", "M. Pinsker", "A. Pongrácz"]
+    id: "arXiv:1409.4601v3"
+    type: paper
+    location: "Section 1, in particular Question 1.3"
+    relationship: background
+    note: >-
+      Source of the question, the topology on a function clone and the definition of a projective
+      homomorphism. The question asks whether the existence of a homomorphism implies the
+      existence of a continuous one.
+  - title: "Automatic continuity for projective clone homomorphisms"
+    authors: ["L. Karl", "M. Pinsker"]
+    id: "arXiv:2611.14490"
+    type: paper
+    location: "Theorem 1"
+    relationship: background
+    note: >-
+      The theorem gives a positive answer for first-order reducts of countable homogeneous Ramsey
+      structures in a finite relational language. This result is not used in the proof.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      Version v4.37.0 provides the back-and-forth result for countable models used in the
+      categoricity argument.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      PaperLib at a83cc06f supplies the implication from finite orbit counts to countable
+      categoricity. The portion used here is in Formalized/Vendor/PaperLib/ModelTheory/RyllNardzewski.lean.
+      Its license is in Formalized/Vendor/PaperLib/LICENSE.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C15", "08A40"]
+
+status:
+  scope: >-
+    The formalization proves the negative answer to Question 1.3 in the opening sentence of
+    Theorem C of Okuno. The witness is a polymorphism clone of a countably infinite
+    ω-categorical structure. The additional properties in Theorem C, the finite language in
+    Theorem 12.1, the classification and the statements in ZF are outside its scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0154.projective_counterexample"
+      file: "P0154/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0154/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["gpt-6"]
+      tool_setup: >-
+        AI agents wrote the proof, the statement file and the documentation, using the Lean
+        compiler, Lake and local searches in Mathlib, TauCeti and PaperLib. The vendored file
+        for the Ryll-Nardzewski theorem comes from PaperLib.
+  notes: >-
+    People selected the problem and the publication policy. AI agents worked from the published
+    question and answer and a second construction using twists and selectors.
+
+fidelity:
+  divergences: >-
+    The theorem proves the opening sentence of Theorem C. The example uses two bits on each
+    unordered nonempty finite set and countably many relations. It allows endomorphisms
+    clearing the control bits. The proof uses switches on bounded block sizes to rule out
+    continuity. It makes no model-complete core or transitivity claim about the example.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["An AI agent who did not write the proof or statement file"]
+  notes: >-
+    An independent AI agent compared P0154.answer with Question 1.3, the opening sentence of
+    Theorem C and the question for ω-categorical structures. The comparison includes a Lean
+    equivalence using direct powers, positive arities, the subtype of Boolean projections
+    and a single homomorphism on the disjoint union. The Lean kernel and nanoda checked the
+    theorem and its dependencies. A separate AI agent reviewed the statement file, solution,
+    sources and documentation. The Lean comparator accepted the match between the statement
+    and the solution. Lean, con-ron and nanoda accepted the proof. No human expert has
+    checked the formalization.
+
+alignment:
+  namespace: "P0154"
+  statements:
+    - source: "Okuno, Theorem C, opening sentence"
+      lean: "P0154.projective_counterexample"
+      module: "P0154.Challenge"
+      status: proved
+      note: "The witness is the polymorphism clone of a countably infinite ω-categorical structure."
+
+acknowledgements: "The formalization is based on Mathlib, TauCeti and PaperLib."
