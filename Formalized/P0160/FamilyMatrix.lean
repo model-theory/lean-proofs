@@ -109,7 +109,7 @@ theorem eq_zero_of_sum_entry [Fintype ι] (h0 : a < 0 ∧ 0 < b) {N B : ℕ} {J 
           ∏ j' ∈ Finset.univ.erase j, (Y.pt (p j') 0 - Q 0) -
       (∑ ξ, d ξ * Kernel.regular f N B ξ Q) * ∏ j', (Y.pt (p j') 0 - Q 0) := by
     simp only [Φ, map_sub, map_sum, map_mul, map_pow, map_prod, eval_C, eval_X, hg,
-      Kernel.regular, mono, aeval_eq_eval_map, φ]
+      Kernel.regular, boxMonomial, aeval_eq_eval_map, φ]
   have h1 := Y.eval_eq_zero h0 (Φ := Φ) (fun H => ?_) (Y.aeval_equation (hp j₀).1 (hp j₀).2)
   · rw [hΦ, Finset.sum_eq_single j₀ (fun j _ hj => ?_) (by simp),
       Finset.prod_eq_zero (Finset.mem_univ j₀) (sub_self _), mul_zero, sub_zero] at h1
@@ -215,7 +215,7 @@ theorem exists_matrix [Fintype ι] (h0 : a < 0 ∧ 0 < b) : ∃ B : ℕ, ∀ (N 
           (X 0 ^ ((ξ k).2.2.1 : ℕ) * X 1 ^ ((ξ k).2.2.2 : ℕ)))
       have hΦ (Q : Fin 2 → S.L) : eval Q Φ =
           ∑ k, c (.inr k) * Kernel.regular f N B (ξ k) Q := by
-        simp only [Φ, map_sum, map_mul, map_pow, eval_C, eval_X, Kernel.regular, mono,
+        simp only [Φ, map_sum, map_mul, map_pow, eval_C, eval_X, Kernel.regular, boxMonomial,
           aeval_eq_eval_map, φ']
       have h4 := Y.eval_eq_zero h0 (Φ := Φ) (fun H => ?_) P.2
       · rw [hΦ] at h4

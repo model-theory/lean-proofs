@@ -44,25 +44,27 @@ variable {k L : Type*} [Field k] [Field L] [Algebra k L]
 /-! ### Functions on the plane that are given by polynomials of bounded degree -/
 
 /-- The monomial with the exponents `ν`, as a function on the plane. -/
-def mono (ν : ℕ × ℕ) (Q : Fin 2 → L) : L := Q 0 ^ ν.1 * Q 1 ^ ν.2
+def boxMonomial (ν : ℕ × ℕ) (Q : Fin 2 → L) : L := Q 0 ^ ν.1 * Q 1 ^ ν.2
 
 variable (L) in
 /-- The functions on the plane that are given by polynomials of degree at most `B` in each of the
 two variables. -/
 def box (B : ℕ) : Submodule L ((Fin 2 → L) → L) :=
-  Submodule.span L (Set.range fun ν : Fin (B + 1) × Fin (B + 1) => mono ((ν.1 : ℕ), (ν.2 : ℕ)))
+  Submodule.span L (Set.range fun ν : Fin (B + 1) × Fin (B + 1) =>
+    boxMonomial ((ν.1 : ℕ), (ν.2 : ℕ)))
 
-theorem mono_mem_box {B a b : ℕ} (ha : a ≤ B) (hb : b ≤ B) :
-    (mono (a, b) : (Fin 2 → L) → L) ∈ box L B :=
+theorem boxMonomial_mem_box {B a b : ℕ} (ha : a ≤ B) (hb : b ≤ B) :
+    (boxMonomial (a, b) : (Fin 2 → L) → L) ∈ box L B :=
   Submodule.subset_span ⟨(⟨a, by lia⟩, ⟨b, by lia⟩), rfl⟩
 
 theorem box_mono {B B' : ℕ} (h : B ≤ B') : box L B ≤ box L B' := by
   refine Submodule.span_le.2 ?_
   rintro _ ⟨ν, rfl⟩
-  exact mono_mem_box (by lia) (by lia)
+  exact boxMonomial_mem_box (by lia) (by lia)
 
 theorem mem_box_iff {B : ℕ} {φ : (Fin 2 → L) → L} : φ ∈ box L B ↔
-    ∃ c : Fin (B + 1) × Fin (B + 1) → L, ∀ Q, φ Q = ∑ ν, c ν * mono ((ν.1 : ℕ), (ν.2 : ℕ)) Q := by
+    ∃ c : Fin (B + 1) × Fin (B + 1) → L, ∀ Q,
+      φ Q = ∑ ν, c ν * boxMonomial ((ν.1 : ℕ), (ν.2 : ℕ)) Q := by
   rw [box, Submodule.mem_span_range_iff_exists_fun]
   refine exists_congr fun c => ⟨fun h Q => ?_, fun h => funext fun Q => ?_⟩
   · rw [← h, Finset.sum_apply]
@@ -71,24 +73,25 @@ theorem mem_box_iff {B : ℕ} {φ : (Fin 2 → L) → L} : φ ∈ box L B ↔
     rfl
 
 theorem const_mem_box (B : ℕ) (c : L) : (fun _ => c) ∈ box L B := by
-  have h := (box L B).smul_mem c (mono_mem_box (L := L) (Nat.zero_le B) (Nat.zero_le B))
+  have h := (box L B).smul_mem c (boxMonomial_mem_box (L := L) (Nat.zero_le B) (Nat.zero_le B))
   convert h using 1
   funext Q
-  simp [mono]
+  simp [boxMonomial]
 
 theorem apply_mul_mem_box {B : ℕ} {φ : (Fin 2 → L) → L} (hφ : φ ∈ box L B) (i : Fin 2) :
     (fun Q => φ Q * Q i) ∈ box L (B + 1) := by
   obtain ⟨c, hc⟩ := mem_box_iff.1 hφ
   have : (fun Q => φ Q * Q i) = ∑ ν : Fin (B + 1) × Fin (B + 1),
-      c ν • mono ((ν.1 + if i = 0 then 1 else 0 : ℕ), (ν.2 + if i = 0 then 0 else 1 : ℕ)) := by
+      c ν • boxMonomial
+        ((ν.1 + if i = 0 then 1 else 0 : ℕ), (ν.2 + if i = 0 then 0 else 1 : ℕ)) := by
     funext Q
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     rw [hc, sum_mul]
     refine sum_congr rfl fun ν _ => ?_
-    fin_cases i <;> simp [mono, pow_succ] <;> ring
+    fin_cases i <;> simp [boxMonomial, pow_succ] <;> ring
   rw [this]
   exact Submodule.sum_mem _ fun ν _ => (box L _).smul_mem _
-    (mono_mem_box (by split <;> lia) (by split <;> lia))
+    (boxMonomial_mem_box (by split <;> lia) (by split <;> lia))
 
 /-- A polynomial in the coordinates of two points is a polynomial of bounded degree in the second
 point; the bound does not depend on the first point. -/
@@ -223,7 +226,7 @@ variable {ι : Type*} (f : ι → MvPolynomial (Fin 2) k)
 degree at most `B` in each variable. -/
 def regular (N B : ℕ) (ξ : (ι × ι) × Fin N × Fin (B + 1) × Fin (B + 1)) (Q : Fin 2 → L) : L :=
   aeval Q (f ξ.1.1) ^ (ξ.2.1 : ℕ) * aeval Q (f ξ.1.2) ^ (N - 1 - ξ.2.1) *
-    mono ((ξ.2.2.1 : ℕ), (ξ.2.2.2 : ℕ)) Q
+    boxMonomial ((ξ.2.2.1 : ℕ), (ξ.2.2.2 : ℕ)) Q
 
 /-- The product `κ(P, Q) (f i(P) ^ N f i'(Q) ^ N - f i'(P) ^ N f i(Q) ^ N)` is, as a function of
 `Q`, a combination of the functions `regular f N B`, where `B` does not depend on `N` and `P`. -/
@@ -246,7 +249,7 @@ theorem exists_mul_pow_sub_eq [Fintype ι] : ∃ B, ∀ (N : ℕ) (P : Fin 2 →
     aeval P (f i) ^ (ξ.2.1 : ℕ) * aeval P (f i') ^ (N - 1 - ξ.2.1) * c ξ.2.2 else 0,
     fun Q hQ hPQ => ?_⟩
   have h2 : 𝔎.kappa P Q * (aeval P (f i) * aeval Q (f i') - aeval P (f i') * aeval Q (f i)) =
-      ∑ ν, c ν * mono ((ν.1 : ℕ), (ν.2 : ℕ)) Q := by
+      ∑ ν, c ν * boxMonomial ((ν.1 : ℕ), (ν.2 : ℕ)) Q := by
     rw [← hc Q]
     linear_combination aeval P (f i') * hΨ i P Q hP hQ hPQ - aeval P (f i) * hΨ i' P Q hP hQ hPQ
   rw [Fintype.sum_prod_type, Finset.sum_eq_single (i', i) (fun x _ hx => by simp [hx]) (by simp),

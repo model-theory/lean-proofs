@@ -193,7 +193,7 @@ theorem abv_regular_le {N B : ℕ} (ξ : (ι × ι) × Fin N × Fin (B + 1) × F
     exact_mod_cast this
   have h6 : ((ξ.2.2.1 : ℕ) : ℝ) ≤ B := by exact_mod_cast Nat.lt_succ_iff.1 ξ.2.2.1.isLt
   have h7 : ((ξ.2.2.2 : ℕ) : ℝ) ≤ B := by exact_mod_cast Nat.lt_succ_iff.1 ξ.2.2.2.isLt
-  rw [Kernel.regular, mono, map_mul, map_mul, map_mul, map_pow, map_pow, map_pow, map_pow]
+  rw [Kernel.regular, boxMonomial, map_mul, map_mul, map_mul, map_pow, map_pow, map_pow, map_pow]
   calc _ ≤ Real.exp (ptLogMax R f Q w) ^ (ξ.2.1 : ℕ) *
         Real.exp (ptLogMax R f Q w) ^ (N - 1 - ξ.2.1) *
           (Real.exp (ptSize R Q w) ^ (ξ.2.2.1 : ℕ) *

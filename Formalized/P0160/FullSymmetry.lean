@@ -102,6 +102,71 @@ theorem algebraicIndependent_interval {a' b' : ℚ} (ha : a ≤ a') (hb : b' ≤
     rw [dite_eq_left hk]
     rfl
 
+/-- The last element `t` of an algebraically independent family is transcendental over the
+algebraic closure `T` of its predecessors. The algebraic closure of the whole family
+is algebraic over `T(t)`. -/
+theorem acl_last {n : ℕ} {y : Fin (n + 1) → S.L}
+    (hyi : AlgebraicIndependent (S.sector a b ∅) y) :
+    let T := S.acl a b (Set.range fun i : Fin n => y i.castSucc)
+    let t := y (Fin.last n)
+    t ∉ T ∧ ∀ c ∈ S.acl a b (Set.range y), IsAlgebraic T⟮t⟯ c := by
+  let y' : Fin n → S.L := fun i => y i.castSucc
+  let T := S.acl a b (Set.range y')
+  let t := y (Fin.last n)
+  have hK : S.sector a b ∅ ≤ T := sector_le_acl _
+  have htT : t ∉ T := by
+    intro h
+    have h1 := hyi.transcendental_adjoin (s := Set.range (Fin.castSucc : Fin n → Fin (n + 1)))
+      (i := Fin.last n) (by
+        rintro ⟨i, hi⟩
+        exact (Fin.castSucc_lt_last i).ne hi)
+    rw [← Set.range_comp] at h1
+    exact h1 (mem_acl.1 h)
+  have halg : ∀ c ∈ S.acl a b (Set.range y), IsAlgebraic T⟮t⟯ c := by
+    have h1 : S.acl a b (Set.range y) ≤ (algebraicClosure T⟮t⟯ S.L).toSubfield := by
+      refine acl_le (fun c hc => ?_) (fun c hc => ?_) ?_
+      · have h2 : IsAlgebraic (algebraicClosure T⟮t⟯ S.L) c := hc
+        exact mem_algebraicClosure_iff.2 (h2.restrictScalars _)
+      · exact mem_algebraicClosure_iff.2 (isAlgebraic_algebraMap
+          (algebraMap T T⟮t⟯ ⟨c, hK hc⟩))
+      · rintro _ ⟨i, rfl⟩
+        induction i using Fin.lastCases with
+        | last => exact mem_algebraicClosure_iff.2 (isAlgebraic_algebraMap
+            (⟨t, IntermediateField.mem_adjoin_simple_self T t⟩ : T⟮t⟯))
+        | cast i => exact mem_algebraicClosure_iff.2 (isAlgebraic_algebraMap
+            (algebraMap T T⟮t⟯ ⟨y' i, subset_acl _ ⟨i, rfl⟩⟩))
+    exact fun c hc => mem_algebraicClosure_iff.1 (h1 hc)
+  exact ⟨htT, halg⟩
+
+/-- Any finite family with the position zero lies in the algebraic closure of a finite
+independent family with that position. -/
+theorem exists_independent_acl {ι : Type*} [Finite ι] {X' : ι → S.L}
+    (hX : ∀ i, X' i ∈ S.sector a b {0}) :
+    ∃ (n : ℕ) (y : Fin n → S.L), (∀ i, y i ∈ S.sector a b {0}) ∧
+      AlgebraicIndependent (S.sector a b ∅) y ∧ ∀ i, X' i ∈ S.acl a b (Set.range y) := by
+  classical
+  -- a maximal algebraically independent subfamily of the constants
+  obtain ⟨I, hI⟩ := (Set.toFinite {I : Set ι |
+    AlgebraicIndepOn (S.sector a b ∅) X' I}).exists_maximal ⟨∅, algebraicIndependent_empty_type⟩
+  have halg (j) : X' j ∈ S.acl a b (X' '' I) := by
+    by_cases hj : j ∈ I
+    · exact subset_acl _ ⟨j, hj, rfl⟩
+    · refine mem_acl.2 (by_contra fun h => hj ?_)
+      exact hI.le_of_ge (hI.1.insert h) (Set.subset_insert _ _) (Set.mem_insert _ _)
+  let := Fintype.ofFinite I
+  let E := Fintype.equivFin I
+  let y : Fin (Fintype.card I) → S.L := fun l => X' (E.symm l)
+  have hy : Set.range y = X' '' I := by
+    ext c
+    constructor
+    · rintro ⟨l, rfl⟩
+      exact ⟨_, (E.symm l).2, rfl⟩
+    · rintro ⟨m, hm, rfl⟩
+      exact ⟨E ⟨m, hm⟩, by simp [y]⟩
+  have hyi : AlgebraicIndependent (S.sector a b ∅) y :=
+    AlgebraicIndependent.comp hI.1 E.symm E.symm.injective
+  exact ⟨_, y, fun _ => hX _, hyi, hy.symm ▸ halg⟩
+
 /-! ### The induction -/
 
 variable [Countable S.L] (R : S.H.Repr)
@@ -165,31 +230,9 @@ theorem isSymm_acl (hS : S.IsClosed) (n : ℕ) : ∀ {a b : ℚ}, a < 0 ∧ 0 < 
     have hT : T ≤ S.sector a b {0} := acl_le_sector hS hYs
     have hK : S.sector a b ∅ ≤ T := sector_le_acl _
     have : IsAlgClosed T := isAlgClosed_acl hS _
-    have htT : t ∉ T := by
-      intro h
-      have h1 := hyi.transcendental_adjoin (s := Set.range (Fin.castSucc : Fin n → Fin (n + 1)))
-        (i := Fin.last n) (by
-          rintro ⟨i, hi⟩
-          exact (Fin.castSucc_lt_last i).ne hi)
-      rw [← Set.range_comp] at h1
-      exact h1 (mem_acl.1 h)
-    -- the larger field is algebraic over `T(t)`
+    obtain ⟨htT, halg⟩ := acl_last hyi
     have hT₁ : S.acl a b (Set.range y) ≤ S.sector a b {0} :=
       acl_le_sector hS (Set.range_subset_iff.2 hy)
-    have halg : ∀ c ∈ S.acl a b (Set.range y), IsAlgebraic T⟮t⟯ c := by
-      have h1 : S.acl a b (Set.range y) ≤ (algebraicClosure T⟮t⟯ S.L).toSubfield := by
-        refine acl_le (fun c hc => ?_) (fun c hc => ?_) ?_
-        · have h2 : IsAlgebraic (algebraicClosure T⟮t⟯ S.L) c := hc
-          exact mem_algebraicClosure_iff.2 (h2.restrictScalars _)
-        · exact mem_algebraicClosure_iff.2 (isAlgebraic_algebraMap
-            (algebraMap T T⟮t⟯ ⟨c, hK hc⟩))
-        · rintro _ ⟨i, rfl⟩
-          induction i using Fin.lastCases with
-          | last => exact mem_algebraicClosure_iff.2 (isAlgebraic_algebraMap
-              (⟨t, IntermediateField.mem_adjoin_simple_self T t⟩ : T⟮t⟯))
-          | cast i => exact mem_algebraicClosure_iff.2 (isAlgebraic_algebraMap
-              (algebraMap T T⟮t⟯ ⟨y' i, subset_acl _ ⟨i, rfl⟩⟩))
-      exact fun c hc => mem_algebraicClosure_iff.1 (h1 hc)
     intro k z hz p q hp hq
     obtain ⟨Γ, h, N, Φ, hh, hΓ⟩ := exists_genericPoint hT (hy (Fin.last n)) htT hT₁ halg hz
     have h1 := Γ.integral_polyVal_eq R hS h0 hK hT (fun i => subset_acl _ ⟨i, rfl⟩) hyi'
@@ -217,31 +260,14 @@ theorem isSymm_sector (hS : S.IsClosed) (h0 : a < 0 ∧ 0 < b) : IsSymm R a b (S
   intro k z hz p q hp hq
   choose ι hι X Y hX hY h using fun i => exists_sum_of_mem_rep (hz i)
   let X' (j : Σ i, ι i) : S.L := X j.1 j.2
-  -- a maximal algebraically independent subfamily of the constants
-  obtain ⟨I, hI⟩ := (Set.toFinite {I : Set (Σ i, ι i) |
-    AlgebraicIndepOn (S.sector a b ∅) X' I}).exists_maximal ⟨∅, algebraicIndependent_empty_type⟩
-  have halg (j) : X' j ∈ S.acl a b (X' '' I) := by
-    by_cases hj : j ∈ I
-    · exact subset_acl _ ⟨j, hj, rfl⟩
-    · refine mem_acl.2 (by_contra fun h => hj ?_)
-      exact hI.le_of_ge (hI.1.insert h) (Set.subset_insert _ _) (Set.mem_insert _ _)
-  let E := Fintype.equivFin I
-  let y : Fin (Fintype.card I) → S.L := fun l => X' (E.symm l)
-  have hy : Set.range y = X' '' I := by
-    ext c
-    constructor
-    · rintro ⟨l, rfl⟩
-      exact ⟨_, (E.symm l).2, rfl⟩
-    · rintro ⟨m, hm, rfl⟩
-      exact ⟨E ⟨m, hm⟩, by simp [y]⟩
-  have hyi : AlgebraicIndependent (S.sector a b ∅) y :=
-    AlgebraicIndependent.comp hI.1 E.symm E.symm.injective
-  refine isSymm_acl R hS _ h0 (fun l => hX _ _) hyi z (fun i => ?_) p q hp hq
+  obtain ⟨n, y, hy, hyi, halg⟩ :=
+    exists_independent_acl (X' := X') (a := a) (b := b) (S := S) fun _ => hX _ _
+  refine isSymm_acl R hS _ h0 hy hyi z (fun i => ?_) p q hp hq
   have h1 : z i = ∑ l, (fun _ => X i l) * fun p : Pos a b => S.copy a b 0 p (Y i l) := by
     funext p
     rw [h, Finset.sum_apply]
     rfl
-  rw [h1, hy]
+  rw [h1]
   exact sum_mem fun l _ => mul_mem (const_mem_rep (halg ⟨i, l⟩)) (copy_mem_rep (hY i l))
 
 /-- **The exchange of two positions for arbitrary tuples.** Let `x` and `y` be tuples of elements

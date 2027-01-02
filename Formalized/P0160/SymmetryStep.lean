@@ -85,6 +85,7 @@ theorem integrable_log_max (c d : S.L) :
   · exact le_ciSup (f := fun j : Fin 2 => R.abv w ((![c, d] : Fin 2 → S.L) j))
       (Set.finite_range _).bddAbove 1
 
+omit [Countable S.L] in
 /-- The coefficients of the product of the linear forms and the distances of the points: the
 difference of the integrals tends to `0`. -/
 theorem tendsto_distFun_sub (hK : S.sector a b ∅ ≤ T) (hT : T ≤ S.sector a b {0}) [IsAlgClosed T]
