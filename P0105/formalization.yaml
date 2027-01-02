@@ -1,0 +1,182 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Tarski's problem for the free group factors"
+  description: >-
+    Every sentence in the continuous language of tracial von Neumann algebras has the same value in
+    all free group factors of finite rank at least two and in the factor of countably infinite rank.
+    This answers Problem 36 of S. Kunnawalkam Elayavalli. The answer follows from the isomorphism
+    theorem of OpenAI, An isomorphism of the free group factors, Theorem 1.2 and Corollary 6.1.
+    D. Shlyakhtenko gives another proof and proves that the canonical inclusions are elementary.
+
+
+    OpenAI published Lean proofs of the trace-preserving isomorphisms. PaperLib proves that a
+    trace-preserving complex star-algebra isomorphism preserves all sentence values. The contribution
+    of the project Open problems in model theory, https://model-theory.github.io/, is the formal
+    deduction of the two elementary equivalence statements from those results. It includes the port
+    of the relevant proofs to Lean 4.37.0 and the identification of the operators and traces used
+    by the two libraries. AI agents wrote this part of the formalization. No human expert has
+    reviewed these statements or this deduction.
+  authors: ["Yawara Ishida"]
+  responsible_maintainers: ["Yawara Ishida"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "An isomorphism of the free group factors"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/An-isomorphism-of-the-free-group-factors-September-23-2026"
+    type: paper
+    location: "Theorem 1.2 and Corollary 6.1"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Theorem 1.2 gives a trace-preserving isomorphism from rank two to rank three. Corollary 6.1
+      covers all interpolated parameters greater than one, including infinity. The two statements
+      here are consequences for the continuous theory of the ordinary free group factors. They use
+      the direct proofs of the requisite rank comparisons in the authors' Lean library.
+  - title: "On the Isomorphism of Semicircular Algebras: Free Complementation in Free Group Factors"
+    authors: ["D. Shlyakhtenko"]
+    id: "arXiv:2610.19590v2"
+    type: paper
+    location: "Theorem 4.4, Example 1.10(b) and Section 9, Proposition 9.1 and the paragraph following it"
+    relationship: background
+    note: >-
+      This paper gives another proof of the isomorphism theorem. Section 9 establishes elementarity
+      of the canonical inclusions into the next finite rank and into countably infinite rank.
+      The formalization does not use this proof or address the specified inclusions.
+  - title: "50 Open Problems: Ultraproduct II₁ factors"
+    authors: ["S. Kunnawalkam Elayavalli"]
+    id: "arXiv:2511.20377v3"
+    type: paper
+    location: "Problem 36"
+    relationship: background
+    note: "The question about elementary equivalence of the free group factors."
+  - title: "The theory of tracial von Neumann algebras does not have a model companion"
+    authors: ["I. Goldbring", "B. Hart", "T. Sinclair"]
+    id: "arXiv:1207.0169v1"
+    type: paper
+    location: "Remark 2.3"
+    relationship: background
+    note: "The remark distinguishes elementary equivalence from elementarity of the natural embeddings."
+  - title: "On the First-Order Free Group Factor Alternative"
+    authors: ["I. Goldbring", "J. Pi"]
+    id: "arXiv:2305.08168v2"
+    type: paper
+    location: "Question 1.2 and Theorem 3.2"
+    relationship: background
+    note: "The same question and a trichotomy for the common first-order fundamental group."
+  - title: "A survey on the model theory of tracial von Neumann algebras"
+    authors: ["I. Goldbring", "B. Hart"]
+    id: "arXiv:2210.15508"
+    type: paper
+    location: "Section 2, especially Remarks 2.1(2)"
+    relationship: background
+    note: "The continuous language and its presentation with domains of quantification."
+
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Analysis/FreeGroupFactor"
+    relationship: adapts
+    note: >-
+      OpenAI's Lean proofs of rank_step_ge_two in FiniteRank.lean and rankThreeInfinite in Main.lean.
+      Formalized/Vendor/OAI/Analysis/FreeGroupFactor contains the 27 modules needed here, ported from
+      Lean 4.34.1 to 4.37.0. The proof in this entry uses the isomorphisms as proved theorems.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Analysis/VonNeumannAlgebra/ContinuousLogic.lean"
+    relationship: builds-on
+    note: >-
+      PaperLib's syntax and semantics, and its theorem TracialElemEquiv.of_starAlgEquiv.
+      The statement file repeats the syntax and term evaluation and gives the formula interpretation
+      with a trace function. The solution proves agreement with the library on every formula.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Analysis/OperatorAlgebraClassification/GroupVonNeumann.lean"
+    relationship: builds-on
+    note: "PaperLib's concrete group von Neumann algebras with their canonical faithful tracial states."
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8"
+    relationship: builds-on
+    note: "TauCeti defines the von Neumann algebra generated by a set of operators, used by PaperLib."
+
+classification:
+  arxiv: ["math.LO", "math.OA"]
+  msc2020: ["03C66", "46L36", "46L10"]
+
+status:
+  scope: >-
+    Elementary equivalence for all finite ranks at least two and for countably infinite rank, as
+    asked in Problem 36 of S. Kunnawalkam Elayavalli. The proof uses OpenAI's isomorphisms. The
+    alternative proof of D. Shlyakhtenko and his additional result on the canonical inclusions are
+    outside this entry. We do not treat nonintegral parameters, amplifications, fundamental groups
+    or free entropy dimension.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0105.free_group_factors_elementarily_equivalent"
+      file: "P0105/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0105/comparator.json"
+    - declaration: "P0105.free_group_factors_elementarily_equivalent_infinity"
+      file: "P0105/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0105/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["gpt-6"]
+      tool_setup: >-
+        AI agents worked with Lean, Lake, Mathlib, TauCeti, PaperLib and the published Lean files
+        of openai/math. They ported the 27 modules and wrote the proof connecting the two libraries,
+        the statement and solution files and the accompanying documentation.
+  notes: >-
+    The agents were given the question and the published sources. The existing formal proofs of
+    isomorphism and of invariance under isomorphism are credited under related_formalizations.
+
+fidelity:
+  divergences: >-
+    The compared statements assert equality of sentence values, a consequence of the isomorphisms
+    in the paper. The problem list describes elementary equivalence by isomorphic ultrapowers on
+    page 1. The trace-preserving isomorphisms also induce isomorphisms on ultrapowers for a common
+    ultrafilter by coordinatewise application. The Lean statements do not construct ultrapowers.
+    For finite ranks the formal proof starts with the isomorphism between each pair
+    of consecutive ranks. It uses transitivity of elementary equivalence and then compares rank
+    three with countably infinite rank. This avoids the passage through interpolated factors in
+    Corollary 6.1. The continuous language has quantifiers over operator-norm balls of every
+    nonnegative real radius, in particular the natural radii in Section 2 of Goldbring and Hart.
+    The operator norm specifies the domains. The metric is the 2-norm of the difference.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["An independent AI agent who did not write the entry"]
+  notes: >-
+    An independent AI agent compared both conclusions with Problem 36, checked the
+    definitions of the language, the operators and the trace, and verified the two
+    theorem types in Lean 4.37.0. The independent kernel nanoda also checked the proofs
+    and their dependencies using just the three standard Lean axioms. No human expert
+    has reviewed this entry.
+
+alignment:
+  namespace: "P0105"
+  statements:
+    - source: "Problem 36 of S. Kunnawalkam Elayavalli, finite ranks. Consequence of OpenAI, Theorem 1.2 and Corollary 6.1."
+      lean: "P0105.free_group_factors_elementarily_equivalent"
+      module: "P0105.Challenge"
+      status: proved
+    - source: "Comparison with countably infinite rank. Consequence of OpenAI, Corollary 6.1."
+      lean: "P0105.free_group_factors_elementarily_equivalent_infinity"
+      module: "P0105.Challenge"
+      status: proved
+    - source: "FreeGroupFactor/Model.lean in openai/math. Left translations and their double commutant."
+      lean: "P0105.Operator, P0105.translations, P0105.groupAlgebra, P0105.vectorTrace"
+      module: "P0105.Challenge"
+      status: definition
+    - source: "Goldbring and Hart, Section 2. PaperLib, ContinuousLogic.lean, Section 2."
+      lean: "VonNeumannAlgebra.TracialTerm, VonNeumannAlgebra.TracialTerm.eval, VonNeumannAlgebra.TracialFormula"
+      module: "P0105.Challenge"
+      status: definition
+    - source: "PaperLib, ContinuousLogic.lean, Section 2, applied to a group factor."
+      lean: "P0105.eval, P0105.sentenceValue"
+      module: "P0105.Challenge"
+      status: definition
+
+acknowledgements: "We use Mathlib, TauCeti, PaperLib and the free group factor proofs in openai/math."

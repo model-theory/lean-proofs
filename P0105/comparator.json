@@ -1,0 +1,9 @@
+{
+  "challenge_module": "P0105.Challenge",
+  "solution_module": "P0105.Solution",
+  "theorem_names": [
+    "P0105.free_group_factors_elementarily_equivalent",
+    "P0105.free_group_factors_elementarily_equivalent_infinity"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

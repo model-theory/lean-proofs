@@ -1,0 +1,28 @@
+Free group factors
+
+Authors: OpenAI. Distributed under the Apache License, Version 2.0.
+See Formalized/Vendor/OAI/LICENSE.
+
+The 27 Lean files in FreeGroupFactor/ are the complete set of OpenAI
+imports of OAI.Analysis.FreeGroupFactor.Main at the following revision.
+
+https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Analysis/FreeGroupFactor
+https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/LICENSE
+
+The publication is OpenAI, An isomorphism of the free group factors,
+23 September 2026. The theorems used in Formalized/P0105.lean are
+rank_step_ge_two and rankThreeInfinite.
+
+Changes for Lean and Mathlib 4.37.0
+
+Each file now has this attribution, a module header, a public import
+and an exposed public section. Local import paths begin with
+Formalized.Vendor.OAI. The declaration namespaces remain unchanged.
+
+The port updates proofs in 14 modules. The changes specify the type
+family for contDiff_apply, update the names and orientations of lemmas
+on Finsupp and subtypes, open the Pointwise scope for star on sets,
+give the scalar action of an isomorphism explicitly and adapt tactic
+steps to the current simplifier and conversion rules. No mathematical
+assumption or theorem statement was changed
+in the source. Each version was checked on its own toolchain.
