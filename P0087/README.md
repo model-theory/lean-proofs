@@ -2,7 +2,7 @@
 
 This folder contains a proof in [Lean 4](https://lean-lang.org/) of Theorems 1.3, 1.5, 1.6 and 4.2 and of Corollaries 1.7 and 4.7 of the paper
 
-> *Elimination down to additive formulas in Hahn fields over finite fields*, version 3 of 1 January 2027, <https://model-theory.github.io/papers/P0087/>.
+> *Elimination down to additive formulas in Hahn fields over finite fields*, version 4 of 1 January 2027, <https://model-theory.github.io/papers/P0087/>.
 
 These are all theorems and corollaries of the paper.
 
