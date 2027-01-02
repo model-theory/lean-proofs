@@ -1,0 +1,14 @@
+{
+  "challenge_module": "P0037.Challenge",
+  "solution_module": "P0037.Solution",
+  "theorem_names": [
+    "P0037.Statement.answer_weight",
+    "P0037.Statement.answer_small",
+    "P0037.Statement.answer_small_charZero"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

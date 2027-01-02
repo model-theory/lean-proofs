@@ -1,0 +1,191 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Stable fields of finite generic weight"
+  description: >-
+    Every infinite stable field whose generic type has finite weight is separably closed.
+    It is algebraically closed in characteristic zero. This answers Conjecture 0.3 of
+    Krupiński and Pillay. Lean gives the cardinal inequality in a monster model as the
+    hypothesis of one theorem. Two further theorems treat arbitrary fields by computing
+    the weight in an elementary monster extension, with the last giving algebraic
+    closedness in characteristic zero. The language may have extra symbols on the field.
+
+
+    The characteristic-zero answer is Theorem 1 of an AI-generated manuscript from the
+    project of G. Conant, J. Freitag, C. Terry, J. Ye, C.-M. Tran and E. Walsberg.
+    In positive characteristic G. Conant, J. Freitag, C. Terry and J. Ye prove separable
+    closedness without a weight assumption. Only the formal proof was made in the project
+    Open problems in model theory, https://model-theory.github.io/. It adapts the
+    characteristic-zero argument to all characteristics under the finite-weight assumption.
+    AI agents wrote the proof in Lean. No human expert has checked the formalization.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Generic weight and cohomological dimension of stable fields in characteristic zero"
+    authors: ["G. Conant", "J. Freitag", "C. Terry", "J. Ye", "C.-M. Tran", "E. Walsberg"]
+    id: "https://github.com/caroline-terry-math/Experimental-proofs-data-public/blob/7e103f03770450801a9776752eb603448bf2390c/entries/stable-fields-weight-and-norms/stable-fields-weight-and-norms-with-header.pdf"
+    type: paper
+    location: "Theorem 1 and its proof in Sections 1–2, in particular Lemmas 4–6 (2026)"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      The AI-generated manuscript names the six people above as project contributors,
+      with J. Ye listed as Vincent Ye. Theorem 1 proves algebraic closedness in
+      characteristic zero. Lean treats one-sorted expansions and uses the argument for
+      separable closedness in every characteristic. Theorem 2 is outside this entry.
+  - title: "Progress on the stable fields conjecture"
+    authors: ["G. Conant", "J. Freitag", "C. Terry", "J. Ye"]
+    id: "arXiv:2611.31356v2"
+    type: paper
+    location: "Theorems 1.1 and 5.1 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Every infinite stable field of positive characteristic is separably closed.
+      The proof in Lean covers the finite generic weight case in positive characteristic
+      without invoking this theorem. Theorem 5.1 also gives algebraic closedness for
+      stable fields of characteristic zero elementarily equivalent to an ultraproduct
+      of fields of positive characteristic.
+  - title: "On stable fields and weight"
+    authors: ["K. Krupiński", "A. Pillay"]
+    id: "arXiv:0909.5623"
+    type: paper
+    location: "Definitions 0.1–0.2, Conjecture 0.3 and Theorem 1.7, J. Inst. Math. Jussieu 10 (2011), 349–358"
+    relationship: background
+    note: >-
+      Source of the conjecture, the conventions on saturation and the weight of the
+      generic type. Theorem 1.7 establishes the case of weight one.
+  - title: "Strongly stable fields"
+    authors: ["W. Johnson", "J. Ye"]
+    id: "arXiv:2610.41430"
+    type: paper
+    location: "Theorem 1.1 (2026)"
+    relationship: background
+    note: >-
+      An infinite stable field is algebraically closed when every complete type has
+      finite weight. This stronger hypothesis is unnecessary here.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+    note: >-
+      TauCeti v4.37.0 supplies the definition of saturation repeated in the statement
+      file. The proof also uses the saturation lemmas from 97a439ed in
+      Formalized/Vendor/TauCeti/ModelTheory/Saturation/Supplement.lean.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: builds-on
+    note: >-
+      The proof uses PaperLib at a83cc06f, including the excerpt in
+      Formalized/Vendor/PaperLib/ModelTheory/Stability.lean. The statement file
+      repeats the definitions of the order property, stable formulas and stable theories.
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03C45", "03C60", "12L12"]
+
+status:
+  scope: >-
+    Conjecture 0.3 of Krupiński and Pillay in every characteristic for fields with
+    arbitrary extra symbols on the same sort. This includes the one-sorted field case of
+    Theorem 1 of the manuscript from the project of Conant, Freitag, Terry, Ye, Tran and
+    Walsberg. It includes weight one (Krupiński and Pillay, Theorem 1.7) and assumes
+    finite weight only for the generic type. Johnson and Ye's Theorem 1.1 assumes it for
+    all complete types. The unrestricted positive-characteristic result of Conant,
+    Freitag, Terry and Ye, Theorem 1.1, is neither assumed nor proved. Theorem 2 of
+    the manuscript on cohomological dimension and the results on norms are outside
+    the formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0037.Statement.answer_weight"
+      file: "P0037/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0037/comparator.json"
+    - declaration: "P0037.Statement.answer_small"
+      file: "P0037/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0037/comparator.json"
+    - declaration: "P0037.Statement.answer_small_charZero"
+      file: "P0037/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0037/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["gpt-6"]
+      tool_setup: >-
+        AI agents wrote the P0037 proof, the statement file and the documentation. They
+        used the Lean compiler, Lake, and local searches in Mathlib, TauCeti, PaperLib
+        and the shared model theory library.
+  notes: >-
+    People chose the problem and the publication policy. The agents worked from the
+    original conjecture and the argument for Theorem 1 of the manuscript.
+
+fidelity:
+  divergences: >-
+    The statements take the field as a structure in a one-sorted expansion. They use
+    finite tuples of field elements as weight witnesses. There is no separate reduction
+    from fields definable in arbitrary ambient structures or comparison with arbitrary
+    imaginary sorts. The generic is defined by finite covers by additive translates.
+    The proof establishes the equivalence with multiplicative genericity. In the weight
+    test the final forking is over the extension base as on page 1 of the manuscript.
+    P0037.typeWeight_eq_original_base gives equality of the suprema with the convention
+    of Definition 0.1 of Krupiński and Pillay. P0037.acf_example verifies the hypotheses
+    for pure algebraically closed fields.
+
+
+    The argument adapts Lemmas 4–6. It decomposes a field generic after a nonforking
+    extension and counts independent tuples of weight one. A common forking witness
+    for the generics in a coset suffices, without the general orthogonality results of
+    the manuscript. A primitive element allows recovery from power values or
+    Artin–Schreier values and one additional value. The proof obtains surjectivity
+    on each finite extension and applies Galois theory. Elementary descent gives
+    the statements for fields of arbitrary size.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["An independent AI agent who did not write the proof"]
+  notes: >-
+    The independent review compared P0037.answer_weight, P0037.answer_small and
+    P0037.answer_small_charZero with Conjecture 0.3, the manuscript's Theorem 1 and
+    the scope of Theorem 1.1 of Conant, Freitag, Terry and Ye. Separate Lean checks
+    established the agreement of the two conventions for weight, invariance of
+    finiteness under a change of monster model and examples in characteristics zero
+    and two. Lean and nanoda checked the original proof and its dependencies.
+    No human expert has checked the formalization.
+
+alignment:
+  namespace: "P0037"
+  statements:
+    - source: "Krupiński and Pillay, Definitions 0.1–0.2"
+      lean: "P0037.fieldWeight"
+      module: "P0037.Challenge"
+      status: definition
+      note: "In an infinite stable monster field this is the weight of any generic over any small base."
+    - source: "Krupiński and Pillay, Conjecture 0.3"
+      lean: "P0037.Statement.answer_weight"
+      module: "P0037.Challenge"
+      status: proved
+      note: "In a monster model generic weight less than aleph zero implies separable closedness."
+    - source: "Krupiński and Pillay, Conjecture 0.3, by elementary descent"
+      lean: "P0037.Statement.answer_small"
+      module: "P0037.Challenge"
+      status: proved
+      note: "The weight is computed in an elementary monster extension of the given infinite field."
+    - source: "Generic weight and cohomological dimension of stable fields in characteristic zero, Theorem 1"
+      lean: "P0037.Statement.answer_small_charZero"
+      module: "P0037.Challenge"
+      status: proved
+      note: "Algebraic closedness for one-sorted expansions of fields in characteristic zero."
+
+acknowledgements: "The formalization uses Mathlib, TauCeti and PaperLib under the Apache 2.0 license."
