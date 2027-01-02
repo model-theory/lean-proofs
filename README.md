@@ -67,7 +67,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0144](P0144) | Real-valued functions with a tree of height O(2^k) have a ladder of length k | [Challenge.lean](P0144/Challenge.lean) |
 | [P0153](P0153) | Monadically dependent classes have few types over finite sets | [Challenge.lean](P0153/Challenge.lean) |
 | [P0158](P0158) | Dp-minimal theories have VC-density one | [Challenge.lean](P0158/Challenge.lean) |
-| [P0160](P0160) | Formulas without quantifiers are stable in globally valued fields | [Challenge.lean](P0160/Challenge.lean) |
+| [P0160](P0160) | Stability of existentially closed globally valued fields | [Challenge.lean](P0160/Challenge.lean) |
 
 ### Theorems of others
 

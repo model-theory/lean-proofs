@@ -6,30 +6,32 @@ public import Mathlib.Basic.Finite.Sum
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 
 /-!
-# Formulas without quantifiers are stable in globally valued fields
+# Stability of existentially closed globally valued fields
 
 A *globally valued field* is a field with a height on its finite tuples that satisfies a product
 formula. Examples are the field of algebraic numbers with the Weil height, and the algebraic closure
 of a field of rational functions. I. Ben Yaacov and E. Hrushovski proposed to study all these fields
-together, in a continuous logic whose formulas have real numbers as values; see I. Ben Yaacov, P.
+together, in a continuous logic whose formulas have real numbers as values. See I. Ben Yaacov, P.
 Destic, E. Hrushovski and M. Szachniewicz, *Globally valued fields: foundations*,
 arXiv:2409.04570v2, cited here as [BDHS].
 
-A formula `φ(x, y)` is *stable* if it cannot order long sequences: there are no large tables
-`φ(xᵢ, yⱼ)` whose entries above the diagonal are at most `γ` and whose entries below the diagonal
-are at least `γ + δ`, for a fixed gap `δ > 0` and elements of bounded height. In classical logic
+A formula `φ(x, y)` is *stable* if it cannot order long sequences. No large tables
+`φ(xᵢ, yⱼ)` have entries above the diagonal at most `γ` and entries below the diagonal
+at least `γ + δ`, for a fixed gap `δ > 0` and elements of bounded height. In classical logic
 this is the property on which the theory of independence of S. Shelah rests.
 
-**The theorem.** `P0160.gvf_quantifierFree_stable`: every formula without quantifiers is stable in
-the theory of globally valued fields. For example, the height `h(f₁(x, y), …, f_r(x, y))` of a tuple
-of polynomials with integer coefficients is stable, and so is every continuous function of such
-heights.
+This file states Theorem 1.1 and Corollary 1.2 of *Stability of existentially closed globally
+valued fields*, hexagon:2701.00452v1, <https://hexagonmath.org/2701.00452>, cited here as [S].
 
-I. Ben Yaacov and E. Hrushovski announced it in 2013, with an outline of a proof in 2017, and again
-in 2022 and 2024 together with K. Adiprasito. It is Corollary 1.2 of the paper *Stability of
-existentially closed globally valued fields*, hexagon:2701.00452v1,
-<https://hexagonmath.org/2701.00452>, cited here as [S]. Theorem 1.1 of the paper, on formulas with
-quantifiers over existentially closed globally valued fields, is not formalized.
+* `P0160.gvf_existentiallyClosed_stable`. Every formula, including those with quantifiers, is
+  stable in the class of existentially closed models of `GVF_e`, for `e ≥ 0`. The bound on the
+  size of ordered tables is uniform over these fields and over all thresholds `γ`.
+* `P0160.gvf_quantifierFree_stable`. Every formula without quantifiers is stable in the class of
+  all models of `GVF_e`. Examples are the height of a tuple of polynomials with integer
+  coefficients and continuous functions of such heights.
+
+I. Ben Yaacov and E. Hrushovski announced the quantifier-free result in 2013, with an outline of
+a proof in 2017, and again in 2022 and 2024 together with K. Adiprasito.
 
 ## Conventions
 
@@ -48,7 +50,7 @@ quantifiers over existentially closed globally valued fields, is not formalized.
 ## How to read the signs of Lean
 
 * `K : Type u` with `[Field K]` is a field. The letter `u`, which also stands in `.{u}`, is a
-  parameter of Lean for the size of the fields, and the theorem holds for every `u`.
+  parameter of Lean for the size of the fields, and both results hold for every `u`.
 * `ι : Type` is a set, and `[Finite ι]` says that it is finite. A tuple of elements of `K` is a map
   `x : ι → K`. Its indices are the elements of `ι`, for example of `Fin n = {0, …, n - 1}`. The
   tuple `![a, b]` is `(a, b)`. `α ⊕ β` is the disjoint union of two sets, and `Sum.elim x y` is the
@@ -71,7 +73,7 @@ universe u
 
 namespace GVF
 
-variable {K : Type u} [Field K]
+variable {K L : Type u} [Field K] [Field L]
 
 /-! ### Globally valued fields -/
 
@@ -113,6 +115,12 @@ structure IsGlobalHeight (e : ℝ) (h : TupleFun K) : Prop where
 /-- The height `ht(c) = h(1, c)` of an element `c` (Definition 1.1 and Example 11.4). -/
 def ht (h : TupleFun K) (c : K) : ℝ := h ![1, c]
 
+/-- The homomorphism `f : K → L` of fields is an **embedding** of globally valued fields: it
+preserves the heights. These are the embeddings of structures in Section 12, for example in
+Definition 12.5. In other words, `L` is an extension of `K`. -/
+def IsEmbedding (h : TupleFun K) (h' : TupleFun L) (f : K →+* L) : Prop :=
+  ∀ {ι : Type} [Finite ι] (x : ι → K), h' (f ∘ x) = h x
+
 /-! ### Unbounded continuous logic -/
 
 /-- The **formulas** with free variables in `α` (Definition 11.5). The atomic formulas are the
@@ -149,6 +157,19 @@ def Formula.IsQuantifierFree : {α : Type} → Formula α → Prop
   | _, sup _ _ _ => False
   | _, inf _ _ _ => False
 
+/-- The model `K` of `GVF_e` is **existentially closed** (Definitions 12.1 and 12.3): Let `L` be an
+extension of `K` that is a model of `GVF_e`, let `φ(x, y)` be a formula without quantifiers, let `b`
+be a tuple in `K`, and let `r` and `ε` be positive numbers. If there is a tuple `a` in `L` with
+`ht(a) ≤ r` and `φ(b, a) = 0`, then there is a tuple `a'` in `K` with `ht(a') ≤ r + ε` and
+`|φ(b, a')| ≤ ε`. Here `ht(a)` is the maximum of the heights `ht(a j)`. -/
+def IsExistentiallyClosed (e : ℝ) (h : TupleFun K) : Prop :=
+  ∀ (L : Type u) [Field L] (h' : TupleFun L) (f : K →+* L),
+    IsGlobalHeight e h' → IsEmbedding h h' f →
+      ∀ (α β : Type) [Finite α] [Finite β] (φ : Formula (α ⊕ β)), φ.IsQuantifierFree →
+        ∀ (b : α → K) (r ε : ℝ), 0 < r → 0 < ε →
+          (∃ a : β → L, (∀ j, ht h' (a j) ≤ r) ∧ φ.value h' (Sum.elim (f ∘ b) a) = 0) →
+            ∃ a' : β → K, (∀ j, ht h (a' j) ≤ r + ε) ∧ |φ.value h (Sum.elim b a')| ≤ ε
+
 /-! ### Stable formulas -/
 
 /-- The globally valued field `K` contains an **ordered table** of size `n` with the gap `δ` for the
@@ -171,9 +192,22 @@ def IsStable (e : ℝ) {k l : ℕ} (φ : Formula (Fin k ⊕ Fin l)) : Prop :=
   ∀ R δ : ℝ, 0 < δ → ∃ n : ℕ, ∀ (K : Type u) [Field K] (h : TupleFun K), IsGlobalHeight e h →
     ¬ HasOrderedTable h φ R δ n
 
+/-- Stability in the class of **existentially closed** models of `GVF_e` [S, Definition 2.2].
+The bound `n` may depend on `e`, `φ`, `R` and `δ`. It works in every such model for every `γ`. -/
+def IsStableInEC (e : ℝ) {k l : ℕ} (φ : Formula (Fin k ⊕ Fin l)) : Prop :=
+  ∀ R δ : ℝ, 0 < δ → ∃ n : ℕ, ∀ (K : Type u) [Field K] (h : TupleFun K), IsGlobalHeight e h →
+    IsExistentiallyClosed e h → ¬ HasOrderedTable h φ R δ n
+
 end GVF
 
 namespace P0160
+
+/-- **All formulas are stable in existentially closed globally valued fields** [S, Theorem 1.1].
+Here `e` is a nonnegative bound for the Archimedean error. The formula `φ(x, y)` may have
+quantifiers, and the tuples of variables `x` and `y` may have arbitrary finite lengths. -/
+theorem gvf_existentiallyClosed_stable (e : ℝ) (he : 0 ≤ e) {k l : ℕ}
+    (φ : GVF.Formula (Fin k ⊕ Fin l)) : GVF.IsStableInEC.{u} e φ := by
+  sorry
 
 /-- **All formulas without quantifiers are stable in the theory of globally valued fields** [S,
 Corollary 1.2]. Here `φ(x, y)` is a formula in the language of globally valued fields, `x` and `y`

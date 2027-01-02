@@ -1,20 +1,20 @@
 module
 
 public import Formalized.P0102.V4.Sentences
-public import Formalized.P0160.FullSymmetry
+public import Formalized.P0160.UniformGap
 
 /-!
-# Formulas without quantifiers are stable in globally valued fields
+# Stability of existentially closed globally valued fields
 
-The theorem of `P0160.Challenge` with its proof. This file has three parts: the definitions of
-`P0160.Challenge`, word for word; proofs that they agree with the definitions of the library; and
-the theorem.
+We prove both theorems of `P0160.Challenge`. We translate formulas between the two versions of
+the language and prove that the translations preserve their values. This also identifies the
+fields satisfying `GVF.IsExistentiallyClosed` with the existentially closed models of the library.
+These comparisons follow the ones in `P0102.Solution`.
 
-The theorem of the library is `P0160.isStableFormula_of_isQF` in `Formalized.P0160.FullSymmetry`.
-There the structures are arbitrary structures for the language of globally valued fields, in the
-sense of [BDHS, Section 11], and the number `n` in the definition of stability depends on the two
-bounds `α = γ` and `β = γ + δ`. The values of a formula at elements of bounded height are bounded,
-so finitely many intervals are enough, and there is one number `n` for all `γ`.
+The library proves `P0160.isStable` for any model companion and `P0160.isStableFormula_of_isQF`
+for the original theory. The lemma `P0160.IsStableFormula.uniform_gap` passes from fixed
+thresholds to one bound for each positive gap. For existentially closed models this gives
+`P0160.stable_ec`.
 -/
 
 @[expose] public section
@@ -26,7 +26,7 @@ universe u
 
 namespace GVF
 
-variable {K : Type u} [Field K]
+variable {K L : Type u} [Field K] [Field L]
 
 /-! ### Globally valued fields -/
 
@@ -68,6 +68,12 @@ structure IsGlobalHeight (e : ℝ) (h : TupleFun K) : Prop where
 /-- The height `ht(c) = h(1, c)` of an element `c` (Definition 1.1 and Example 11.4). -/
 def ht (h : TupleFun K) (c : K) : ℝ := h ![1, c]
 
+/-- The homomorphism `f : K → L` of fields is an **embedding** of globally valued fields: it
+preserves the heights. These are the embeddings of structures in Section 12, for example in
+Definition 12.5. In other words, `L` is an extension of `K`. -/
+def IsEmbedding (h : TupleFun K) (h' : TupleFun L) (f : K →+* L) : Prop :=
+  ∀ {ι : Type} [Finite ι] (x : ι → K), h' (f ∘ x) = h x
+
 /-! ### Unbounded continuous logic -/
 
 /-- The **formulas** with free variables in `α` (Definition 11.5). The atomic formulas are the
@@ -104,6 +110,19 @@ def Formula.IsQuantifierFree : {α : Type} → Formula α → Prop
   | _, sup _ _ _ => False
   | _, inf _ _ _ => False
 
+/-- The model `K` of `GVF_e` is **existentially closed** (Definitions 12.1 and 12.3): Let `L` be an
+extension of `K` that is a model of `GVF_e`, let `φ(x, y)` be a formula without quantifiers, let `b`
+be a tuple in `K`, and let `r` and `ε` be positive numbers. If there is a tuple `a` in `L` with
+`ht(a) ≤ r` and `φ(b, a) = 0`, then there is a tuple `a'` in `K` with `ht(a') ≤ r + ε` and
+`|φ(b, a')| ≤ ε`. Here `ht(a)` is the maximum of the heights `ht(a j)`. -/
+def IsExistentiallyClosed (e : ℝ) (h : TupleFun K) : Prop :=
+  ∀ (L : Type u) [Field L] (h' : TupleFun L) (f : K →+* L),
+    IsGlobalHeight e h' → IsEmbedding h h' f →
+      ∀ (α β : Type) [Finite α] [Finite β] (φ : Formula (α ⊕ β)), φ.IsQuantifierFree →
+        ∀ (b : α → K) (r ε : ℝ), 0 < r → 0 < ε →
+          (∃ a : β → L, (∀ j, ht h' (a j) ≤ r) ∧ φ.value h' (Sum.elim (f ∘ b) a) = 0) →
+            ∃ a' : β → K, (∀ j, ht h (a' j) ≤ r + ε) ∧ |φ.value h (Sum.elim b a')| ≤ ε
+
 /-! ### Stable formulas -/
 
 /-- The globally valued field `K` contains an **ordered table** of size `n` with the gap `δ` for the
@@ -125,6 +144,12 @@ height at most `R`. -/
 def IsStable (e : ℝ) {k l : ℕ} (φ : Formula (Fin k ⊕ Fin l)) : Prop :=
   ∀ R δ : ℝ, 0 < δ → ∃ n : ℕ, ∀ (K : Type u) [Field K] (h : TupleFun K), IsGlobalHeight e h →
     ¬ HasOrderedTable h φ R δ n
+
+/-- Stability in the class of **existentially closed** models of `GVF_e` [S, Definition 2.2].
+The bound `n` may depend on `e`, `φ`, `R` and `δ`. It works in every such model for every `γ`. -/
+def IsStableInEC (e : ℝ) {k l : ℕ} (φ : Formula (Fin k ⊕ Fin l)) : Prop :=
+  ∀ R δ : ℝ, 0 < δ → ∃ n : ℕ, ∀ (K : Type u) [Field K] (h : TupleFun K), IsGlobalHeight e h →
+    IsExistentiallyClosed e h → ¬ HasOrderedTable h φ R δ n
 
 end GVF
 
@@ -211,6 +236,36 @@ theorem toHeight_ht (c : K) : (toHeight hK).ht c = GVF.ht h c := by
 
 end
 
+/-- The function on all finite tuples that is given by a term of the type `GVFHeight e K`. -/
+noncomputable def fn (H : GVFHeight e K) : GVF.TupleFun K := ⟨fun x => H.height x⟩
+
+theorem isGlobalHeight_fn (H : GVFHeight e K) : GVF.IsGlobalHeight e (fn H) where
+  eq_neg_one_iff _ := H.height_eq_neg_one_iff
+  one_one := (H.height_fin _).trans H.toFun_one_one
+  comp_equiv σ x := H.height_comp_equiv σ x
+  tensor _ _ hx hy := H.height_prod hx hy
+  le_append x y := H.height_comp_inl_le (Sum.elim x y)
+  add_le x y := H.height_add_le x y
+  single c hc := (H.height_fin _).trans (H.toFun_single c hc)
+
+theorem fn_ht (H : GVFHeight e K) (c : K) : GVF.ht (fn H) c = H.ht c := by
+  rw [← H.height_pair, ← H.height_comp_equiv (Equiv.swap 0 1)]
+  change H.height _ = _
+  congr 1
+  funext i
+  fin_cases i <;> simp
+
+variable {L : Type u} [Field L] {f : K →+* L} in
+theorem isEmbedding_of_toFun {H : GVFHeight e K} {H' : GVFHeight e L}
+    (hf : ∀ {n : ℕ} (x : Fin n → K), H'.toFun (f ∘ x) = H.toFun x) :
+    GVF.IsEmbedding (fn H) (fn H') f := fun x => GVFHeight.height_comp_ringHom hf x
+
+theorem fn_toHeight {h : GVF.TupleFun K} (hK : GVF.IsGlobalHeight e h) : fn (toHeight hK) = h := by
+  obtain ⟨h⟩ := h
+  refine congrArg GVF.TupleFun.mk ?_
+  funext ι _ x
+  exact toHeight_height hK x
+
 /-- The polynomial with nonnegative integer coefficients that is given by a term. -/
 noncomputable def polyNat {α : Type v} : gvf.Term α → MvPolynomial α ℕ
   | .var i => X i
@@ -283,17 +338,16 @@ noncomputable def toG : ∀ {α : Type}, GVF.Formula α → GaugedLogic.Formula 
   | _, @GVF.Formula.inf _ β hβ f φ => @GaugedLogic.Formula.inf _ _ β hβ f (toG φ)
 
 /-- The translation does not change the values. -/
-theorem value_toG {h : GVF.TupleFun K} (hK : GVF.IsGlobalHeight e h) {α : Type} (φ : GVF.Formula α)
-    (x : α → K) : val[toHeight hK] (toG φ) x = φ.value h x := by
-  let H := toHeight hK
-  have hg {β : Type} (y : β → K) : @tupleGauge gvf K H.toStructure _ y = ⨆ j, GVF.ht h (y j) :=
-    iSup_congr fun j => toHeight_ht hK (y j)
+theorem value_toG_fn (H : GVFHeight e K) {α : Type} (φ : GVF.Formula α) (x : α → K) :
+    val[H] (toG φ) x = φ.value (fn H) x := by
+  have hg {β : Type} (y : β → K) : @tupleGauge gvf K H.toStructure _ y = ⨆ j, GVF.ht (fn H) (y j) :=
+    iSup_congr fun j => (fn_ht H (y j)).symm
   induction φ with
   | @height α ι _ p =>
     let _ := Fintype.ofFinite ι
     rw [toG, value_heightG H]
-    change _ = h _
-    rw [← toHeight_height hK, ← H.height_comp_of_forall_eq_zero_or_mem_range some _ fun o => ?_]
+    change _ = H.height _
+    rw [← H.height_comp_of_forall_eq_zero_or_mem_range some _ fun o => ?_]
     · exact congrArg _ (funext fun i => termValue_natTerm H x _)
     · rcases o with _ | i
       · exact .inl ((termValue_natTerm H x _).trans (map_zero _))
@@ -313,6 +367,68 @@ theorem value_toG {h : GVF.TupleFun K} (hK : GVF.IsGlobalHeight e h) {α : Type}
     simp only [ih, hg]
     rfl
 
+/-- The places of the variables under a quantifier. -/
+def liftPlace {α β : Type} {n : ℕ} (g : α ⊕ Fin n → β) (m : ℕ) : α ⊕ Fin (n + m) → β ⊕ Fin m
+  | .inl a => .inl (g (.inl a))
+  | .inr i => Fin.addCases (fun j => .inl (g (.inr j))) .inr i
+
+/-- The translation into formulas of the statement file. The map `g` renames the variables. -/
+noncomputable def toS {α : Type} : ∀ {n : ℕ}, BoundedFormula gvf α n → ∀ {β : Type},
+    (α ⊕ Fin n → β) → GVF.Formula β
+  | _, .eq s t, _, g => .eq (polyNat (s.relabel g)) (polyNat (t.relabel g))
+  | _, .rel (k := k) _ t, _, g => .height fun i : Fin k => polyNat ((t i).relabel g)
+  | _, .ht t, _, g => .height ![1, polyNat (t.relabel g)]
+  | _, .conn u φ, _, g => .conn u fun i => toS (φ i) g
+  | _, .sup (m := m) f φ, _, g => .sup (Fin m) f (toS φ (liftPlace g m))
+
+theorem aeval_polyNat_relabel (H : GVFHeight e K) {α β : Type} {n : ℕ} (g : α ⊕ Fin n → β)
+    (x : β → K) (t : gvf.Term (α ⊕ Fin n)) : aeval x (polyNat (t.relabel g)) =
+      tv[H] (Sum.elim (fun a => x (g (.inl a))) fun i => x (g (.inr i))) t := by
+  rw [← termValue_eq_aeval_polyNat H.toFun]
+  refine (@termValue_relabel gvf K H.toStructure _ _ t g x).trans (congrArg (tv[H] · t) ?_)
+  funext z
+  rcases z with z | z <;> rfl
+
+theorem value_toS (H : GVFHeight e K) {α : Type} {n : ℕ} (φ : BoundedFormula gvf α n) {β : Type}
+    (g : α ⊕ Fin n → β) (x : β → K) : (toS φ g).value (fn H) x =
+      @BoundedFormula.value gvf K H.toStructure _ _ φ (fun a => x (g (.inl a)))
+        fun i => x (g (.inr i)) := by
+  induction φ generalizing β with
+  | eq s t =>
+    simp only [toS, GVF.Formula.value]
+    rw [aeval_polyNat_relabel H, aeval_polyNat_relabel H]
+    rfl
+  | @rel n k R t =>
+    simp only [toS, GVF.Formula.value, aeval_polyNat_relabel H]
+    exact H.height_fin _
+  | ht t =>
+    simp only [toS, GVF.Formula.value]
+    refine Eq.trans ?_ (fn_ht H _)
+    rw [GVF.ht]
+    refine congrArg (fn H).toFun (funext fun i => ?_)
+    fin_cases i
+    · exact map_one _
+    · exact aeval_polyNat_relabel H g x t
+  | conn u φ ih =>
+    simp only [toS, GVF.Formula.value, ih]
+    rfl
+  | @sup n m f φ ih =>
+    have hg (y : Fin m → K) :
+        @tupleGauge gvf K H.toStructure _ y = ⨆ j, GVF.ht (fn H) (y j) :=
+      iSup_congr fun j => (fn_ht H (y j)).symm
+    simp only [toS, GVF.Formula.value, ih, BoundedFormula.value, hg]
+    refine congrArg (max 0) (iSup_congr fun y => congrArg (f _ * ·) ?_)
+    refine congrArg (@BoundedFormula.value gvf K H.toStructure _ _ φ _) (funext fun i => ?_)
+    induction i using Fin.addCases with
+    | left i => simp only [liftPlace, Fin.addCases_left, Fin.append_left, Sum.elim_inl]
+    | right i => simp only [liftPlace, Fin.addCases_right, Fin.append_right, Sum.elim_inr]
+
+/-- The value of a formula and the value of its translation. -/
+theorem value_toS_formula (H : GVFHeight e K) {α : Type} (φ : GaugedLogic.Formula gvf α)
+    (x : α → K) : (toS φ (Sum.elim id Fin.elim0)).value (fn H) x = val[H] φ x := by
+  rw [value_toS]
+  exact congrArg (@BoundedFormula.value gvf K H.toStructure _ _ φ x) (Subsingleton.elim _ _)
+
 theorem isQF_toG {α : Type} {φ : GVF.Formula α} (h : φ.IsQuantifierFree) : (toG φ).IsQF := by
   induction φ with
   | height p => exact trivial
@@ -321,8 +437,60 @@ theorem isQF_toG {α : Type} {φ : GVF.Formula α} (h : φ.IsQuantifierFree) : (
   | sup β f φ ih => exact h.elim
   | inf β f φ ih => exact h.elim
 
-/-- A formula without quantifiers in the sense of the statement file, and an ordered table for it:
-the table is an order pattern in the sense of the library. -/
+theorem isQuantifierFree_toS {α : Type} {n : ℕ} {φ : BoundedFormula gvf α n} (h : φ.IsQF)
+    {β : Type} (g : α ⊕ Fin n → β) : (toS φ g).IsQuantifierFree := by
+  induction φ generalizing β with
+  | eq s t => exact trivial
+  | rel R t => exact trivial
+  | ht t => exact trivial
+  | conn u φ ih => exact fun i => ih i (h i) g
+  | sup f φ ih => exact h.elim
+
+/-- A tuple has a gauge of at most `r ≥ 0` if and only if all entries have a height of at most `r`.
+-/
+theorem tupleGauge_le_iff_ht (H : GVFHeight e K) {β : Type} [Finite β] (y : β → K) {r : ℝ}
+    (hr : 0 ≤ r) :
+    @tupleGauge gvf K H.toStructure _ y ≤ r ↔ ∀ j, GVF.ht (fn H) (y j) ≤ r :=
+  (@tupleGauge_le_iff gvf K H.toStructure _ y r _ hr).trans
+    (forall_congr' fun j => by rw [fn_ht]; exact Iff.rfl)
+
+/-- The definition of existentially closed models in the statement file agrees with the general one
+in the library. -/
+theorem isExistentiallyClosed_iff (H : GVFHeight e K) :
+    GVF.IsExistentiallyClosed e (fn H) ↔ IsExistentiallyClosedModel (GVFAx e) H.toStr := by
+  constructor
+  · intro h1
+    refine ⟨H.models_GVFAx, fun N hN f => ?_⟩
+    have h := (modelClass_GVFAx_iff N).1 hN
+    obtain ⟨L, _, H', rfl⟩ : ∃ (L : Type u) (_ : Field L) (H' : GVFHeight e L), N = H'.toStr :=
+      ⟨N, h.field, h.gvfHeight, (IsGVF.toStr_gvfHeight N h).symm⟩
+    intro n m φ hφ b r ε hr hε ⟨a, ha, h2⟩
+    obtain ⟨a', h3, h4⟩ := h1 L (fn H') (GVFHeight.ringHomOfEmb f) (isGlobalHeight_fn H')
+      (isEmbedding_of_toFun (GVFHeight.toFun_ringHomOfEmb f)) (Fin n) (Fin m)
+      (toS φ (Sum.elim id Fin.elim0)) (isQuantifierFree_toS hφ _) b r ε hr hε
+      ⟨a, (tupleGauge_le_iff_ht H' a hr.le).1 ha, (value_toS_formula H' φ _).trans h2⟩
+    refine ⟨a', (tupleGauge_le_iff_ht H a' (by linarith)).2 h3, ?_⟩
+    rwa [value_toS_formula] at h4
+  · intro h1 L _ h' f hL hf α β _ _ φ hφ b r ε hr hε ⟨a, ha, h2⟩
+    have hf' : ∀ {n : ℕ} (x : Fin n → K), (toHeight hL).toFun (f ∘ x) = H.toFun x := fun x => by
+      rw [toHeight_toFun]
+      exact (hf x).trans (H.height_fin x)
+    have h3 := h1.2 (toHeight hL).toStr (toHeight hL).models_GVFAx (H.toEmb (toHeight hL) f hf')
+    have h4 : (φ.value (fn (toHeight hL)) (Sum.elim (f ∘ b) a)) = 0 := by rwa [fn_toHeight]
+    have ha' : ∀ j, GVF.ht (fn (toHeight hL)) (a j) ≤ r := by rwa [fn_toHeight]
+    obtain ⟨a', h5, h6⟩ := h3.exists_of_value_eq_zero (toHeight hL).toStr.isGauged (isQF_toG hφ) b a
+      ((tupleGauge_le_iff_ht (toHeight hL) a hr.le).2 ha')
+      ((value_toG_fn (toHeight hL) φ _).trans h4) hε
+    refine ⟨a', (tupleGauge_le_iff_ht H a' (by linarith)).1 h5, ?_⟩
+    rw [← value_toG_fn]
+    exact h6
+
+theorem value_toG {h : GVF.TupleFun K} (hK : GVF.IsGlobalHeight e h) {α : Type} (φ : GVF.Formula α)
+    (x : α → K) : val[toHeight hK] (toG φ) x = φ.value h x := by
+  rw [value_toG_fn, fn_toHeight]
+
+/-- An ordered table for any formula in the statement file gives an order pattern for the
+translated formula in the library. -/
 theorem hasOrderPattern_toG {h : GVF.TupleFun K} (hK : GVF.IsGlobalHeight e h) {k l : ℕ}
     (φ : GVF.Formula (Fin k ⊕ Fin l)) {R γ α β : ℝ} {n : ℕ} {x : Fin n → Fin k → K}
     {y : Fin n → Fin l → K} (hx : ∀ i s, GVF.ht h (x i s) ≤ R) (hy : ∀ j t, GVF.ht h (y j t) ≤ R)
@@ -337,51 +505,32 @@ theorem hasOrderPattern_toG {h : GVF.TupleFun K} (hK : GVF.IsGlobalHeight e h) {
 
 end P0160.Entry
 
-/-! ### The theorem -/
+/-! ### The theorems -/
 
 namespace P0160
 
 open Entry
 
-theorem gvf_quantifierFree_stable (e : ℝ) {k l : ℕ} (φ : GVF.Formula (Fin k ⊕ Fin l))
-    (hφ : φ.IsQuantifierFree) : GVF.IsStable.{u} e φ
- := by
+/-- **All formulas are stable in existentially closed globally valued fields** [S, Theorem 1.1].
+Here `e` is a nonnegative bound for the Archimedean error. The formula `φ(x, y)` may have
+quantifiers, and the tuples of variables `x` and `y` may have arbitrary finite lengths. -/
+theorem gvf_existentiallyClosed_stable (e : ℝ) (he : 0 ≤ e) {k l : ℕ}
+    (φ : GVF.Formula (Fin k ⊕ Fin l)) : GVF.IsStableInEC.{u} e φ := by
   intro R δ hδ
-  have hstab := isStableFormula_of_isQF.{u} e (isQF_toG hφ)
-  obtain ⟨C, hC0, hC⟩ := GaugedLogic.Formula.exists_bound.{0, 0, u} (moduli e) (toG φ) fun _ => R
-  -- finitely many intervals of length `δ / 2` cover the possible values of `γ`
-  have hδ2 : 0 < δ / 2 := by linarith
-  choose N hN using fun t : ℕ => hstab R (-C + (t + 1) * (δ / 2)) (-C + (t + 2) * (δ / 2))
-    (by nlinarith)
-  obtain ⟨T, hT⟩ := exists_nat_ge (2 * C / (δ / 2))
-  refine ⟨max 2 ((Finset.range (T + 1)).sup N), fun K _ h hK ⟨x, y, γ, hx, hy, hxy⟩ => ?_⟩
-  have hn : 2 ≤ max 2 ((Finset.range (T + 1)).sup N) := le_max_left _ _
-  have hb (i j) : |φ.value h (Sum.elim (x i) (y j))| ≤ C := by
-    rw [← value_toG hK φ]
-    refine @hC K (toHeight hK).toStructure (toHeight hK).isGauged _ fun a => ?_
-    rcases a with s | t
-    · exact (toHeight_ht hK (x i s)).trans_le (hx i s)
-    · exact (toHeight_ht hK (y j t)).trans_le (hy j t)
-  -- the entries at `(0, 1)` and `(1, 0)` show that `γ` lies between `-C` and `C`
-  let i₀ : Fin (max 2 ((Finset.range (T + 1)).sup N)) := ⟨0, by lia⟩
-  let i₁ : Fin (max 2 ((Finset.range (T + 1)).sup N)) := ⟨1, by lia⟩
-  have h01 : i₀ < i₁ := Fin.mk_lt_mk.2 zero_lt_one
-  have hγ1 : -C ≤ γ := (neg_le_of_abs_le (hb i₀ i₁)).trans ((hxy i₀ i₁).1 h01)
-  have hγ2 : γ + δ ≤ C := ((hxy i₁ i₀).2 h01).trans (le_of_abs_le (hb i₁ i₀))
-  -- the interval that contains `γ`
-  let t := ⌊(γ + C) / (δ / 2)⌋₊
-  have ht0 : 0 ≤ (γ + C) / (δ / 2) := div_nonneg (by linarith) hδ2.le
-  have ht1 : t * (δ / 2) ≤ γ + C := (le_div_iff₀ hδ2).1 (Nat.floor_le ht0)
-  have ht2 : γ + C ≤ (t + 1) * (δ / 2) := (div_le_iff₀ hδ2).1 (Nat.lt_floor_add_one _).le
-  have ht3 : t ≤ T := by
-    have h1 : (t : ℝ) ≤ 2 * C / (δ / 2) :=
-      (Nat.floor_le ht0).trans (by gcongr; linarith)
-    exact_mod_cast h1.trans hT
-  have hpat := hasOrderPattern_toG hK φ (α := -C + (t + 1) * (δ / 2)) hx hy hxy (by linarith)
-  have hle : N t ≤ max 2 ((Finset.range (T + 1)).sup N) :=
-    (Finset.le_sup (f := N) (Finset.mem_range.2 (by lia))).trans (le_max_right _ _)
-  obtain ⟨x', y', hx', hy', hxy'⟩ := hpat.mono hle
-  exact hN t _ ((toHeight hK).models_GVFAx) ⟨x', y', hx', hy', fun i j =>
-    ⟨(hxy' i j).1, fun hij => le_trans (by nlinarith) ((hxy' i j).2 hij)⟩⟩
+  obtain ⟨n, hn⟩ := stable_ec.{u} he (toG φ) R hδ
+  refine ⟨n, fun K _ h hK hEC ⟨x, y, γ, hx, hy, hxy⟩ => ?_⟩
+  have hE := (isExistentiallyClosed_iff (toHeight hK)).1 (by rwa [fn_toHeight])
+  exact hn K (toHeight hK) hE γ (hasOrderPattern_toG hK φ hx hy hxy le_rfl)
+
+/-- **All formulas without quantifiers are stable in the theory of globally valued fields** [S,
+Corollary 1.2]. Here `φ(x, y)` is a formula in the language of globally valued fields, `x` and `y`
+are tuples of variables, and `e` is an arbitrary bound for the Archimedean error. -/
+theorem gvf_quantifierFree_stable (e : ℝ) {k l : ℕ} (φ : GVF.Formula (Fin k ⊕ Fin l))
+    (hφ : φ.IsQuantifierFree) : GVF.IsStable.{u} e φ := by
+  intro R δ hδ
+  obtain ⟨n, hn⟩ := (isStableFormula_of_isQF.{u} e (isQF_toG hφ)).uniform_gap R hδ
+  refine ⟨n, fun K _ h hK ⟨x, y, γ, hx, hy, hxy⟩ => ?_⟩
+  exact hn (toHeight hK).toStr (toHeight hK).models_GVFAx γ
+    (hasOrderPattern_toG hK φ hx hy hxy le_rfl)
 
 end P0160

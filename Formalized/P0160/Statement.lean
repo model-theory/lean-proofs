@@ -13,7 +13,9 @@ numbers `α < β` there is a number `N` such that no model of `T*_e` contains tu
 and `b_1, …, b_N` of elements of height at most `R` with `φ(a_i, b_j) ≤ α` for `i < j` and
 `φ(a_i, b_j) ≥ β` for `i > j` (Definition 2.2 and Theorem 1.1 of the paper).
 
-**This file contains only the definitions and the statement.** Theorem 1.1 is not proved in Lean.
+Theorem 1.1 for any model companion is proved in `Formalized.P0160.StableCompanion`.
+The formulation with a fixed gap is in `Formalized.P0160.UniformGap`. The separate identification
+with the common theory of standard fields is discussed in `Formalized.P0160.StableStandard`.
 Corollary 1.2 of the paper says that every formula without quantifiers is stable in the theory of
 all globally valued fields. It is proved in `Formalized.P0160.FullSymmetry`; the case where one of
 the two tuples of variables is a single variable has a shorter proof in
@@ -25,7 +27,7 @@ the two tuples of variables is a single variable has a shorter proof in
   for the formula `φ`, with the bounds `α` and `β`, in the set of the elements of gauge at most `R`.
 * `P0160.IsStableFormula Δ T φ` and `P0160.IsStable Δ T`: Definition 2.2 of the paper, for a theory
   `T` of an arbitrary language of unbounded continuous logic.
-* `P0160.MainStatement`: Theorem 1.1 of the paper, as a proposition.
+* `P0160.MainStatement`: Theorem 1.1 formulated using the common theory of the standard fields.
 
 ## The definition and the literature
 
@@ -105,8 +107,8 @@ theorem IsStable.of_models {Δ : Moduli L} {T T' : Theory L} (h : IsStable.{u, v
 
 /-- **Theorem 1.1 of the paper on P0160, as a proposition.** For every `e ≥ 0` the model companion
 `T*_e` of the theory of globally valued fields with Archimedean error at most `e` is stable. The
-gauge of the language of globally valued fields is the height `ht x = h(x, 1)` of an element. This
-proposition is not proved in Lean. -/
+gauge of the language of globally valued fields is the height `ht x = h(x, 1)` of an element.
+Here `T*_e` denotes the common theory of the standard fields. -/
 def MainStatement : Prop :=
   ∀ e : ℝ, 0 ≤ e → IsStable.{0, 0, w} (P0102.moduli e) (P0102.Tstar e)
 
