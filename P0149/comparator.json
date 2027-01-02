@@ -1,0 +1,16 @@
+{
+  "challenge_module": "P0149.Challenge",
+  "solution_module": "P0149.Solution",
+  "theorem_names": [
+    "P0149.Statement.answer",
+    "P0149.Statement.not_packing",
+    "P0149.Statement.lower_bound",
+    "P0149.Statement.mem_covered_add",
+    "P0149.Statement.hasPacking_iff_cosetPacking"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

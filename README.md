@@ -96,6 +96,7 @@ Every entry has a folder, whose name is the number of the problem in this projec
 | [P0118](P0118) | Order-invariant first-order logic collapses on graphs of bounded degree | H. Y.-S. Hwang | [Challenge.lean](P0118/Challenge.lean) |
 | [P0120](P0120) | Simple homogeneous structures are supersimple of finite rank | J. Baldwin, J. Freitag and S. Mutchnik | [Challenge.lean](P0120/Challenge.lean) |
 | [P0147](P0147) | Proper sample compression schemes need exponential size | S. Hanneke and A. Shaeiri | [Challenge.lean](P0147/Challenge.lean) |
+| [P0149](P0149) | Single-subspace localized packing at VC₂ dimension one | G. Jagiella | [Challenge.lean](P0149/Challenge.lean) |
 | [P0154](P0154) | Projective clone homomorphisms and countable binary tests | M. Okuno | [Challenge.lean](P0154/Challenge.lean) |
 
 <!-- end of the table -->

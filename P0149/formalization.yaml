@@ -1,0 +1,168 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Single-subspace localized packing at VC₂ dimension one"
+  description: >-
+    The negative answer to Terry and Wolf's Conjecture 1.5 for odd primes and k at least two
+    comes from G. Jagiella's collection Unlimited Rice Pudding. Only the formal proof was made
+    in the project Open problems in model theory, https://model-theory.github.io/. The
+    conjecture asks for one subgroup per translate, polynomially many representatives and a
+    codimension bound of (log_p(C/ε))² at error ε. For k at least two and every positive C a
+    single error tolerance defeats every finite bound on the number of representatives
+    independent of the ambient dimension. Among positive k, only k = 1 satisfies the conjecture. The
+    proof shows that coverage is constant on a coset and that counting covered points is
+    equivalent to choosing a family of good cosets. The Lean argument includes p equal to two.
+    AI agents wrote the formalization. No human expert has checked it.
+  authors:
+    - "Yawara Ishida"
+  responsible_maintainers:
+    - "Yawara Ishida"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Single-subspace localized packing at VC₂ dimension one"
+    authors: ["G. Jagiella"]
+    id: "https://github.com/gjmath/unlimited_rice_pudding/blob/7c53b74d0f0c602954417161fff320bee0d8dcc7/papers/3290-localized-packing/3290-localized-packing-short.pdf"
+    type: paper
+    location: "Unlimited Rice Pudding, ModNet 3290, short version (2026), Definition 1.1 and Theorem 1.2, pages 1–2, proof in Section 5"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      G. Jagiella is credited for the collection. The short manuscript has no individual
+      byline. Theorem 1.2 refutes the proposed bound with the constant inside the squared
+      logarithm for every odd prime. Lean adapts the single-pencil argument to prove this
+      consequence. The collection at https://doi.org/10.5281/zenodo.25867686 describes the AI
+      generation of the manuscript.
+  - title: "A localized packing lemma for sets of bounded VC₂-dimension"
+    authors: ["C. Terry", "J. Wolf"]
+    id: "arXiv:2611.01101v1"
+    type: paper
+    location: "Theorems 1.3 and 1.4, Conjecture 1.5, pages 2–3, and Definition 2.5, page 5"
+    relationship: background
+    note: >-
+      Source of the question and the definition of VC₂-dimension. Theorem 1.3 permits different
+      subgroups for a given translate. Theorem 1.4 uses a single subgroup and a quadruple
+      exponential bound on the number of representatives.
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.CO", "math.LO"]
+  msc2020: ["11B30", "05D40", "11T06"]
+
+status:
+  scope: >-
+    For every prime p and k at least two, for each C > 0 there exists an ε in (0,1) such that
+    for every finite R, in all sufficiently large dimensions some set of VC₂-dimension less
+    than k admits no packing with list bound R and codimension bound (log_p(C/ε))². For k equal
+    to one a single representative suffices. Jagiella's Theorem 1.2 for odd primes gives the
+    stronger lower bound L² + L log_p L − O_p(L) for all sufficiently small ε, where L =
+    log_p(1/ε). That asymptotic estimate and Theorem 1.3 on two tagged pencils are outside the
+    formalization. The question with polynomially many representatives and a constant multiple
+    of L² remains open for k at least two.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "P0149.Statement.answer"
+      file: "P0149/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0149/comparator.json"
+    - declaration: "P0149.Statement.not_packing"
+      file: "P0149/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0149/comparator.json"
+    - declaration: "P0149.Statement.lower_bound"
+      file: "P0149/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0149/comparator.json"
+    - declaration: "P0149.Statement.mem_covered_add"
+      file: "P0149/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0149/comparator.json"
+    - declaration: "P0149.Statement.hasPacking_iff_cosetPacking"
+      file: "P0149/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "P0149/comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["gpt-6"]
+      tool_setup: >-
+        AI agents wrote the proof, the statement file and the documentation using the Lean
+        compiler, Lake and local searches in Mathlib.
+  notes: >-
+    People selected the problem and the publication policy. The agents worked from Terry and
+    Wolf's question and the short manuscript in Jagiella's collection.
+
+fidelity:
+  divergences: >-
+    Both sources assume an odd prime. Lean takes Q(v) = B(v,v) for a general bilinear map B,
+    using the polar map B + B.flip. This works in characteristic two as well. Collision counts
+    yield rigidity on cosets. Avoidance uses perturbations in a two-dimensional plane. Fixing a
+    gap c depending on p and C before choosing a large output dimension m gives a
+    counterexample at ε = p⁻ᵐ/4 with (log_p(C/ε))² < (m−1)(m+c+1). This suffices for the
+    negative answer. The Lean statement uses real upper bounds for the integral list length and
+    codimension and gives the dimension threshold after the choice of R.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["An AI agent who did not write the proof or the statement file"]
+  notes: >-
+    A separate AI agent checked the five statements and verified that the proof using covered
+    points agrees with the formulation using additive subgroups, families of cosets and
+    symmetric differences. The agent compiled the equivalence separately and checked its
+    axioms. No human expert has checked the formalization.
+
+alignment:
+  namespace: "P0149"
+  statements:
+    - source: "Terry and Wolf, Definition 2.5"
+      lean: "P0149.Shatters"
+      module: "P0149.Challenge"
+      status: definition
+      note: "Translates realize all subsets of a square grid of sums of side k."
+    - source: "Terry and Wolf, Theorem 1.4, conclusion, and Jagiella, Definition 1.1, equation (1.1)"
+      lean: "P0149.CosetPacking"
+      module: "P0149.Challenge"
+      status: definition
+      note: "One group, one set and fixed bounds, with the family of good cosets explicit."
+    - source: "Terry and Wolf, Conjecture 1.5"
+      lean: "P0149.CosetConjecture"
+      module: "P0149.Challenge"
+      status: definition
+      note: "The bounds are C ε^(−C) and (log_p(C/ε))²."
+    - source: "Terry and Wolf, Conjecture 1.5, answered by Jagiella, Theorem 1.2, and the elementary case k = 1"
+      lean: "P0149.Statement.answer"
+      module: "P0149.Challenge"
+      status: proved
+      note: "With explicit families of cosets the conjecture holds exactly for k = 1."
+    - source: "Jagiella, paragraph after Theorem 1.2"
+      lean: "P0149.Statement.not_packing"
+      module: "P0149.Challenge"
+      status: proved
+      note: "Failure for each k at least two in the formulation counting all covered points."
+    - source: "Jagiella, Theorem 1.2, consequence for a fixed C"
+      lean: "P0149.Statement.lower_bound"
+      module: "P0149.Challenge"
+      status: proved
+      note: "One error tolerance for all finite bounds R, with the dimension threshold depending on R."
+    - source: "Terry and Wolf, Theorem 1.4, clauses (i)–(iii)"
+      lean: "P0149.Statement.mem_covered_add"
+      module: "P0149.Challenge"
+      status: proved
+      note: "Coverage is constant on each coset of the chosen subgroup."
+    - source: "Jagiella, Definition 1.1, equation (1.1)"
+      lean: "P0149.Statement.hasPacking_iff_cosetPacking"
+      module: "P0149.Challenge"
+      status: proved
+      note: "The packing tests agree at unchanged bounds on finite vector spaces over prime fields for ε < 1."
+
+acknowledgements: "The formalization uses Mathlib under the Apache 2.0 license."
